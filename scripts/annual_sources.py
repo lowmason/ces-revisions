@@ -16,6 +16,7 @@ import polars as pl
 from dotenv import dotenv_values
 
 from ces_revisions.annual import raw
+from ces_revisions.annual.funding_tables import SOURCE_ROLES
 
 QCEW_REVISIONS_URL = "https://www.bls.gov/cew/revisions/qcew-revisions.csv"
 PROJECT_ENV = raw.ROOT / ".project.env"
@@ -74,12 +75,26 @@ def validate_payload(url: str, payload: bytes) -> None:
         raise ValueError(f"{url} does not have a CSV header")
 
 
+def read_manifest(path: Path) -> pl.DataFrame:
+    return pl.read_csv(
+        path,
+        schema={
+            "file": pl.String,
+            "sha256": pl.String,
+            "bytes": pl.Int64,
+            "fetched_at": pl.String,
+        },
+    )
+
+
 def refresh_manifest(now: datetime, raw_dir: Path = raw.RAW_DIR) -> int:
     stamp = (
         now.astimezone(UTC).replace(microsecond=0).isoformat().replace("+00:00", "Z")
     )
-    frame = raw.manifest_frame(raw_dir, fetched_at=stamp)
-    frame.write_csv(raw_dir / raw.MANIFEST)
+    manifest = raw_dir / raw.MANIFEST
+    previous = read_manifest(manifest) if manifest.exists() else None
+    frame = raw.manifest_frame(raw_dir, fetched_at=stamp, previous=previous)
+    frame.write_csv(manifest)
     return frame.height
 
 
@@ -97,9 +112,10 @@ def fetch_sources(now: datetime, env_file: Path = PROJECT_ENV) -> int:
     catalog = raw.read_source_catalog()
     with tempfile.TemporaryDirectory(prefix="ces-stage4-fetch-") as directory:
         staging = Path(directory)
-        for row in catalog.filter(pl.col("status") == "available").iter_rows(
-            named=True
-        ):
+        wanted = (pl.col("status") == "available") & ~pl.col("role").is_in(
+            sorted(SOURCE_ROLES)
+        )
+        for row in catalog.filter(wanted).iter_rows(named=True):
             target = staging / row["file"]
             target.parent.mkdir(parents=True, exist_ok=True)
             payload, _ = fetch_catalog_source(row["url"], contact_email)

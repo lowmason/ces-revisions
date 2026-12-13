@@ -1,0 +1,273 @@
+"""Stage and promote the O11 funding and staffing sources of BLS.
+
+O11 (`specs/ces-revision-drivers-stage-4.md`) needs the BLS volumes of the Department of
+Labor's budget justifications, the DOL BLS transition brief and one ALFRED vintage of
+`GDPDEF`. `fetch-dol` (network) stages them in the gitignored `data/annual/cache/o11/`,
+and `promote` (offline) adds whole groups to `data/annual/raw/` with catalog and
+manifest rows. No O11 host is a bls.gov host, so no request carries a contact address,
+and `annual_sources.py fetch` skips these roles, so it never replaces them.
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import shutil
+import subprocess
+import sys
+from dataclasses import asdict, dataclass
+from datetime import UTC, datetime
+from pathlib import Path
+
+from annual_sources import read_manifest, retrying_download, validate_payload
+
+from ces_revisions.annual import raw
+from ces_revisions.annual.funding_tables import SUMMARY_HEADING
+
+STAGING_DIR = raw.CACHE_DIR / "o11"
+PROVENANCE = "provenance.csv"
+PROVENANCE_COLUMNS = (
+    "group",
+    "source_id",
+    "role",
+    "url",
+    "file",
+    "source_locator",
+    "last_modified",
+    "fetched_at",
+)
+CBJ_YEARS = (*range(2011, 2024), 2025, 2026)
+BUREAU = "bureau of labor statistics"
+DERIVED_SUFFIX = {".pdf": ".txt", ".zip": ".csv"}
+
+
+@dataclass(frozen=True)
+class Payload:
+    """One source that an O11 network command stages."""
+
+    group: str
+    source_id: str
+    role: str
+    url: str
+    file: str
+    source_locator: str
+
+
+def dol_payloads() -> list[Payload]:
+    """The 15 CBJ BLS volumes and the transition brief, in fetch order."""
+    payloads = [
+        Payload(
+            group="dol",
+            source_id=f"cbj-{year}",
+            role="budget_justification",
+            url=(
+                "https://www.dol.gov/sites/dolgov/files/general/budget/"
+                f"{year}/CBJ-{year}-V3-01.pdf"
+            ),
+            file=f"dol/cbj-{year}-v3-01.pdf",
+            source_locator=f"FY{year} BLS budget justification",
+        )
+        for year in CBJ_YEARS
+    ]
+    payloads.append(
+        Payload(
+            group="dol",
+            source_id="bls-transition-brief",
+            role="transition_brief",
+            url=(
+                "https://www.dol.gov/sites/dolgov/files/general/foia/"
+                "presidential-transition-docs/bls.pdf"
+            ),
+            file="dol/bls-transition-brief.pdf",
+            source_locator="DOL BLS presidential transition brief",
+        )
+    )
+    return payloads
+
+
+GROUP_PAYLOADS = {"dol": dol_payloads}
+
+
+def stamp(now: datetime) -> str:
+    return now.astimezone(UTC).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+
+
+def derived(file: str) -> str:
+    """The file stored beside a payload: a PDF's text, or a zip's one CSV."""
+    path = Path(file)
+    return str(path.with_suffix(DERIVED_SUFFIX[path.suffix.lower()]))
+
+
+def pdf_to_text(pdf: Path) -> Path:
+    text = pdf.with_suffix(".txt")
+    subprocess.run(["pdftotext", "-layout", str(pdf), str(text)], check=True)
+    return text
+
+
+def validate_cbj_text(text: str) -> None:
+    if BUREAU not in text.lower():
+        raise ValueError("the text does not name the Bureau of Labor Statistics")
+    if not any(SUMMARY_HEADING.match(line) for line in text.splitlines()):
+        raise ValueError(
+            "the text has no summary table of budget authority and FTE by activity"
+        )
+
+
+def validate_brief_text(text: str) -> None:
+    if BUREAU not in text.lower():
+        raise ValueError("the text does not name the Bureau of Labor Statistics")
+    if "FTE" not in text:
+        raise ValueError("the text does not mention FTE")
+
+
+TEXT_CHECKS = {
+    "budget_justification": validate_cbj_text,
+    "transition_brief": validate_brief_text,
+}
+
+
+def staged_rows(staging: Path) -> list[dict[str, str]]:
+    path = staging / PROVENANCE
+    if not path.exists():
+        return []
+    with path.open(newline="", encoding="utf-8") as handle:
+        return list(csv.DictReader(handle))
+
+
+def record(staging: Path, row: dict[str, str]) -> None:
+    path = staging / PROVENANCE
+    new = not path.exists()
+    with path.open("a", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, PROVENANCE_COLUMNS, lineterminator="\n")
+        if new:
+            writer.writeheader()
+        writer.writerow(row)
+
+
+def refuse(staging: Path, payload: Payload, body: bytes | None, reason: str) -> int:
+    """Keep a failed payload apart for reading, and report it."""
+    for path in (
+        staging / "raw" / payload.file,
+        staging / "raw" / derived(payload.file),
+    ):
+        path.unlink(missing_ok=True)
+    if body is not None:
+        unvouched = staging / "unvouched" / payload.file
+        unvouched.parent.mkdir(parents=True, exist_ok=True)
+        unvouched.write_bytes(body)
+    print(f"{payload.url}: {reason}", file=sys.stderr)
+    return 1
+
+
+def fetch_dol(now: datetime, staging: Path = STAGING_DIR) -> int:
+    """Stage each dol.gov payload not yet staged; stop at the first that fails."""
+    if shutil.which("pdftotext") is None:
+        print("pdftotext (poppler) is required: brew install poppler", file=sys.stderr)
+        return 1
+    done = {row["source_id"] for row in staged_rows(staging)}
+    for payload in dol_payloads():
+        if payload.source_id in done:
+            continue
+        try:
+            body, last_modified = retrying_download(payload.url, "")
+        except RuntimeError as error:
+            return refuse(staging, payload, None, str(error))
+        try:
+            validate_payload(payload.url, body)
+            target = staging / "raw" / payload.file
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(body)
+            text = pdf_to_text(target)
+            TEXT_CHECKS[payload.role](text.read_text(encoding="utf-8"))
+        except (ValueError, subprocess.CalledProcessError) as error:
+            return refuse(staging, payload, body, str(error))
+        record(
+            staging,
+            asdict(payload)
+            | {"last_modified": last_modified, "fetched_at": stamp(now)},
+        )
+    return 0
+
+
+def promote(
+    groups: list[str],
+    now: datetime,
+    staging: Path = STAGING_DIR,
+    raw_dir: Path = raw.RAW_DIR,
+) -> int:
+    """Add whole staged groups to `raw_dir`, refusing any gap or overwrite."""
+    rows = [row for row in staged_rows(staging) if row["group"] in groups]
+    problems = []
+    for group in groups:
+        staged_ids = {row["source_id"] for row in rows if row["group"] == group}
+        expected = (
+            {payload.source_id for payload in GROUP_PAYLOADS[group]()}
+            if group in GROUP_PAYLOADS
+            else staged_ids
+        )
+        if not staged_ids or expected - staged_ids:
+            missing = sorted(expected - staged_ids) or [group]
+            problems.append(f"{group}: not staged: {', '.join(missing)}")
+    catalog_path = raw_dir / raw.SOURCE_CATALOG
+    with catalog_path.open(newline="", encoding="utf-8") as handle:
+        reader = csv.DictReader(handle)
+        columns = list(reader.fieldnames or [])
+        catalogued = list(reader)
+    known_ids = {row["source_id"] for row in catalogued}
+    known_files = {row["file"] for row in catalogued}
+    for row in rows:
+        for file in (row["file"], derived(row["file"])):
+            if not (staging / "raw" / file).is_file():
+                problems.append(f"{row['source_id']}: {file} is not staged")
+            if (raw_dir / file).exists():
+                problems.append(f"{file} already exists in {raw_dir}")
+        if row["source_id"] in known_ids or row["file"] in known_files:
+            problems.append(f"{row['source_id']} is already catalogued")
+    if problems:
+        for problem in problems:
+            print(problem, file=sys.stderr)
+        return 1
+    stamps = {}
+    for row in rows:
+        for file in (row["file"], derived(row["file"])):
+            target = raw_dir / file
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(staging / "raw" / file, target)
+            stamps[file] = row["fetched_at"]
+    with catalog_path.open("a", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, columns, lineterminator="\n")
+        for row in rows:
+            writer.writerow(
+                {column: "" for column in columns}
+                | {key: row[key] for key in ("source_id", "role", "url", "file")}
+                | {"status": "available", "source_locator": row["source_locator"]}
+            )
+    manifest = raw_dir / raw.MANIFEST
+    frame = raw.manifest_frame(
+        raw_dir, fetched_at=stamp(now), previous=read_manifest(manifest)
+    )
+    frame = frame.with_columns(
+        frame["file"]
+        .replace_strict(stamps, default=frame["fetched_at"])
+        .alias("fetched_at")
+    )
+    frame.write_csv(manifest)
+    print(f"promoted {len(rows)} payloads in {', '.join(groups)}")
+    return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    commands = parser.add_subparsers(dest="command", required=True)
+    commands.add_parser("fetch-dol", help="network: stage the CBJs and the brief")
+    promote_parser = commands.add_parser("promote", help="offline: promote groups")
+    promote_parser.add_argument("groups", nargs="+", choices=["dol", "alfred", "opm"])
+    arguments = parser.parse_args(argv)
+    now = datetime.now(UTC)
+    if arguments.command == "fetch-dol":
+        return fetch_dol(now)
+    return promote(arguments.groups, now)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

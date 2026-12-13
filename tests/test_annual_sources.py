@@ -142,6 +142,7 @@ def test_fetch_validates_every_payload_before_replacing_sources(
     existing.write_bytes(b"old source")
     catalog = pl.DataFrame(
         {
+            "role": ["technical_notes", "technical_notes"],
             "status": ["available", "available"],
             "url": ["https://www.bls.gov/one.htm", "https://www.bls.gov/two.pdf"],
             "file": ["bls/one.htm", "bls/two.pdf"],
@@ -165,6 +166,52 @@ def test_fetch_validates_every_payload_before_replacing_sources(
             env_file=tmp_path / "missing.env",
         )
     assert existing.read_bytes() == b"old source"
+
+
+def test_refresh_manifest_keeps_existing_rows(tmp_path: Path):
+    (tmp_path / "one.htm").write_bytes(b"one")
+    (tmp_path / "two.pdf").write_bytes(b"%PDF-two")
+    annual_sources.refresh_manifest(
+        datetime(2026, 9, 16, 14, 54, 7, tzinfo=UTC), tmp_path
+    )
+    before = (tmp_path / raw.MANIFEST).read_text().splitlines()
+    (tmp_path / "three.csv").write_bytes(b"a,b\n")
+    annual_sources.refresh_manifest(datetime(2026, 11, 18, 12, tzinfo=UTC), tmp_path)
+    after = (tmp_path / raw.MANIFEST).read_text().splitlines()
+    assert [line for line in after if not line.startswith("three.csv,")] == before
+    (added,) = [line for line in after if line.startswith("three.csv,")]
+    assert added.endswith(",4,2026-11-18T12:00:00Z")
+
+
+def test_fetch_skips_the_o11_sources(monkeypatch, tmp_path: Path):
+    raw_dir = tmp_path / "raw"
+    raw_dir.mkdir()
+    catalog = pl.DataFrame(
+        {
+            "role": ["budget_justification", "technical_notes"],
+            "status": ["available", "available"],
+            "url": [
+                "https://www.dol.gov/cbj.pdf",
+                "https://www.bls.gov/one.htm",
+            ],
+            "file": ["dol/cbj.pdf", "bls/one.htm"],
+        }
+    )
+    requested = []
+
+    def download(url, contact):
+        requested.append(url)
+        return b"<html>new source</html>", ""
+
+    monkeypatch.setattr(raw, "RAW_DIR", raw_dir)
+    monkeypatch.setattr(raw, "read_source_catalog", lambda: catalog)
+    monkeypatch.setattr(annual_sources.shutil, "which", lambda command: "/pdftotext")
+    monkeypatch.setattr(annual_sources, "download", download)
+    monkeypatch.setenv("BLS_CONTACT_EMAIL", "someone@example.org")
+    annual_sources.fetch_sources(
+        datetime(2026, 11, 18, tzinfo=UTC), env_file=tmp_path / "missing.env"
+    )
+    assert requested == ["https://www.bls.gov/one.htm"]
 
 
 def test_source_catalog_has_one_local_path_per_available_source():

@@ -17,6 +17,9 @@ SUMMARY_HEADING = re.compile(
 )
 TOTAL = "Total"
 FUND_LINES = ("General Funds", "Unemployment Trust Funds")
+SOURCE_ROLES = frozenset(
+    {"budget_justification", "transition_brief", "price_deflator", "opm_headcount"}
+)
 
 _FOOTER = re.compile(r"^\s*BLS\s+-\s+\d+\s*$")
 _NUMBER = re.compile(r"^(?:-\$|-|\$)?(?:\d{1,3}(?:,\d{3})+|\d+)$")
