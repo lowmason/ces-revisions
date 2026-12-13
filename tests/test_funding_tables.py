@@ -146,3 +146,17 @@ def test_an_unknown_label_is_refused():
     table = summary_table(_committed("cbj-2024-v3-01.txt"))
     with pytest.raises(KeyError, match="Working Capital Fund"):
         table.cell("Working Capital Fund")
+
+
+def test_a_fund_line_belongs_to_the_activity_above_it():
+    table = summary_table(_committed("cbj-2027-v3-01.txt"))
+    assert table.cell(
+        "Unemployment Trust Funds", parent="Labor Market Information"
+    ) == (
+        0,
+        68000,
+    )
+    assert table.cell("General Funds", parent="Prices and Cost of Living") == (
+        951,
+        244436,
+    )
