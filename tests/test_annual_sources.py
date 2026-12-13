@@ -207,6 +207,8 @@ def test_fetch_skips_the_o11_sources(monkeypatch, tmp_path: Path):
     monkeypatch.setattr(raw, "read_source_catalog", lambda: catalog)
     monkeypatch.setattr(annual_sources.shutil, "which", lambda command: "/pdftotext")
     monkeypatch.setattr(annual_sources, "download", download)
+    # The default raw directory of refresh_manifest is the committed one.
+    monkeypatch.setattr(annual_sources, "refresh_manifest", lambda now: 0)
     monkeypatch.setenv("BLS_CONTACT_EMAIL", "someone@example.org")
     annual_sources.fetch_sources(
         datetime(2026, 11, 18, tzinfo=UTC), env_file=tmp_path / "missing.env"
