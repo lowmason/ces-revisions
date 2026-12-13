@@ -302,3 +302,26 @@ def test_promote_refuses_a_catalogued_source(monkeypatch, tmp_path: Path):
     before = _snapshot(raw_dir)
     assert funding_sources.promote(["dol"], NOW, staging, raw_dir) == 1
     assert _snapshot(raw_dir) == before
+
+
+def test_each_payload_keeps_its_derived_file_beside_it():
+    assert funding_sources.derived("dol/cbj-2011-v3-01.pdf") == "dol/cbj-2011-v3-01.txt"
+    assert (
+        funding_sources.derived("alfred/gdpdef-2026-10-29.zip")
+        == "alfred/gdpdef-2026-10-29.csv"
+    )
+
+
+def test_main_dispatches_each_command(monkeypatch):
+    calls = []
+    monkeypatch.setattr(
+        funding_sources, "fetch_dol", lambda now: calls.append(("fetch-dol",)) or 0
+    )
+    monkeypatch.setattr(
+        funding_sources,
+        "promote",
+        lambda groups, now: calls.append(("promote", groups)) or 0,
+    )
+    assert funding_sources.main(["fetch-dol"]) == 0
+    assert funding_sources.main(["promote", "dol", "alfred"]) == 0
+    assert calls == [("fetch-dol",), ("promote", ["dol", "alfred"])]
