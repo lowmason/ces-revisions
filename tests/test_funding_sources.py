@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import csv
+import tempfile
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -29,7 +30,10 @@ BRIEF_URL = (
 class FakeSource:
     """Answers each URL with a PDF body and gives its text, recording each request."""
 
-    def __init__(self, monkeypatch: pytest.MonkeyPatch):
+    def __init__(self, monkeypatch: pytest.MonkeyPatch, raw_dir: Path | None = None):
+        # An empty raw directory by default, so the committed catalog skips nothing.
+        empty = Path(tempfile.mkdtemp(prefix="o11-raw-"))
+        monkeypatch.setattr(raw, "RAW_DIR", empty if raw_dir is None else raw_dir)
         self.bodies: dict[str, bytes] = {}
         self.texts: dict[str, str] = {}
         self.requests: list[tuple[str, str]] = []
@@ -325,3 +329,16 @@ def test_main_dispatches_each_command(monkeypatch):
     assert funding_sources.main(["fetch-dol"]) == 0
     assert funding_sources.main(["promote", "dol", "alfred"]) == 0
     assert calls == [("fetch-dol",), ("promote", ["dol", "alfred"])]
+
+
+def test_a_committed_source_is_never_fetched_again(monkeypatch, tmp_path: Path):
+    raw_dir = tmp_path / "annual-raw"
+    (raw_dir / "dol").mkdir(parents=True)
+    (raw_dir / raw.SOURCE_CATALOG).write_text(
+        f"{CATALOG_HEADER}\n"
+        "cbj-2011,budget_justification,,available,https://x,dol/cbj-2011-v3-01.pdf,,,\n"
+    )
+    (raw_dir / "dol" / "cbj-2012-v3-01.pdf").write_bytes(PDF)
+    source = FakeSource(monkeypatch, raw_dir)
+    assert funding_sources.fetch_dol(NOW, tmp_path / "staging") == 0
+    assert [url for url, _ in source.requests] == _urls()[2:]

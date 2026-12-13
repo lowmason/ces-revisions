@@ -159,14 +159,28 @@ def refuse(staging: Path, payload: Payload, body: bytes | None, reason: str) -> 
     return 1
 
 
+def committed_sources(raw_dir: Path) -> set[str]:
+    """The source ids and files already in `raw_dir`, which no fetch requests again."""
+    catalog = raw_dir / raw.SOURCE_CATALOG
+    if not catalog.exists():
+        return set()
+    with catalog.open(newline="", encoding="utf-8") as handle:
+        rows = list(csv.DictReader(handle))
+    files = {row["file"] for row in rows} | {
+        str(path.relative_to(raw_dir)) for path in raw_dir.rglob("*") if path.is_file()
+    }
+    return {row["source_id"] for row in rows} | files
+
+
 def fetch_dol(now: datetime, staging: Path = STAGING_DIR) -> int:
-    """Stage each dol.gov payload not yet staged; stop at the first that fails."""
+    """Stage each dol.gov payload not yet staged or committed; stop at the first failure."""
     if shutil.which("pdftotext") is None:
         print("pdftotext (poppler) is required: brew install poppler", file=sys.stderr)
         return 1
     done = {row["source_id"] for row in staged_rows(staging)}
+    committed = committed_sources(raw.RAW_DIR)
     for payload in dol_payloads():
-        if payload.source_id in done:
+        if payload.source_id in done or committed & {payload.source_id, payload.file}:
             continue
         try:
             body, last_modified = retrying_download(payload.url, "")
