@@ -498,3 +498,24 @@ live.
       stage that delivers O10 ticks. Size: design. Done when: a findings file
       reports the share from the reproduced factors for the archive-complete
       releases beside O9's share, or the owner drops the item.
+
+## ces-revision-drivers-roadmap — 2026-12-13
+
+The owner parked Stage 10 of `specs/ces-revision-drivers-roadmap.md` at the
+resume of this day. The roadmap stays live.
+- [ ] O6 of `specs/ces-revision-drivers-roadmap.md`: the news/noise split of
+      each supersector's revisions, with benchmark and seasonal revisions
+      inside the model (Stage 10). The GPU rule's formula
+      (`src/ces_revisions/pilot/gpu_choice.py`), applied on 2026-12-13 to the
+      Mac grid `docs/decisions/cloud-gpu-probe/mac-grid.json`, projects one
+      fit at 72 to 715 hours and its 100-replicate SBC at 34 to 566 days, for
+      31 to 127 leapfrog steps per iteration. The default layout's size
+      (parked Stage 9, low wedge) gives 174 to 715 hours. Every case is above
+      plan 11's 48-hour cap, and the high-wedge fits do not fit the Mac's
+      20 GB guard. No GPU is measured: plan 11's Task 13 (up to \$40) and the
+      GPU rule's four open points under § 11-ces-revisions still apply. O7
+      and O17 need this model, and the items under § ces-revisions-roadmap
+      that wait for the stage that delivers O6 keep waiting. Size: design.
+      Done when: a findings file reports each supersector's posterior news
+      share with intervals from a fit that meets Req 18, or the owner drops
+      the item.

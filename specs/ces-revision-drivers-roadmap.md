@@ -29,6 +29,8 @@ Choices made:
 - Where models run (owner, 2026-11-16): research runs go to Lambda. These are the NumPyro model runs whose output a findings file reports: real-panel fits, refits, SBC and O6's GPU probe. The owner rents the instance and starts each run. A session on the Mac gives the commands and reads the run directory that the owner copies back. No session connects to the billed host. The pytest tiers and the existing Mac probe records stay on the Mac. A descriptive table or a small OLS, such as Stage 1's, is not a model run (confirmed at the resume of 2026-11-18).
 - Resume of 2026-11-18 (owner, "Approve all"): Track A stops after Stage 9, and O2 parks in `specs/deferred_items.md`, § ces-revision-drivers-roadmap — 2026-11-18. Stage 1 and O4 found no clear window effect, and the supersectors share one release calendar, so O2 would add no variation in the window. O6 is promoted from the Track B Ranked list to Stage 10.
 - Resume of 2026-11-18, after Stage 3 (owner, "Stop Track C"): Track C stops after Stage 3, and O10 parks in `specs/deferred_items.md`, § ces-revision-drivers-roadmap — 2026-11-18. Stage 3 measured the share from the published NSA and SA values. An X-13 reproduction from the 29 archive-complete releases, none with unrounded inputs, could at best match those values to rounding, and Stage 10 puts the seasonal revisions inside the model.
+- Resume of 2026-12-13 (owner): Stage 10 parks, and O6 parks with it in `specs/deferred_items.md`, § ces-revision-drivers-roadmap — 2026-12-13. The Mac grid projects one supersector fit at 72 to 715 hours and its 100-replicate SBC at 34 to 566 days, every case above plan 11's 48-hour cap, and no GPU is measured. O7 and O17 wait on O6, so they stay ranked but cannot be promoted while O6 is parked.
+- Req 11 (owner, 2026-12-13): the birth–death method changes are the four dates of the documented `birth_death_forecast` row of `docs/ces-revisions-review.md`: quarterly forecasts from the January 2011 estimates, the pandemic modification from the final March 2020 estimate, current sample information in the post-benchmark forecasts from the 2024 benchmark, and in the first preliminary estimates from January 2026. Req 11 of the old spec is amended to match. This settles the open question that gated Stage 5.
 
 | # | Outcome | Track | Rank | Cost (estimate; basis) |
 |---|---|---|---|---|
@@ -37,14 +39,14 @@ Choices made:
 | O3 | Whether a longer window raises the first-closing collection rate, and how revision size moves with that rate, 2003–2026 (1981–2026 until the resume of 2026-11-17) | A | 2 | one LABSTAT fetch for C1–C3. First-published values need Internet Archive pages, which throttle bursts |
 | O4 | The O1 answer with first-closing dates in place of the release-date proxy, 2003–2026 | A | 4 | small, in Stage 9: the owner's first-closing rule computes the dates. BLS declined on 2026-09-14 to share them (`specs/deferred_items.md`, retired 2026-11-16; Resolved at resume, 2026-11-17) |
 | O5 | How much of each total-nonfarm revision is news and how much is noise, 1979–2026 | B | 1 | the fit is done on plan 11's branch. About one session to finish without GPUs, and up to \$40 more with them |
-| O6 | The news/noise split for each supersector, with benchmark and seasonal revisions inside the model | B | 2 | about 64 h per fit on the Mac, above plan 11's 48 h cap. This is arithmetic from the measured Mac grid, not a measurement. GPUs are not yet measured |
+| O6 | The news/noise split for each supersector, with benchmark and seasonal revisions inside the model | B | 2 | 72 to 715 h per fit on the Mac (31 to 127 leapfrog steps per iteration), above plan 11's 48 h cap, by the GPU rule's formula applied to the measured Mac grid on 2026-12-13. This is a projection, not a measurement. GPUs are not yet measured. Parked 2026-12-13 (`specs/deferred_items.md`) |
 | O7 | Each driver's effect on revision variance, estimated jointly in the model with the news/noise split | B | 3 | after O6. Only a real run can tell |
 | O8 | Which model predicts revision size best in real time, and a predicted revision scale for each new release | B | 4 | about 280 refits at past release dates (old roadmap) |
 | O9 | The share of SA revision variance that comes from changes in seasonal adjustment, by sector, transition and regime | C | 1 | small: the table exists (110 rows) and is not yet reported |
 | O10 | The same share with seasonal factors reproduced from BLS's archived X-13 files, for the 29 releases with complete archives | C | 2 | only a real run can tell. The inputs are rounded, so reproduction may fail. Parked 2026-11-18 (`specs/deferred_items.md`) |
 | O11 | How revision size moves with BLS funding and staffing, FY2009–2026 | D | 1 | a fiscal-year panel keyed by hand from budget documents. The review document names the sources |
 | O12 | The same back to FY1979 | D | 2 | archived budget justifications keyed by hand, with definition breaks |
-| O13 | How birth–death forecast error relates to benchmark revisions, by supersector | E | 1 | the data is on disk. It waits on the open question below |
+| O13 | How birth–death forecast error relates to benchmark revisions, by supersector | E | 1 | the data is on disk. The Req 11 dates were settled on 2026-12-13 |
 | O14 | How revision size moves with sample coverage and its RSE, by supersector and year | F | 1 | the data is on disk, annual only. Coverage is a proxy based on active reports |
 | O15 | A verified literature review by driver, with an annotated bibliography | G | 1 | the inventory half exists in `docs/ces-revisions-review.md` |
 | O16 | A written report of the answers, with intervals and stated limits | G | 2 | depends on which stages tick |
@@ -55,7 +57,6 @@ Tracks: A — Collection window (research). B — Revision model (research). Spl
 
 ## Open questions
 
-- Req 11 of the old spec dates the birth–death method changes differently from the documented `birth_death_forecast` row of `docs/ces-revisions-review.md`. The owner has not decided whether to amend Req 11. Stage 5 needs that decision before its plan.
 - BLS's [response-rate page](https://www.bls.gov/osmr/response-rates/) gives "10–16 business days" of collection before the first preliminary release. The owner's first-closing rule gives 8 to 15 business days for the 278 releases of 2003–2026 that no lapse delayed, counted from the 13th through the closing day. The page does not say where its count starts. It is also open whether the rule holds for a release that a lapse delayed. Stage 9 went ahead with both open, by decision rather than by finding ([findings](ces-revision-drivers-stage-9-findings.md)). No start rule it tried reproduces BLS's range, so `W_t` starts on the 13th, and a start that moves every release by the same days changes no slope (D3). The four lapse-delayed months stay out of every fit, so the rule is untested for them (D2). A later stage that needs the window's level, or `W_t` for a lapse-delayed month, needs them settled before its plan.
 
 ## Stages
@@ -115,7 +116,7 @@ The order follows the owner's track ranking. Each core stage is a cheap answer o
       Objective: Measure how the error of the birth–death forecast relates to the benchmark revision, by supersector and benchmark year.\
       Outcomes: O13\
       Track: E\
-      Consumes: Built inputs (plan 6): `data/annual/panel/birth_death.parquet` (7,074 rows, with forecast-versus-realized rows, zero for government) and `data/annual/panel/benchmarks.parquet`. The owner's answer to the open question on Req 11.\
+      Consumes: Built inputs (plan 6): `data/annual/panel/birth_death.parquet` (7,074 rows, with forecast-versus-realized rows, zero for government) and `data/annual/panel/benchmarks.parquet`. The four method-change dates of the Req 11 line under Choices made (Resolved at resume, 2026-12-13).\
       Produces: `specs/ces-revision-drivers-stage-5-findings.md`, with the association and the measured cost.\
       Exit: the findings file reports, for each supersector and benchmark year, the birth–death forecast error beside the benchmark revision, with the method-change dates the owner chose marked, and their association with its uncertainty (O13). It records the sessions used.\
       Leaves out: nothing. Its inputs already carry provenance and `observable_at` (plan 6).\
@@ -164,7 +165,7 @@ The order follows the owner's track ranking. Each core stage is a cheap answer o
 > Stage 9: COMPLETE (2026-11-18) — implemented by plan 15 (specs/plans/completed/15-ces-revision-drivers-stage-9.md). Its Handoff section names what Stage 8 consumes.
 > Next: resume the roadmap.
 
-- [ ] Stage 10: News and noise by supersector\
+- [ ] Stage 10: News and noise by supersector (parked 2026-12-13)\
       Objective: Estimate the news/noise split of each supersector's revisions, with benchmark and seasonal revisions inside the model, on GPUs rented from Lambda.\
       Outcomes: O6\
       Track: B\
@@ -173,6 +174,8 @@ The order follows the owner's track ranking. Each core stage is a cheap answer o
       Exit: the findings file reports the posterior news share of each supersector's revisions, with intervals, from a fit that meets Req 18, with benchmark and seasonal revisions inside the model (O6). It records the GPU measurement, the measured cost of the real run on Lambda, and the sessions used.\
       Leaves out: full validation suites at supersector scale: O17 in the Track B Ranked list. Point-in-time awareness: O8 in the Track B Ranked list. The drivers' effects on revision variance: O7 in the Track B Ranked list.\
       ROUTING: brainstorming
+
+> Stage 10: PARKED (2026-12-13) — the owner parked it at the resume, with O6, in `specs/deferred_items.md`, § ces-revision-drivers-roadmap — 2026-12-13. Do not route it until the owner unparks it.
 
 ## Ranked list — Track A
 
@@ -186,7 +189,7 @@ O4 left this list for Stage 9 at the resume of 2026-11-17.
 2. O8 — about 280 refits at past release dates. It picks up point-in-time awareness: `observable_at` for every input, the day count and the funding and staffing values included.
 3. O17 — full validation suites, approved 2026-11-15. SBC multiplies each fit's cost.
 
-O6 left this list for Stage 10 at the resume of 2026-11-18.
+O6 left this list for Stage 10 at the resume of 2026-11-18, and parked with Stage 10 at the resume of 2026-12-13. O7 and O17 need O6's model, so neither can be promoted while it is parked.
 
 ## Ranked list — Track C
 

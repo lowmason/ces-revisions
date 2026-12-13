@@ -398,9 +398,12 @@ discrepancy and its revised values enter the post-March operator (chatgpt §2.4,
 claude §4.3 folded in — the sector-specific `T→B` mean shift claude proposes is the stage mean
 $`m^n_{s,B}`$, calibrated to the benchmark-article forecast-vs-realized tables). The relative
 forecast is a `T→B` scale covariate (Req 8); NSA birth–death amounts are never added to SA
-changes. Method changes — quarterly updating (2011), the 2025 April–October current-sample
-adjustment, the January 2026 current-information ARIMA modification — are dated interventions
-on the `T→B` and `B→M` scales under shrinkage (Req 14).
+changes. Method changes — quarterly forecasts from the January 2011 estimates, the pandemic
+modification from the final March 2020 estimate, current sample information in the
+post-benchmark forecasts from the 2024 benchmark, and current sample information in the first
+preliminary estimates from January 2026 (`birth_death_forecast` row of
+`docs/ces-revisions-review.md`) — are dated interventions on the `T→B` and `B→M` scales under
+shrinkage (Req 14).
 
 **Req 12 — Hierarchy across supersectors.** For driver $`p`$, transition $`k`$, sector $`s`$:
 $`\beta_{s,k,p}=\bar\beta_{k,p}+\psi_{k,p}\tilde\beta_{s,k,p}`$, $`\tilde\beta\sim N(0,1)`$ —
@@ -739,3 +742,11 @@ same-release over-the-month changes in the Jacobs–van Norden form, that benchm
 levels, and that the post-third-print news is one monthly increment until Stage 8's wedge
 rows (Req 10's B-vintage rows) induce the `B` and `M` increments. Req 6 states which
 innovations the crisis multiplier scales. Stage 6 implements these. Stages 7–17 inherit them.
+
+Amended 2026-12-13 at the roadmap resume (owner's decision): Req 11 dates the birth–death
+method changes from the documented `birth_death_forecast` row of `docs/ces-revisions-review.md`:
+quarterly forecasts from the January 2011 estimates, the pandemic modification from the final
+March 2020 estimate, current sample information in the post-benchmark forecasts from the 2024
+benchmark, and current sample information in the first preliminary estimates from January 2026.
+It drops the "2025 April–October current-sample adjustment", which no BLS source documents.
+Stage 5 of `specs/ces-revision-drivers-roadmap.md` marks these four dates.
