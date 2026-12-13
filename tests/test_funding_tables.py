@@ -108,3 +108,41 @@ def test_an_ambiguous_label_is_refused():
     table = summary_table(_committed("cbj-2024-v3-01.txt"))
     with pytest.raises(KeyError, match="General Funds"):
         table.cell("General Funds")
+
+
+def test_the_heading_must_be_in_capitals():
+    text = _block(
+        "Summary Budget Authority and FTE by Activity",
+        "      FY 2030 Enacted",
+        "Total     2,000    $600,000",
+    )
+    with pytest.raises(ValueError, match="no summary table"):
+        summary_table(text)
+
+
+def test_a_block_without_a_total_line_is_refused():
+    text = _block(
+        "SUMMARY BUDGET AUTHORITY AND FTE BY ACTIVITY",
+        "      FY 2030 Enacted",
+        "Statistics     2,000    $600,000",
+    )
+    with pytest.raises(ValueError, match="no Total line"):
+        summary_table(text)
+
+
+def test_a_line_ending_in_one_number_is_a_note():
+    text = _block(
+        "SUMMARY BUDGET AUTHORITY AND FTE BY ACTIVITY",
+        "      FY 2030 Enacted",
+        "Total     2,000    $600,000",
+        "   See footnote 3",
+    )
+    table = summary_table(text)
+    assert [line.label for line in table.lines] == ["Total"]
+    assert table.notes == ("See footnote 3",)
+
+
+def test_an_unknown_label_is_refused():
+    table = summary_table(_committed("cbj-2024-v3-01.txt"))
+    with pytest.raises(KeyError, match="Working Capital Fund"):
+        table.cell("Working Capital Fund")
