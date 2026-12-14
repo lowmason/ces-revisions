@@ -244,7 +244,7 @@ GOOD = "2022,fte_actual,1951,FTE,actual FTE,,dol/cbj-2024-v3-01.pdf,x,,"
 @pytest.mark.parametrize(
     "rows",
     [
-        [GOOD, GOOD],
+        [GOOD, GOOD, GOOD.replace("2022,", "2023,", 1)],
         [GOOD.replace("fte_actual", "fte_guess")],
         [GOOD.replace(",FTE,", ",persons,")],
         [GOOD.replace(",actual FTE,", ",planned FTE,")],
