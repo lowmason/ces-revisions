@@ -1131,6 +1131,36 @@ def _least_squares_contrast(group, reading, form):
     return 10 * beta[1]
 
 
+def _year_clustered_se(group):
+    """10 times the CR1 standard error on `x`, within year form, clustered by year."""
+    sector = group["sector"].to_numpy()
+    month = group["reference_month"].dt.month().to_numpy()
+    year = group["benchmark_year"].to_numpy()
+    x = np.column_stack(
+        [
+            np.ones(group.height),
+            group["x"].to_numpy(),
+            *(sector == s for s in FIT_SECTORS[1:]),
+            *(month == m for m in range(2, 13)),
+            group["five_week"].to_numpy(),
+            *(year == y for y in FIT_YEARS[1:]),
+        ]
+    ).astype(float)
+    y = group["revision"].to_numpy()
+    beta = np.linalg.lstsq(x, y, rcond=None)[0]
+    residual = y - x @ beta
+    bread = np.linalg.pinv(x.T @ x)
+    meat = sum(
+        np.outer(
+            x[year == g].T @ residual[year == g], x[year == g].T @ residual[year == g]
+        )
+        for g in FIT_YEARS
+    )
+    n, k, clusters = len(y), x.shape[1], len(FIT_YEARS)
+    factor = clusters / (clusters - 1) * (n - 1) / (n - k)
+    return 10 * np.sqrt(factor * (bread @ meat @ bread)[1, 1])
+
+
 def test_each_reading_and_form_matches_a_least_squares_fit():
     group = _coverage_group(_fit_sample(_noisy_revision()))
     contrasts = set()
@@ -1289,3 +1319,11 @@ def test_ruled_out_keeps_each_status_and_transition_apart():
         ("coverage", "SA", "F_S", -3.0, 4.0),
         ("rse_level", "NSA", "F_S", -7.0, 7.0),
     ]
+
+
+def test_se_is_on_the_scale_of_the_contrast():
+    group = _coverage_group(_fit_sample(_noisy_revision()))
+    fit = fit_contrast(group, "coverage", reading="within", form="year")
+    assert fit.se == pytest.approx(_year_clustered_se(group), rel=1e-9)
+    half = stats.t.ppf(0.975, len(FIT_YEARS) - 1) * _year_clustered_se(group)
+    assert fit.low == pytest.approx(fit.contrast - half, rel=1e-9)
