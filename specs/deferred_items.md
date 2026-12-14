@@ -521,7 +521,7 @@ The roadmap stays live.
       Done when: a findings file reports each supersector's posterior news
       share with intervals from a fit that meets Req 18, or the owner drops
       the item.
-- [ ] O12 of `specs/ces-revision-drivers-roadmap.md`: how revision size
+- [x] O12 of `specs/ces-revision-drivers-roadmap.md`: how revision size
       moves with BLS funding and staffing back to FY1979, from archived
       budget justifications keyed by hand, with their definition breaks.
       Stage 4 (O11, `specs/ces-revision-drivers-stage-4-findings.md`) found no
@@ -536,6 +536,8 @@ The roadmap stays live.
       Stage 27 under § ces-revisions-roadmap waits on this item. Size: design.
       Done when: a findings file reports the O11 association over FY1979–
       FY2025 with its uncertainty, or the owner drops the item.
+      Promoted 2026-12-14: the owner unparked O12 as Stage 11 of the
+      roadmap, whose Exit carries this Done when. O18 stays parked below.
 - [ ] O18 of `specs/ces-revision-drivers-roadmap.md`: a page reference in
       its budget document for each value of
       `data/annual/raw/manual/bls-funding-staffing.csv` (98 rows). Its tests

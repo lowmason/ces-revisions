@@ -32,6 +32,7 @@ Choices made:
 - Resume of 2026-12-13 (owner): Stage 10 parks, and O6 parks with it in `specs/deferred_items.md`, § ces-revision-drivers-roadmap — 2026-12-13. The Mac grid projects one supersector fit at 72 to 715 hours and its 100-replicate SBC at 34 to 566 days, every case above plan 11's 48-hour cap, and no GPU is measured. O7 and O17 wait on O6, so they stay ranked but cannot be promoted while O6 is parked.
 - Req 11 (owner, 2026-12-13): the birth–death method changes are the four dates of the documented `birth_death_forecast` row of `docs/ces-revisions-review.md`: quarterly forecasts from the January 2011 estimates, the pandemic modification from the final March 2020 estimate, current sample information in the post-benchmark forecasts from the 2024 benchmark, and in the first preliminary estimates from January 2026. Req 11 of the old spec is amended to match. This settles the open question that gated Stage 5.
 - Resume of 2026-12-13, after Stage 4 (owner, "Stop Track D"): Track D stops after Stage 4, and O12 and O18 park in `specs/deferred_items.md`, § ces-revision-drivers-roadmap — 2026-12-13. Stage 4 found no association over FY2009–FY2025, with narrow staffing intervals. O12 could narrow only the budget intervals, at a cost of keying archived CBJs by hand, and the keyed table's tests already check every value against its CBJ text, so O18 would add only the page.
+- Resume of 2026-12-14, after Stage 6 (owner, "yes, unpark O12 as Stage 11"): O12 leaves `specs/deferred_items.md` for Stage 11 in Track D. `specs/o12-bls-budget-fy1979/handoff.md`, compiled outside this repository on 2026-12-13 and 2026-12-14, gives a sourced funding value for every year FY1979–FY2026, and it agrees with the keyed table in all 54 budget cells of FY2009–FY2026. That removes most of O12's keying cost, and it extends budget, the side whose intervals Stage 4 found wide. O18 stays parked.
 
 | # | Outcome | Track | Rank | Cost (estimate; basis) |
 |---|---|---|---|---|
@@ -46,7 +47,7 @@ Choices made:
 | O9 | The share of SA revision variance that comes from changes in seasonal adjustment, by sector, transition and regime | C | 1 | small: the table exists (110 rows) and is not yet reported |
 | O10 | The same share with seasonal factors reproduced from BLS's archived X-13 files, for the 29 releases with complete archives | C | 2 | only a real run can tell. The inputs are rounded, so reproduction may fail. Parked 2026-11-18 (`specs/deferred_items.md`) |
 | O11 | How revision size moves with BLS funding and staffing, FY2009–2026 | D | 1 | a fiscal-year panel keyed by hand from budget documents. The review document names the sources |
-| O12 | The same back to FY1979 | D | 2 | archived budget justifications keyed by hand, with definition breaks. Parked 2026-12-13 (`specs/deferred_items.md`) |
+| O12 | The same back to FY1979 | D | 2 | archived budget justifications keyed by hand, with definition breaks. Parked 2026-12-13. A sourced funding series for FY1979–FY2026 now exists outside the keyed table's tests, so the cost is bringing it to the repository's evidence standard and handling its breaks (Resolved at resume, 2026-12-14). Stage 11 |
 | O13 | How birth–death forecast error relates to benchmark revisions, by supersector | E | 1 | the data is on disk. The Req 11 dates were settled on 2026-12-13 |
 | O14 | How revision size moves with sample coverage and its RSE, by supersector and year | F | 1 | the data is on disk, annual only. Coverage is a proxy based on active reports |
 | O15 | A verified literature review by driver, with an annotated bibliography | G | 1 | the inventory half exists in `docs/ces-revisions-review.md` |
@@ -62,7 +63,7 @@ Tracks: A — Collection window (research). B — Revision model (research). Spl
 
 ## Stages
 
-The order follows the owner's track ranking. Each core stage is a cheap answer on data that is already built, so the core stages come first. This diverges from the old roadmap, which put the model before every driver answer. Stages 1–7 are independent of one another and may run in any order. Stage 8 reads the findings of the stages that have ticked. Stage 9 was promoted from the Track A Ranked list at the resume after Stage 1, and it is independent of Stages 2–7. Stage 10 was promoted from the Track B Ranked list at the resume after Stage 9, and it is independent of Stages 3–7.
+The order follows the owner's track ranking. Each core stage is a cheap answer on data that is already built, so the core stages come first. This diverges from the old roadmap, which put the model before every driver answer. Stages 1–7 are independent of one another and may run in any order. Stage 8 reads the findings of the stages that have ticked. Stage 9 was promoted from the Track A Ranked list at the resume after Stage 1, and it is independent of Stages 2–7. Stage 10 was promoted from the Track B Ranked list at the resume after Stage 9, and it is independent of Stages 3–7. Stage 11 was unparked from `specs/deferred_items.md` at the resume after Stage 6. It builds on Stage 4, it is independent of the other stages, and Stage 8 reads its findings once it ticks.
 
 - [x] Stage 1: Collection window and revision size, total nonfarm\
       Objective: Measure how mean absolute F→S and F→T revisions of total nonfarm change with the day count `D_t`, 1979–2026, at the owner's smallest standard.\
@@ -187,6 +188,16 @@ The order follows the owner's track ranking. Each core stage is a cheap answer o
 
 > Stage 10: PARKED (2026-12-13) — the owner parked it at the resume, with O6, in `specs/deferred_items.md`, § ces-revision-drivers-roadmap — 2026-12-13. Do not route it until the owner unparks it.
 
+- [ ] Stage 11: Revision size and BLS funding and staffing, FY1979–2025\
+      Objective: Extend the Stage 4 association back to FY1979, with the definition breaks of the longer series handled.\
+      Outcomes: O12\
+      Track: D\
+      Consumes: From Stage 4: the keyed table `data/annual/raw/manual/bls-funding-staffing.csv` with its tests, `src/ces_revisions/funding_staffing.py`, `scripts/funding_staffing.py report`, the committed GDPDEF vintage and the Stage 4 findings. That Handoff names the traps, and names the keyed table as O12's input (plan 17, Handoff). The funding series, sources, notes and checks in `specs/o12-bls-budget-fy1979/`, compiled outside this repository and not yet checked by any test. Its handoff lists what it leaves open: staffing before FY1998, the FY1984 trust-fund break, one-time lines, and sources not in `data/annual/raw/`. Built input (plan 5): the stage changes in `data/panel/`. The Where models run line under Choices made. Background: Req 3's institutional row and Req 13 of the old spec.\
+      Produces: the funding and staffing table extended to FY1979, with each value's source under CLAUDE.md's rules for `data/annual/raw/`. `specs/ces-revision-drivers-stage-11-findings.md`, with the association and the measured cost.\
+      Exit: the findings file reports the O11 association over FY1979–FY2025 with its uncertainty, beside the Stage 4 answer, with each definition break marked and the years without a staffing value stated (O12). It records the sessions used and the documents keyed.\
+      Leaves out: traceability to the page of each value: O18, parked in `specs/deferred_items.md`. Point-in-time awareness: O8 in the Track B Ranked list.\
+      ROUTING: brainstorming
+
 ## Ranked list — Track A
 
 None. The owner stopped Track A at the resume of 2026-11-18, and O2 parked in `specs/deferred_items.md`.
@@ -207,7 +218,7 @@ None. The owner stopped Track C at the resume of 2026-11-18 after Stage 3, and O
 
 ## Ranked list — Track D
 
-None. The owner stopped Track D at the resume of 2026-12-13 after Stage 4, and O12 and O18 parked in `specs/deferred_items.md`.
+None. The owner stopped Track D at the resume of 2026-12-13 after Stage 4, and O12 and O18 parked in `specs/deferred_items.md`. O12 left `specs/deferred_items.md` for Stage 11 at the resume of 2026-12-14. O18 stays parked.
 
 ## Ranked list — Track E
 
