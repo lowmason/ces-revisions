@@ -129,7 +129,7 @@ The order follows the owner's track ranking. Each core stage is a cheap answer o
 > Stage 5: COMPLETE (2026-12-13) — implemented by plan 18 (specs/plans/completed/18-ces-revision-drivers-stage-5.md). Its Handoff section names what Stages 7 and 8 consume.
 > Next: resume the roadmap.
 
-- [ ] Stage 6: Revision size and sample coverage\
+- [x] Stage 6: Revision size and sample coverage\
       Objective: Measure how revision size moves with sample coverage and its relative standard error, by supersector and year.\
       Outcomes: O14\
       Track: F\
@@ -138,6 +138,9 @@ The order follows the owner's track ranking. Each core stage is a cheap answer o
       Exit: the findings file reports the mean absolute F→S and F→T revision for each supersector and year beside coverage and RSE, with the RSE breaks and the missing 2012 table marked, and their association with its uncertainty (O14). It records the sessions used.\
       Leaves out: nothing. Its inputs already carry provenance and `observable_at` (plans 5 and 6).\
       ROUTING: brainstorming
+
+> Stage 6: COMPLETE (2026-12-14) — implemented by plan 19 (specs/plans/completed/19-ces-revision-drivers-stage-6.md). Its Handoff section names what Stage 8 consumes.
+> Next: resume the roadmap.
 
 - [ ] Stage 7: Verified literature review\
       Objective: Complete the literature by driver, the gap table and the annotated bibliography in `docs/ces-revisions-review.md`, each claim checked against primary sources.\
