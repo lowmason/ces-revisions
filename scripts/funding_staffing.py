@@ -54,11 +54,12 @@ def _interval(low: float, high: float) -> str:
     return f"{low:.1f} to {high:.1f}"
 
 
-def _table(header: list[str], rows: list[list[str]], left: int = 1) -> str:
-    lines = [
-        f"| {' | '.join(header)} |",
-        "|" + "---|" * left + "---:|" * (len(header) - left),
-    ]
+def _table(header: list[str], rows: list[list[str]], align: str) -> str:
+    """A Markdown table whose columns align as `align` says, one `l` or `r` per column."""
+    if len(align) != len(header):
+        raise ValueError(f"{len(header)} columns but {len(align)} alignments")
+    rule = "".join("---|" if side == "l" else "---:|" for side in align)
+    lines = [f"| {' | '.join(header)} |", "|" + rule]
     lines.extend(f"| {' | '.join(cells)} |" for cells in rows)
     return "\n".join(lines)
 
@@ -111,7 +112,7 @@ def render_by_year(table: pl.DataFrame) -> str:
         ]
         for row in table.sort("fiscal_year").iter_rows(named=True)
     ]
-    return _table(header, rows)
+    return _table(header, rows, "l" + "r" * 11)
 
 
 def render_sources(keyed: pl.DataFrame) -> str:
@@ -128,7 +129,7 @@ def render_sources(keyed: pl.DataFrame) -> str:
         ]
         for row in keyed.sort("fiscal_year", "series").iter_rows(named=True)
     ]
-    return _table(header, rows, left=2)
+    return _table(header, rows, "llrlll")
 
 
 def render_fits(fits: pl.DataFrame) -> str:
@@ -167,7 +168,7 @@ def render_fits(fits: pl.DataFrame) -> str:
             )
         )
         rows.append(cells)
-    return _table(header, rows, left=3)
+    return _table(header, rows, "lll" + "r" * 9)
 
 
 def render_leave_one_out(refits: pl.DataFrame) -> str:
@@ -197,7 +198,7 @@ def render_leave_one_out(refits: pl.DataFrame) -> str:
         ]
         for row in refits.sort(FIT_KEYS).iter_rows(named=True)
     ]
-    return _table(header, rows, left=4)
+    return _table(header, rows, "llll" + "r" * 5)
 
 
 def render_pandemic(table: pl.DataFrame) -> str:
@@ -211,7 +212,7 @@ def render_pandemic(table: pl.DataFrame) -> str:
         ]
         for row in table.sort("fiscal_year").iter_rows(named=True)
     ]
-    return _table(header, rows)
+    return _table(header, rows, "l" + "r" * 5)
 
 
 def _month(value: date) -> str:
@@ -232,7 +233,7 @@ def render_lapse(table: pl.DataFrame) -> str:
         ]
         for row in table.sort("reference_month").iter_rows(named=True)
     ]
-    return _table(header, rows, left=3)
+    return _table(header, rows, "lll" + "r" * 4)
 
 
 def report() -> int:

@@ -22,6 +22,7 @@ from ces_revisions.annual.funding_tables import (
 from ces_revisions.collection_window import absolute_revisions, five_week_interval
 from ces_revisions.funding_staffing import (
     COVARIATES,
+    FIT_KEYS,
     FORMS,
     REVISION_COLUMNS,
     covariates,
@@ -596,3 +597,37 @@ def test_a_year_without_a_deflator_is_marked():
     block = report_script.render_by_year(fiscal_year_table(sample, partial))
     assert "| – (3 quarters) |" in _row(block, 2026)
     assert "quarters" not in _row(block, 2025)
+
+
+# Coefficient and CR1 standard error of each fit, from statsmodels 0.15.0's
+# `OLS(...).fit(cov_type="cluster", cov_kwds={"groups": fiscal_year})` on the same design,
+# run once outside the project (plan 17, Task 8 Step 7).
+STATSMODELS_FITS = {
+    ("NSA", "F_S", "budget", "no_trend"): (-11.36715472475878, 30.72788064127173),
+    ("NSA", "F_S", "budget", "trend"): (3.5791252469913317, 180.54458370522903),
+    ("NSA", "F_S", "fte", "no_trend"): (0.6605082501303778, 1.5301995592295203),
+    ("NSA", "F_S", "fte", "trend"): (3.342035466749208, 2.4389978275647053),
+    ("NSA", "F_T", "budget", "no_trend"): (-33.94290714244338, 35.415534757501135),
+    ("NSA", "F_T", "budget", "trend"): (-31.607407130560127, 156.5701140590976),
+    ("NSA", "F_T", "fte", "no_trend"): (-0.8457831506963644, 1.7055671097395901),
+    ("NSA", "F_T", "fte", "trend"): (1.3183540830043514, 2.1307364236014834),
+    ("SA", "F_S", "budget", "no_trend"): (8.823236267740187, 34.12004070181837),
+    ("SA", "F_S", "budget", "trend"): (82.07820483719607, 108.12030787843554),
+    ("SA", "F_S", "fte", "no_trend"): (1.2262172169382033, 1.1813008785595642),
+    ("SA", "F_S", "fte", "trend"): (3.3191287323329393, 2.038830683482464),
+    ("SA", "F_T", "budget", "no_trend"): (22.33733408156899, 65.00884189837433),
+    ("SA", "F_T", "budget", "trend"): (-39.78163159742306, 113.48365809824935),
+    ("SA", "F_T", "fte", "no_trend"): (1.9971892432718794, 1.9341434258100825),
+    ("SA", "F_T", "fte", "trend"): (2.764071310620912, 4.41311053171791),
+}
+
+
+def test_fits_match_an_independent_statsmodels_fit():
+    sample, _, covs = _real_frames()
+    fits = funding_fits(sample, covs)
+    assert fits.height == len(STATSMODELS_FITS)
+    for row in fits.iter_rows(named=True):
+        key = tuple(row[name] for name in FIT_KEYS)
+        coefficient, se = STATSMODELS_FITS[key]
+        assert row["coefficient"] == pytest.approx(coefficient, abs=1e-6), key
+        assert row["se"] == pytest.approx(se, abs=1e-6), key
