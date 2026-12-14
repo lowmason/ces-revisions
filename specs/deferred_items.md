@@ -529,7 +529,10 @@ The roadmap stays live.
       its budget intervals with a trend are wide, so more years could narrow
       only the budget answer. The keyed table
       `data/annual/raw/manual/bls-funding-staffing.csv` and
-      `src/ces_revisions/funding_staffing.py` are the base to extend. Parked
+      `src/ces_revisions/funding_staffing.py` are the base to extend.
+      `specs/o12-bls-budget-fy1979/handoff.md` describes a funding series for
+      FY1979–FY2027 compiled outside this repository, with its sources and
+      checks. It has not passed the keyed-table tests. Parked
       Stage 27 under § ces-revisions-roadmap waits on this item. Size: design.
       Done when: a findings file reports the O11 association over FY1979–
       FY2025 with its uncertainty, or the owner drops the item.
