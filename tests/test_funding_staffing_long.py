@@ -548,6 +548,20 @@ def test_samples_follow_the_spec():
     assert fsl.dropped_without_level(revisions, levels) == 1
 
 
+def test_a_row_without_a_level_counts_in_either_status():
+    month = date(2010, 5, 1)
+    revisions = _revisions(
+        [
+            (month, "NSA", "F_S", 1.0, False, "main"),
+            (month, "SA", "F_S", 1.0, False, "main"),
+        ]
+    )
+    levels = _levels([month]).filter(pl.col("seasonal_status") == "NSA")
+    assert fsl.dropped_without_level(revisions, levels) == 1
+    sample = fsl.revision_sample(revisions, _days([month]), levels)
+    assert sample["seasonal_status"].to_list() == ["NSA"]
+
+
 def test_a_lapse_month_of_fy2026_is_a_lapse_month():
     month = date(2025, 11, 1)
     sample = fsl.revision_sample(
@@ -622,6 +636,7 @@ def test_the_fiscal_year_table_counts_months_and_means_percentages():
     for month, f_s, f_t in [
         (date(2010, 1, 1), 0.2, 1.0),
         (date(2010, 2, 1), 0.4, 3.0),
+        (date(2010, 4, 1), 1.2, 8.0),
     ]:
         for status in ("NSA", "SA"):
             rows.append((month, status, "F_S", f_s, "main"))
@@ -633,9 +648,9 @@ def test_the_fiscal_year_table_counts_months_and_means_percentages():
     table = fsl.fiscal_year_table(_table(rows), _covs())
     assert table["fiscal_year"].to_list() == list(range(1979, 2027))
     row = table.filter(pl.col("fiscal_year") == 2010).row(0, named=True)
-    assert (row["n_f_s"], row["n_f_t"]) == (2, 2)
-    assert row["NSA_F_S"] == pytest.approx(0.3)
-    assert row["SA_F_T"] == pytest.approx(2.0)
+    assert (row["n_f_s"], row["n_f_t"]) == (3, 3)
+    assert row["NSA_F_S"] == pytest.approx(0.6)
+    assert row["SA_F_T"] == pytest.approx(4.0)
     assert row["marker"] == 31
     last = table.filter(pl.col("fiscal_year") == 2026).row(0, named=True)
     assert (last["n_f_s"], last["n_f_t"]) == (1, 0)
