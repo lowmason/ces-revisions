@@ -291,6 +291,15 @@ def test_an_html_value_beyond_the_window_or_past_the_next_label_does_not_tie():
     assert not tie("govinfo/app-2013.htm", _HTML_ROW, label, ("6",))
 
 
+def test_a_wider_row_window_still_stops_at_the_next_label():
+    tie = funding_tables_long.ties_in_row
+    label = "Direct civilian full-time equivalent employment"
+    text = "Direct civilian full-time equivalent employment\n1001\n2,313\n"
+    assert tie(text, label, ("2,313",), 2)
+    past = "Direct civilian full-time equivalent employment\nOther label\n2,313\n"
+    assert not tie(past, label, ("2,313",), 2)
+
+
 def test_a_pdf_source_keeps_the_same_line_rule():
     tie = funding_tables_long.ties_in_source
     label = "Direct civilian full-time equivalent employment"

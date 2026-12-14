@@ -107,7 +107,9 @@ def ties_on_line(text: str, label: str, forms: tuple[str, ...]) -> bool:
     return False
 
 
-def _ties_in_row(text: str, label: str, forms: tuple[str, ...], window: int) -> bool:
+def ties_in_row(text: str, label: str, forms: tuple[str, ...], window: int) -> bool:
+    """True when the label's line, or one of the next `window` lines before a line
+    with a word, holds one form as a whole number."""
     wanted = _squeeze(label).casefold()
     patterns = [_whole(form) for form in forms]
     lines = [_squeeze(line) for line in text.splitlines()]
@@ -129,7 +131,7 @@ def ties_in_source(
     prints one table cell per line, within `HTML_ROW_WINDOW` lines after it and before
     the next line with a word."""
     if source_file.endswith(".htm"):
-        return _ties_in_row(text, label, forms, HTML_ROW_WINDOW)
+        return ties_in_row(text, label, forms, HTML_ROW_WINDOW)
     return ties_on_line(text, label, forms)
 
 
