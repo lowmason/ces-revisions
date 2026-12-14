@@ -2,13 +2,17 @@
 
 from __future__ import annotations
 
+import csv
+import io
 from datetime import date
 from pathlib import Path
 
 import polars as pl
 import pytest
 
-from ces_revisions.annual import funding_tables_long
+from ces_revisions import funding_staffing_long as fsl
+from ces_revisions.annual import funding_tables_long, raw
+from ces_revisions.annual.funding_tables import accepts, read_funding_table
 
 
 def _write(raw_dir: Path, name: str, lines: list[str]) -> None:
@@ -324,3 +328,220 @@ _MARKER_ABOVE = """\
 def test_a_marker_above_counts_only_in_the_appropriation_cell_of_its_own_row():
     got = funding_tables_long.footnote_reductions(_MARKER_ABOVE, [2001, 2002, 2003])
     assert got == {2001: 11, 2002: 0, 2003: 0}
+
+
+WORKBOOK = raw.ROOT / "specs" / "o12-bls-budget-fy1979" / "bls-budget-fy1979-2027.csv"
+OMB_ROW = ("012", "20", "0200", "16")
+REDUCTION_YEARS = range(1998, 2009)
+FTE_YEARS = range(1980, 2017)
+SPANS = {
+    "budget_authority_general_funds_omb": range(1979, 2016),
+    "budget_authority_trust_funds_enacted": range(1984, 1998),
+    "budget_authority_total_final": range(1998, 2009),
+    "fte_direct_actual": FTE_YEARS,
+    "fte_reimbursable_actual": FTE_YEARS,
+    "workyears_direct_total": range(1979, 1980),
+    "workyears_overtime_holiday": range(1979, 1980),
+}
+ENACTED = ("appendix_general_funds_enacted", "appendix_trust_funds_enacted")
+ON_LINE_ROLES = {
+    "budget_appendix",
+    "budget_justification_history",
+    "budget_justification",
+}
+PROSE_ROLES = {"statute", "bureau_history"}
+
+
+def _long() -> pl.DataFrame:
+    return funding_tables_long.read_long_table()
+
+
+def _stage4() -> pl.DataFrame:
+    return read_funding_table()
+
+
+def _workbook() -> dict[int, dict[str, int | None]]:
+    rows = pl.read_csv(WORKBOOK, infer_schema_length=0).iter_rows(named=True)
+    return {
+        int(row["fiscal_year"]): {
+            key: int(value) if value and value.lstrip("-").isdigit() else None
+            for key, value in row.items()
+        }
+        for row in rows
+    }
+
+
+def _years(long: pl.DataFrame, series: str) -> list[int]:
+    return long.filter(pl.col("series") == series)["fiscal_year"].to_list()
+
+
+def _source_text(source_file: str) -> str:
+    path = raw.RAW_DIR / source_file
+    if path.suffix in {".pdf", ".htm"}:
+        path = path.with_suffix(".txt")
+    return path.read_text(encoding="utf-8")
+
+
+def _omb_text(source_file: str) -> str:
+    rows = list(csv.reader(io.StringIO(_source_text(source_file))))
+    header, body = rows[0], rows[1:]
+    codes = [header.index(name) for name in ("Agency Code", "Bureau Code")]
+    codes += [header.index(name) for name in ("Account Code", "Treasury Agency Code")]
+    kept = [row for row in body if tuple(row[i] for i in codes) == OMB_ROW]
+    out = io.StringIO()
+    csv.writer(out).writerows([header, *kept])
+    return out.getvalue()
+
+
+def _roles() -> dict[str, str]:
+    catalog = raw.read_source_catalog()
+    return dict(zip(catalog["file"], catalog["role"], strict=True))
+
+
+def _ties(row: dict, role: str) -> bool:
+    value, series = row["value"], row["series"]
+    if role == "budget_database":
+        return (
+            funding_tables_long.omb_value(
+                _omb_text(row["source_file"]), row["fiscal_year"]
+            )
+            == value
+        )
+    text = _source_text(row["source_file"])
+    if series == "budget_authority_reductions":
+        got = funding_tables_long.footnote_reductions(text, [row["fiscal_year"]])
+        return got[row["fiscal_year"]] == value
+    if series in ENACTED or role in PROSE_ROLES:
+        forms = funding_tables_long.printed_forms(value, row["unit"], True)
+        return funding_tables_long.ties_anywhere(text, forms)
+    if role in ON_LINE_ROLES:
+        forms = funding_tables_long.printed_forms(value, row["unit"], True)
+        label = funding_tables_long.row_label(row["source_locator"])
+        return funding_tables_long.ties_in_source(
+            row["source_file"], text, label, forms
+        )
+    return False
+
+
+def test_one_row_per_year_and_series():
+    long = _long()
+    for series, span in SPANS.items():
+        assert _years(long, series) == list(span), series
+    reductions = set(_years(long, "budget_authority_reductions"))
+    general, trust = (set(_years(long, series)) for series in ENACTED)
+    assert general == trust
+    assert reductions.isdisjoint(general)
+    assert reductions | general == set(REDUCTION_YEARS)
+    assert long.height == 149 + len(general)
+
+
+def test_every_value_ties_to_its_text():
+    roles = _roles()
+    failures = [
+        f"{row['fiscal_year']} {row['series']} {row['value']}: "
+        f"{row['source_file']}, {row['source_locator']}"
+        for row in _long().iter_rows(named=True)
+        if not _ties(row, roles.get(row["source_file"], ""))
+        and not accepts(row["owner_ruling"], "image_keyed")
+    ]
+    assert not failures, "\n".join(failures)
+
+
+def _expected(series: str, year: int, book: dict[str, int | None]) -> int | None:
+    match series:
+        case "budget_authority_general_funds_omb":
+            return book["gf_actual_ba_omb_k"]
+        case "budget_authority_trust_funds_enacted" if year == 1987:
+            return book["budget_k"] - book["gf_actual_ba_omb_k"]
+        case "budget_authority_trust_funds_enacted":
+            return book["utf_enacted_k"]
+        case "budget_authority_total_final":
+            return book["total_final_k"]
+        case "budget_authority_reductions":
+            return book["total_enacted_k"] - book["total_final_k"]
+        case "appendix_general_funds_enacted":
+            return book["gf_enacted_k"]
+        case "appendix_trust_funds_enacted":
+            return book["utf_enacted_k"]
+        case "fte_direct_actual" if year <= 1998:
+            return book["fte_direct_actual"]
+        case "fte_reimbursable_actual" if year <= 1998:
+            return book["fte_reimb_actual"]
+    return None
+
+
+def test_every_value_agrees_with_the_workbook():
+    workbook = _workbook()
+    long = _long()
+    failures = []
+    for row in long.iter_rows(named=True):
+        year = row["fiscal_year"]
+        expected = _expected(row["series"], year, workbook[year])
+        if expected is not None and expected != row["value"]:
+            failures.append(f"{year} {row['series']}: {row['value']} != {expected}")
+    enacted = long.filter(pl.col("series").is_in(ENACTED))
+    for (year,), group in enacted.group_by("fiscal_year"):
+        total = workbook[year]["total_enacted_k"]
+        if group["value"].sum() != total:
+            failures.append(f"{year} enacted sum: {group['value'].sum()} != {total}")
+    checked = long.filter(
+        pl.col("series").str.starts_with("fte_") & (pl.col("fiscal_year") <= 1998)
+    )
+    assert checked.height == 2 * 19
+    assert not failures, "\n".join(failures)
+
+
+def test_derived_values_agree_with_the_workbook():
+    workbook = _workbook()
+    long, stage4 = _long(), _stage4()
+    derived = fsl.budget_k(long, stage4)
+    assert derived["fiscal_year"].to_list() == list(range(1979, 2027))
+    wrong = [
+        f"{row['fiscal_year']}: {row['budget_k']} != "
+        f"{workbook[row['fiscal_year']]['budget_k']}"
+        for row in derived.iter_rows(named=True)
+        if row["budget_k"] != workbook[row["fiscal_year"]]["budget_k"]
+    ]
+    assert not wrong, "\n".join(wrong)
+    fte = fsl.raw_fte(long, stage4).filter(pl.col("fiscal_year") == 1979)
+    assert fte.rows() == [(1979, 1928, "derived")]
+
+
+def test_direct_exceeds_reimbursable_in_every_year():
+    long = _long()
+    direct, reimbursable = (
+        dict(
+            long.filter(pl.col("series") == series)
+            .select("fiscal_year", "value")
+            .rows()
+        )
+        for series in ("fte_direct_actual", "fte_reimbursable_actual")
+    )
+    assert sorted(direct) == sorted(reimbursable) == list(FTE_YEARS)
+    assert [year for year in FTE_YEARS if direct[year] <= reimbursable[year]] == []
+
+
+def test_the_fy1979_reimbursable_fte_is_blank():
+    long = _long()
+    assert 1979 not in _years(long, "fte_reimbursable_actual")
+    assert 1979 not in _years(long, "fte_direct_actual")
+
+
+def test_every_ruling_is_of_a_known_kind():
+    rulings = [r for r in _long()["owner_ruling"].to_list() if r]
+    unknown = [
+        r
+        for r in rulings
+        if not any(accepts(r, kind) for kind in funding_tables_long.LONG_RULING_KINDS)
+    ]
+    assert not unknown, unknown
+
+
+def test_no_stop_rule_fires():
+    long, stage4 = _long(), _stage4()
+    omb = fsl.omb_overlap(long, stage4)
+    fte = fsl.fte_overlap(long, stage4)
+    assert omb["fiscal_year"].to_list() == list(range(2009, 2016))
+    assert fte["fiscal_year"].to_list() == list(range(2009, 2017))
+    assert fsl.omb_stops(omb) == []
+    assert fsl.fte_stops(fte) == []

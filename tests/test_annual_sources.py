@@ -345,7 +345,10 @@ def test_o11_sources_are_catalogued_and_archived():
     import funding_sources_long as long_sources
 
     from ces_revisions.annual.funding_tables import FUNDING_TABLE
-    from ces_revisions.annual.funding_tables_long import HISTORY_SOURCE_ROLES
+    from ces_revisions.annual.funding_tables_long import (
+        HISTORY_SOURCE_ROLES,
+        LONG_TABLE,
+    )
 
     catalog = pl.read_csv(raw.RAW_DIR / raw.SOURCE_CATALOG, infer_schema_length=0)
     by_role = {
@@ -387,7 +390,9 @@ def test_o11_sources_are_catalogued_and_archived():
         if path is not None
     } | {"alfred/ophnfb-2026-12-14.csv"}
     kept = manifest.filter(
-        ~pl.col("file").is_in([*new, *o12_files, raw.SOURCE_CATALOG, FUNDING_TABLE])
+        ~pl.col("file").is_in(
+            [*new, *o12_files, raw.SOURCE_CATALOG, FUNDING_TABLE, LONG_TABLE]
+        )
     )["fetched_at"]
     assert kept.len() > 0
     assert set(kept) == {"2026-09-16T14:54:07Z"}
@@ -398,6 +403,7 @@ def test_o12_sources_are_catalogued_and_archived():
 
     from ces_revisions.annual.funding_tables_long import (
         HISTORY_SOURCE_ROLES,
+        LONG_TABLE,
         read_ophnfb,
     )
 
@@ -462,9 +468,9 @@ def test_o12_sources_are_catalogued_and_archived():
     new_files.add(long_sources.EXTRACTS)
     new_files.add(str(Path("alfred") / f"ophnfb-{vintage.isoformat()}.csv"))
     new_stamps = manifest.filter(pl.col("file").is_in(sorted(new_files)))["fetched_at"]
-    kept = manifest.filter(~pl.col("file").is_in([*new_files, raw.SOURCE_CATALOG]))[
-        "fetched_at"
-    ]
+    kept = manifest.filter(
+        ~pl.col("file").is_in([*new_files, raw.SOURCE_CATALOG, LONG_TABLE])
+    )["fetched_at"]
     assert new_stamps.len() == len(new_files)
     assert kept.len() > 0
     assert kept.max() < new_stamps.min()
