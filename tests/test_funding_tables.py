@@ -2,10 +2,21 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+
+import polars as pl
 import pytest
 
 from ces_revisions.annual import raw
-from ces_revisions.annual.funding_tables import summary_table
+from ces_revisions.annual.funding_tables import (
+    accepts,
+    actual_fte_year,
+    basis_markers,
+    one_time_amount,
+    read_funding_table,
+    summary_table,
+    unlisted_lines,
+)
 
 
 def _block(*lines: str) -> str:
@@ -160,3 +171,100 @@ def test_a_fund_line_belongs_to_the_activity_above_it():
         951,
         244436,
     )
+
+
+def _table(*lines: str):
+    return summary_table(_block("SUMMARY BUDGET AUTHORITY AND FTE BY ACTIVITY", *lines))
+
+
+FY2024 = "cbj-2024-v3-01.txt"
+FY2027 = "cbj-2027-v3-01.txt"
+
+
+def test_unlisted_lines_name_an_unknown_activity():
+    table = _table(
+        "      FY 2030 Enacted",
+        "Labor Force Statistics     500   $300,000",
+        "  General Funds            500   $300,000",
+        "Working Capital Fund        10     $5,000",
+        "  General Funds             10     $5,000",
+        "Total                      510   $305,000",
+        "  General Funds            510   $305,000",
+    )
+    assert unlisted_lines(table) == ("Working Capital Fund",)
+    assert unlisted_lines(summary_table(_committed(FY2024))) == ()
+    assert unlisted_lines(summary_table(_committed(FY2027))) == ()
+
+
+def test_actual_fte_year_reads_the_note():
+    rows = ("      FY 2030 Enacted", "Total     2,000    $600,000")
+    assert actual_fte_year(_table(*rows, "NOTE: FY 2021 reflects actual FTE.")) == 2021
+    assert actual_fte_year(_table(*rows, "NOTE:  fy 2022 Reflects Actual FTE")) == 2022
+    assert actual_fte_year(_table(*rows, "See footnote 3")) is None
+    assert actual_fte_year(summary_table(_committed(FY2024))) == 2022
+
+
+def test_basis_markers_find_a_marker_and_a_comparable_heading():
+    assert basis_markers(
+        _table("      FY 2030 Enacted", "Total 1/    2,000    $600,000")
+    ) == ("1/",)
+    assert basis_markers(
+        _table("   FY 2022 Comparable  ", "Total    2,000    $600,000")
+    ) == ("FY 2022 Comparable",)
+    assert basis_markers(
+        _table("   FY 2022 RESTATED", "Total    2,000    $600,000")
+    ) == ("FY 2022 RESTATED",)
+    assert basis_markers(summary_table(_committed(FY2024))) == ()
+    assert basis_markers(summary_table(_committed(FY2027))) == ()
+
+
+def test_one_time_amount_sums_the_one_time_lines():
+    fy2024 = summary_table(_committed(FY2024))
+    assert one_time_amount(fy2024, 0) == 28470
+    assert one_time_amount(fy2024, 1) == 0
+    assert one_time_amount(summary_table(_committed(FY2027)), 0) == 0
+
+
+def test_a_ruling_counts_only_for_its_own_kind():
+    ruling = "definition_break: keep as published (owner, 2026-11-20)"
+    assert accepts(ruling, "definition_break")
+    assert not accepts(ruling, "fte_concept")
+    assert not accepts("definition_break: keep as published", "definition_break")
+    assert not accepts("", "definition_break")
+    assert not accepts(None, "definition_break")
+
+
+HEADER = (
+    "fiscal_year,series,value,unit,concept,reference_date,"
+    "source_file,source_locator,note,owner_ruling"
+)
+GOOD = "2022,fte_actual,1951,FTE,actual FTE,,dol/cbj-2024-v3-01.pdf,x,,"
+
+
+@pytest.mark.parametrize(
+    "rows",
+    [
+        [GOOD, GOOD],
+        [GOOD.replace("fte_actual", "fte_guess")],
+        [GOOD.replace(",FTE,", ",persons,")],
+        [GOOD.replace(",actual FTE,", ",planned FTE,")],
+    ],
+    ids=["repeated", "unknown-series", "wrong-unit", "wrong-concept"],
+)
+def test_read_funding_table_refuses_bad_rows(tmp_path: Path, rows: list[str]):
+    table = tmp_path / "manual" / "bls-funding-staffing.csv"
+    table.parent.mkdir()
+    table.write_text(_block(HEADER, *rows) + "\n")
+    with pytest.raises(ValueError):
+        read_funding_table(tmp_path)
+
+
+def test_read_funding_table_types_and_sorts_its_rows(tmp_path: Path):
+    table = tmp_path / "manual" / "bls-funding-staffing.csv"
+    table.parent.mkdir()
+    later = GOOD.replace("2022,", "2023,", 1)
+    table.write_text(_block(HEADER, later, GOOD) + "\n")
+    frame = read_funding_table(tmp_path)
+    assert frame["fiscal_year"].to_list() == [2022, 2023]
+    assert frame.schema["value"] == pl.Int64
+    assert frame.schema["reference_date"] == pl.Date
