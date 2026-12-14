@@ -541,3 +541,17 @@ The roadmap stays live.
       page only. The owner approved O18 on 2026-11-15. Size: plan. Done when:
       every row of the keyed table names its document and page, and a test checks
       each page against the document, or the owner drops the item.
+
+## 18-ces-revision-drivers-stage-5 — 2026-12-13
+
+- [ ] The `birth_death_forecast_vs_realized` row of
+      `docs/ces-revisions-review.md` quotes the 2011 benchmark article's
+      prose: actual net birth–death was "approximately 12,000 below" the
+      forecast. The article's Exhibit 6 and the keyed cells in
+      `data/annual/raw/manual/birth-death-annual-cells.csv` give actual 437
+      and forecast 427, a difference of +10. O13
+      (`specs/ces-revision-drivers-stage-5-findings.md`) fits the table's
+      +10 and quotes both figures in its Limits. Stage 7 of
+      `specs/ces-revision-drivers-roadmap.md` owns the review. Size: plan.
+      Done when: the review row states both figures and which one the data
+      use, or the owner drops the item.

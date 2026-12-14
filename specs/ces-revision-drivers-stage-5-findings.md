@@ -8,11 +8,37 @@ How does the error of the CES net birth–death forecast relate to the benchmark
 
 ## Answer
 
-Written in plan 18 Task 5.
+For total private, the revision moves about one for one with the birth–death forecast error, as the accounting requires. The news is in the remainder, which carries most of the mean downward revision. For the supersectors, the proxy slope is negative but its interval contains zero, so the data do not show that a larger forecast went with a more downward revision.
+
+### Total private, 2009–2025
+
+- **Slope.** The OLS slope of the private revision on the forecast error is 1.11, with an HC3 standard error of 0.19 and a 95% interval of 0.71 to 1.51 (n = 17, R² = 0.61). The interval contains the accounting baseline of 1 (p = 0.571) and excludes 0 (p rounds to 0.000). The error is one part of the revision, so a slope near 1 is built in. It is not a discovery.
+- **Why the slope is above 1.** With the remainder `u_b` = revision less error, the slope is 1 + Cov(e, u) / Var(e). The variance table gives 2 Cov(e, u) = 18,456, so Cov(e, u) = 9,228, and 1 + 9,228 / 84,853 = 1.11. Years with a more negative error also had a somewhat more negative remainder. That covariance, not the slope, is the information in the fit.
+- **Variance.** The revision's variance is 170,829. The error's variance is 84,853 (share 0.50), the remainder's 67,520 (share 0.40) and twice their covariance 18,456 (share 0.11). The variances add exactly. The rounded shares add to 1.01.
+- **Level.** The mean private revision is −186 thousand. The mean error is −45 thousand and the mean remainder −142 thousand. So most of the average downward revision is in the remainder, not in the birth–death error. The remainder is everything else in the revision (Limits).
+- **Fragility.** Every leave-one-out refit in the table has a slope from 0.99 to 1.34, and every interval contains 1. Without 2022 the slope falls to 0.99, the largest move of the 17 one-year refits. Without 2009 it rises to 1.18. Without the quarterly regime (n = 8) the slope is 1.34, and its interval runs from 0.00 to 2.68. Without 2011 it is 1.10. These refits show how fragile the slope is. They do not bound it.
+
+### Supersector proxy, 2004–2025
+
+The proxy is the forecast's size: each private supersector's forecast in force, summed over the April-to-March span. It is not the forecast's error, because BLS publishes no realized birth–death value by supersector. θ is the difference in the revision, in thousands, that went with 100 thousand more forecast. It has no baseline.
+
+- **Primary fit (supersector and benchmark-year effects).** θ = −55.04, with a standard error of 34.54 and a 95% interval of −126.87 to 16.79 (n = 220, G = 22). The interval contains 0.
+- **Secondary fit (supersector effects only).** θ = −36.31, with a standard error of 31.02 and a 95% interval of −100.82 to 28.20. The interval contains 0.
+- **Fragility.** Every refit in the table has a negative θ, from −79.58 to −36.89 for the primary fit and from −62.60 to −23.27 for the secondary. Without 2022, both intervals exclude 0: −137.47 to −21.69 (primary) and −110.30 to −14.90 (secondary). Without the pandemic years, the primary interval also excludes 0 (−94.05 to −10.99). These refits show that one year or one regime can change whether the interval contains 0. They are fragility, not evidence for a negative θ.
+
+Neither association is causal. A total-private slope near 1 follows from the accounting. The proxy measures only how the forecast's size went with the revision. The forecast and the revision can both move with other things, such as the business cycle (Limits).
 
 ## Data and sources
 
-Written in plan 18 Task 5.
+- **Inputs.** `data/annual/panel/birth_death.parquet` and `data/annual/panel/benchmarks.parquet`, built offline by `uv run python scripts/annual_sources.py build` from the committed sources in `data/annual/raw/`. All values are NSA, in thousands of jobs. Sector `00` is total private in `birth_death.parquet` and total nonfarm in `benchmarks.parquet`. The tables name the two apart.
+- **Forecast in force.** For each month and sector, the `post_benchmark` forecast where one exists, else the `preliminary` forecast, from the `published_schedule` rows. A span's forecast is the sum over its 12 months, April of b − 1 to March of b. For sector `00` this sum equals the article's annual forecast for 2011–2025. For 2009 it gives 717 against the article's 711, and for 2010 336 against 331 (Reconciliation). The total-private fit uses the article's values.
+- **Forecast error.** The article's annual `realized_minus_forecast` for total private, 2009–2025: realized minus forecast, from the `forecast_vs_realized` rows.
+- **Private revision.** `R_b` is the sum of the 10 private supersector contributions (`10`, `20`, `30`, `40`, `50`, `55`, `60`, `65`, `70`, `80`), `benchmark_status` `final`. It equals the article's total less government. The Table 5 total nonfarm anchor and the government contribution are shown beside it. The article total and Table 5 differ in two years. For 2019 the article gives −505 (−521 + 16) and Table 5 −489. For 2025 the article gives −862 (−845 − 17) and Table 5 −861, which the panel flags `unexplained`.
+- **Sector tables.** The supersector contributions come from the article's sector table, as each row's `source_locator` names it: Table 2 for 2003–2017 and Table 3 for 2018–2025. The spec named Table 3 for 2025 only.
+- **Regimes.** A benchmark year takes the regime in force in the first month of its span. A month takes the regime of the latest change date that applies to its forecast's schedule, and the 2024 change applies only to `post_benchmark` forecasts. A span straddles when its months hold more than one regime. That gives exactly four straddling spans: 2011, 2020, 2025 and 2026 (Method-change dates). The total-private fit has 3 `annual`, 9 `quarterly`, 4 `pandemic` and 1 `post_benchmark_sample` years. The proxy fits have 8, 9, 4 and 1.
+- **2026.** The 2026 row holds the full span's forecast (899), the January 2026 mark and the preliminary total nonfarm revision (−79). No private revision, error or sector contribution exists for it yet, so it is in no fit.
+- **Fits.** The total-private fit is OLS with HC3 standard errors, and its intervals use t on 15 degrees of freedom. The proxy fits are OLS with standard errors clustered by benchmark year (CR1), and their intervals use t on 21 degrees of freedom. The primary proxy fit has 32 coefficients: an intercept, 9 supersector effects, 21 benchmark-year effects and θ. The spec counted 31.
+- **Checks.** Before any fit, the report command checks that the 10 supersectors' forecasts in force sum to the sector `00` forecast each month, that each span has 12 months of forecasts for each supersector, that the sector `00` forecast sum equals the article's for 2011–2025, and that the 11 contributions sum to the article's total for 2003–2025. All four pass.
 
 ## Results
 
@@ -189,10 +215,18 @@ R_{s,b} = \alpha_s + \gamma_b + \theta\, f_{s,b} + \varepsilon_{s,b}
 
 ## Limits
 
-Written in plan 18 Task 5. It lists at least this one:
-
-- The 2023 contribution of mining and logging is the footnote marker `(1)` in the article, "absolute revision is less than 0.05 percent". The proxy sample counts it as 0 (owner's ruling, 2026-12-13), so it keeps 220 points.
+- The total-private slope is partly built in. The error is one part of the revision, so a slope near 1 is the accounting baseline. The remainder, not the slope, carries the news.
+- The total-private fit has 17 points. One year can move the slope: without 2022 it is 0.99, and without 2009 it is 1.18 (leave-one-out table).
+- The supersector proxy is the forecast's size, not its error. A forecast can be large and right. No BLS source gives a realized birth–death value by supersector.
+- 2011: the article's table and its prose disagree. Its Exhibit 6 gives actual 437 and forecast 427, a difference of +10, and the keyed cells match that table. Its prose says that the actual residual "was approximately 12,000 below the forecasted amount". The fit uses the table. Without 2011 the slope is 1.10, against 1.11 in the full fit. The `birth_death_forecast_vs_realized` row of `docs/ces-revisions-review.md` quotes the prose. That conflict goes to Stage 7, which owns the review (`specs/deferred_items.md`).
+- The regime rule assigns each span by its first month, and four spans straddle a change: 2011, 2020, 2025 and 2026. In 2025, January to March 2025 still use the earlier preliminary forecasts. The regimes hold 1 to 9 points each, so the fits have no regime terms. The leave-one-regime-out refits show only how far each regime moves the slope.
+- January 2026 is marked only. The 2026 span has no final benchmark and no realized birth–death value yet.
+- The benchmark revision also carries sample error, response error, reclassification and scope changes, such as the 2025 taxi and limousine exclusion that the review's Table 5 ruling names. The remainder holds all of these, so it is not one cause.
+- Neither association is causal.
+- The 2023 contribution of mining and logging is the footnote marker `(1)` in the article: "absolute revision is less than 0.05 percent". The proxy sample counts it as 0 (owner's ruling, 2026-12-13), so it keeps 220 points. The total-private sum adds the 9 other contributions, which also counts it as 0.
 
 ## Measured cost
 
-Written in plan 18 Task 5.
+- **Report.** On the Mac, after `rm -rf data/annual/panel`, `/usr/bin/time -p` gave 1.71 s of wall time for `uv run python scripts/annual_sources.py build` and 1.33 s for `uv run python scripts/birth_death_benchmark.py report`. Other pytest runs were active at the time, and the load average was 6 to 13, so both times may be high.
+- **Network.** None. O13 fetches nothing.
+- **Sessions.** One controller session, which ran plan 18 with subagent runs for its tasks and reviews, on 2026-12-13.
