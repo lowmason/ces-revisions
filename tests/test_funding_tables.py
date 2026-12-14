@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import csv
+from datetime import date
 from pathlib import Path
 
 import polars as pl
@@ -448,3 +449,31 @@ def test_the_review_figures():
     assert values[2025, "budget_authority_total"] == 703_952
     assert values[2026, "fte_plan"] == 1_773
     assert values[2026, "budget_authority_total"] == 708_500
+
+
+def test_read_gdpdef_reads_the_committed_vintage():
+    from ces_revisions.annual.funding_tables import read_gdpdef
+
+    vintage, gdpdef = read_gdpdef()
+    catalog = pl.read_csv(raw.RAW_DIR / raw.SOURCE_CATALOG, infer_schema_length=0)
+    [row] = catalog.filter(pl.col("role") == "price_deflator").rows(named=True)
+    assert vintage.isoformat() in row["file"]
+    assert gdpdef.schema == {"quarter_start": pl.Date, "gdpdef": pl.Float64}
+    assert gdpdef["quarter_start"][0] == date(1947, 1, 1)
+    assert gdpdef["quarter_start"][-1] >= date(2026, 4, 1)
+    assert gdpdef["quarter_start"].is_sorted()
+
+
+def test_read_gdpdef_needs_exactly_one_vintage(tmp_path: Path):
+    from ces_revisions.annual.funding_tables import read_gdpdef
+
+    alfred = tmp_path / "alfred"
+    alfred.mkdir()
+    with pytest.raises(ValueError):
+        read_gdpdef(tmp_path)
+    for day in ("2026-10-29", "2026-11-25"):
+        (alfred / f"gdpdef-{day}.csv").write_text(
+            f"observation_date,GDPDEF_{day.replace('-', '')}\n1947-01-01,11.1\n"
+        )
+    with pytest.raises(ValueError):
+        read_gdpdef(tmp_path)

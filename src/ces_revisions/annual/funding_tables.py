@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass
+from datetime import date
 from pathlib import Path
 
 import polars as pl
@@ -244,3 +245,17 @@ def read_funding_table(raw_dir: Path = raw.RAW_DIR) -> pl.DataFrame:
     if frame.select("fiscal_year", "series").is_duplicated().any():
         raise ValueError("a fiscal year and series appear more than once")
     return frame.sort("series", "fiscal_year")
+
+
+def read_gdpdef(raw_dir: Path = raw.RAW_DIR) -> tuple[date, pl.DataFrame]:
+    """The vintage date and quarterly `GDPDEF` of the one committed ALFRED vintage."""
+    files = sorted((raw_dir / "alfred").glob("gdpdef-*.csv"))
+    if len(files) != 1:
+        raise ValueError(f"expected one GDPDEF vintage, found {len(files)}")
+    vintage = date.fromisoformat(files[0].stem.removeprefix("gdpdef-"))
+    frame = pl.read_csv(files[0], infer_schema_length=0)
+    gdpdef = frame.select(
+        pl.col("observation_date").str.to_date().alias("quarter_start"),
+        pl.col(frame.columns[1]).cast(pl.Float64).alias("gdpdef"),
+    ).sort("quarter_start")
+    return vintage, gdpdef
