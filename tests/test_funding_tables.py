@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import csv
 from pathlib import Path
 
 import polars as pl
@@ -9,6 +10,8 @@ import pytest
 
 from ces_revisions.annual import raw
 from ces_revisions.annual.funding_tables import (
+    FUNDING_TABLE,
+    RULING_KINDS,
     accepts,
     actual_fte_year,
     basis_markers,
@@ -285,3 +288,163 @@ def test_a_wrapped_activity_label_is_one_line(name: str, label: str):
 
 def test_column_years_without_fy_are_read():
     assert summary_table(_committed("cbj-2016-v3-01.txt")).years == (2014, 2015, 2016)
+
+
+BUDGET = (
+    "budget_authority_total",
+    "budget_authority_general_funds",
+    "budget_authority_trust_funds",
+    "budget_authority_one_time",
+)
+FUND_LINE = {
+    "budget_authority_general_funds": "General Funds",
+    "budget_authority_trust_funds": "Unemployment Trust Funds",
+}
+BRIEF_YEARS = range(2009, 2017)
+
+
+def _keyed() -> pl.DataFrame:
+    return read_funding_table()
+
+
+def _cbj(row: dict) -> tuple[str, int]:
+    """The committed text of a CBJ row's source, and the row's column in it."""
+    cbj_year = int(row["source_file"].removeprefix("dol/cbj-")[:4])
+    return row["source_file"].removesuffix(".pdf") + ".txt", row["fiscal_year"] - (
+        cbj_year - 2
+    )
+
+
+def _summary(row: dict):
+    text, column = _cbj(row)
+    return summary_table((raw.RAW_DIR / text).read_text()), column
+
+
+def test_one_row_per_year_and_series():
+    keyed = _keyed()
+    years = {
+        series: keyed.filter(pl.col("series") == series)["fiscal_year"].to_list()
+        for series in keyed["series"].unique()
+    }
+    for series in BUDGET:
+        assert years[series] == list(range(2009, 2027)), series
+    assert years["fte_actual"] == list(range(2009, 2026))
+    assert years["fte_plan"] == [2026]
+    assert years["brief_fte_actual"] == list(BRIEF_YEARS)
+    assert "opm_headcount" not in years  # OPM left out (Task 4)
+    assert keyed.height == 72 + 17 + 1 + 8
+
+
+def test_cbj_values_tie_to_their_summary_table():
+    for row in (
+        _keyed()
+        .filter(pl.col("source_file").str.starts_with("dol/cbj-"))
+        .iter_rows(named=True)
+    ):
+        table, column = _summary(row)
+        where = f"{row['series']} {row['fiscal_year']}"
+        assert table.years[column] == row["fiscal_year"], where
+        fte, amount = table.cell("Total", column=column)
+        if row["series"] in ("fte_actual", "fte_plan"):
+            assert row["value"] == fte, where
+        elif row["series"] == "budget_authority_total":
+            assert row["value"] == amount, where
+        elif row["series"] in FUND_LINE:
+            line = FUND_LINE[row["series"]]
+            assert row["value"] == table.cell(line, parent="Total", column=column)[1]
+        else:
+            assert row["value"] == one_time_amount(table, column), where
+
+
+def test_general_and_trust_funds_add_to_the_total():
+    keyed = _keyed()
+    for year in range(2009, 2027):
+        values = {
+            row["series"]: row["value"]
+            for row in keyed.filter(pl.col("fiscal_year") == year).iter_rows(named=True)
+        }
+        assert (
+            values["budget_authority_general_funds"]
+            + values["budget_authority_trust_funds"]
+            == values["budget_authority_total"]
+        ), year
+
+
+def test_every_activity_line_is_listed():
+    sources = _keyed().filter(pl.col("source_file").str.starts_with("dol/cbj-"))
+    for source in sorted(set(sources["source_file"])):
+        text = source.removesuffix(".pdf") + ".txt"
+        lines = unlisted_lines(summary_table((raw.RAW_DIR / text).read_text()))
+        assert lines == (), f"{text}: {lines}"
+
+
+def test_fte_actual_is_the_actual_concept():
+    keyed = _keyed()
+    brief = {
+        row["fiscal_year"]: row["value"]
+        for row in keyed.filter(pl.col("series") == "brief_fte_actual").iter_rows(
+            named=True
+        )
+    }
+    for row in keyed.filter(pl.col("series") == "fte_actual").iter_rows(named=True):
+        year = row["fiscal_year"]
+        table, _ = _summary(row)
+        noted = actual_fte_year(table)
+        agrees = year not in BRIEF_YEARS or brief[year] == row["value"]
+        passes = (noted == year and agrees) or (
+            noted is None and year in BRIEF_YEARS and brief[year] == row["value"]
+        )
+        assert passes or accepts(row["owner_ruling"], "fte_concept"), year
+
+
+def test_brief_values_appear_in_the_brief():
+    text = (raw.RAW_DIR / "dol" / "bls-transition-brief.txt").read_text()
+    for row in (
+        _keyed().filter(pl.col("series") == "brief_fte_actual").iter_rows(named=True)
+    ):
+        value = row["value"]
+        assert str(value) in text or f"{value:,}" in text, row["fiscal_year"]
+
+
+def test_basis_markers_carry_a_note_and_a_ruling():
+    keyed = _keyed()
+    for row in keyed.filter(
+        pl.col("source_file").str.starts_with("dol/cbj-")
+    ).iter_rows(named=True):
+        table, _ = _summary(row)
+        if basis_markers(table) and row["series"] in (
+            "budget_authority_total",
+            "fte_actual",
+            "fte_plan",
+        ):
+            assert row["note"], f"{row['series']} {row['fiscal_year']}"
+    for row in keyed.iter_rows(named=True):
+        where = f"{row['series']} {row['fiscal_year']}"
+        if row["note"]:
+            assert accepts(row["owner_ruling"], "definition_break") or accepts(
+                row["owner_ruling"], "one_time_in_standing"
+            ), where
+        if row["owner_ruling"]:
+            assert any(accepts(row["owner_ruling"], kind) for kind in RULING_KINDS), (
+                where
+            )
+
+
+def test_the_review_figures():
+    with (raw.RAW_DIR / FUNDING_TABLE).open(newline="", encoding="utf-8") as handle:
+        values = {
+            (int(row["fiscal_year"]), row["series"]): int(row["value"])
+            for row in csv.DictReader(handle)
+        }
+    assert values[2009, "budget_authority_total"] == 597_182
+    assert values[2009, "budget_authority_trust_funds"] == 78_264
+    assert values[2009, "brief_fte_actual"] == 2_210
+    assert values[2022, "fte_actual"] == 1_951
+    assert values[2022, "budget_authority_total"] == 687_952
+    assert values[2022, "budget_authority_one_time"] == 28_470
+    assert values[2023, "fte_actual"] == 2_036
+    assert values[2024, "fte_actual"] == 2_062
+    assert values[2025, "fte_actual"] == 2_019
+    assert values[2025, "budget_authority_total"] == 703_952
+    assert values[2026, "fte_plan"] == 1_773
+    assert values[2026, "budget_authority_total"] == 708_500
