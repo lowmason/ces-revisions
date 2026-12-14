@@ -58,3 +58,118 @@ def test_history_source_roles_are_the_six_new_roles():
         "budget_justification_history",
         "productivity_index",
     }
+
+
+_LONG_HEADER = "fiscal_year,series,value,unit,concept,reference_date,source_file,source_locator,note,owner_ruling"
+
+
+def _long_table(tmp_path: Path, rows: list[str]) -> Path:
+    folder = tmp_path / "manual"
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "bls-funding-staffing-1979.csv").write_text(
+        "\n".join([_LONG_HEADER, *rows]) + "\n"
+    )
+    return tmp_path
+
+
+def _row(year: int, series: str, unit: str, concept: str) -> str:
+    return f"{year},{series},1,{unit},{concept},{year}-09-30,f.txt,loc,,"
+
+
+_FTE_ROW = ("fte_direct_actual", "FTE", "actual direct FTE")
+
+
+def test_read_long_table_reads_a_good_table(tmp_path: Path):
+    raw_dir = _long_table(tmp_path, [_row(1980, *_FTE_ROW), _row(1979, *_FTE_ROW)])
+    frame = funding_tables_long.read_long_table(raw_dir)
+    assert frame["fiscal_year"].to_list() == [1979, 1980]
+
+
+@pytest.mark.parametrize(
+    "rows",
+    [
+        [_row(1980, *_FTE_ROW), _row(1980, *_FTE_ROW)],
+        [_row(1980, "fte_unknown", "FTE", "actual direct FTE")],
+        [_row(1980, "fte_direct_actual", "FTE", "planned FTE")],
+    ],
+    ids=["repeat", "unknown", "concept"],
+)
+def test_read_long_table_refuses_bad_rows(tmp_path: Path, rows: list[str]):
+    with pytest.raises(ValueError):
+        funding_tables_long.read_long_table(_long_table(tmp_path, rows))
+
+
+def test_printed_forms_of_a_statute_amount():
+    forms = funding_tables_long.printed_forms(20420, "thousands of dollars", True)
+    assert {"20,420", "20,420,000", "20.4 million"} <= set(forms)
+    assert funding_tables_long.printed_forms(1959, "workyears", False) == (
+        "1,959",
+        "1959",
+    )
+    assert funding_tables_long.printed_forms(20420, "thousands of dollars", False) == (
+        "20,420",
+        "20420",
+    )
+
+
+def test_row_label_is_the_last_field():
+    assert funding_tables_long.row_label("Table 1, column 2,  Total Budget ") == (
+        "Total Budget"
+    )
+
+
+def test_ties_on_line_needs_the_label_and_the_value_on_one_line():
+    forms = ("2,092",)
+    apart = "Total Budget Authority\n   2,092\n"
+    same = "TOTAL   budget\tauthority      2,092   x\n"
+    assert not funding_tables_long.ties_on_line(apart, "Total Budget Authority", forms)
+    assert funding_tables_long.ties_on_line(same, "total budget authority", forms)
+
+
+def test_a_value_inside_a_longer_number_does_not_tie():
+    assert not funding_tables_long.ties_on_line("Total 12,092", "Total", ("2,092",))
+    assert not funding_tables_long.ties_on_line(
+        "Total 20,420,555", "Total", ("20,420",)
+    )
+    assert not funding_tables_long.ties_on_line("Total 20,420.5", "Total", ("20,420",))
+    assert funding_tables_long.ties_on_line("Total 20,420.", "Total", ("20,420",))
+    prose = funding_tables_long.printed_forms(20420, "thousands of dollars", True)
+    assert funding_tables_long.ties_anywhere("an amount of $20,420,000 for", prose)
+    assert not funding_tables_long.ties_anywhere("of $20,420,555 for", prose)
+
+
+def test_omb_value_reads_the_year_column():
+    csv_text = 'Agency,1979,1980\n"Bureau of Labor Statistics","1,234","2,345"\n'
+    assert funding_tables_long.omb_value(csv_text, 1979) == 1234
+    assert funding_tables_long.omb_value(csv_text, 1980) == 2345
+
+
+def _text(name: str) -> str:
+    return (Path("data/annual/raw/dol") / name).read_text()
+
+
+def test_footnote_reductions_of_the_cbj_2012_table():
+    got = funding_tables_long.footnote_reductions(
+        _text("cbj-2012-v3-01.txt"), range(2002, 2009)
+    )
+    assert got == {
+        2002: 1941,
+        2003: 3220,
+        2004: 3702,
+        2005: 4514,
+        2006: 5425,
+        2007: 0,
+        2008: 9677,
+    }
+
+
+def test_footnote_reductions_of_the_cbj_2015_table():
+    got = funding_tables_long.footnote_reductions(
+        _text("cbj-2015-v3-01.txt"), range(2005, 2009)
+    )
+    assert got == {2005: 4514, 2006: 5425, 2007: 0, 2008: 9677}
+
+
+def test_a_reduction_without_an_amount_is_refused():
+    with pytest.raises(ValueError, match="2013"):
+        funding_tables_long.footnote_reductions(_text("cbj-2015-v3-01.txt"), [2013])
