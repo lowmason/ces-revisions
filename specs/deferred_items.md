@@ -555,3 +555,15 @@ The roadmap stays live.
       `specs/ces-revision-drivers-roadmap.md` owns the review. Size: plan.
       Done when: the review row states both figures and which one the data
       use, or the owner drops the item.
+
+## 19-ces-revision-drivers-stage-6 — 2026-12-14
+
+- [ ] `LAST_TABLE_YEAR = 2025` in `src/ces_revisions/sample_coverage.py` is a
+      fixed constant. After the next vintage refresh, any revised month from
+      April 2026 gets benchmark year 2026. The span check then fails, and
+      `scripts/sample_coverage.py report` exits 1 and names those months. The
+      failure is loud, not silent. The fix is to move the constant when the
+      2026 Table 1 is built into `data/annual/panel/sample_panel.parquet`, and
+      to rerun the report and check the findings' hand-written figures by
+      hand. Size: quick. Done when: the report runs on a build that holds
+      April 2026 months, or the owner drops the item.

@@ -147,3 +147,13 @@ Differences from the design:
 - Deviation (Task 2): a public helper `slope_fit(...)` builds a `SlopeFit` from a clustered fit for Task 3, and one test, `test_moments_use_the_sample_divisor`, was added. Source: plan, Task 2.
 - Deviation (Task 4): the Limits section has nine items, not the eight of the plan, and the primary proxy fit has 32 coefficients, not the spec's 31 (plan open item 9). Source: plan, Task 4.
 - Deferred: 1 item. Source: specs/deferred_items.md, § 18-ces-revision-drivers-stage-5.
+
+## 19-ces-revision-drivers-stage-6 — 2026-12-14
+Plan: specs/plans/completed/19-ces-revision-drivers-stage-6.md · Spec: specs/completed/ces-revision-drivers-stage-6.md (retired) · Roadmap: specs/ces-revision-drivers-roadmap.md, Stage 6
+
+Differences from the design:
+- Decision, contradicts spec (Tasks 1–3, plan review open item 1): the benchmark-month check compares the rule with "the later release falls in a later calendar year than the first print", not with the spec's "release month is January". December's F→T estimate comes from the February release. The same months are picked out, and the spec stays unchanged (owner, 2026-12-14). Source: plan, `## Decisions`.
+- Deviation (Task 1): 14 tests passed at Step 4, not 12. The implementer added a test for a month missing from `days` and a test for a null F level. Source: plan, Task 1.
+- Deviation (Task 4): 16 report tests, not 5. The mutant step added 11 tests that check each table cell against the library frame. Source: plan, Task 4.
+- Deviation (Task 5): the Limits list holds nine bullets, not the spec's eight. The extra one covers few clusters (G 7). A review finding changed the Answer's first sentence to "No detectable link within a sector". Source: plan, Task 5.
+- Deferred: 1 item. Source: specs/deferred_items.md, § 19-ces-revision-drivers-stage-6.

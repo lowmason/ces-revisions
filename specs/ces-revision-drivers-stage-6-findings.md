@@ -1,6 +1,6 @@
 # Stage 6 findings: sample coverage, RSE and revision size by supersector
 
-Outcome O14 of the [ces-revision-drivers roadmap](ces-revision-drivers-roadmap.md), Stage 6, implemented by [plan 19](plans/19-ces-revision-drivers-stage-6.md). `uv run python scripts/sample_coverage.py report` writes the seven tables below from the built `data/panel/` and `data/annual/panel/`. Do not edit them by hand.
+Outcome O14 of the [ces-revision-drivers roadmap](ces-revision-drivers-roadmap.md), Stage 6, implemented by [plan 19](plans/completed/19-ces-revision-drivers-stage-6.md). `uv run python scripts/sample_coverage.py report` writes the seven tables below from the built `data/panel/` and `data/annual/panel/`. Do not edit them by hand.
 
 ## Question
 

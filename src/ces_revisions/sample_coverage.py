@@ -2,7 +2,7 @@
 
 O14 asks whether the size of a CES revision moves with the sample coverage and the relative
 standard error (RSE) of Table 1 of BLS's annual benchmark article. The design is in
-`specs/ces-revision-drivers-stage-6.md`. This module builds the revision sample of the 11
+`specs/completed/ces-revision-drivers-stage-6.md`. This module builds the revision sample of the 11
 supersectors and total nonfarm from `stage_changes.parquet` and the `cesvinall` first-print
 levels of `panel.parquet`, gives each month the benchmark year of its table, and checks the
 inputs before any fit. `fit_frame` joins one covariate to the main sample's supersector

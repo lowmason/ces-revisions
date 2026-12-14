@@ -1,6 +1,8 @@
 # Stage 6 — Revision Size and Sample Coverage Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: implement this plan task-by-task via subagent-driven-development (the default) — or executing-plans when your human partner chose inline execution at the handoff. Steps use checkbox (`- [ ]`) syntax for tracking.
+**Status: COMPLETE (2026-12-14)** — executed via subagent-driven-development; deferred items in specs/deferred_items.md, or specs/completed/deferred_items.md once archived
+
+> **For agentic workers:** REQUIRED SUB-SKILL: implement this plan task-by-task via subagent-driven-development (the default) — or executing-plans when your human partner chose inline execution at the handoff. Steps use checkbox (`- [x]`) syntax for tracking.
 
 > Roadmap: specs/ces-revision-drivers-roadmap.md, Stage 6 — on plan completion, tick the stage and re-validate later stages against what shipped.
 
@@ -94,7 +96,7 @@ The owner's design decisions of 2026-12-14 are D1–D5 in the spec.
     - `benchmark_month_failures(sample)` (D5 check, open item 1): `benchmark_month` equals "the later release month's year exceeds the first release month's year" on every row.
   - `run_checks(changes, panel, sample_panel, sample) -> list[str]`: the five lists, concatenated, each message prefixed by its check's name (`keys`, `coverage`, `rse`, `spans`, `benchmark months`).
 
-- [ ] **Step 1: Write the failing tests** in `tests/test_sample_coverage.py`, on synthetic frames built by helpers in the file (a `stage_changes` frame with F, S and T rows for a few sectors and months, a matching `cesvinall` F-level panel frame, a `collection_days` frame, and a `sample_panel` frame for 12 sectors × 2002–2025 shaped like the real one):
+- [x] **Step 1: Write the failing tests** in `tests/test_sample_coverage.py`, on synthetic frames built by helpers in the file (a `stage_changes` frame with F, S and T rows for a few sectors and months, a matching `cesvinall` F-level panel frame, a `collection_days` frame, and a `sample_panel` frame for 12 sectors × 2002–2025 shaped like the real one):
   - `test_benchmark_year_starts_in_april`: 2010-03 → 2009, 2010-04 → 2010, 2003-05 → 2003, 2026-01 → 2025
   - `test_revision_is_scaled_by_the_first_print_level`: F change 30, S change 45, F level 6000 (thousands) gives `revision` 0.25. An SA row uses the SA level, not the NSA one
   - `test_cesnaicsrev_and_unobserved_rows_never_enter`: a `cesnaicsrev` row and a `right_censored` S row add no row
@@ -107,11 +109,12 @@ The owner's design decisions of 2026-12-14 are D1–D5 in the spec.
   - `test_span_check`: a row with month 2011-03 and `benchmark_year` 2011 fails naming 2011-03
   - `test_benchmark_month_check`: a December F→T row whose later release month is 2016-02 and first 2015-12 passes. The same row with `benchmark_month` false fails
   - `test_run_checks_names_each_check`: one failure of each kind carries its check's name
-- [ ] **Step 2: Run the tests to verify they fail.** Run: `uv run pytest tests/test_sample_coverage.py -q`. Expected: a collection error, `ModuleNotFoundError: No module named 'ces_revisions.sample_coverage'`.
-- [ ] **Step 3: Implement** the Interfaces. The module docstring names O14 and the spec's path.
-- [ ] **Step 4: Run the tests to verify they pass.** Run: the Step 2 command. Expected: 12 passed.
-- [ ] **Step 5: Check the real data in `/tmp`.** Build both panels if missing, then run a `/tmp` script under `uv run python` that calls `revision_sample` and `run_checks` and prints the main-sample month count of sector `20`, NSA, per transition. Expected: `run_checks` returns `[]`. Main months: 245 for F→S and 244 for F→T. Benchmark year 2021 has 3 main months, and 2025 has 6 (F→S) and 5 (F→T). The script joins nothing to coverage or RSE and fits nothing.
-- [ ] **Step 6: Commit.** `git add src/ces_revisions/sample_coverage.py tests/test_sample_coverage.py`, then `git commit -m "Add the O14 revision sample, benchmark-year rule and checks"`.
+- [x] **Step 2: Run the tests to verify they fail.** Run: `uv run pytest tests/test_sample_coverage.py -q`. Expected: a collection error, `ModuleNotFoundError: No module named 'ces_revisions.sample_coverage'`.
+- [x] **Step 3: Implement** the Interfaces. The module docstring names O14 and the spec's path.
+- [x] **Step 4: Run the tests to verify they pass.** Run: the Step 2 command. Expected: 12 passed.
+  > Deviation: 14 passed, not 12: the implementer added a test for a month missing from `days` and a test for a null F level. Later mutant-step rounds raised the file to 23 tests.
+- [x] **Step 5: Check the real data in `/tmp`.** Build both panels if missing, then run a `/tmp` script under `uv run python` that calls `revision_sample` and `run_checks` and prints the main-sample month count of sector `20`, NSA, per transition. Expected: `run_checks` returns `[]`. Main months: 245 for F→S and 244 for F→T. Benchmark year 2021 has 3 main months, and 2025 has 6 (F→S) and 5 (F→T). The script joins nothing to coverage or RSE and fits nothing.
+- [x] **Step 6: Commit.** `git add src/ces_revisions/sample_coverage.py tests/test_sample_coverage.py`, then `git commit -m "Add the O14 revision sample, benchmark-year rule and checks"`.
 
 ### Task 2: Covariates and the descriptive tables
 
@@ -127,16 +130,16 @@ The owner's design decisions of 2026-12-14 are D1–D5 in the spec.
   - `sector_year_table(sample: pl.DataFrame, covariates: pl.DataFrame) -> pl.DataFrame`: one row for each sector in `SECTORS` and benchmark year 2003–2025 (276 rows), from `main` rows: `sector`, `benchmark_year`, `months_f_s`, `months_f_t` (NSA month counts, 0 where none), the four `REVISION_COLUMNS` means, `coverage`, `rse_value`, `rse_measure`, `marks`. `marks` joins, by `, `: `no table` (2012), `RSE break` (`rse_definition_break`), `no RSE` (2010–2015 and any other null RSE). Raises `ValueError` naming the year when NSA and SA month counts differ.
   - `apart_table(sample, covariates) -> pl.DataFrame`: one row per sector in `SECTORS` and group (`pandemic`, `lapse`): `sector`, `group`, `months`, the four means, `coverage` (open item 3).
 
-- [ ] **Step 1: Write the failing tests:**
+- [x] **Step 1: Write the failing tests:**
   - `test_covariates_split_the_rse_regimes`: a 2005 level value lands in `rse_level` only, a 2019 change value in `rse_change` only, and 2012 has null coverage
   - `test_sector_year_table_has_every_cell`: on a synthetic sample, 276 rows, `months_f_s` 0 for 2020, and the 2012 row of `20` has null coverage and `no table` in `marks` (Review Focus 3)
   - `test_rse_marks`: 2011 is marked `no RSE`, the break year is marked `RSE break`, and government 2005 is marked `no RSE` while its coverage shows (Review Focus 5)
   - `test_mean_and_counts`: two NSA F→S months with revisions 0.1 and 0.3 give `NSA_F_S` 0.2 and `months_f_s` 2
   - `test_apart_table_keeps_pandemic_and_lapse_apart`: a pandemic month and a lapse month land in their own rows, never in `sector_year_table`, and a lapse month in 2012 gives null `coverage` beside a non-null mean
-- [ ] **Step 2: Run the tests to verify they fail.** Run: `uv run pytest tests/test_sample_coverage.py -q`. Expected: `ImportError` for `covariates`.
-- [ ] **Step 3: Implement** the Interfaces.
-- [ ] **Step 4: Run the tests to verify they pass.** Run: the Step 2 command. Expected: all pass.
-- [ ] **Step 5: Commit.** `git add src/ces_revisions/sample_coverage.py tests/test_sample_coverage.py`, then `git commit -m "Add the O14 covariates and descriptive tables"`.
+- [x] **Step 2: Run the tests to verify they fail.** Run: `uv run pytest tests/test_sample_coverage.py -q`. Expected: `ImportError` for `covariates`.
+- [x] **Step 3: Implement** the Interfaces.
+- [x] **Step 4: Run the tests to verify they pass.** Run: the Step 2 command. Expected: all pass.
+- [x] **Step 5: Commit.** `git add src/ces_revisions/sample_coverage.py tests/test_sample_coverage.py`, then `git commit -m "Add the O14 covariates and descriptive tables"`.
 
 ### Task 3: The fits and their refits
 
@@ -156,7 +159,7 @@ The owner's design decisions of 2026-12-14 are D1–D5 in the spec.
   - `benchmark_month_refits(sample, covariates) -> pl.DataFrame`: the 24 within fits: `FIT_KEYS`, `n`, `contrast`, `low`, `high`, then `refit_n`, `refit_contrast`, `refit_low`, `refit_high` from the fit without `benchmark_month` rows.
   - `leave_one_out(sample, covariates) -> pl.DataFrame`: 48 rows, each within fit by `dropped` (`"benchmark_year"`, `"supersector"`): `FIT_KEYS`, `dropped`, `refits`, `contrast`, `min_contrast`, `max_contrast`, `influential` (String), `influential_contrast` (open item 4).
 
-- [ ] **Step 1: Write the failing tests**, on a synthetic sample whose `revision` is built exactly as supersector effect + benchmark-year effect + calendar-month effect + 0.2 × `five_week` + 0.004 × coverage, over 4 supersectors × 6 benchmark years × 12 months:
+- [x] **Step 1: Write the failing tests**, on a synthetic sample whose `revision` is built exactly as supersector effect + benchmark-year effect + calendar-month effect + 0.2 × `five_week` + 0.004 × coverage, over 4 supersectors × 6 benchmark years × 12 months:
   - `test_the_year_form_recovers_an_exact_slope`: the within year-form contrast for coverage is 0.04 (per 10 points) to 1e-9, with a finite `se` (filter `RuntimeWarning` from the rank-deficient CR1 covariance, as `tests/test_funding_staffing.py` does)
   - `test_refits_without_december_or_the_first_year_or_sector_stay_exact`: dropping every December, the first benchmark year or the first supersector still gives 0.04 (Review Focus 2)
   - `test_fit_frame_keeps_each_covariate_in_its_years`: `rse_level` rows hold only 2003–2009 and no `90`, `rse_change` rows only 2018 on, `coverage` rows no 2012 and no `00` (Review Focus 3 and 5)
@@ -166,11 +169,11 @@ The owner's design decisions of 2026-12-14 are D1–D5 in the spec.
   - `test_ruled_out_spans_both_forms`: two within rows with intervals (−1, 2) and (0, 3) give (−1, 3)
   - `test_benchmark_month_refits_drop_the_rule_months`: `refit_n` equals `n` less the `benchmark_month` rows of that frame
   - `test_leave_one_out_names_the_influential_unit`: a planted outlier year gives that year as `influential`, and `refits` equals the count of years (or supersectors)
-- [ ] **Step 2: Run the tests to verify they fail.** Run: `uv run pytest tests/test_sample_coverage.py -q`. Expected: `ImportError` for `fit_contrast`.
-- [ ] **Step 3: Implement** the Interfaces.
-- [ ] **Step 4: Run the tests to verify they pass.** Run: the Step 2 command. Expected: all pass.
-- [ ] **Step 5: Cross-check in `/tmp`.** On a synthetic frame with noise, compare one within year-form fit with `statsmodels` OLS, `cov_type="cluster"` grouped by benchmark year, under `uv run --with statsmodels python /tmp/…`. Expected: contrast, `se`, `low` and `high` agree to 6 decimals. This step uses no real data.
-- [ ] **Step 6: Commit.** `git add src/ces_revisions/sample_coverage.py tests/test_sample_coverage.py`, then `git commit -m "Fit the O14 coverage and RSE associations with their refits"`.
+- [x] **Step 2: Run the tests to verify they fail.** Run: `uv run pytest tests/test_sample_coverage.py -q`. Expected: `ImportError` for `fit_contrast`.
+- [x] **Step 3: Implement** the Interfaces.
+- [x] **Step 4: Run the tests to verify they pass.** Run: the Step 2 command. Expected: all pass.
+- [x] **Step 5: Cross-check in `/tmp`.** On a synthetic frame with noise, compare one within year-form fit with `statsmodels` OLS, `cov_type="cluster"` grouped by benchmark year, under `uv run --with statsmodels python /tmp/…`. Expected: contrast, `se`, `low` and `high` agree to 6 decimals. This step uses no real data.
+- [x] **Step 6: Commit.** `git add src/ces_revisions/sample_coverage.py tests/test_sample_coverage.py`, then `git commit -m "Fit the O14 coverage and RSE associations with their refits"`.
 
 ### Task 4: The report command and the findings skeleton
 
@@ -188,18 +191,19 @@ The owner's design decisions of 2026-12-14 are D1–D5 in the spec.
   - One renderer per block, `render_<name with underscores, without o14>(…) -> str`, each a GitHub Markdown table. Columns follow spec § Tables 1–7. The across-fits table's heading row or caption says `secondary`. Each RSE row says `few clusters`, and each sector-year interval is headed `optimistic`. Contrasts, SEs and bounds print to 3 decimals, coverage and RSE as published, revisions to 3 decimals.
   - `report() -> int` and `main(argv: list[str] | None = None) -> int` with the single command `report`, after the shape of `scripts/funding_staffing.py`. `report` exits 1 naming `scripts/vintage_sources.py build` or `scripts/annual_sources.py build` for each missing input, and exits 1 printing each `run_checks` failure to stderr before writing anything. Otherwise it rewrites each block with `replace_generated(document, name, f"\n{body}\n\n")` and prints each covariate's n and G and the wall time. It reads `panel.parquet` with `pl.scan_parquet` filtered to the `cesvinall` F levels.
 
-- [ ] **Step 1: Write the failing tests** in `tests/test_sample_coverage_report.py`, with both panel dirs and `FINDINGS` monkeypatched to `tmp_path`, a findings stub holding the seven empty blocks, and the panels written from the cached real builds:
+- [x] **Step 1: Write the failing tests** in `tests/test_sample_coverage_report.py`, with both panel dirs and `FINDINGS` monkeypatched to `tmp_path`, a findings stub holding the seven empty blocks, and the panels written from the cached real builds:
   - `test_report_refuses_without_the_vintage_build` and `test_report_refuses_without_the_annual_build`: exit 1, stderr names the right build command, and the stub is unchanged (Review Focus 1)
   - `test_a_failed_check_writes_nothing`: with one `stage_changes` row duplicated, exit 1, stderr names `keys`, and the stub is byte for byte unchanged (Review Focus 4)
   - `test_report_fills_every_generated_block`: exit 0, each block equals its renderer's output on the same frames, and the text outside the blocks is unchanged
   - `test_report_tables_hold_the_known_counts`: the by-sector-year block has 276 data rows and every 2012 row says `no table`. The within-fits block shows n 2563 (coverage, F→S), 2552 (coverage, F→T), 830 (level RSE), 748 and 737 (change RSE, F→S and F→T), with G 21, 7 and 7. The across-fits block says `secondary`. The apart block has 24 rows
-- [ ] **Step 2: Run the tests to verify they fail.** Run: `uv run pytest tests/test_sample_coverage_report.py -q`. Expected: a collection error, `ModuleNotFoundError: No module named 'sample_coverage'`.
-- [ ] **Step 3: Implement** the script. Write the findings skeleton: a title naming O14, an opening paragraph naming the roadmap, plan 19 and the command, and saying not to edit the tables by hand. Then Question, Answer (one line, `Written in plan 19 Task 5.`), Data and sources, Results (the seven blocks, each under its own `###` heading, with the spec's fit formula in a ```` ```math ```` fence above the within block), Limits and Measured cost.
-- [ ] **Step 4: Apply the copy patch.** Run: `git apply --check specs/plans/19-copy.patch && git apply specs/plans/19-copy.patch`. Expected: no output. If the check fails, stop, re-cut the patch against the current tree, and get the owner's approval of the re-cut patch.
-- [ ] **Step 5: Run the tests to verify they pass.** Run: the Step 2 command. Expected: 5 passed.
-- [ ] **Step 6: Run the report on the real data.** Run: `uv run python scripts/vintage_sources.py build && uv run python scripts/annual_sources.py build && uv run python scripts/sample_coverage.py report`. Expected: exit 0, and the printed n and G match Step 1's counts. This is the first real fit.
-- [ ] **Step 7: Verify the gate.** Run: `uv run pytest -m "not slow and not network" -q && uv run ruff check && uv run ruff format --check`. Expected: all pass.
-- [ ] **Step 8: Commit.** `git add scripts/sample_coverage.py tests/test_sample_coverage_report.py specs/ces-revision-drivers-stage-6-findings.md CLAUDE.md`, then `git commit -m "Add the O14 report command and findings tables"`.
+- [x] **Step 2: Run the tests to verify they fail.** Run: `uv run pytest tests/test_sample_coverage_report.py -q`. Expected: a collection error, `ModuleNotFoundError: No module named 'sample_coverage'`.
+- [x] **Step 3: Implement** the script. Write the findings skeleton: a title naming O14, an opening paragraph naming the roadmap, plan 19 and the command, and saying not to edit the tables by hand. Then Question, Answer (one line, `Written in plan 19 Task 5.`), Data and sources, Results (the seven blocks, each under its own `###` heading, with the spec's fit formula in a ```` ```math ```` fence above the within block), Limits and Measured cost.
+- [x] **Step 4: Apply the copy patch.** Run: `git apply --check specs/plans/19-copy.patch && git apply specs/plans/19-copy.patch`. Expected: no output. If the check fails, stop, re-cut the patch against the current tree, and get the owner's approval of the re-cut patch.
+- [x] **Step 5: Run the tests to verify they pass.** Run: the Step 2 command. Expected: 5 passed.
+  > Deviation: 16 passed, not 5: the mutant step added 11 tests that check each table cell against the library frame.
+- [x] **Step 6: Run the report on the real data.** Run: `uv run python scripts/vintage_sources.py build && uv run python scripts/annual_sources.py build && uv run python scripts/sample_coverage.py report`. Expected: exit 0, and the printed n and G match Step 1's counts. This is the first real fit.
+- [x] **Step 7: Verify the gate.** Run: `uv run pytest -m "not slow and not network" -q && uv run ruff check && uv run ruff format --check`. Expected: all pass.
+- [x] **Step 8: Commit.** `git add scripts/sample_coverage.py tests/test_sample_coverage_report.py specs/ces-revision-drivers-stage-6-findings.md CLAUDE.md`, then `git commit -m "Add the O14 report command and findings tables"`.
 
 ### Task 5: The findings prose and the measured cost
 
@@ -209,15 +213,29 @@ The owner's design decisions of 2026-12-14 are D1–D5 in the spec.
 **Interfaces:**
 - Consumes: the tables Task 4 wrote.
 
-- [ ] **Step 1: Measure the cost.** Run: `/usr/bin/time -p uv run python scripts/sample_coverage.py report`. Expected: exit 0. Record the wall time, as Stage 1 measured it.
-- [ ] **Step 2: Write the prose** from the tables, after the Stage 4 findings' layout:
+- [x] **Step 1: Measure the cost.** Run: `/usr/bin/time -p uv run python scripts/sample_coverage.py report`. Expected: exit 0. Record the wall time, as Stage 1 measured it.
+- [x] **Step 2: Write the prose** from the tables, after the Stage 4 findings' layout:
+  > Deviation: the Limits list holds nine bullets, not eight: a bullet on few clusters (G 7, t on 6 degrees of freedom) joined the spec's eight. A review finding led to one wording change, "No detectable link within a sector", in the Answer's first sentence.
   - Question: the spec's two readings.
   - Answer: the within reading first (D1): for coverage, each status and transition, the contrast per 10 points with its interval in both forms, and the span that the data rule out. Then the two RSE regimes, labeled few clusters and partly built in. Then the across reading, labeled secondary and confounded by sector traits. Give the leave-one-out and benchmark-month results as fragility, not as a bound. Say that no association is causal.
   - Data and sources: the four built files, the revision formula, the benchmark-year rule, the three covariate samples (21, 7 and 7 benchmark years), and the benchmark-month rule (open item 1).
   - Limits: the eight of spec § Findings file.
   - Measured cost: the Step 1 wall time and the sessions used.
-- [ ] **Step 3: Check the prose figures by hand** against the generated tables. Every number in the prose appears in a table or follows from one by the stated arithmetic.
-- [ ] **Step 4: Verify.** Run: `uv run python scripts/sample_coverage.py report && git diff --stat`. Expected: the report changes no generated block. `uv run ruff format --check` passes.
-- [ ] **Step 5: Commit.** `git add specs/ces-revision-drivers-stage-6-findings.md`, then `git commit -m "Write the O14 findings"`.
+- [x] **Step 3: Check the prose figures by hand** against the generated tables. Every number in the prose appears in a table or follows from one by the stated arithmetic.
+- [x] **Step 4: Verify.** Run: `uv run python scripts/sample_coverage.py report && git diff --stat`. Expected: the report changes no generated block. `uv run ruff format --check` passes.
+- [x] **Step 5: Commit.** `git add specs/ces-revision-drivers-stage-6-findings.md`, then `git commit -m "Write the O14 findings"`.
 
 After Task 5, run the final whole-branch review (code-reviewer, Opus), then writing-plans' Plan Completion Protocol. Its retire commit moves the spec to `specs/completed/`, which is the path the CLAUDE.md bullet already cites. Step 3a ticks Stage 6 in the roadmap, and its Handoff tells Stage 8 the findings file and its command.
+
+## Handoff to later stages
+
+- **Stage 8 (report, O16).**
+  - **What it consumes.** `specs/ces-revision-drivers-stage-6-findings.md` and the command that regenerates its seven tables: `uv run python scripts/sample_coverage.py report`. Run both builds first (`uv run python scripts/vintage_sources.py build` and `uv run python scripts/annual_sources.py build`). The tables rebuild from the committed `data/raw/` and `data/annual/raw/`, so they meet Stage 8's rule for generated numbers.
+  - **Hand-written figures.** The Answer, Data and sources, Limits and Measured cost prose are hand-written. No test guards them, as with Stages 1, 4, 5 and 9.
+  - **The result.** Within a sector, no coverage interval excludes zero, and the data rule out only large effects, because coverage moves about 2.8 points within a sector. The level-RSE link rests on mining and logging. The across-sector fits are secondary and confounded. The findings call no association causal.
+  - **What this changes from the roadmap's Produces.** Nothing.
+  - **Limits to carry.** The nine of the findings file, among them: the 2012 table is missing, RSE has two regimes and none in 2010–2015, RSE fits have 7 clusters, and the benchmark-affected months carry part of the re-level.
+  - **Traps.**
+    - The benchmark-month check uses the calendar-year rule (the later release falls in a later year than the first print), not the spec's January-release wording, because December's F→T estimate comes from the February release (owner, 2026-12-14). It picks the same months.
+    - The module fixes `LAST_TABLE_YEAR = 2025`. After the next vintage refresh, the span check fails loudly for any month from April 2026 until the constant moves. The deferred item in `specs/deferred_items.md`, § 19-ces-revision-drivers-stage-6, holds this.
+    - "Moves it most" in the leave-one-out table follows leverage, not only contamination. The prose never calls that unit an outlier.
