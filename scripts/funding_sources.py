@@ -4,8 +4,10 @@ O11 (`specs/ces-revision-drivers-stage-4.md`) needs the BLS volumes of the Depar
 Labor's budget justifications, the DOL BLS transition brief and one ALFRED vintage of
 `GDPDEF`. `fetch-dol` (network) stages them in the gitignored `data/annual/cache/o11/`,
 and `promote` (offline) adds whole groups to `data/annual/raw/` with catalog and
-manifest rows. No O11 host is a bls.gov host, so no request carries a contact address,
-and `annual_sources.py fetch` skips these roles, so it never replaces them.
+manifest rows. dol.gov refuses a User-Agent without a contact address, so `fetch-dol`
+sends BLS_CONTACT_EMAIL to dol.gov hosts only (owner's ruling, 2026-12-13), dropping it on
+any redirect to another host, and never prints it. No other O11 request carries it.
+`annual_sources.py fetch` skips these roles, so it never replaces them.
 """
 
 from __future__ import annotations
@@ -19,7 +21,13 @@ from dataclasses import asdict, dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 
-from annual_sources import read_manifest, retrying_download, validate_payload
+import archive_inventory
+from annual_sources import (
+    load_contact_email,
+    read_manifest,
+    retrying_download,
+    validate_payload,
+)
 
 from ces_revisions.annual import raw
 from ces_revisions.annual.funding_tables import SUMMARY_HEADING
@@ -177,13 +185,19 @@ def fetch_dol(now: datetime, staging: Path = STAGING_DIR) -> int:
     if shutil.which("pdftotext") is None:
         print("pdftotext (poppler) is required: brew install poppler", file=sys.stderr)
         return 1
+    contact = load_contact_email()
+    if contact is None:
+        print("dol.gov needs BLS_CONTACT_EMAIL (pass --env-file)", file=sys.stderr)
+        return 1
     done = {row["source_id"] for row in staged_rows(staging)}
     committed = committed_sources(raw.RAW_DIR)
     for payload in dol_payloads():
         if payload.source_id in done or committed & {payload.source_id, payload.file}:
             continue
         try:
-            body, last_modified = retrying_download(payload.url, "")
+            body, last_modified = retrying_download(
+                payload.url, contact, hosts=archive_inventory.is_dol_host
+            )
         except RuntimeError as error:
             return refuse(staging, payload, None, str(error))
         try:

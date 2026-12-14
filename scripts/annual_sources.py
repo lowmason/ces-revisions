@@ -6,6 +6,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from collections.abc import Callable
 from datetime import UTC, datetime
 from pathlib import Path
 from time import sleep
@@ -33,23 +34,32 @@ def load_contact_email(env_file: Path = PROJECT_ENV) -> str | None:
     return value if "@" in value and not value.startswith("@") else None
 
 
-def download(url: str, contact_email: str) -> tuple[bytes, str]:
-    """Fetch `url`; only a bls.gov host sees the contact address in the User-Agent."""
+def download(
+    url: str,
+    contact_email: str,
+    hosts: Callable[[str], bool] = archive_inventory.is_bls_host,
+) -> tuple[bytes, str]:
+    """Fetch `url`; only a host that `hosts` accepts sees the contact address."""
     with archive_inventory.open_url(
-        url, timeout=300, contact=contact_email
+        url, timeout=300, contact=contact_email, hosts=hosts
     ) as response:
         return response.read(), response.headers.get("Last-Modified", "")
 
 
-def retrying_download(url: str, contact_email: str) -> tuple[bytes, str]:
+def retrying_download(
+    url: str,
+    contact_email: str,
+    *,
+    hosts: Callable[[str], bool] = archive_inventory.is_bls_host,
+) -> tuple[bytes, str]:
     """Retry transient network failures with the archive's proven backoff policy."""
     for number in range(1, ATTEMPTS):
         try:
-            return download(url, contact_email)
+            return download(url, contact_email, hosts)
         except OSError:
             sleep(PAUSE_SECONDS * number)
     try:
-        return download(url, contact_email)
+        return download(url, contact_email, hosts)
     except OSError as error:
         raise RuntimeError(f"{url} failed after {ATTEMPTS} attempts") from error
 

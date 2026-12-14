@@ -21,6 +21,7 @@ CBJ_TEXT = (
     "   SUMMARY BUDGET AUTHORITY AND FTE BY ACTIVITY\n"
 )
 BRIEF_TEXT = "BUREAU OF LABOR STATISTICS\nAuthorized FTE  Actual FTE\n"
+CONTACT = "someone@example.org"
 BRIEF_URL = (
     "https://www.dol.gov/sites/dolgov/files/general/foia/"
     "presidential-transition-docs/bls.pdf"
@@ -36,13 +37,16 @@ class FakeSource:
         monkeypatch.setattr(raw, "RAW_DIR", empty if raw_dir is None else raw_dir)
         self.bodies: dict[str, bytes] = {}
         self.texts: dict[str, str] = {}
-        self.requests: list[tuple[str, str]] = []
+        self.requests: list[tuple[str, str, object]] = []
         monkeypatch.setattr(funding_sources, "retrying_download", self.download)
+        monkeypatch.setattr(funding_sources, "load_contact_email", lambda: CONTACT)
         monkeypatch.setattr(funding_sources, "pdf_to_text", self.pdf_to_text)
         monkeypatch.setattr(funding_sources.shutil, "which", lambda name: "/pdftotext")
 
-    def download(self, url: str, contact: str) -> tuple[bytes, str]:
-        self.requests.append((url, contact))
+    def download(
+        self, url: str, contact: str, *, hosts=archive_inventory.is_bls_host
+    ) -> tuple[bytes, str]:
+        self.requests.append((url, contact, hosts))
         return self.bodies.get(url, PDF), "Wed, 01 Oct 2025 00:00:00 GMT"
 
     def pdf_to_text(self, pdf: Path) -> Path:
@@ -86,16 +90,46 @@ def test_dol_payloads_are_the_fifteen_cbjs_and_the_brief():
     assert {payload.group for payload in payloads} == {"dol"}
 
 
-def test_o11_requests_never_carry_the_contact(monkeypatch, tmp_path: Path):
-    monkeypatch.setenv("BLS_CONTACT_EMAIL", "someone@example.org")
+def test_dol_requests_carry_the_contact_to_dol_hosts_only(monkeypatch, tmp_path: Path):
     source = FakeSource(monkeypatch)
     assert funding_sources.fetch_dol(NOW, tmp_path) == 0
-    assert {contact for _, contact in source.requests} == {""}
+    assert {(contact, hosts) for _, contact, hosts in source.requests} == {
+        (CONTACT, archive_inventory.is_dol_host)
+    }
     dol = "https://www.dol.gov/moved-from"
     bls = "https://www.bls.gov/moved"
     seen = serve_https(monkeypatch, {dol: bls})
-    archive_inventory.open_url(dol, timeout=5, contact="").close()
-    assert seen == [(dol, "ces-revisions/0.1.0"), (bls, "ces-revisions/0.1.0")]
+    archive_inventory.open_url(
+        dol, timeout=5, contact=CONTACT, hosts=archive_inventory.is_dol_host
+    ).close()
+    assert seen == [
+        (dol, f"ces-revisions/0.1.0 ({CONTACT})"),
+        (bls, "ces-revisions/0.1.0"),
+    ]
+
+
+def test_fetch_dol_needs_a_contact_before_any_request(
+    monkeypatch, tmp_path: Path, capsys
+):
+    source = FakeSource(monkeypatch)
+    monkeypatch.setattr(funding_sources, "load_contact_email", lambda: None)
+    assert funding_sources.fetch_dol(NOW, tmp_path) == 1
+    assert source.requests == []
+    assert "BLS_CONTACT_EMAIL" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize(
+    ("url", "is_dol"),
+    [
+        ("https://www.dol.gov/x.pdf", True),
+        ("https://dol.gov/", True),
+        ("https://notdol.gov/", False),
+        ("https://www.dol.gov.example.com/", False),
+        ("https://example.com/www.dol.gov/", False),
+    ],
+)
+def test_only_dol_gov_and_its_subdomains_are_dol_hosts(url: str, is_dol: bool):
+    assert archive_inventory.is_dol_host(url) is is_dol
 
 
 def test_a_contents_line_alone_fails_the_cbj_check():
@@ -151,7 +185,7 @@ def test_a_failed_payload_stops_the_run_and_keeps_the_earlier_ones(
     assert not (tmp_path / "raw" / "dol" / "cbj-2013-v3-01.pdf").exists()
     assert not (tmp_path / "raw" / "dol" / "cbj-2013-v3-01.txt").exists()
     assert (tmp_path / "unvouched" / "dol" / "cbj-2013-v3-01.pdf").exists()
-    assert [url for url, _ in source.requests] == urls[:3]
+    assert [url for url, *_ in source.requests] == urls[:3]
 
 
 def test_a_rerun_fetches_only_unstaged_payloads(monkeypatch, tmp_path: Path):
@@ -161,7 +195,7 @@ def test_a_rerun_fetches_only_unstaged_payloads(monkeypatch, tmp_path: Path):
     del source.texts["cbj-2013-v3-01.pdf"]
     source.requests.clear()
     assert funding_sources.fetch_dol(NOW, tmp_path) == 0
-    assert [url for url, _ in source.requests] == _urls()[2:]
+    assert [url for url, *_ in source.requests] == _urls()[2:]
     rows = _provenance(tmp_path)
     assert len(rows) == 16
     assert rows[0] == {
@@ -341,4 +375,4 @@ def test_a_committed_source_is_never_fetched_again(monkeypatch, tmp_path: Path):
     (raw_dir / "dol" / "cbj-2012-v3-01.pdf").write_bytes(PDF)
     source = FakeSource(monkeypatch, raw_dir)
     assert funding_sources.fetch_dol(NOW, tmp_path / "staging") == 0
-    assert [url for url, _ in source.requests] == _urls()[2:]
+    assert [url for url, *_ in source.requests] == _urls()[2:]

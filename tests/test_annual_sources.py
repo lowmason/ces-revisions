@@ -105,7 +105,7 @@ def test_retrying_download_backs_off_after_a_transient_network_error(monkeypatch
     attempts = iter([OSError("connection refused"), (b"payload", "last modified")])
     pauses = []
 
-    def flaky_download(url, contact):
+    def flaky_download(url, contact, hosts):
         result = next(attempts)
         if isinstance(result, Exception):
             raise result
@@ -154,7 +154,7 @@ def test_fetch_validates_every_payload_before_replacing_sources(
     monkeypatch.setattr(
         annual_sources,
         "download",
-        lambda url, contact: (
+        lambda url, contact, hosts: (
             (b"<html>new source</html>" if url.endswith(".htm") else b"error"),
             "",
         ),
@@ -199,7 +199,7 @@ def test_fetch_skips_the_o11_sources(monkeypatch, tmp_path: Path):
     )
     requested = []
 
-    def download(url, contact):
+    def download(url, contact, hosts):
         requested.append(url)
         return b"<html>new source</html>", ""
 
