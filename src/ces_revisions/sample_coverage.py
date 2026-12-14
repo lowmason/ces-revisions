@@ -29,6 +29,9 @@ MISSING_TABLE_YEAR = 2012
 # The calendar months whose later estimate comes from a benchmark release.
 BENCHMARK_MONTHS = {"F_S": (12,), "F_T": (11, 12)}
 
+REVISION_COLUMNS = ("NSA_F_S", "NSA_F_T", "SA_F_S", "SA_F_T")
+_APART_GROUPS = ("pandemic", "lapse")
+
 _PRIVATE_SUPERSECTORS = tuple(s for s in SUPERSECTORS if s != GOVERNMENT)
 _COVERAGE_YEARS = range(2002, LAST_TABLE_YEAR + 1)
 _LEVEL_RSE_YEARS = range(2002, 2010)
@@ -279,3 +282,134 @@ def run_checks(
         ("benchmark months", benchmark_month_failures(sample)),
     ]
     return [f"{name}: {message}" for name, messages in named for message in messages]
+
+
+def covariates(sample_panel: pl.DataFrame) -> pl.DataFrame:
+    """One row per benchmark year and sector: coverage and RSE, with RSE split by regime."""
+    rse = pl.col("rse_value")
+    measure = pl.col("rse_measure")
+    return sample_panel.select(
+        "benchmark_year",
+        "sector",
+        coverage=pl.col("coverage_percent").cast(pl.Float64),
+        rse_level=pl.when(measure == "level").then(rse),
+        rse_change=pl.when(measure == "one_month_change").then(rse),
+        rse_value="rse_value",
+        rse_measure="rse_measure",
+        rse_definition_break="rse_definition_break",
+    )
+
+
+def _mean_columns() -> list[pl.Expr]:
+    """The mean revision of each seasonal status and transition, named by `REVISION_COLUMNS`."""
+    expressions = []
+    for name in REVISION_COLUMNS:
+        status, transition = name.split("_", 1)
+        in_cell = (pl.col("seasonal_status") == status) & (
+            pl.col("transition") == transition
+        )
+        expressions.append(pl.col("revision").filter(in_cell).mean().alias(name))
+    return expressions
+
+
+def _month_count(status: str, transition: str) -> pl.Expr:
+    in_cell = (pl.col("seasonal_status") == status) & (
+        pl.col("transition") == transition
+    )
+    return in_cell.sum().cast(pl.Int64)
+
+
+def sector_year_table(sample: pl.DataFrame, covariates: pl.DataFrame) -> pl.DataFrame:
+    """One row per sector and benchmark year of 2003-2025, from the main sample's months."""
+    years = range(FIRST_TABLE_YEAR, LAST_TABLE_YEAR + 1)
+    main = sample.filter(
+        pl.col("sample") == "main", pl.col("benchmark_year").is_in(years)
+    )
+    cells = main.group_by("sector", "benchmark_year").agg(
+        *_mean_columns(),
+        nsa_f_s=_month_count("NSA", "F_S"),
+        sa_f_s=_month_count("SA", "F_S"),
+        nsa_f_t=_month_count("NSA", "F_T"),
+        sa_f_t=_month_count("SA", "F_T"),
+    )
+    uneven = cells.filter(
+        (pl.col("nsa_f_s") != pl.col("sa_f_s"))
+        | (pl.col("nsa_f_t") != pl.col("sa_f_t"))
+    ).sort("benchmark_year", "sector")
+    if uneven.height:
+        listed = sorted(
+            {
+                f"{y} (sector {s})"
+                for s, y in uneven.select("sector", "benchmark_year").iter_rows()
+            }
+        )
+        raise ValueError(f"NSA and SA month counts differ in {', '.join(listed)}")
+    grid = pl.DataFrame({"sector": list(SECTORS)}).join(
+        pl.DataFrame(
+            {"benchmark_year": list(years)}, schema={"benchmark_year": pl.Int32}
+        ),
+        how="cross",
+    )
+    marks = pl.concat_str(
+        pl.when(pl.col("benchmark_year") == MISSING_TABLE_YEAR).then(
+            pl.lit("no table")
+        ),
+        pl.when(pl.col("rse_definition_break").fill_null(False)).then(
+            pl.lit("RSE break")
+        ),
+        pl.when(pl.col("rse_value").is_null()).then(pl.lit("no RSE")),
+        separator=", ",
+        ignore_nulls=True,
+    )
+    return (
+        grid.join(cells, on=["sector", "benchmark_year"], how="left")
+        .join(covariates, on=["sector", "benchmark_year"], how="left")
+        .select(
+            "sector",
+            "benchmark_year",
+            months_f_s=pl.col("nsa_f_s").fill_null(0),
+            months_f_t=pl.col("nsa_f_t").fill_null(0),
+            **{name: pl.col(name) for name in REVISION_COLUMNS},
+            coverage="coverage",
+            rse_value="rse_value",
+            rse_measure="rse_measure",
+            marks=marks,
+        )
+        .sort("sector", "benchmark_year")
+    )
+
+
+def apart_table(sample: pl.DataFrame, covariates: pl.DataFrame) -> pl.DataFrame:
+    """One row per sector and group of the months kept apart from the main sample.
+
+    `coverage` is the mean over the group's months of each month's benchmark-year coverage,
+    skipping the months whose year has no table.
+    """
+    apart = sample.filter(pl.col("sample").is_in(_APART_GROUPS))
+    means = apart.group_by("sector", "sample").agg(*_mean_columns())
+    months = (
+        apart.select("sector", "sample", "reference_month", "benchmark_year")
+        .unique()
+        .join(
+            covariates.select("sector", "benchmark_year", "coverage"),
+            on=["sector", "benchmark_year"],
+            how="left",
+        )
+        .group_by("sector", "sample")
+        .agg(months=pl.len(), coverage=pl.col("coverage").mean())
+    )
+    grid = pl.DataFrame({"sector": list(SECTORS)}).join(
+        pl.DataFrame({"sample": list(_APART_GROUPS)}), how="cross"
+    )
+    return (
+        grid.join(means, on=["sector", "sample"], how="left")
+        .join(months, on=["sector", "sample"], how="left")
+        .select(
+            "sector",
+            group="sample",
+            months=pl.col("months").fill_null(0).cast(pl.Int64),
+            **{name: pl.col(name) for name in REVISION_COLUMNS},
+            coverage="coverage",
+        )
+        .sort("sector", "group", descending=[False, True])
+    )

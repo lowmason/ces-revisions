@@ -10,15 +10,19 @@ import pytest
 from ces_revisions.collection_window import five_week_interval
 from ces_revisions.sample_coverage import (
     GOVERNMENT,
+    REVISION_COLUMNS,
     SECTORS,
     SUPERSECTORS,
+    apart_table,
     benchmark_month_failures,
     benchmark_year,
+    covariates,
     coverage_failures,
     key_failures,
     revision_sample,
     rse_failures,
     run_checks,
+    sector_year_table,
     span_failures,
 )
 
@@ -510,3 +514,177 @@ def test_benchmark_month_check_flags_a_true_flag_within_one_year():
         date(2015, 6, 1), first=date(2015, 6, 1), later=date(2015, 7, 1), flag=True
     )
     assert "2015-06" in benchmark_month_failures(_sample(wrongly_true))[0]
+
+
+def _covariate_panel():
+    """The synthetic sample panel with a coverage that names its year and a break in 2016."""
+    return _sample_panel().with_columns(
+        coverage_percent=pl.when(pl.col("benchmark_year") == 2012)
+        .then(None)
+        .otherwise(pl.col("benchmark_year").cast(pl.Float64)),
+        rse_definition_break=pl.col("benchmark_year") == 2016,
+    )
+
+
+def _revision_row(
+    month, revision, *, status="NSA", transition="F_S", sample="main", sector="20"
+):
+    return {
+        "sector": sector,
+        "reference_month": month,
+        "seasonal_status": status,
+        "transition": transition,
+        "revision": revision,
+        "benchmark_year": month.year - (month.month < 4),
+        "sample": sample,
+    }
+
+
+def _revisions(*rows):
+    schema = {
+        "sector": pl.String,
+        "reference_month": pl.Date,
+        "seasonal_status": pl.String,
+        "transition": pl.String,
+        "revision": pl.Float64,
+        "benchmark_year": pl.Int32,
+        "sample": pl.String,
+    }
+    return pl.DataFrame(rows, schema=schema)
+
+
+def _both_statuses(month, revision, **kwargs):
+    return [
+        _revision_row(month, revision, status=status, **kwargs)
+        for status in ("NSA", "SA")
+    ]
+
+
+def _cell(table, sector, year):
+    return table.filter(
+        (pl.col("sector") == sector) & (pl.col("benchmark_year") == year)
+    ).row(0, named=True)
+
+
+def test_covariates_split_the_rse_regimes():
+    result = covariates(_covariate_panel())
+    early = result.filter(
+        (pl.col("sector") == "20") & (pl.col("benchmark_year") == 2005)
+    ).row(0, named=True)
+    late = result.filter(
+        (pl.col("sector") == "20") & (pl.col("benchmark_year") == 2019)
+    ).row(0, named=True)
+    gap = result.filter(
+        (pl.col("sector") == "20") & (pl.col("benchmark_year") == 2012)
+    ).row(0, named=True)
+    assert (early["rse_level"], early["rse_change"]) == (0.2, None)
+    assert (late["rse_level"], late["rse_change"]) == (None, 0.2)
+    assert gap["coverage"] is None
+    assert early["coverage"] == 2005.0
+    assert result.height == 24 * 12
+    assert result.schema["coverage"] == pl.Float64
+
+
+def test_sector_year_table_has_every_cell():
+    sample = _revisions(*_both_statuses(date(2015, 6, 1), 0.1))
+    table = sector_year_table(sample, covariates(_covariate_panel()))
+    assert table.height == 276
+    assert set(table["sector"]) == set(SECTORS)
+    assert set(table["benchmark_year"]) == set(range(2003, 2026))
+    assert _cell(table, "20", 2020)["months_f_s"] == 0
+    gap = _cell(table, "20", 2012)
+    assert gap["coverage"] is None
+    assert "no table" in gap["marks"]
+    assert _cell(table, "20", 2015)["months_f_s"] == 1
+
+
+def test_rse_marks():
+    table = sector_year_table(_revisions(), covariates(_covariate_panel()))
+    assert _cell(table, "20", 2011)["marks"] == "no RSE"
+    assert _cell(table, "20", 2012)["marks"] == "no table, no RSE"
+    assert _cell(table, "00", 2016)["marks"] == "RSE break"
+    assert _cell(table, "20", 2016)["marks"] == "RSE break, no RSE"
+    assert _cell(table, "20", 2019)["marks"] == ""
+    government = _cell(table, GOVERNMENT, 2005)
+    assert government["marks"] == "no RSE"
+    assert government["coverage"] == 2005.0
+    assert government["rse_value"] is None
+    private_2016 = _cell(table, "20", 2016)
+    assert private_2016["rse_value"] is None
+
+
+def test_mean_and_counts():
+    month = date(2019, 6, 1)
+    sample = _revisions(
+        *_both_statuses(month, 0.1),
+        *_both_statuses(date(2019, 7, 1), 0.3),
+        *_both_statuses(month, 0.5, transition="F_T"),
+    )
+    row = _cell(sector_year_table(sample, covariates(_covariate_panel())), "20", 2019)
+    assert row["NSA_F_S"] == pytest.approx(0.2)
+    assert row["SA_F_S"] == pytest.approx(0.2)
+    assert row["months_f_s"] == 2
+    assert row["NSA_F_T"] == pytest.approx(0.5)
+    assert row["months_f_t"] == 1
+    assert row["coverage"] == 2019.0
+    assert row["rse_value"] == 0.2
+    assert row["rse_measure"] == "one_month_change"
+    assert REVISION_COLUMNS == ("NSA_F_S", "NSA_F_T", "SA_F_S", "SA_F_T")
+
+
+def test_apart_table_keeps_pandemic_and_lapse_apart():
+    sample = _revisions(
+        *_both_statuses(date(2020, 6, 1), 0.4, sample="pandemic"),
+        *_both_statuses(date(2013, 1, 1), 0.7, sample="lapse"),
+        *_both_statuses(date(2015, 6, 1), 0.1),
+    )
+    cov = covariates(_covariate_panel())
+    main = sector_year_table(sample, cov)
+    assert main["months_f_s"].sum() == 1
+    apart = apart_table(sample, cov)
+    assert apart.height == 24
+    pandemic = apart.filter(
+        (pl.col("sector") == "20") & (pl.col("group") == "pandemic")
+    ).row(0, named=True)
+    lapse = apart.filter((pl.col("sector") == "20") & (pl.col("group") == "lapse")).row(
+        0, named=True
+    )
+    assert pandemic["months"] == 1
+    assert pandemic["NSA_F_S"] == pytest.approx(0.4)
+    assert pandemic["coverage"] == 2020.0
+    assert lapse["NSA_F_S"] == pytest.approx(0.7)
+    assert lapse["months"] == 1
+    assert lapse["coverage"] is None
+
+
+def test_uneven_nsa_and_sa_counts_raise_naming_the_year():
+    sample = _revisions(
+        _revision_row(date(2015, 6, 1), 0.1, status="NSA"),
+    )
+    with pytest.raises(ValueError, match="2015"):
+        sector_year_table(sample, covariates(_covariate_panel()))
+
+
+def test_apart_coverage_is_the_mean_of_the_months_with_a_table():
+    sample = _revisions(
+        *_both_statuses(date(2020, 6, 1), 0.4, sample="pandemic"),
+        *_both_statuses(date(2021, 6, 1), 0.6, sample="pandemic"),
+        *_both_statuses(date(2013, 1, 1), 0.7, sample="lapse"),
+        *_both_statuses(date(2014, 6, 1), 0.9, sample="lapse"),
+        *_both_statuses(date(2014, 6, 1), 0.5, sample="lapse", transition="F_T"),
+    )
+    apart = apart_table(sample, covariates(_covariate_panel()))
+    pandemic = apart.filter(
+        (pl.col("sector") == "20") & (pl.col("group") == "pandemic")
+    ).row(0, named=True)
+    lapse = apart.filter((pl.col("sector") == "20") & (pl.col("group") == "lapse")).row(
+        0, named=True
+    )
+    assert pandemic["coverage"] == 2020.5
+    assert pandemic["NSA_F_S"] == pytest.approx(0.5)
+    assert lapse["months"] == 2
+    assert lapse["coverage"] == 2014.0
+    assert lapse["NSA_F_T"] == pytest.approx(0.5)
+    empty = apart.filter(pl.col("sector") == "00")
+    assert empty["months"].to_list() == [0, 0]
+    assert empty["NSA_F_S"].to_list() == [None, None]
