@@ -13,7 +13,7 @@ The answer has two readings, and the findings report both:
 
 ## Answer
 
-Not within a sector. When a supersector's coverage moves away from its own usual level, its revisions do not move with it in a way that the data can detect. All eight within intervals for coverage contain zero. The data rule out only associations that are large beside the revisions themselves. Higher RSE goes with larger revisions in some fits, but those fits have only 7 benchmark years, and part of that link is built in. No association in these findings is causal.
+No detectable link within a sector. When a supersector's coverage moves away from its own usual level, its revisions do not move with it in a way that the data can detect. All eight within intervals for coverage contain zero. The data rule out only associations that are large beside the revisions themselves. Higher RSE goes with larger revisions in some fits, but those fits have only 7 benchmark years, and part of that link is built in. No association in these findings is causal.
 
 Revisions and contrasts are in percentage points of the sector's first-print level. A coverage contrast is the change in the revision for 10 points more coverage. So a thinner sample with larger revisions shows as a negative coverage contrast, or as a positive RSE contrast. The table gives the within coverage fits: each form's contrast and 95% interval, then the span of the two intervals, which is the range that the data do not rule out (D3).
 
