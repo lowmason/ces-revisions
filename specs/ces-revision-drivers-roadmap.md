@@ -116,7 +116,7 @@ The order follows the owner's track ranking. Each core stage is a cheap answer o
 > Stage 4: COMPLETE (2026-12-13) — implemented by plan 17 (specs/plans/completed/17-ces-revision-drivers-stage-4.md). Its Handoff section names what Stage 8 consumes.
 > Next: resume the roadmap.
 
-- [ ] Stage 5: Birth–death forecast error and benchmark revisions\
+- [x] Stage 5: Birth–death forecast error and benchmark revisions\
       Objective: Measure how the error of the birth–death forecast relates to the benchmark revision, by supersector and benchmark year.\
       Outcomes: O13\
       Track: E\
@@ -125,6 +125,9 @@ The order follows the owner's track ranking. Each core stage is a cheap answer o
       Exit: the findings file reports, for each supersector and benchmark year, the birth–death forecast error beside the benchmark revision, with the method-change dates the owner chose marked, and their association with its uncertainty (O13). It records the sessions used.\
       Leaves out: nothing. Its inputs already carry provenance and `observable_at` (plan 6).\
       ROUTING: brainstorming
+
+> Stage 5: COMPLETE (2026-12-13) — implemented by plan 18 (specs/plans/completed/18-ces-revision-drivers-stage-5.md). Its Handoff section names what Stages 7 and 8 consume.
+> Next: resume the roadmap.
 
 - [ ] Stage 6: Revision size and sample coverage\
       Objective: Measure how revision size moves with sample coverage and its relative standard error, by supersector and year.\

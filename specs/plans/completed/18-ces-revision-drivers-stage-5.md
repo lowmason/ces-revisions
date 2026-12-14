@@ -1,5 +1,7 @@
 # Stage 5 — Birth–Death Forecast Error and Benchmark Revisions Implementation Plan
 
+**Status: COMPLETE (2026-12-13)** — executed via subagent-driven-development; deferred items in specs/deferred_items.md, or specs/completed/deferred_items.md once archived
+
 > **For agentic workers:** REQUIRED SUB-SKILL: implement this plan task-by-task via subagent-driven-development (the default) — or executing-plans when your human partner chose inline execution at the handoff. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 > Roadmap: specs/ces-revision-drivers-roadmap.md, Stage 5 — on plan completion, tick the stage and re-validate later stages against what shipped.
@@ -98,7 +100,7 @@ None. The owner's decisions of 2026-12-13 are D1–D5 in the spec.
   - `forecast_reconciliation(sums, birth_death) -> pl.DataFrame`: `benchmark_year` 2009–2025, `used_forecast` (the `TOTAL_PRIVATE` `forecast_sum`), `article_forecast`, `difference` (used less article).
   - `anchor_differences(benchmarks) -> pl.DataFrame`: the `final` anchor rows where `article_revision_thousands` differs from `revision_thousands`: `benchmark_year`, `article_total`, `table_5_total`, `difference`, `discrepancy_status`.
 
-- [ ] **Step 1: Write the failing tests** in `tests/test_birth_death_benchmark.py`, on synthetic frames built by helpers in the file (a schedule frame with post-benchmark April–December and preliminary January–December tables per benchmark year, and a benchmarks frame):
+- [x] **Step 1: Write the failing tests** in `tests/test_birth_death_benchmark.py`, on synthetic frames built by helpers in the file (a schedule frame with post-benchmark April–December and preliminary January–December tables per benchmark year, and a benchmarks frame):
   - `test_span_year_starts_in_april`: 2010-03 → 2010, 2010-04 → 2011, 2010-12 → 2011
   - `test_post_benchmark_wins_where_it_exists`: a month with both kinds keeps the `post_benchmark` row (its `schedule_kind` and value), a January month keeps the `preliminary` row, and the result is the same after the input rows are reversed
   - `test_a_duplicated_schedule_row_is_refused`: two `post_benchmark` rows for 2012-05 sector `20` raise `ValueError` matching `2012-05` and `20` (Review Focus 1)
@@ -111,11 +113,11 @@ None. The owner's decisions of 2026-12-13 are D1–D5 in the spec.
   - `test_run_checks_names_each_check`: each failure carries its check's name
   - `test_reconciliation_shows_the_2009_and_2010_gaps`: a used sum of 717 against an article forecast of 711 gives `difference` 6, and matching years give 0
   - `test_anchor_differences_list_only_differing_years`: anchors with article −505 against Table 5 −489 (2019) and −862 against −861 (2025, `unexplained`) give exactly those two rows, with `difference` −16 and −1
-- [ ] **Step 2: Run the tests to verify they fail.** Run: `uv run pytest tests/test_birth_death_benchmark.py -q`. Expected: a collection error, `ModuleNotFoundError: No module named 'ces_revisions.birth_death_benchmark'`.
-- [ ] **Step 3: Implement** the module as the Interfaces state. Its docstring names O13 and the spec's path.
-- [ ] **Step 4: Run the tests to verify they pass.** Run: the Step 2 command. Expected: 12 passed.
-- [ ] **Step 5: Check the real data in `/tmp`.** Run a `/tmp` script under `uv run python` that calls `run_checks` and `spans` on the built `data/annual/panel/` (build it first with `uv run python scripts/annual_sources.py build` if missing). Expected: `run_checks` returns `[]`. `spans` marks 2011, 2020, 2025 and 2026 as straddling. The `TOTAL_PRIVATE` `forecast_sum` is 717 for 2009, 336 for 2010 and 899 for 2026. This step calls no fit.
-- [ ] **Step 6: Commit.** `git add src/ces_revisions/birth_death_benchmark.py tests/test_birth_death_benchmark.py`, then `git commit -m "Add the O13 forecast in force, spans, regimes and source checks"`.
+- [x] **Step 2: Run the tests to verify they fail.** Run: `uv run pytest tests/test_birth_death_benchmark.py -q`. Expected: a collection error, `ModuleNotFoundError: No module named 'ces_revisions.birth_death_benchmark'`.
+- [x] **Step 3: Implement** the module as the Interfaces state. Its docstring names O13 and the spec's path.
+- [x] **Step 4: Run the tests to verify they pass.** Run: the Step 2 command. Expected: 12 passed.
+- [x] **Step 5: Check the real data in `/tmp`.** Run a `/tmp` script under `uv run python` that calls `run_checks` and `spans` on the built `data/annual/panel/` (build it first with `uv run python scripts/annual_sources.py build` if missing). Expected: `run_checks` returns `[]`. `spans` marks 2011, 2020, 2025 and 2026 as straddling. The `TOTAL_PRIVATE` `forecast_sum` is 717 for 2009, 336 for 2010 and 899 for 2026. This step calls no fit.
+- [x] **Step 6: Commit.** `git add src/ces_revisions/birth_death_benchmark.py tests/test_birth_death_benchmark.py`, then `git commit -m "Add the O13 forecast in force, spans, regimes and source checks"`.
 
 ### Task 2: The total-private sample and fit
 
@@ -137,7 +139,7 @@ None. The owner's decisions of 2026-12-13 are D1–D5 in the spec.
   - `leave_one_year_out(sample, fit) -> pl.DataFrame`: one row per benchmark year dropped, sorted: `benchmark_year`, `n`, `clusters`, `slope`, `low`, `high`.
   - `year_refit_summary(refits: pl.DataFrame, full: SlopeFit) -> dict`: `refits` (row count), `min_slope`, `max_slope`, `influential_year` (largest absolute change from `full.slope`), `influential_slope`.
 
-- [ ] **Step 1: Write the failing tests** (golden values computed on 2026-12-13 with statsmodels `OLS(...).fit(cov_type="HC3", use_t=True)`):
+- [x] **Step 1: Write the failing tests** (golden values computed on 2026-12-13 with statsmodels `OLS(...).fit(cov_type="HC3", use_t=True)`):
   - `test_hc3_matches_an_independent_fit`: `e = [-3, -1, 0, 2, 5, 1]`, `R = [-2, 0.5, 1, 2.5, 6, 0]` as a six-year sample: `slope` 0.941964, `se` 0.212357, `low` 0.352365, `high` 1.531563, `p_zero` 0.011371, `p_one` 0.798159, `r_squared` 0.899341, all to 1e-6, `n` 6
   - `test_variance_decomposition_adds_up`: on the same sample, `Var(R)` 7.366667, `Var(e)` 7.466667, `Var(u)` 0.766667, `2 Cov(e, u)` −0.866667, the three terms sum to `Var(R)` to 1e-12, and the shares sum to 1
   - `test_an_exact_slope_is_recovered`: `R = 2e + 3` gives slope 2 and `se` 0, both to 1e-9 (p-values not asserted)
@@ -145,10 +147,11 @@ None. The owner's decisions of 2026-12-13 are D1–D5 in the spec.
   - `test_the_2026_row_never_enters_the_fit`: an outlying 2026 value leaves `fit_total_private` unchanged
   - `test_leave_one_regime_out_drops_each_regime`: on a 2009–2026 synthetic sample whose 2026 row has a null `error`, `leave_one_regime_out(fitted(sample), fit_total_private)` gives four rows with `n` 14, 8, 13 and 16, in `REGIMES` order
   - `test_leave_one_year_out_names_the_outlier`: on the same sample with one outlying year, `leave_one_year_out(fitted(sample), fit_total_private)` has 17 rows, each with `n` 16, none for 2026, and the row for 2011 is present. `year_refit_summary` names the outlying year, gives `refits` 17 and `min_slope <= max_slope`
-- [ ] **Step 2: Run the tests to verify they fail.** Run: `uv run pytest tests/test_birth_death_benchmark.py -q`. Expected: `ImportError` for `ols_hc3`.
-- [ ] **Step 3: Implement** the Interfaces. `leave_one_regime_out` and `leave_one_year_out` call `fit` on each subset, so Task 3 reuses them.
-- [ ] **Step 4: Run the tests to verify they pass.** Run: the Step 2 command. Expected: all pass.
-- [ ] **Step 5: Commit.** `git add src/ces_revisions/birth_death_benchmark.py tests/test_birth_death_benchmark.py`, then `git commit -m "Fit the O13 total-private benchmark revision on the birth–death forecast error"`.
+- [x] **Step 2: Run the tests to verify they fail.** Run: `uv run pytest tests/test_birth_death_benchmark.py -q`. Expected: `ImportError` for `ols_hc3`.
+- [x] **Step 3: Implement** the Interfaces. `leave_one_regime_out` and `leave_one_year_out` call `fit` on each subset, so Task 3 reuses them.
+> Deviation: the implementer added a public helper `slope_fit(...)` that Task 3 reuses to build a `SlopeFit` from a clustered fit, and one extra test, `test_moments_use_the_sample_divisor`. Source: ledger, Task 2.
+- [x] **Step 4: Run the tests to verify they pass.** Run: the Step 2 command. Expected: all pass.
+- [x] **Step 5: Commit.** `git add src/ces_revisions/birth_death_benchmark.py tests/test_birth_death_benchmark.py`, then `git commit -m "Fit the O13 total-private benchmark revision on the birth–death forecast error"`.
 
 ### Task 3: The supersector proxy sample and fits
 
@@ -162,17 +165,17 @@ None. The owner's decisions of 2026-12-13 are D1–D5 in the spec.
   - `proxy_sample(in_force: pl.DataFrame, benchmarks: pl.DataFrame) -> pl.DataFrame`: one row per private supersector and benchmark year 2004–2025: `benchmark_year`, `supersector`, `forecast_sum`, `revision` (its final `sector_contribution`), `source_locator`, `regime`, `straddles`, `change_marks`. Raises `ValueError` naming any supersector and year that lacks either side.
   - `fit_proxy(sample: pl.DataFrame, *, year_effects: bool) -> SlopeFit`: OLS of `revision` on supersector dummies (all but the first present), benchmark-year dummies when `year_effects` (all but the first present), and `forecast_sum / 100`. The design is built from the rows given, so a subset has no empty dummy column. CR1 errors clustered by `benchmark_year`. `slope` is θ per 100 thousand of forecast. `p_one` and `r_squared` are `None`.
 
-- [ ] **Step 1: Write the failing tests** (golden values from statsmodels `cov_type="cluster"` on 2026-12-13, which equal `ols_clustered`):
+- [x] **Step 1: Write the failing tests** (golden values from statsmodels `cov_type="cluster"` on 2026-12-13, which equal `ols_clustered`):
   - `test_proxy_fits_match_an_independent_fit`: 3 supersectors × 4 years, `forecast_sum = [500, 700, 300, 900, 200, 400, 800, 600, 100, 300, 200, 700]`, `revision = [1, -2, 0.5, 3, -1, 2, 1, -0.5, 0.2, 1.5, -2, 1]`, supersector-major order. Primary: slope 0.173620, se 0.365894. Secondary: slope 0.220988, se 0.144672. Both to 1e-6, `clusters` 4
   - `test_an_exact_theta_is_recovered_after_dropping_the_reference_year`: revisions built as supersector effect + year effect + 0.3 × `forecast_sum / 100`. The primary fit gives 0.3, also on the subset without the first year, and every slope is finite (Review Focus 2)
   - `test_proxy_sample_has_220_rows_on_a_full_input`: synthetic spans 2004–2025 with all 10 supersectors give 220 rows, and government never appears
   - `test_a_missing_contribution_is_refused`: dropping one supersector's 2010 contribution raises `ValueError` naming 2010 and the code
   - `test_proxy_leave_one_out_reuses_the_helpers`: `leave_one_regime_out(sample, partial(fit_proxy, year_effects=True))` on a 2004–2025 synthetic sample gives `clusters` 14, 13, 18 and 21, and `leave_one_year_out` gives 22 rows, each with `clusters` 21
   - `test_no_proxy_name_says_error`: no column of `proxy_sample`'s result holds the substring `error`
-- [ ] **Step 2: Run the tests to verify they fail.** Run: `uv run pytest tests/test_birth_death_benchmark.py -q`. Expected: `ImportError` for `proxy_sample`.
-- [ ] **Step 3: Implement** the Interfaces.
-- [ ] **Step 4: Run the tests to verify they pass.** Run: the Step 2 command. Expected: all pass.
-- [ ] **Step 5: Commit.** `git add src/ces_revisions/birth_death_benchmark.py tests/test_birth_death_benchmark.py`, then `git commit -m "Fit the O13 supersector proxy: benchmark revision on forecast size"`.
+- [x] **Step 2: Run the tests to verify they fail.** Run: `uv run pytest tests/test_birth_death_benchmark.py -q`. Expected: `ImportError` for `proxy_sample`.
+- [x] **Step 3: Implement** the Interfaces.
+- [x] **Step 4: Run the tests to verify they pass.** Run: the Step 2 command. Expected: all pass.
+- [x] **Step 5: Commit.** `git add src/ces_revisions/birth_death_benchmark.py tests/test_birth_death_benchmark.py`, then `git commit -m "Fit the O13 supersector proxy: benchmark revision on forecast size"`.
 
 ### Task 4: The report command and the findings skeleton
 
@@ -190,19 +193,20 @@ None. The owner's decisions of 2026-12-13 are D1–D5 in the spec.
   - One renderer per block, `render_<name with underscores>(…) -> str`, each a GitHub Markdown table (or, for `o13-total-private-fit` and `o13-reconciliation`, two tables separated by a blank line). Columns follow spec § Tables 1–7. The proxy-by-year table has one row per year with the year, regime and change marks, then one `forecast sum / revision` cell per supersector, headed by `SUPERSECTOR_NAMES` (open item 5). The 2026 row of table 1 labels its revision column value as total nonfarm, preliminary. `o13-total-private-leave-one-out` holds the four regime refits, then the year summary, then the refit without 2011 (spec § 2011). `o13-proxy-fits` holds, for the primary and the secondary fit, each labeled: the full fit, the four regime refits (G 14, 13, 18 and 21) and the year summary (22 refits, G 21). Slopes, SEs and bounds print to 2 decimals, p-values to 3, thousands as whole numbers with commas.
   - `report() -> int` and `main(argv: list[str] | None = None) -> int` with the single command `report`, after the shape of `scripts/funding_staffing.py`. `report` exits 1 naming `scripts/annual_sources.py build` when an input is missing, and exits 1 printing each `run_checks` failure to stderr before writing anything. Otherwise it rewrites each block with `replace_generated(document, name, f"\n{body}\n\n")` and prints the fitted n of each part and the wall time.
 
-- [ ] **Step 1: Write the failing tests** in `tests/test_birth_death_benchmark_report.py`, with `PANEL_DIR` and `FINDINGS` monkeypatched to `tmp_path`, a findings stub holding the seven empty blocks, and the panel written from `annual_data.artifact("birth_death")` and `annual_data.artifact("benchmarks")`:
+- [x] **Step 1: Write the failing tests** in `tests/test_birth_death_benchmark_report.py`, with `PANEL_DIR` and `FINDINGS` monkeypatched to `tmp_path`, a findings stub holding the seven empty blocks, and the panel written from `annual_data.artifact("birth_death")` and `annual_data.artifact("benchmarks")`:
   - `test_report_refuses_without_a_built_panel`: exit 1, and stderr names `scripts/annual_sources.py build`
   - `test_a_failed_check_writes_nothing`: with one 2015 contribution changed by 1, exit 1, stderr names the check and 2015, and the findings stub is byte for byte unchanged (Review Focus 4)
   - `test_report_fills_every_generated_block`: exit 0, each block equals its renderer's output on the same frames, and the text outside the blocks is unchanged
   - `test_report_tables_hold_the_known_figures`: in the rendered blocks, the 2011 row shows error 10 and is marked straddling, the 2026 row shows forecast 899 and −79, the reconciliation shows 717 against 711, 336 against 331, −505 against −489 for 2019 and −862 against −861 for 2025, the fit tables show n 17 and n 220, the total-private leave-one-out block has a row without 2011, and `o13-proxy-fits` holds both the primary and the secondary label, G values 14, 13, 18 and 21 under each, and 22 year refits under each
   - `test_no_proxy_header_says_error`: no header line of `o13-proxy-by-year` or `o13-proxy-fits`, and no block name with `proxy`, holds `error` (Review Focus 5)
-- [ ] **Step 2: Run the tests to verify they fail.** Run: `uv run pytest tests/test_birth_death_benchmark_report.py -q`. Expected: a collection error, `ModuleNotFoundError: No module named 'birth_death_benchmark'`.
-- [ ] **Step 3: Implement** the script. Write the findings skeleton: a title naming O13, an opening paragraph naming the roadmap, plan 18 and the command, and saying not to edit the tables by hand. Then Question, Answer (left as one line, `Written in plan 18 Task 5.`), Data and sources, Results (the seven blocks, each under its own `###` heading, with the two fit formulas from the spec in ```` ```math ```` fences above their blocks), Limits and Measured cost.
-- [ ] **Step 4: Apply the copy patch.** Run: `git apply --check specs/plans/18-copy.patch && git apply specs/plans/18-copy.patch`. Expected: no output. If the check fails, stop, re-cut the patch against the current tree, and get the owner's approval of the re-cut patch.
-- [ ] **Step 5: Run the tests to verify they pass.** Run: the Step 2 command. Expected: 5 passed.
-- [ ] **Step 6: Run the report on the real data.** Run: `uv run python scripts/annual_sources.py build`, then `uv run python scripts/birth_death_benchmark.py report`. Expected: exit 0, total private n 17, proxy n 220. This is the first real fit.
-- [ ] **Step 7: Verify the gate.** Run: `uv run pytest -m "not slow and not network" -q && uv run ruff check && uv run ruff format --check`. Expected: all pass.
-- [ ] **Step 8: Commit.** `git add scripts/birth_death_benchmark.py tests/test_birth_death_benchmark_report.py specs/ces-revision-drivers-stage-5-findings.md CLAUDE.md`, then `git commit -m "Add the O13 report command and findings tables"`.
+- [x] **Step 2: Run the tests to verify they fail.** Run: `uv run pytest tests/test_birth_death_benchmark_report.py -q`. Expected: a collection error, `ModuleNotFoundError: No module named 'birth_death_benchmark'`.
+- [x] **Step 3: Implement** the script. Write the findings skeleton: a title naming O13, an opening paragraph naming the roadmap, plan 18 and the command, and saying not to edit the tables by hand. Then Question, Answer (left as one line, `Written in plan 18 Task 5.`), Data and sources, Results (the seven blocks, each under its own `###` heading, with the two fit formulas from the spec in ```` ```math ```` fences above their blocks), Limits and Measured cost.
+> Deviation: the null 2023 mining and logging contribution (source cell `(1)`, footnote "absolute revision is less than 0.05 percent") counts as 0 in `proxy_sample` through `FOOTNOTED_ZERO_CONTRIBUTIONS`, on the owner's ruling of 2026-12-13, so the proxy n stays 220. Limits carries it as a ninth item. Source: ledger, Task 4.
+- [x] **Step 4: Apply the copy patch.** Run: `git apply --check specs/plans/18-copy.patch && git apply specs/plans/18-copy.patch`. Expected: no output. If the check fails, stop, re-cut the patch against the current tree, and get the owner's approval of the re-cut patch.
+- [x] **Step 5: Run the tests to verify they pass.** Run: the Step 2 command. Expected: 5 passed.
+- [x] **Step 6: Run the report on the real data.** Run: `uv run python scripts/annual_sources.py build`, then `uv run python scripts/birth_death_benchmark.py report`. Expected: exit 0, total private n 17, proxy n 220. This is the first real fit.
+- [x] **Step 7: Verify the gate.** Run: `uv run pytest -m "not slow and not network" -q && uv run ruff check && uv run ruff format --check`. Expected: all pass.
+- [x] **Step 8: Commit.** `git add scripts/birth_death_benchmark.py tests/test_birth_death_benchmark_report.py specs/ces-revision-drivers-stage-5-findings.md CLAUDE.md`, then `git commit -m "Add the O13 report command and findings tables"`.
 
 ### Task 5: The findings prose, measured cost and the 2011 deferred item
 
@@ -213,16 +217,33 @@ None. The owner's decisions of 2026-12-13 are D1–D5 in the spec.
 **Interfaces:**
 - Consumes: the tables Task 4 wrote.
 
-- [ ] **Step 1: Measure the cost.** Run: `rm -rf data/annual/panel`, then `/usr/bin/time -p uv run python scripts/annual_sources.py build` and `/usr/bin/time -p uv run python scripts/birth_death_benchmark.py report`. Expected: both exit 0. Record both wall times.
-- [ ] **Step 2: Write the prose** from the tables, after the Stage 4 findings' layout:
+- [x] **Step 1: Measure the cost.** Run: `rm -rf data/annual/panel`, then `/usr/bin/time -p uv run python scripts/annual_sources.py build` and `/usr/bin/time -p uv run python scripts/birth_death_benchmark.py report`. Expected: both exit 0. Record both wall times.
+- [x] **Step 2: Write the prose** from the tables, after the Stage 4 findings' layout:
   - Question: the spec's two questions.
   - Answer: the total-private slope with its interval, read against the baseline of 1 and against 0, then the variance shares, saying that the remainder, not the slope, carries the news. Then θ of the primary and secondary proxy fits, each labeled, the proxy named as the forecast's size and never as its error. Give the leave-one-out results as fragility, not as a bound. Say that neither association is causal.
   - Data and sources: the two built files, the forecast-in-force rule, the private revision as the 10 private contributions, the regime rule and the straddling spans, and the sector tables by `source_locator` (Table 2 to 2017, Table 3 from 2018, open item 6).
   - Limits: the eight of spec § Findings file, quoting the 2011 article's table (+10) and prose (about 12,000 below).
   - Measured cost: the two Step 1 wall times and the sessions used.
-- [ ] **Step 3: Check the prose figures by hand** against the generated tables. Every number in the prose appears in a table or follows from one by the stated arithmetic.
-- [ ] **Step 4: Add the deferred item.** Append a section `## 18-ces-revision-drivers-stage-5 — <today>` to `specs/deferred_items.md` with one item: the `birth_death_forecast_vs_realized` row of `docs/ces-revisions-review.md` quotes the 2011 article's prose ("approximately 12,000 below"), while the article's Exhibit 6 and the keyed cells give +10. Stage 7 owns the review. Size: plan. Done when: the review row states both figures and which one the data use, or the owner drops the item. The Plan Completion Protocol adds any later items to this same section.
-- [ ] **Step 5: Verify.** Run: `uv run python scripts/birth_death_benchmark.py report && git diff --stat`. Expected: the report changes no generated block. `uv run ruff format --check` passes.
-- [ ] **Step 6: Commit.** `git add specs/ces-revision-drivers-stage-5-findings.md specs/deferred_items.md`, then `git commit -m "Write the O13 findings and defer the 2011 review conflict to Stage 7"`.
+- [x] **Step 3: Check the prose figures by hand** against the generated tables. Every number in the prose appears in a table or follows from one by the stated arithmetic.
+- [x] **Step 4: Add the deferred item.** Append a section `## 18-ces-revision-drivers-stage-5 — <today>` to `specs/deferred_items.md` with one item: the `birth_death_forecast_vs_realized` row of `docs/ces-revisions-review.md` quotes the 2011 article's prose ("approximately 12,000 below"), while the article's Exhibit 6 and the keyed cells give +10. Stage 7 owns the review. Size: plan. Done when: the review row states both figures and which one the data use, or the owner drops the item. The Plan Completion Protocol adds any later items to this same section.
+- [x] **Step 5: Verify.** Run: `uv run python scripts/birth_death_benchmark.py report && git diff --stat`. Expected: the report changes no generated block. `uv run ruff format --check` passes.
+- [x] **Step 6: Commit.** `git add specs/ces-revision-drivers-stage-5-findings.md specs/deferred_items.md`, then `git commit -m "Write the O13 findings and defer the 2011 review conflict to Stage 7"`.
 
 After Task 5, run the final whole-branch review (code-reviewer, Opus), then writing-plans' Plan Completion Protocol. Its retire commit moves the spec to `specs/completed/`, which is the path the CLAUDE.md bullet already cites. Step 3a ticks Stage 5 in the roadmap, and its Handoff records D1 against the Stage 5 Exit: the error is reported for total private, and the supersector rows carry the labeled proxy. Stage 7 consumes the 2011 deferred item, and Stage 8 consumes the findings file and its report command.
+
+## Handoff to later stages
+
+- **Stage 7 (verified literature review, O15).**
+  - **What it consumes.** The deferred item in `specs/deferred_items.md`, § 18-ces-revision-drivers-stage-5: the `birth_death_forecast_vs_realized` row of `docs/ces-revisions-review.md` quotes the 2011 article's prose ("approximately 12,000 below"), while the article's Exhibit 6 and the keyed cells give +10. The O13 fit uses +10.
+  - **What this changes from the roadmap's Produces.** Nothing. Stage 5 changed no review text.
+- **Stage 8 (report, O16).**
+  - **What it consumes.** `specs/ces-revision-drivers-stage-5-findings.md` and the command that regenerates its seven tables: `uv run python scripts/birth_death_benchmark.py report`. Run the annual build first (`uv run python scripts/annual_sources.py build`). The tables rebuild from the committed `data/annual/raw/`, so they meet Stage 8's rule for generated numbers.
+  - **Hand-written figures.** The Answer, Data and sources, Limits and Measured cost prose are hand-written. No test guards them, as with Stages 1, 4 and 9.
+  - **The result.** For total private, 2009–2025, the revision slope on the forecast error is near the accounting baseline of 1, so the slope is not a discovery. The remainder carries the news. The supersector proxy slope is negative with an interval that contains 0 in both fits. The leave-one-year-out table shows how much one year moves it. The proxy is the forecast's size, never its error (spec D1).
+  - **What this changes from the roadmap's Produces.** The Exit's "for each supersector" is met by the labeled proxy, not by a supersector error: BLS publishes no realized birth–death value by supersector (spec D1). The primary proxy fit has 32 coefficients, not the spec's 31.
+  - **Limits to carry.** The nine of the findings file, among them: 17 points for total private, the 2011 table-versus-prose conflict, four straddling spans, January 2026 marked only, and the 2023 mining and logging cell counted as 0 (owner's ruling).
+  - **Traps.**
+    - The built `benchmarks.parquet` holds a null final contribution for 2023 supersector `10` (source cell `(1)`). `proxy_sample` counts it as 0 only through the named constant `FOOTNOTED_ZERO_CONTRIBUTIONS`, and any other null refuses. On the total-private path the null is skipped by the sum, and `contribution_failures` would fail any null that is not about 0.
+    - Sector `00` is total private in `birth_death.parquet` and total nonfarm in `benchmarks.parquet`. The code names them `TOTAL_PRIVATE` and `TOTAL_NONFARM`.
+    - The 12-month check covers spans 2004–2026 only. The build holds 5 months of span 2027.
+  - **Deferred.** The 2011 item above, in `specs/deferred_items.md`, § 18-ces-revision-drivers-stage-5, owned by Stage 7.
