@@ -476,6 +476,55 @@ def test_check_text_needs_the_bureau_and_the_history_heading():
         )
 
 
+SPACED_CODE = "Identification code 1 6 -0 2 0 0 -0 -1 -5 0 5\n"
+
+
+def test_check_text_accepts_the_spaced_ocr_account_code():
+    app1982 = _document("early-appendix", "APP1982")
+    long.check_text(app1982, "BUREAU OF LABOR STATIS'TICS— Continued\n" + SPACED_CODE)
+    long.check_text(app1982, "Identification code 16-0200-0-1-505\n")
+    cbj = _document("cbj", "CBJ2008")
+    with pytest.raises(ValueError):
+        long.check_text(cbj, SPACED_CODE)
+    long.check_text(cbj, SPACED_CODE + "APPROPRIATION HISTORY\n")
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Identification code 1 6 -1 2 0 0 -0 -1 -5 5 4\n",
+        "Identification code 16-0165-0-1-505\n",
+        "Identification code 16-0200-0-1-50\n",
+        "Salaries and expenses 1 6 0 2 0\n",
+    ],
+)
+def test_check_text_refuses_other_accounts(text: str):
+    with pytest.raises(ValueError):
+        long.check_text(_document("early-appendix", "APP1982"), text)
+
+
+def test_a_text_with_neither_name_nor_code_stages_nothing(
+    monkeypatch, tmp_path: Path, capsys
+):
+    source = FakeSource(monkeypatch)
+    app1982 = _document("early-appendix", "APP1982")
+    source.texts["app-1982.pdf"] = "BUREAU OF LABOR STATIS-\nTICS\n16-1200-0-1-554\n"
+    assert long.fetch("early-appendix", NOW, tmp_path) == 1
+    assert app1982.url in capsys.readouterr().err
+    assert (tmp_path / "unvouched" / "fraser" / "app-1982.pdf").read_bytes() == (
+        _pdf(1000)
+    )
+    assert not (tmp_path / "raw" / "fraser" / "app-1982.pdf").exists()
+    assert [row["source_id"] for row in _provenance(tmp_path)] == ["APP1981"]
+
+
+def test_a_spaced_ocr_code_lets_the_fetch_go_on(monkeypatch, tmp_path: Path):
+    source = FakeSource(monkeypatch)
+    source.texts["app-1982.pdf"] = "BUREAU OF LABOR STATIS'TICS\n" + SPACED_CODE
+    assert long.fetch("early-appendix", NOW, tmp_path) == 0
+    assert "APP1982" in {row["source_id"] for row in _provenance(tmp_path)}
+
+
 def test_derived_names_the_text_beside_each_file():
     assert long.derived("fraser/app-1981.pdf") == "fraser/app-1981.txt"
     assert long.derived("govinfo/app-1997.htm") == "govinfo/app-1997.txt"

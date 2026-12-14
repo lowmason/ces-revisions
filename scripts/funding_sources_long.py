@@ -19,6 +19,7 @@ from __future__ import annotations
 import argparse
 import csv
 import hashlib
+import re
 import shutil
 import subprocess
 import sys
@@ -65,6 +66,10 @@ PROVENANCE_COLUMNS = (
 )
 POPPLER_TOOLS = ("pdftotext", "pdfseparate", "pdfunite")
 BUREAU = "labor statistics"
+# BLS Salaries and Expenses, matched on its digits alone: FRASER's OCR garbles the
+# bureau's name on some scans and spaces the code out, as "1 6 -0 2 0 0 -0 -1 -5 0 5"
+# (owner's ruling, 2026-12-14).
+ACCOUNT_DIGITS = re.sub(r"\D", "", "16-0200-0-1-505")
 HISTORY_HEADING = "APPROPRIATION HISTORY"
 # BLS Salaries and Expenses in OMB's budauth.csv, codes as printed (zero-padded).
 OMB_CODES = {
@@ -415,9 +420,12 @@ def omb_row(body: bytes) -> bytes:
 
 
 def check_text(document: Document, text: str) -> None:
-    """`ValueError` unless the text names BLS, and a justification its history table."""
-    if BUREAU not in text.lower():
-        raise ValueError("the text does not name the Bureau of Labor Statistics")
+    """`ValueError` unless the text names BLS or its account code, and a justification
+    its history table."""
+    if BUREAU not in text.lower() and ACCOUNT_DIGITS not in re.sub(r"\D", "", text):
+        raise ValueError(
+            "the text names neither the Bureau of Labor Statistics nor 16-0200-0-1-505"
+        )
     if document.role == "budget_justification_history" and not any(
         line.strip() == HISTORY_HEADING for line in text.splitlines()
     ):
