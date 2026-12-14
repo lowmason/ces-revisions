@@ -364,6 +364,13 @@ def test_an_html_cell_after_the_label_is_its_first_number():
     assert not first("x.htm", worded, label, 2313)
 
 
+def test_an_html_cell_is_not_read_from_the_next_labels_line():
+    first = funding_tables_long.ties_first_number
+    label = "Direct civilian full-time equivalent employment"
+    text = f"{label}\nReimbursable civilian full-time equivalent employment 14\n"
+    assert not first("x.htm", text, label, 14)
+
+
 def test_footnote_reductions_read_a_marker_printed_above_the_row():
     got = funding_tables_long.footnote_reductions(
         _text("cbj-2009-v3-01.txt"), [1999, 2000, 2001]
