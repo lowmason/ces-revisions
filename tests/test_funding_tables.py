@@ -477,3 +477,17 @@ def test_read_gdpdef_needs_exactly_one_vintage(tmp_path: Path):
         )
     with pytest.raises(ValueError):
         read_gdpdef(tmp_path)
+
+
+def test_read_gdpdef_sorts_its_quarters(tmp_path: Path):
+    from ces_revisions.annual.funding_tables import read_gdpdef
+
+    alfred = tmp_path / "alfred"
+    alfred.mkdir()
+    (alfred / "gdpdef-2026-11-25.csv").write_text(
+        "observation_date,GDPDEF_20261125\n1947-04-01,11.3\n1947-01-01,11.1\n"
+    )
+    vintage, gdpdef = read_gdpdef(tmp_path)
+    assert vintage == date(2026, 11, 25)
+    assert gdpdef["quarter_start"].to_list() == [date(1947, 1, 1), date(1947, 4, 1)]
+    assert gdpdef["gdpdef"].to_list() == [11.1, 11.3]

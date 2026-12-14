@@ -6,13 +6,13 @@ from datetime import date
 
 import polars as pl
 import pytest
+
+from ces_revisions.annual.funding_tables import FUNDING_SCHEMA
 from ces_revisions.funding_staffing import (
     fiscal_year,
     fiscal_year_deflator,
     real_budget_authority,
 )
-
-from ces_revisions.annual.funding_tables import FUNDING_SCHEMA
 
 
 def _gdpdef(values: dict[date, float]) -> pl.DataFrame:
@@ -99,3 +99,29 @@ def test_real_budget_authority_needs_the_fy2025_deflator():
     )
     with pytest.raises(ValueError, match="2025"):
         real_budget_authority(table, deflators)
+
+
+def test_the_deflator_is_the_mean_not_a_middle_value():
+    quarters = [date(2024, 10, 1), date(2025, 1, 1), date(2025, 4, 1), date(2025, 7, 1)]
+    deflators = fiscal_year_deflator(
+        _gdpdef(dict(zip(quarters, [1.0, 2.0, 3.0, 10.0], strict=True)))
+    )
+    assert deflators.row(0, named=True)["deflator"] == pytest.approx(4.0)
+
+
+def test_a_year_without_a_deflator_row_keeps_its_total():
+    table = _keyed(
+        [
+            (2008, "budget_authority_total", 500),
+            (2008, "budget_authority_one_time", 0),
+            (2025, "budget_authority_total", 900),
+            (2025, "budget_authority_one_time", 0),
+        ]
+    )
+    deflators = pl.DataFrame(
+        {"fiscal_year": [2025], "deflator": [4.0]},
+        schema={"fiscal_year": pl.Int32, "deflator": pl.Float64},
+    )
+    real = real_budget_authority(table, deflators)
+    assert real["fiscal_year"].to_list() == [2008, 2025]
+    assert real["real_budget_authority"].to_list() == [None, 900.0]
