@@ -309,6 +309,61 @@ def test_a_pdf_source_keeps_the_same_line_rule():
     assert tie("govinfo/app-2013.htm", same, label, ("2,341",))
 
 
+_FTE = "Full-time equivalent employment"
+
+
+def test_only_the_first_number_after_the_label_ties():
+    first = funding_tables_long.ties_first_number
+    line = "1001 Full-time equivalent employment. 1,469 1,377 1,325\n"
+    assert first("x.pdf", line, _FTE, 1469)
+    assert not first("x.pdf", line, _FTE, 1377)
+    assert not first("x.pdf", line, _FTE, 1001)
+    two_columns = (
+        "Total obligations 2,500 Full-time equivalent employment 2,177 2,397\n"
+    )
+    assert first("x.pdf", two_columns, _FTE, 2177)
+    assert not first("x.pdf", two_columns, _FTE, 2500)
+    assert first("x.htm", line, _FTE, 1469)
+    assert not first("x.htm", line, _FTE, 1377)
+
+
+def test_another_labels_line_does_not_tie_by_its_first_number():
+    first = funding_tables_long.ties_first_number
+    text = "Full-time equivalent of overtime and holiday hours 31 30\n"
+    assert not first("x.pdf", text, _FTE, 31)
+    assert first("x.pdf", text, "overtime and holiday hours", 31)
+
+
+def test_a_first_number_ties_only_in_the_bls_account_block():
+    first = funding_tables_long.ties_first_number
+    text = (
+        "Identification code 16-0172-0-1-504\n"
+        "Full-time equivalent employment 59 60\n"
+        "Identification code 16–0200–0–1–505\n"
+        "Full-time equivalent employment 2,296 2,300\n"
+        "Identification code 016-0165-0-1-505\n"
+        "Full-time equivalent employment 81 90\n"
+    )
+    assert first("x.pdf", text, _FTE, 2296)
+    assert not first("x.pdf", text, _FTE, 59)
+    assert not first("x.pdf", text, _FTE, 81)
+    later = "Full-time equivalent employment 59 60\n16-0165-0-1-505\n"
+    assert first("x.pdf", later, _FTE, 59)
+    padded = "Identification code 016–0200–0–1–505\n" + later
+    assert first("x.pdf", padded, _FTE, 59)
+
+
+def test_an_html_cell_after_the_label_is_its_first_number():
+    first = funding_tables_long.ties_first_number
+    label = "Direct civilian full-time equivalent employment"
+    cells = f"{label}\n2,313\n2,400\n"
+    assert first("x.htm", cells, label, 2313)
+    assert not first("x.htm", cells, label, 2400)
+    assert not first("x.pdf", cells, label, 2313)
+    worded = f"{label}\nReimbursable civilian\n2,313\n"
+    assert not first("x.htm", worded, label, 2313)
+
+
 def test_footnote_reductions_read_a_marker_printed_above_the_row():
     got = funding_tables_long.footnote_reductions(
         _text("cbj-2009-v3-01.txt"), [1999, 2000, 2001]
@@ -359,6 +414,12 @@ ON_LINE_ROLES = {
     "budget_justification",
 }
 PROSE_ROLES = {"statute", "bureau_history"}
+FIRST_COLUMN = {
+    "fte_direct_actual",
+    "fte_reimbursable_actual",
+    "workyears_direct_total",
+    "workyears_overtime_holiday",
+}
 
 
 def _long() -> pl.DataFrame:
@@ -423,6 +484,11 @@ def _ties(row: dict, role: str) -> bool:
     if series in ENACTED or role in PROSE_ROLES:
         forms = funding_tables_long.printed_forms(value, row["unit"], True)
         return funding_tables_long.ties_anywhere(text, forms)
+    if series in FIRST_COLUMN:
+        label = funding_tables_long.row_label(row["source_locator"])
+        return funding_tables_long.ties_first_number(
+            row["source_file"], text, label, value
+        )
     if role in ON_LINE_ROLES:
         forms = funding_tables_long.printed_forms(value, row["unit"], True)
         label = funding_tables_long.row_label(row["source_locator"])

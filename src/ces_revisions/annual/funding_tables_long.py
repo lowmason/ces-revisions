@@ -47,10 +47,16 @@ LONG_SERIES: dict[str, tuple[str, str]] = {
 }
 LONG_RULING_KINDS = ("image_keyed", "definition_break")
 HTML_ROW_WINDOW = 1
+BLS_ACCOUNT = "16020001505"
 APPROPRIATION_HEADING = re.compile(r"^\s*APPROPRIATION\s+HISTORY\s*$")
 
 _WHITESPACE = re.compile(r"\s+")
 _LETTER = re.compile(r"[A-Za-z]")
+_NUMBER = re.compile(r"\d[\d,]*")
+_DASH = r"\s?[-–]\s?"
+_ACCOUNT = re.compile(
+    rf"(?<!\d)0?(\d{{2}}){_DASH}(\d{{4}}){_DASH}(\d){_DASH}(\d){_DASH}(\d{{3}})(?!\d)"
+)
 _MARKER = re.compile(r"^\d+/$")
 _YEAR_ROW = re.compile(r"^\s*((?:19|20)\d{2})\s")
 _FOOTNOTE = re.compile(r"^\s*(\d+)/\s+(.*\S)\s*$")
@@ -133,6 +139,49 @@ def ties_in_source(
     if source_file.endswith(".htm"):
         return ties_in_row(text, label, forms, HTML_ROW_WINDOW)
     return ties_on_line(text, label, forms)
+
+
+def _first_number(line: str) -> int | None:
+    match = _NUMBER.search(line)
+    return int(match.group().rstrip(",").replace(",", "")) if match else None
+
+
+def _account_ids(lines: list[str]) -> list[tuple[int, str]]:
+    return [
+        (index, "".join(match.groups()))
+        for index, line in enumerate(lines)
+        for match in _ACCOUNT.finditer(line)
+    ]
+
+
+def ties_first_number(source_file: str, text: str, label: str, value: int) -> bool:
+    """True when the first number printed after the label on its line is the value,
+    and that line is in BLS's account block: the nearest account identification code
+    above it is `BLS_ACCOUNT`, or none is above it (an OCR extract of BLS's page can
+    print the code below the table). For a text from HTML whose label line holds no
+    number, the first number is that of the next `HTML_ROW_WINDOW` lines before a
+    line with a word."""
+    wanted = _squeeze(label).casefold()
+    lines = [_squeeze(line) for line in text.splitlines()]
+    accounts = _account_ids(lines)
+    for start, line in enumerate(lines):
+        at = line.casefold().find(wanted)
+        if at < 0:
+            continue
+        above = [code for index, code in accounts if index < start]
+        if above and above[-1] != BLS_ACCOUNT:
+            continue
+        first = _first_number(line[at + len(wanted) :])
+        if first is None and source_file.endswith(".htm"):
+            for candidate in lines[start + 1 : start + HTML_ROW_WINDOW + 1]:
+                if _LETTER.search(candidate):
+                    break
+                first = _first_number(candidate)
+                if first is not None:
+                    break
+        if first == value:
+            return True
+    return False
 
 
 def ties_anywhere(text: str, forms: tuple[str, ...]) -> bool:
