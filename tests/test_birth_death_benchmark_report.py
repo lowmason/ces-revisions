@@ -157,3 +157,36 @@ def test_no_proxy_header_says_error():
         assert headers
         assert not any("error" in line.lower() for line in headers)
     assert not [name for name in BLOCKS if "proxy" in name and "error" in name]
+
+
+def _expected_frames():
+    birth_death, benchmarks = artifact("birth_death"), artifact("benchmarks")
+    in_force = bdb.forecasts_in_force(birth_death)
+    total = bdb.total_private_sample(birth_death, benchmarks, in_force)
+    return total, bdb.proxy_sample(in_force, benchmarks)
+
+
+def test_total_private_fit_table_holds_the_fitted_slope_and_both_p_values():
+    total, _ = _expected_frames()
+    fit = bdb.fit_total_private(total)
+    block = _expected()["o13-total-private-fit"]
+    header = _rows(block)[0]
+    row = _row(block, "Revision on error")
+    assert row[header.index("Slope")] == report_script._two(fit.slope)
+    assert row[header.index("p (slope = 0)")] == report_script._p(fit.p_zero)
+    assert row[header.index("p (slope = 1)")] == report_script._p(fit.p_one)
+    assert fit.p_zero != fit.p_one
+
+
+def test_proxy_fit_table_gives_each_fit_its_own_form():
+    _, proxy = _expected_frames()
+    primary = bdb.fit_proxy(proxy, year_effects=True)
+    secondary = bdb.fit_proxy(proxy, year_effects=False)
+    assert report_script._two(primary.slope) != report_script._two(secondary.slope)
+    block = _expected()["o13-proxy-fits"]
+    header = _rows(block)[0]
+    full = [row for row in _rows(block) if row[1] == "Full fit"]
+    assert [row[header.index("Slope per 100 thousand")] for row in full] == [
+        report_script._two(primary.slope),
+        report_script._two(secondary.slope),
+    ]
