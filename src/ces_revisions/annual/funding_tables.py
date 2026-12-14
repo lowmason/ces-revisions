@@ -68,7 +68,7 @@ RULING_KINDS = ("fte_concept", "definition_break", "one_time_in_standing")
 _FOOTER = re.compile(r"^\s*BLS\s+-\s+\d+\s*$")
 _NUMBER = re.compile(r"^(?:-\$|-|\$)?(?:\d{1,3}(?:,\d{3})+|\d+)$")
 _MARKER = re.compile(r"^(.*?)\s*(\d+/)$")
-_YEAR = re.compile(r"FY\s*(\d{4})")
+_YEAR = re.compile(r"(?:FY\s*)?\b((?:19|20)\d{2})\b")
 _ACTUAL_NOTE = re.compile(r"FY\s*(\d{4})\s+reflects\s+actual\s+FTE", re.IGNORECASE)
 _BASIS = re.compile(r"comparable|restated", re.IGNORECASE)
 _RULING = re.compile(r"^(\w+): \S.* \(owner, \d{4}-\d{2}-\d{2}\)$")
@@ -156,7 +156,10 @@ def summary_table(text: str) -> SummaryTable:
     header = block[: value_indexes[0]] if value_indexes else block
     summary_lines = []
     parent = ""
-    for _, (label, values) in items:
+    for index, (label, values) in items:
+        above = block[index - 1].strip()
+        if index > value_indexes[0] and above and parsed[index - 1] is None:
+            label = f"{above} {label}"  # an activity label wrapped onto two lines
         marker = ""
         found = _MARKER.match(label)
         if found:

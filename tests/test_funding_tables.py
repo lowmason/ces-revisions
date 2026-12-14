@@ -268,3 +268,20 @@ def test_read_funding_table_types_and_sorts_its_rows(tmp_path: Path):
     assert frame["fiscal_year"].to_list() == [2022, 2023]
     assert frame.schema["value"] == pl.Int64
     assert frame.schema["reference_date"] == pl.Date
+
+
+@pytest.mark.parametrize(
+    ("name", "label"),
+    [
+        ("cbj-2011-v3-01.txt", "Compensation and Working Conditions"),
+        ("cbj-2013-v3-01.txt", "Executive Direction and Staff Services"),
+    ],
+)
+def test_a_wrapped_activity_label_is_one_line(name: str, label: str):
+    table = summary_table(_committed(name))
+    assert unlisted_lines(table) == ()
+    assert table.cell(label)[0] > 0
+
+
+def test_column_years_without_fy_are_read():
+    assert summary_table(_committed("cbj-2016-v3-01.txt")).years == (2014, 2015, 2016)
