@@ -2,7 +2,8 @@
 
 import csv
 import os
-from datetime import UTC, datetime
+import re
+from datetime import UTC, date, datetime
 from pathlib import Path
 
 import annual_sources
@@ -341,8 +342,10 @@ def test_live_qcew_header_has_not_changed(monkeypatch):
 
 def test_o11_sources_are_catalogued_and_archived():
     import funding_sources
+    import funding_sources_long as long_sources
 
     from ces_revisions.annual.funding_tables import FUNDING_TABLE
+    from ces_revisions.annual.funding_tables_long import HISTORY_SOURCE_ROLES
 
     catalog = pl.read_csv(raw.RAW_DIR / raw.SOURCE_CATALOG, infer_schema_length=0)
     by_role = {
@@ -376,8 +379,92 @@ def test_o11_sources_are_catalogued_and_archived():
         for item in row
         for path in (item["file"], funding_sources.derived(item["file"]))
     }
+    o12 = catalog.filter(pl.col("role").is_in(sorted(HISTORY_SOURCE_ROLES)))["file"]
+    o12_files = {
+        path
+        for file in o12
+        for path in (file, long_sources.derived(file), "extracts.csv")
+        if path is not None
+    } | {"alfred/ophnfb-2026-12-14.csv"}
     kept = manifest.filter(
-        ~pl.col("file").is_in([*new, raw.SOURCE_CATALOG, FUNDING_TABLE])
+        ~pl.col("file").is_in([*new, *o12_files, raw.SOURCE_CATALOG, FUNDING_TABLE])
     )["fetched_at"]
     assert kept.len() > 0
     assert set(kept) == {"2026-09-16T14:54:07Z"}
+
+
+def test_o12_sources_are_catalogued_and_archived():
+    import funding_sources_long as long_sources
+
+    from ces_revisions.annual.funding_tables_long import (
+        HISTORY_SOURCE_ROLES,
+        read_ophnfb,
+    )
+
+    catalog = pl.read_csv(raw.RAW_DIR / raw.SOURCE_CATALOG, infer_schema_length=0)
+    rows = catalog.filter(pl.col("role").is_in(sorted(HISTORY_SOURCE_ROLES)))
+    counts = dict(rows.group_by("role").len().iter_rows())
+    assert counts == {
+        "budget_database": 1,
+        "statute": 13,
+        "budget_appendix": 39,
+        "bureau_history": 1,
+        "budget_justification_history": 2,
+        "productivity_index": 1,
+    }
+    documents = {
+        document.file: document
+        for group in long_sources.GROUPS
+        for document in long_sources.documents(group)
+    }
+    new_files = set()
+    for row in rows.rows(named=True):
+        file = row["file"]
+        new_files.add(file)
+        assert row["status"] == "available"
+        assert (raw.RAW_DIR / file).is_file()
+        if row["role"] == "productivity_index":
+            assert file not in documents
+            assert long_sources.derived(file) is None
+            continue
+        document = documents[file]
+        assert document.source_id == row["source_id"]
+        assert document.role == row["role"]
+        text_file = long_sources.derived(file)
+        if text_file is None:
+            continue
+        new_files.add(text_file)
+        text = (raw.RAW_DIR / text_file).read_text(encoding="utf-8")
+        long_sources.check_text(document, text)
+    assert {file for file in documents} == {
+        row["file"] for row in rows.rows(named=True) if row["file"] in documents
+    }
+    with (raw.RAW_DIR / long_sources.EXTRACTS).open(
+        newline="", encoding="utf-8"
+    ) as handle:
+        register = list(csv.DictReader(handle))
+    assert register
+    assert len({row["file"] for row in register}) == len(register)
+    for entry in register:
+        assert entry["file"] in set(rows["file"])
+        assert re.fullmatch(r"[0-9a-f]{64}", entry["source_sha256"])
+        assert int(entry["source_bytes"]) > long_sources.WHOLE_LIMIT_BYTES
+        assert entry["taken"] != "whole"
+    vintage, ophnfb = read_ophnfb()
+    assert f"alfred/ophnfb-{vintage.isoformat()}.json" in set(rows["file"])
+    assert ophnfb["quarter_start"].is_unique().all()
+    quarters = ophnfb.filter(
+        pl.col("quarter_start").is_between(date(1978, 10, 1), date(2025, 7, 1))
+    )["quarter_start"]
+    expected = pl.date_range(date(1978, 10, 1), date(2025, 7, 1), "3mo", eager=True)
+    assert quarters.to_list() == expected.to_list()
+    manifest = annual_sources.read_manifest(raw.RAW_DIR / raw.MANIFEST)
+    new_files.add(long_sources.EXTRACTS)
+    new_files.add(str(Path("alfred") / f"ophnfb-{vintage.isoformat()}.csv"))
+    new_stamps = manifest.filter(pl.col("file").is_in(sorted(new_files)))["fetched_at"]
+    kept = manifest.filter(~pl.col("file").is_in([*new_files, raw.SOURCE_CATALOG]))[
+        "fetched_at"
+    ]
+    assert new_stamps.len() == len(new_files)
+    assert kept.len() > 0
+    assert kept.max() < new_stamps.min()

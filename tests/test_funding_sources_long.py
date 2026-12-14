@@ -119,8 +119,16 @@ def test_documents_cover_every_group():
     files = [d.file for d in documents] + [long.derived(d.file) for d in documents]
     files = [file for file in files if file is not None]
     assert len(set(files)) == len(files)
-    assert not set(files) & long.committed_sources(raw.RAW_DIR)
-    assert not {d.source_id for d in documents} & long.committed_sources(raw.RAW_DIR)
+    with (raw.RAW_DIR / raw.SOURCE_CATALOG).open(
+        newline="", encoding="utf-8"
+    ) as handle:
+        earlier = [
+            row
+            for row in csv.DictReader(handle)
+            if row["role"] not in HISTORY_SOURCE_ROLES
+        ]
+    assert not set(files) & {row["file"] for row in earlier}
+    assert not {d.source_id for d in documents} & {row["source_id"] for row in earlier}
     assert {d.role for d in documents} <= HISTORY_SOURCE_ROLES
     for document in documents:
         assert all(page >= 1 for page in document.pages)
