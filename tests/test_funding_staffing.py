@@ -4,14 +4,22 @@ from __future__ import annotations
 
 import math
 from datetime import date
+from functools import cache
 
+import funding_staffing as report_script
 import numpy as np
 import polars as pl
 import pytest
+import vintage_data
+from archive_inventory import generated_block, replace_generated
 from scipy import stats
 
-from ces_revisions.annual.funding_tables import FUNDING_SCHEMA
-from ces_revisions.collection_window import five_week_interval
+from ces_revisions.annual.funding_tables import (
+    FUNDING_SCHEMA,
+    read_funding_table,
+    read_gdpdef,
+)
+from ces_revisions.collection_window import absolute_revisions, five_week_interval
 from ces_revisions.funding_staffing import (
     COVARIATES,
     FORMS,
@@ -480,3 +488,111 @@ def test_errors_cluster_by_fiscal_year():
     factor = 4 / 3 * (n - 1) / (n - k)
     se = np.sqrt(np.diag(factor * bread @ (scores.T @ scores) @ bread))[1]
     assert fit["se"] == pytest.approx(se)
+
+
+# The report command (Task 8). It reads the built panel and the committed O11 sources.
+
+BLOCKS = (
+    "o11-by-year",
+    "o11-sources",
+    "o11-fits",
+    "o11-leave-one-out",
+    "o11-pandemic",
+    "o11-lapse",
+)
+
+
+def _findings(tmp_path) -> str:
+    text = "Intro text.\n\n" + "".join(
+        f"<!-- BEGIN GENERATED {name} -->\nold\n<!-- END GENERATED {name} -->\n\nBetween {name}.\n\n"
+        for name in BLOCKS
+    )
+    (tmp_path / "findings.md").write_text(text, encoding="utf-8")
+    return text
+
+
+def _built_panel(tmp_path, monkeypatch) -> None:
+    panel = tmp_path / "panel"
+    panel.mkdir()
+    vintage_data.table_changes().write_parquet(panel / "panel.parquet")
+    vintage_data.collection_days().write_parquet(panel / "collection_days.parquet")
+    monkeypatch.setattr(report_script, "PANEL_DIR", panel)
+    monkeypatch.setattr(report_script, "FINDINGS", tmp_path / "findings.md")
+
+
+@cache
+def _real_frames():
+    days = vintage_data.collection_days()
+    sample = revision_sample(
+        absolute_revisions(vintage_data.table_changes(), days), days
+    )
+    keyed = read_funding_table()
+    covs = covariates(keyed, fiscal_year_deflator(read_gdpdef()[1]))
+    return sample, keyed, covs
+
+
+def _row(block: str, year: int) -> str:
+    return next(line for line in block.splitlines() if line.startswith(f"| {year} |"))
+
+
+def test_report_refuses_without_a_built_panel(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(report_script, "PANEL_DIR", tmp_path)
+    assert report_script.main(["report"]) == 1
+    assert "scripts/vintage_sources.py build" in capsys.readouterr().err
+
+
+def test_report_fills_every_generated_block(tmp_path, monkeypatch, capsys):
+    before = _findings(tmp_path)
+    _built_panel(tmp_path, monkeypatch)
+    assert report_script.main(["report"]) == 0
+    document = (tmp_path / "findings.md").read_text(encoding="utf-8")
+    sample, keyed, covs = _real_frames()
+    expected = {
+        "o11-by-year": report_script.render_by_year(fiscal_year_table(sample, covs)),
+        "o11-sources": report_script.render_sources(keyed),
+        "o11-fits": report_script.render_fits(funding_fits(sample, covs)),
+        "o11-leave-one-out": report_script.render_leave_one_out(
+            leave_one_year_out(sample, covs)
+        ),
+        "o11-pandemic": report_script.render_pandemic(pandemic_table(sample)),
+        "o11-lapse": report_script.render_lapse(lapse_table(sample)),
+    }
+    for name in BLOCKS:
+        assert generated_block(document, name) == f"\n{expected[name]}\n\n"
+        document = replace_generated(document, name, generated_block(before, name))
+    assert document == before
+    assert capsys.readouterr().out.startswith("report: ")
+
+
+def test_by_year_rows_for_fy2021_and_fy2026():
+    sample, _, covs = _real_frames()
+    block = report_script.render_by_year(fiscal_year_table(sample, covs))
+    assert _row(block, 2021).startswith("| 2021 | 0 | 0 | – | – | – | – |")
+    fy2026 = _row(block, 2026)
+    assert fy2026.startswith("| 2026 | 7 | 6 |")
+    assert "1,773 (plan)" in fy2026
+
+
+def test_without_opm_the_column_shows_a_dash():
+    sample, keyed, _ = _real_frames()
+    assert "opm_headcount" not in set(keyed["series"])
+    covs = covariates(keyed, fiscal_year_deflator(read_gdpdef()[1]))
+    block = report_script.render_by_year(fiscal_year_table(sample, covs))
+    rows = [line for line in block.splitlines() if line[2:4] == "20"]
+    assert len(rows) == 18
+    assert all(row.endswith("| – |") for row in rows)
+
+
+def test_a_year_without_a_deflator_is_marked():
+    sample, _, covs = _real_frames()
+    partial = covs.with_columns(
+        real_budget_authority=pl.when(pl.col("fiscal_year") == 2026)
+        .then(None)
+        .otherwise(pl.col("real_budget_authority")),
+        deflator_quarters=pl.when(pl.col("fiscal_year") == 2026)
+        .then(3)
+        .otherwise(pl.col("deflator_quarters")),
+    )
+    block = report_script.render_by_year(fiscal_year_table(sample, partial))
+    assert "| – (3 quarters) |" in _row(block, 2026)
+    assert "quarters" not in _row(block, 2025)
