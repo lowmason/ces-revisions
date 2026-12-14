@@ -631,3 +631,42 @@ def test_fits_match_an_independent_statsmodels_fit():
         coefficient, se = STATSMODELS_FITS[key]
         assert row["coefficient"] == pytest.approx(coefficient, abs=1e-6), key
         assert row["se"] == pytest.approx(se, abs=1e-6), key
+
+
+def test_report_tables_hold_the_figures_the_findings_quote():
+    sample, keyed, covs = _real_frames()
+    by_year = report_script.render_by_year(fiscal_year_table(sample, covs))
+    assert _row(by_year, 2009) == (
+        "| 2009 | 12 | 12 | 47.7 | 51.3 | 37.2 | 74.8 | 597,182 | 0 | 863,128 | 2,210 | – |"
+    )
+    fits = report_script.render_fits(funding_fits(sample, covs))
+    assert (
+        "| NSA | F→S | 100 fewer FTE | 179 | 16 | -0.7 | 1.5 | -3.9 to 2.6 "
+        "| -3.3 | 2.4 | -8.5 to 1.9 | -8.5 to 2.6 |"
+    ) in fits.splitlines()
+    refits = report_script.render_leave_one_out(leave_one_year_out(sample, covs))
+    assert (
+        "| NSA | F→S | Real budget −10% | Trend | -0.4 | -22.2 | 13.7 | FY2013 | -22.2 |"
+    ) in refits.splitlines()
+    pandemic = report_script.render_pandemic(pandemic_table(sample))
+    assert _row(pandemic, 2020) == "| 2020 | 7 | 104.9 | 197.6 | 98.1 | 190.1 |"
+    lapse = report_script.render_lapse(lapse_table(sample))
+    assert "| 2013-09 | 2013 | 2013-10-22 | 14.0 | 2.0 | 15.0 | 27.0 |" in lapse
+    sources = report_script.render_sources(keyed).splitlines()
+    assert sources[1] == "|---|---|---:|---|---|---|"
+    assert any(
+        line.startswith("| 2009 | `budget_authority_total` | 597,182 | ")
+        for line in sources
+    )
+
+
+def test_fits_refuse_forms_that_do_not_pair():
+    sample, _, covs = _real_frames()
+    fits = funding_fits(sample, covs)
+    unequal = fits.with_columns(
+        n=pl.when((pl.col("form") == "trend") & (pl.col("covariate") == "fte"))
+        .then(pl.col("n") - 1)
+        .otherwise(pl.col("n"))
+    )
+    with pytest.raises(ValueError, match="forms do not pair"):
+        report_script.render_fits(unequal)
