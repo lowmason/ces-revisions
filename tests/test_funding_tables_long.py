@@ -218,3 +218,39 @@ def test_a_missing_row_or_table_is_refused():
         funding_tables_long.footnote_reductions("nothing here", [2001])
     with pytest.raises(ValueError, match="2003"):
         funding_tables_long.footnote_reductions(_SYNTHETIC, [2003])
+
+
+_SYNTHETIC_TWO = """\
+                                    APPROPRIATION HISTORY
+         Budget
+        Congress              Allowance             Allowance          Appropriation            FTE
+
+2004      $100                 $100                  $100                       $90   5/       10
+2005      $100                 $100                  $100                       $90   3/       10
+
+3/  Reflects a reduction of $40 pursuant to P.L. 3.
+5/  Includes a reduction of $8 in error.
+
+3/  Reflects a reduction of $77 on a stray line.
+
+                                         BLS - 1
+"""
+
+
+def test_a_note_must_start_with_reflects_and_the_notes_end_at_a_blank_line():
+    got = funding_tables_long.footnote_reductions(_SYNTHETIC_TWO, [2004, 2005])
+    assert got == {2004: 0, 2005: 40}
+
+
+def test_omb_value_wants_exactly_one_bls_row():
+    with pytest.raises(ValueError):
+        funding_tables_long.omb_value("Agency,1979\n", 1979)
+    with pytest.raises(ValueError, match="one BLS row"):
+        funding_tables_long.omb_value("Agency,1979\nA,1\nB,2\n", 1979)
+    with pytest.raises(ValueError, match="1981"):
+        funding_tables_long.omb_value("Agency,1979\nA,1\n", 1981)
+
+
+def test_ties_anywhere_reads_across_a_line_break():
+    forms = funding_tables_long.printed_forms(20420, "thousands of dollars", True)
+    assert funding_tables_long.ties_anywhere("about 20.4\n   million dollars", forms)
