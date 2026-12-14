@@ -688,3 +688,70 @@ def test_apart_coverage_is_the_mean_of_the_months_with_a_table():
     empty = apart.filter(pl.col("sector") == "00")
     assert empty["months"].to_list() == [0, 0]
     assert empty["NSA_F_S"].to_list() == [None, None]
+
+
+def test_the_mean_is_not_the_median():
+    sample = _revisions(
+        *_both_statuses(date(2019, 6, 1), 0.1),
+        *_both_statuses(date(2019, 7, 1), 0.2),
+        *_both_statuses(date(2019, 8, 1), 0.6),
+    )
+    row = _cell(sector_year_table(sample, covariates(_covariate_panel())), "20", 2019)
+    assert row["NSA_F_S"] == pytest.approx(0.3)
+    assert row["SA_F_S"] == pytest.approx(0.3)
+
+
+@pytest.mark.parametrize(
+    "rows",
+    [
+        [_revision_row(date(2015, 6, 1), 0.1, status="SA")],
+        [
+            *_both_statuses(date(2015, 6, 1), 0.1),
+            _revision_row(date(2015, 6, 1), 0.2, status="SA", transition="F_T"),
+        ],
+        [
+            *_both_statuses(date(2015, 6, 1), 0.1, transition="F_T"),
+            _revision_row(date(2015, 7, 1), 0.2, status="NSA", transition="F_T"),
+        ],
+    ],
+    ids=["sa-only", "f_t-sa-extra", "f_t-nsa-extra"],
+)
+def test_every_uneven_shape_raises(rows):
+    with pytest.raises(ValueError, match="2015"):
+        sector_year_table(_revisions(*rows), covariates(_covariate_panel()))
+
+
+def test_a_null_coverage_outside_2012_is_not_marked_no_table():
+    panel = _covariate_panel().with_columns(
+        coverage_percent=pl.when(pl.col("benchmark_year") == 2008)
+        .then(None)
+        .otherwise(pl.col("coverage_percent"))
+    )
+    row = _cell(sector_year_table(_revisions(), covariates(panel)), "20", 2008)
+    assert row["coverage"] is None
+    assert "no table" not in row["marks"]
+
+
+def test_coverage_is_float64_whatever_the_input_type():
+    panel = _covariate_panel().with_columns(pl.col("coverage_percent").cast(pl.Int64))
+    assert covariates(panel).schema["coverage"] == pl.Float64
+
+
+def test_coverage_follows_the_sector_in_both_tables():
+    panel = _covariate_panel().with_columns(
+        coverage_percent=pl.when(pl.col("sector") == "30")
+        .then(pl.col("coverage_percent") + 1)
+        .otherwise(pl.col("coverage_percent"))
+    )
+    cov = covariates(panel)
+    sample = _revisions(
+        *_both_statuses(date(2020, 6, 1), 0.4, sample="pandemic", sector="30"),
+        *_both_statuses(date(2019, 6, 1), 0.4, sector="30"),
+    )
+    assert _cell(sector_year_table(sample, cov), "30", 2019)["coverage"] == 2020.0
+    assert _cell(sector_year_table(sample, cov), "20", 2019)["coverage"] == 2019.0
+    apart = apart_table(sample, cov)
+    thirty = apart.filter(
+        (pl.col("sector") == "30") & (pl.col("group") == "pandemic")
+    ).row(0, named=True)
+    assert thirty["coverage"] == 2021.0
