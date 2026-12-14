@@ -105,3 +105,20 @@ preliminary-2025,publication_evidence,2025,available,https://www.bls.gov/news.re
 preliminary-2026,publication_evidence,2026,available,https://www.bls.gov/news.release/archives/prebmk_08282026.htm,bls/preliminary/prebmk-2026.htm,,,preliminary benchmark release date
 cbj-2024,sample_metadata,,available,https://www.dol.gov/sites/dolgov/files/general/budget/2024/CBJ-2024-V3-01.pdf,dol/cbj-2024-v3-01.pdf,,,FY2024 BLS budget justification
 cbj-2027,sample_metadata,,available,https://www.dol.gov/sites/dolgov/files/general/budget/2027/CBJ-2027-V3-01.pdf,dol/cbj-2027-v3-01.pdf,,,FY2027 BLS budget justification
+cbj-2011,budget_justification,,available,https://www.dol.gov/sites/dolgov/files/general/budget/2011/CBJ-2011-V3-01.pdf,dol/cbj-2011-v3-01.pdf,,,FY2011 BLS budget justification
+cbj-2012,budget_justification,,available,https://www.dol.gov/sites/dolgov/files/general/budget/2012/CBJ-2012-V3-01.pdf,dol/cbj-2012-v3-01.pdf,,,FY2012 BLS budget justification
+cbj-2013,budget_justification,,available,https://www.dol.gov/sites/dolgov/files/general/budget/2013/CBJ-2013-V3-01.pdf,dol/cbj-2013-v3-01.pdf,,,FY2013 BLS budget justification
+cbj-2014,budget_justification,,available,https://www.dol.gov/sites/dolgov/files/general/budget/2014/CBJ-2014-V3-01.pdf,dol/cbj-2014-v3-01.pdf,,,FY2014 BLS budget justification
+cbj-2015,budget_justification,,available,https://www.dol.gov/sites/dolgov/files/general/budget/2015/CBJ-2015-V3-01.pdf,dol/cbj-2015-v3-01.pdf,,,FY2015 BLS budget justification
+cbj-2016,budget_justification,,available,https://www.dol.gov/sites/dolgov/files/general/budget/2016/CBJ-2016-V3-01.pdf,dol/cbj-2016-v3-01.pdf,,,FY2016 BLS budget justification
+cbj-2017,budget_justification,,available,https://www.dol.gov/sites/dolgov/files/general/budget/2017/CBJ-2017-V3-01.pdf,dol/cbj-2017-v3-01.pdf,,,FY2017 BLS budget justification
+cbj-2018,budget_justification,,available,https://www.dol.gov/sites/dolgov/files/general/budget/2018/CBJ-2018-V3-01.pdf,dol/cbj-2018-v3-01.pdf,,,FY2018 BLS budget justification
+cbj-2019,budget_justification,,available,https://www.dol.gov/sites/dolgov/files/general/budget/2019/CBJ-2019-V3-01.pdf,dol/cbj-2019-v3-01.pdf,,,FY2019 BLS budget justification
+cbj-2020,budget_justification,,available,https://www.dol.gov/sites/dolgov/files/general/budget/2020/CBJ-2020-V3-01.pdf,dol/cbj-2020-v3-01.pdf,,,FY2020 BLS budget justification
+cbj-2021,budget_justification,,available,https://www.dol.gov/sites/dolgov/files/general/budget/2021/CBJ-2021-V3-01.pdf,dol/cbj-2021-v3-01.pdf,,,FY2021 BLS budget justification
+cbj-2022,budget_justification,,available,https://www.dol.gov/sites/dolgov/files/general/budget/2022/CBJ-2022-V3-01.pdf,dol/cbj-2022-v3-01.pdf,,,FY2022 BLS budget justification
+cbj-2023,budget_justification,,available,https://www.dol.gov/sites/dolgov/files/general/budget/2023/CBJ-2023-V3-01.pdf,dol/cbj-2023-v3-01.pdf,,,FY2023 BLS budget justification
+cbj-2025,budget_justification,,available,https://www.dol.gov/sites/dolgov/files/general/budget/2025/CBJ-2025-V3-01.pdf,dol/cbj-2025-v3-01.pdf,,,FY2025 BLS budget justification
+cbj-2026,budget_justification,,available,https://www.dol.gov/sites/dolgov/files/general/budget/2026/CBJ-2026-V3-01.pdf,dol/cbj-2026-v3-01.pdf,,,FY2026 BLS budget justification
+bls-transition-brief,transition_brief,,available,https://www.dol.gov/sites/dolgov/files/general/foia/presidential-transition-docs/bls.pdf,dol/bls-transition-brief.pdf,,,DOL BLS presidential transition brief
+gdpdef-2026-11-25,price_deflator,,available,https://api.stlouisfed.org/fred/series/observations?series_id=GDPDEF&realtime_start=2026-11-25&realtime_end=2026-11-25&file_type=json,alfred/gdpdef-2026-11-25.json,,,"GDPDEF, ALFRED vintage 2026-11-25"

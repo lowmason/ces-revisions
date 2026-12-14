@@ -294,3 +294,45 @@ def test_live_qcew_header_has_not_changed(monkeypatch):
         "Year,Quarter,Area,Field,Initial Value,First Revised Value,"
         "Second Revised Value,Third Revised Value,Fourth Revised Value,Final Value"
     )
+
+
+def test_o11_sources_are_catalogued_and_archived():
+    import funding_sources
+
+    catalog = pl.read_csv(raw.RAW_DIR / raw.SOURCE_CATALOG, infer_schema_length=0)
+    by_role = {
+        role: catalog.filter(pl.col("role") == role).rows(named=True)
+        for role in ("budget_justification", "transition_brief", "price_deflator")
+    }
+    years = [*range(2011, 2024), 2025, 2026]
+    assert [row["source_id"] for row in by_role["budget_justification"]] == [
+        f"cbj-{year}" for year in years
+    ]
+    assert [row["source_id"] for row in by_role["transition_brief"]] == [
+        "bls-transition-brief"
+    ]
+    [deflator] = by_role["price_deflator"]
+    vintage = deflator["file"].removeprefix("alfred/gdpdef-").removesuffix(".json")
+    assert deflator["source_id"] == f"gdpdef-{vintage}"
+    assert vintage in deflator["source_locator"]
+    assert "api_key" not in deflator["url"]
+    for row in [*by_role["budget_justification"], *by_role["transition_brief"]]:
+        text = raw.RAW_DIR / funding_sources.derived(row["file"])
+        assert (raw.RAW_DIR / row["file"]).is_file()
+        if row["role"] == "budget_justification":
+            funding_sources.validate_cbj_text(text.read_text(encoding="utf-8"))
+        else:
+            funding_sources.validate_brief_text(text.read_text(encoding="utf-8"))
+    assert (raw.RAW_DIR / funding_sources.derived(deflator["file"])).is_file()
+    manifest = annual_sources.read_manifest(raw.RAW_DIR / raw.MANIFEST)
+    new = {
+        path
+        for row in [*by_role.values()]
+        for item in row
+        for path in (item["file"], funding_sources.derived(item["file"]))
+    }
+    kept = manifest.filter(~pl.col("file").is_in([*new, raw.SOURCE_CATALOG]))[
+        "fetched_at"
+    ]
+    assert kept.len() > 0
+    assert set(kept) == {"2026-09-16T14:54:07Z"}
