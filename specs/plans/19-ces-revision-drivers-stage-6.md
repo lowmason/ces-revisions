@@ -70,6 +70,7 @@
 The owner's design decisions of 2026-12-14 are D1–D5 in the spec.
 
 - Plan review (owner, 2026-12-14): approved the plan with the defaults of all 8 open items. For open item 1, the spec stays unchanged, and Task 1 applies the calendar-year rule. Applies to Tasks 1–3.
+- Execution (owner, 2026-12-14): subagent-driven-development, in a fresh session.
 
 ---
 
