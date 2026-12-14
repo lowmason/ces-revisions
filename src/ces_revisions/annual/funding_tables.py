@@ -1,7 +1,7 @@
 """Readers of BLS funding and staffing sources for O11.
 
 O11 asks how revision size moves with BLS funding and staffing
-(`specs/ces-revision-drivers-stage-4.md`). Its budget authority and actual FTE come
+(`specs/completed/ces-revision-drivers-stage-4.md`). Its budget authority and actual FTE come
 from the table "Summary Budget Authority and FTE by Activity" in each BLS volume of
 the Department of Labor's Congressional Budget Justification (CBJ), read here from
 the `pdftotext -layout` text committed beside each PDF.

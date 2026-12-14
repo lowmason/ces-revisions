@@ -1,6 +1,6 @@
 """Stage and promote the O11 funding and staffing sources of BLS.
 
-O11 (`specs/ces-revision-drivers-stage-4.md`) needs the BLS volumes of the Department of
+O11 (`specs/completed/ces-revision-drivers-stage-4.md`) needs the BLS volumes of the Department of
 Labor's budget justifications, the DOL BLS transition brief and one ALFRED vintage of
 `GDPDEF`. `fetch-dol` (network) stages them in the gitignored `data/annual/cache/o11/`,
 and `promote` (offline) adds whole groups to `data/annual/raw/` with catalog and

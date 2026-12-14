@@ -1,6 +1,6 @@
 """Revision size against BLS funding and staffing, total nonfarm (O11).
 
-O11 (`specs/ces-revision-drivers-stage-4.md`) asks whether the absolute revision of a month's
+O11 (`specs/completed/ces-revision-drivers-stage-4.md`) asks whether the absolute revision of a month's
 first over-the-month change moves with BLS's real budget authority or its actual FTE. Each
 reference month takes the value of its fiscal year: months from October on belong to the next
 year. Real budget authority is the summary table's total less its one-time lines, rebased to
