@@ -2,7 +2,7 @@
 
 > For agentic workers: REQUIRED NEXT SKILL: writing-plans. This spec is one plan.
 
-Status: approved design, 2026-12-14.
+Status: approved design, 2026-12-14.\\
 Source: Stage 11 of `specs/ces-revision-drivers-roadmap.md` (outcome O12), brainstormed on 2026-12-14.\
 Owner decisions: the ones in [Decisions](#decisions), all of 2026-12-14. Every other choice is marked "my call".
 
