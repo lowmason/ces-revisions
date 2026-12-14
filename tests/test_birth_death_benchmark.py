@@ -6,6 +6,7 @@ from functools import partial
 import numpy as np
 import polars as pl
 import pytest
+from scipy import stats
 
 from ces_revisions.birth_death_benchmark import (
     PRIVATE_SUPERSECTORS,
@@ -1002,3 +1003,34 @@ def test_proxy_leave_one_out_reuses_the_helpers():
 def test_no_proxy_name_says_error():
     sample = synthetic_proxy_sample()
     assert not [column for column in sample.columns if "error" in column]
+
+
+def test_proxy_interval_and_p_value_use_t_on_clusters_minus_one():
+    sample = proxy_frame(GOLDEN_FORECAST_SUM, GOLDEN_REVISION)
+    result = fit_proxy(sample, year_effects=True)
+    quantile = stats.t.ppf(0.975, 3)
+    assert result.low == pytest.approx(result.slope - quantile * result.se)
+    assert result.high == pytest.approx(result.slope + quantile * result.se)
+    statistic = result.slope / result.se
+    assert result.p_zero == pytest.approx(2 * stats.t.sf(abs(statistic), 3))
+
+
+def test_the_proxy_uses_final_contributions_only():
+    in_force, benchmarks = synthetic_proxy_inputs()
+    preliminary = benchmarks.filter(
+        (pl.col("benchmark_status") == "final")
+        & (pl.col("row_kind") == "sector_contribution")
+        & (pl.col("sector") == "20")
+        & (pl.col("benchmark_year") == 2015)
+    ).with_columns(
+        pl.lit("preliminary").alias("benchmark_status"),
+        pl.lit(999.0).alias("revision_thousands"),
+        pl.lit("table-3-prelim").alias("source_locator"),
+    )
+    sample = proxy_sample(in_force, pl.concat([benchmarks, preliminary]))
+    assert sample.height == 220
+    row = sample.filter(
+        (pl.col("benchmark_year") == 2015) & (pl.col("supersector") == "20")
+    ).row(0, named=True)
+    assert row["revision"] == pytest.approx(1.0)
+    assert row["source_locator"] == "table-2-2015-20"
