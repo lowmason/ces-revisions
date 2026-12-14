@@ -68,7 +68,7 @@ Stage 4's `fte_actual` is the Total FTE of the CBJ summary table. The FY2011 CBJ
 - **Network gate.** Every network run needs the owner's explicit yes, each time. The hosts are fraser.stlouisfed.org (Budget Appendix scans, Goldberg and Moye), www.govinfo.gov (statutes, later Appendix editions), www.dol.gov (CBJs not on disk), github.com (OMB's Public Budget Database, FY2017 edition), and api.stlouisfed.org (ALFRED).
 - **Contact address.** Only bls.gov hosts and, by the owner's ruling of 2026-12-13, dol.gov hosts get `BLS_CONTACT_EMAIL`, through `archive_inventory.open_url` and `archive_inventory.is_dol_host`. Every other host gets the generic `User-Agent`. Never print or commit the address. `fetch-alfred` keeps `FRED_API_KEY` out of every output.
 - **Rules for `data/annual/raw/` (CLAUDE.md).** Validate every payload. Stage in a gitignored cache and promote whole groups with an offline command. Give each new file a catalog row and a manifest row. `manifest` keeps the `fetched_at` of each file whose SHA-256 is unchanged. Every existing table in `data/annual/panel/` must rebuild unchanged.
-- **Page extracts (D4).** For a large PDF, commit only the pages that hold the keyed values, as a PDF, with their `pdftotext -layout` text beside them. The manifest row records the full document's URL, its SHA-256, its size and the page numbers taken. For an HTML chapter or a small PDF, commit the file whole. "Small" is the builder's threshold, stated in the plan.
+- **Page extracts (D4).** For a large PDF, commit only the pages that hold the keyed values, as a PDF, with their `pdftotext -layout` text beside them. A row of the register `data/annual/raw/extracts.csv` records the full document's URL, its SHA-256, its size and the pages or rows taken, beside the extract's own manifest row (owner, plan 20, 2026-12-14). For an HTML chapter or a small PDF, commit the file whole. "Small" is the builder's threshold, stated in the plan.
 - **Untrusted downloads.** Parse fetched files with plain parsing code. Run any one-off reading of a download with `python -I`.
 - **No interpolation.** Each month takes its fiscal year's value as a step.
 - **No model run.** OLS only, so nothing goes to Lambda.
@@ -115,7 +115,7 @@ Each group is one fetch run, one staging folder under the gitignored `data/annua
 
 ### Keyed table
 
-`data/annual/raw/manual/bls-funding-staffing-1979.csv`, in Stage 4's columns: `fiscal_year, series, value, unit, concept, reference_date, source_file, source_locator, note, owner_ruling`. The locator names the table, column and row, as Stage 4's does, and the manifest row of the extract holds the page numbers.
+`data/annual/raw/manual/bls-funding-staffing-1979.csv`, in Stage 4's columns: `fiscal_year, series, value, unit, concept, reference_date, source_file, source_locator, note, owner_ruling`. The locator names the table, column and row, as Stage 4's does, and the extracts register holds the page numbers (owner, plan 20, 2026-12-14).
 
 | Series | Fiscal years | Source | Concept |
 |---|---|---|---|
