@@ -803,7 +803,9 @@ FIT_SAMPLE_SCHEMA = {
     "sample": pl.String,
 }
 # An exact fit leaves no residual, so its CR1 variance can round below zero.
-EXACT = pytest.mark.filterwarnings("ignore::RuntimeWarning")
+EXACT = pytest.mark.filterwarnings(
+    "ignore:invalid value encountered in sqrt:RuntimeWarning"
+)
 
 
 def _calendar_month(year, month):
@@ -893,13 +895,23 @@ def _group(frame, status="NSA", transition="F_S"):
 
 
 def _fit_row(fits, covariate="coverage", status="NSA", transition="F_S", **keys):
-    keys = {"reading": "within", "form": "year", **keys}
-    return fits.filter(
-        pl.col("covariate") == covariate,
-        pl.col("seasonal_status") == status,
-        pl.col("transition") == transition,
-        *(pl.col(name) == value for name, value in keys.items()),
-    ).row(0, named=True)
+    keys = {
+        "covariate": covariate,
+        "seasonal_status": status,
+        "transition": transition,
+        "reading": "within",
+        "form": "year",
+        **keys,
+    }
+    return fits.filter(*(pl.col(name) == value for name, value in keys.items())).row(
+        0, named=True
+    )
+
+
+def _same_keys(fits, row):
+    return fits.filter(*(pl.col(name) == row[name] for name in FIT_KEYS)).row(
+        0, named=True
+    )
 
 
 def _coverage_group(sample):
@@ -1093,3 +1105,187 @@ def test_leave_one_out_names_the_influential_unit():
     assert row["influential"] == FIT_SECTORS[3]
     assert row["refits"] == len(FIT_SECTORS)
     assert row["influential_contrast"] == pytest.approx(0.04, abs=1e-9)
+
+
+def _least_squares_contrast(group, reading, form):
+    """10 times the slope on `x` of a design built apart from the module's."""
+    frame = group.select(
+        "x",
+        "sector",
+        "benchmark_year",
+        five_week=pl.col("five_week").cast(pl.Float64),
+        month=pl.col("reference_month").dt.month(),
+        trend=pl.col("benchmark_year").cast(pl.Float64),
+    )
+    dummies = ["month", *(["sector"] if reading == "within" else [])]
+    if form == "year":
+        dummies.append("benchmark_year")
+    unused = ["trend"] if form == "year" else ["benchmark_year"]
+    if reading == "across":
+        unused.append("sector")
+    design = frame.drop(unused).to_dummies(dummies, drop_first=True)
+    x = np.column_stack(
+        [np.ones(design.height), design.select(pl.all().cast(pl.Float64)).to_numpy()]
+    )
+    beta = np.linalg.lstsq(x, group["revision"].to_numpy(), rcond=None)[0]
+    return 10 * beta[1]
+
+
+def test_each_reading_and_form_matches_a_least_squares_fit():
+    group = _coverage_group(_fit_sample(_noisy_revision()))
+    contrasts = set()
+    for reading, form in itertools.product(READINGS, FORMS):
+        fit = fit_contrast(group, "coverage", reading=reading, form=form)
+        assert fit.contrast == pytest.approx(
+            _least_squares_contrast(group, reading, form), abs=1e-9
+        )
+        contrasts.add(round(fit.contrast, 9))
+    assert len(contrasts) == 4
+
+
+@EXACT
+def test_the_across_reading_and_the_trend_form_miss_the_exact_slope():
+    group = _coverage_group(_fit_sample(_exact_revision))
+    for reading, form in (("across", "year"), ("within", "trend")):
+        fit = fit_contrast(group, "coverage", reading=reading, form=form)
+        assert abs(fit.contrast - 0.04) > 1e-3
+
+
+@EXACT
+def test_rse_level_contrast_is_per_tenth_of_a_point():
+    sample = _fit_sample(
+        lambda si, yi, month, five: 0.5 * _covariate_value(si, yi) / 100
+    )
+    group = _group(fit_frame(sample, _fit_covariates(), "rse_level"))
+    assert set(group["benchmark_year"]) == set(range(2004, 2010))
+    fit = fit_contrast(group, "rse_level", reading="within", form="year")
+    assert fit.contrast == pytest.approx(0.05, abs=1e-9)
+
+
+def test_association_fits_report_the_year_clustered_fit():
+    sample = _fit_sample(_noisy_revision())
+    fits = association_fits(sample, _fit_covariates())
+    for row in fits.iter_rows(named=True):
+        group = _group(
+            fit_frame(sample, _fit_covariates(), row["covariate"]),
+            row["seasonal_status"],
+            row["transition"],
+        )
+        fit = fit_contrast(
+            group, row["covariate"], reading=row["reading"], form=row["form"]
+        )
+        assert (row["n"], row["clusters"]) == (fit.n, fit.clusters)
+        for name in ("contrast", "se", "low", "high"):
+            assert row[name] == pytest.approx(getattr(fit, name), abs=1e-12)
+        assert (
+            row["sector_year_clusters"]
+            == group.select("sector", "benchmark_year").n_unique()
+        )
+        assert row["sector_year_high"] - row["sector_year_low"] != pytest.approx(
+            row["high"] - row["low"]
+        )
+
+
+def test_benchmark_month_refits_match_their_fits():
+    sample = _fit_sample(_noisy_revision())
+    fits = association_fits(sample, _fit_covariates())
+    refits = benchmark_month_refits(sample, _fit_covariates())
+    assert refits.equals(refits.sort(FIT_KEYS))
+    for row in refits.iter_rows(named=True):
+        main = _same_keys(fits, row)
+        for name in ("n", "contrast", "low", "high"):
+            assert row[name] == pytest.approx(main[name], abs=1e-12)
+        group = _group(
+            fit_frame(sample, _fit_covariates(), row["covariate"]),
+            row["seasonal_status"],
+            row["transition"],
+        ).filter(~pl.col("benchmark_month"))
+        refit = fit_contrast(
+            group, row["covariate"], reading="within", form=row["form"]
+        )
+        assert row["refit_n"] == refit.n
+        for name in ("contrast", "low", "high"):
+            assert row[f"refit_{name}"] == pytest.approx(
+                getattr(refit, name), abs=1e-12
+            )
+        assert row["refit_contrast"] != pytest.approx(row["contrast"])
+
+
+def test_leave_one_out_starts_from_the_full_within_fit():
+    sample = _fit_sample(_noisy_revision())
+    fits = association_fits(sample, _fit_covariates())
+    loo = leave_one_out(sample, _fit_covariates())
+    assert loo.equals(loo.sort([*FIT_KEYS, "dropped"]))
+    for row in loo.iter_rows(named=True):
+        assert row["contrast"] == pytest.approx(_same_keys(fits, row)["contrast"])
+        assert row["min_contrast"] < row["max_contrast"]
+        assert row["influential_contrast"] in (row["min_contrast"], row["max_contrast"])
+        expected = 6 if row["covariate"] != "coverage" else 12
+        units = expected if row["dropped"] == "benchmark_year" else len(FIT_SECTORS)
+        assert row["refits"] == units
+
+
+@EXACT
+def test_leave_one_out_names_a_unit_whose_removal_lowers_the_contrast():
+    # A negative extra slope in one year raises the full contrast above 0.04, so the
+    # refit without that year is the smallest, not the largest.
+    def raised(si, yi, month, five):
+        extra = (yi == 3) * -0.05 * _covariate_value(si, yi)
+        return _exact_revision(si, yi, month, five) + extra
+
+    row = _loo_row(
+        leave_one_out(_fit_sample(raised), _fit_covariates()), "benchmark_year"
+    )
+    assert row["contrast"] > 0.04
+    assert row["influential"] == str(FIT_YEARS[3])
+    assert row["influential_contrast"] == pytest.approx(0.04, abs=1e-9)
+    assert row["influential_contrast"] == row["min_contrast"]
+
+
+def test_leave_one_out_drops_the_named_unit():
+    sample = _fit_sample(_noisy_revision())
+    loo = leave_one_out(sample, _fit_covariates())
+    group = _coverage_group(sample)
+    year = _loo_row(loo, "benchmark_year")
+    sector = _loo_row(loo, "supersector")
+    for row, column in ((year, "benchmark_year"), (sector, "sector")):
+        unit = row["influential"]
+        value = int(unit) if column == "benchmark_year" else unit
+        refit = fit_contrast(
+            group.filter(pl.col(column) != value),
+            "coverage",
+            reading="within",
+            form="year",
+        )
+        assert row["influential_contrast"] == pytest.approx(refit.contrast)
+
+
+def test_ruled_out_keeps_each_status_and_transition_apart():
+    rows = []
+    for status, transition, low in (
+        ("NSA", "F_S", -1.0),
+        ("NSA", "F_T", -2.0),
+        ("SA", "F_S", -3.0),
+    ):
+        for form, shift in (("trend", 0.0), ("year", 1.0)):
+            rows.append(
+                {
+                    "covariate": "coverage",
+                    "seasonal_status": status,
+                    "transition": transition,
+                    "reading": "within",
+                    "form": form,
+                    "low": low + shift,
+                    "high": -low + shift,
+                }
+            )
+    rows.append({**rows[0], "covariate": "rse_level", "low": -7.0, "high": 7.0})
+    result = ruled_out(pl.DataFrame(rows))
+    assert result.select(
+        "covariate", "seasonal_status", "transition", "low", "high"
+    ).rows() == [
+        ("coverage", "NSA", "F_S", -1.0, 2.0),
+        ("coverage", "NSA", "F_T", -2.0, 3.0),
+        ("coverage", "SA", "F_S", -3.0, 4.0),
+        ("rse_level", "NSA", "F_S", -7.0, 7.0),
+    ]
