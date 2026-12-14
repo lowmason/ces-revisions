@@ -34,6 +34,8 @@
 
 ## Open for plan review
 
+The owner approved the plan with these defaults on 2026-12-13 ("Yes").
+
 1. Straddling. The spec marks 2025 as straddling although its first month is the change month. Default: each month takes the regime of the latest change that applies to its forecast's schedule, and the post-benchmark change applies only to post-benchmark months. A span straddles when its months hold more than one regime. This gives exactly the spec's four spans. Other choice: a hand-listed set of straddling years. Task 1.
 2. The 12-month check covers spans 2004–2026 only. The build holds 5 months of span 2027, which no table uses. Task 1.
 3. The year whose removal moves a slope most is the year with the largest absolute change from the full fit, as in plan 17. Task 2.
