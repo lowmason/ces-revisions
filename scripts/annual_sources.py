@@ -6,6 +6,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from collections.abc import Callable
 from datetime import UTC, datetime
 from pathlib import Path
 from time import sleep
@@ -16,6 +17,7 @@ import polars as pl
 from dotenv import dotenv_values
 
 from ces_revisions.annual import raw
+from ces_revisions.annual.funding_tables import KEYED_EARLIER_SOURCES, SOURCE_ROLES
 
 QCEW_REVISIONS_URL = "https://www.bls.gov/cew/revisions/qcew-revisions.csv"
 PROJECT_ENV = raw.ROOT / ".project.env"
@@ -32,23 +34,32 @@ def load_contact_email(env_file: Path = PROJECT_ENV) -> str | None:
     return value if "@" in value and not value.startswith("@") else None
 
 
-def download(url: str, contact_email: str) -> tuple[bytes, str]:
-    """Fetch `url`; only a bls.gov host sees the contact address in the User-Agent."""
+def download(
+    url: str,
+    contact_email: str,
+    hosts: Callable[[str], bool] = archive_inventory.is_bls_host,
+) -> tuple[bytes, str]:
+    """Fetch `url`; only a host that `hosts` accepts sees the contact address."""
     with archive_inventory.open_url(
-        url, timeout=300, contact=contact_email
+        url, timeout=300, contact=contact_email, hosts=hosts
     ) as response:
         return response.read(), response.headers.get("Last-Modified", "")
 
 
-def retrying_download(url: str, contact_email: str) -> tuple[bytes, str]:
+def retrying_download(
+    url: str,
+    contact_email: str,
+    *,
+    hosts: Callable[[str], bool] = archive_inventory.is_bls_host,
+) -> tuple[bytes, str]:
     """Retry transient network failures with the archive's proven backoff policy."""
     for number in range(1, ATTEMPTS):
         try:
-            return download(url, contact_email)
+            return download(url, contact_email, hosts)
         except OSError:
             sleep(PAUSE_SECONDS * number)
     try:
-        return download(url, contact_email)
+        return download(url, contact_email, hosts)
     except OSError as error:
         raise RuntimeError(f"{url} failed after {ATTEMPTS} attempts") from error
 
@@ -74,12 +85,26 @@ def validate_payload(url: str, payload: bytes) -> None:
         raise ValueError(f"{url} does not have a CSV header")
 
 
+def read_manifest(path: Path) -> pl.DataFrame:
+    return pl.read_csv(
+        path,
+        schema={
+            "file": pl.String,
+            "sha256": pl.String,
+            "bytes": pl.Int64,
+            "fetched_at": pl.String,
+        },
+    )
+
+
 def refresh_manifest(now: datetime, raw_dir: Path = raw.RAW_DIR) -> int:
     stamp = (
         now.astimezone(UTC).replace(microsecond=0).isoformat().replace("+00:00", "Z")
     )
-    frame = raw.manifest_frame(raw_dir, fetched_at=stamp)
-    frame.write_csv(raw_dir / raw.MANIFEST)
+    manifest = raw_dir / raw.MANIFEST
+    previous = read_manifest(manifest) if manifest.exists() else None
+    frame = raw.manifest_frame(raw_dir, fetched_at=stamp, previous=previous)
+    frame.write_csv(manifest)
     return frame.height
 
 
@@ -97,9 +122,12 @@ def fetch_sources(now: datetime, env_file: Path = PROJECT_ENV) -> int:
     catalog = raw.read_source_catalog()
     with tempfile.TemporaryDirectory(prefix="ces-stage4-fetch-") as directory:
         staging = Path(directory)
-        for row in catalog.filter(pl.col("status") == "available").iter_rows(
-            named=True
-        ):
+        wanted = (
+            (pl.col("status") == "available")
+            & ~pl.col("role").is_in(sorted(SOURCE_ROLES))
+            & ~pl.col("file").is_in(sorted(KEYED_EARLIER_SOURCES))
+        )
+        for row in catalog.filter(wanted).iter_rows(named=True):
             target = staging / row["file"]
             target.parent.mkdir(parents=True, exist_ok=True)
             payload, _ = fetch_catalog_source(row["url"], contact_email)

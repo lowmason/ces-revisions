@@ -206,16 +206,25 @@ def is_bls_host(url: str) -> bool:
     return host == "bls.gov" or host.endswith(".bls.gov")
 
 
-def user_agent(url: str, contact: str | None = None) -> str:
+def is_dol_host(url: str) -> bool:
+    """True for dol.gov and its subdomains, which refuse a User-Agent without a contact."""
+    host = urlsplit(url).hostname or ""
+    return host == "dol.gov" or host.endswith(".dol.gov")
+
+
+def user_agent(
+    url: str, contact: str | None = None, hosts: Callable[[str], bool] = is_bls_host
+) -> str:
     """The User-Agent for a request to `url`.
 
     BLS asks automated clients for a contact address, which BLS_CONTACT_EMAIL supplies when
-    `contact` is None. Only bls.gov hosts get it: every other host, the Internet Archive's
-    replays of BLS pages included, gets the bare product name.
+    `contact` is None. Only hosts that `hosts` accepts get it, bls.gov hosts by default:
+    every other host, the Internet Archive's replays of BLS pages included, gets the bare
+    product name.
     """
     if contact is None:
         contact = os.environ.get("BLS_CONTACT_EMAIL")
-    if contact and is_bls_host(url):
+    if contact and hosts(url):
         return f"{USER_AGENT_PRODUCT} ({contact})"
     return USER_AGENT_PRODUCT
 
@@ -225,32 +234,40 @@ class ContactRedirectHandler(urllib.request.HTTPRedirectHandler):
 
     urllib copies every non-content header of a request to its redirect target, so a bls.gov
     response that redirected to another host would hand that host the contact address. Each hop
-    gets `user_agent` for its own URL instead. `contact` has the meaning it has there.
+    gets `user_agent` for its own URL instead. `contact` and `hosts` have the meaning they
+    have there.
     """
 
-    def __init__(self, contact: str | None = None) -> None:
+    def __init__(
+        self, contact: str | None = None, hosts: Callable[[str], bool] = is_bls_host
+    ) -> None:
         self.contact = contact
+        self.hosts = hosts
 
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         redirected = super().redirect_request(req, fp, code, msg, headers, newurl)
         if redirected is not None:
             redirected.add_header(
-                "User-Agent", user_agent(redirected.full_url, self.contact)
+                "User-Agent", user_agent(redirected.full_url, self.contact, self.hosts)
             )
         return redirected
 
 
 def open_url(
-    url: str, timeout: float, contact: str | None = None
+    url: str,
+    timeout: float,
+    contact: str | None = None,
+    hosts: Callable[[str], bool] = is_bls_host,
 ) -> http.client.HTTPResponse:
     """Open `url` with a User-Agent chosen for every hop, redirects included.
 
     Every fetcher in `scripts/` opens its URLs here, so none can send the contact address to a
-    host other than bls.gov and its subdomains. `contact` has the meaning it has in `user_agent`.
+    host that `hosts` refuses: by default, any host other than bls.gov and its subdomains.
+    `contact` and `hosts` have the meaning they have in `user_agent`.
     """
-    opener = urllib.request.build_opener(ContactRedirectHandler(contact))
+    opener = urllib.request.build_opener(ContactRedirectHandler(contact, hosts))
     request = urllib.request.Request(
-        url, headers={"User-Agent": user_agent(url, contact)}
+        url, headers={"User-Agent": user_agent(url, contact, hosts)}
     )
     return opener.open(request, timeout=timeout)
 

@@ -173,3 +173,18 @@ def test_table_raw_cells_preserve_printed_text():
         ("1", "0", "00"),
         ("1", "1", "26"),
     ]
+
+
+def test_manifest_frame_keeps_the_stamp_of_unchanged_files(tmp_path: Path):
+    old, new = "2026-09-16T14:54:07Z", "2026-11-18T12:00:00Z"
+    (tmp_path / "a").write_bytes(b"same")
+    (tmp_path / "b").write_bytes(b"before")
+    previous = raw.manifest_frame(tmp_path, fetched_at=old)
+    (tmp_path / "b").write_bytes(b"after")
+    (tmp_path / "c").write_bytes(b"new")
+    frame = raw.manifest_frame(tmp_path, fetched_at=new, previous=previous)
+    stamps = dict(zip(frame["file"], frame["fetched_at"], strict=True))
+    assert stamps == {"a": old, "b": new, "c": new}
+    assert frame["sha256"].to_list() == [
+        hashlib.sha256(body).hexdigest() for body in (b"same", b"after", b"new")
+    ]

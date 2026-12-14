@@ -122,18 +122,37 @@ def content_sha256(frame: pl.DataFrame) -> str:
     return hashlib.sha256(payload).hexdigest()
 
 
-def manifest_frame(raw_dir: Path = RAW_DIR, *, fetched_at: str) -> pl.DataFrame:
-    """Hash every source/transcription below raw_dir except manifest.csv itself."""
+def manifest_frame(
+    raw_dir: Path = RAW_DIR,
+    *,
+    fetched_at: str,
+    previous: pl.DataFrame | None = None,
+) -> pl.DataFrame:
+    """Hash every source/transcription below raw_dir except manifest.csv itself.
+
+    A file whose path and SHA-256 match a row of `previous` keeps that row's `fetched_at`.
+    """
+    kept = (
+        {}
+        if previous is None
+        else {
+            (file, sha256): stamp
+            for file, sha256, stamp in previous.select(
+                "file", "sha256", "fetched_at"
+            ).iter_rows()
+        }
+    )
     rows = []
     for path in sorted(raw_dir.rglob("*")):
         if not path.is_file() or path.name in {MANIFEST, ".DS_Store"}:
             continue
+        file, sha256 = str(path.relative_to(raw_dir)), file_sha256(path)
         rows.append(
             {
-                "file": str(path.relative_to(raw_dir)),
-                "sha256": file_sha256(path),
+                "file": file,
+                "sha256": sha256,
                 "bytes": path.stat().st_size,
-                "fetched_at": fetched_at,
+                "fetched_at": kept.get((file, sha256), fetched_at),
             }
         )
     return pl.DataFrame(

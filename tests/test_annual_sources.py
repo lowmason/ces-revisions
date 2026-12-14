@@ -12,6 +12,11 @@ from bls_contact import require_bls_contact
 from fake_https import serve_https
 
 from ces_revisions.annual import raw
+from ces_revisions.annual.funding_tables import (
+    KEYED_EARLIER_SOURCES,
+    SOURCE_ROLES,
+    read_funding_table,
+)
 
 
 def manifest_rows() -> list[dict[str, str]]:
@@ -105,7 +110,7 @@ def test_retrying_download_backs_off_after_a_transient_network_error(monkeypatch
     attempts = iter([OSError("connection refused"), (b"payload", "last modified")])
     pauses = []
 
-    def flaky_download(url, contact):
+    def flaky_download(url, contact, hosts):
         result = next(attempts)
         if isinstance(result, Exception):
             raise result
@@ -142,6 +147,7 @@ def test_fetch_validates_every_payload_before_replacing_sources(
     existing.write_bytes(b"old source")
     catalog = pl.DataFrame(
         {
+            "role": ["technical_notes", "technical_notes"],
             "status": ["available", "available"],
             "url": ["https://www.bls.gov/one.htm", "https://www.bls.gov/two.pdf"],
             "file": ["bls/one.htm", "bls/two.pdf"],
@@ -153,7 +159,7 @@ def test_fetch_validates_every_payload_before_replacing_sources(
     monkeypatch.setattr(
         annual_sources,
         "download",
-        lambda url, contact: (
+        lambda url, contact, hosts: (
             (b"<html>new source</html>" if url.endswith(".htm") else b"error"),
             "",
         ),
@@ -165,6 +171,63 @@ def test_fetch_validates_every_payload_before_replacing_sources(
             env_file=tmp_path / "missing.env",
         )
     assert existing.read_bytes() == b"old source"
+
+
+def test_refresh_manifest_keeps_existing_rows(tmp_path: Path):
+    (tmp_path / "one.htm").write_bytes(b"one")
+    (tmp_path / "two.pdf").write_bytes(b"%PDF-two")
+    annual_sources.refresh_manifest(
+        datetime(2026, 9, 16, 14, 54, 7, tzinfo=UTC), tmp_path
+    )
+    before = (tmp_path / raw.MANIFEST).read_text().splitlines()
+    (tmp_path / "three.csv").write_bytes(b"a,b\n")
+    annual_sources.refresh_manifest(datetime(2026, 11, 18, 12, tzinfo=UTC), tmp_path)
+    after = (tmp_path / raw.MANIFEST).read_text().splitlines()
+    assert [line for line in after if not line.startswith("three.csv,")] == before
+    (added,) = [line for line in after if line.startswith("three.csv,")]
+    assert added.endswith(",4,2026-11-18T12:00:00Z")
+
+
+def test_fetch_skips_the_o11_sources(monkeypatch, tmp_path: Path):
+    raw_dir = tmp_path / "raw"
+    raw_dir.mkdir()
+    catalog = pl.DataFrame(
+        {
+            "role": ["budget_justification", "sample_metadata", "technical_notes"],
+            "status": ["available", "available", "available"],
+            "url": [
+                "https://www.dol.gov/cbj.pdf",
+                "https://www.dol.gov/CBJ-2024-V3-01.pdf",
+                "https://www.bls.gov/one.htm",
+            ],
+            "file": ["dol/cbj.pdf", "dol/cbj-2024-v3-01.pdf", "bls/one.htm"],
+        }
+    )
+    requested = []
+
+    def download(url, contact, hosts):
+        requested.append(url)
+        return b"<html>new source</html>", ""
+
+    monkeypatch.setattr(raw, "RAW_DIR", raw_dir)
+    monkeypatch.setattr(raw, "read_source_catalog", lambda: catalog)
+    monkeypatch.setattr(annual_sources.shutil, "which", lambda command: "/pdftotext")
+    monkeypatch.setattr(annual_sources, "download", download)
+    # The default raw directory of refresh_manifest is the committed one.
+    monkeypatch.setattr(annual_sources, "refresh_manifest", lambda now: 0)
+    monkeypatch.setenv("BLS_CONTACT_EMAIL", "someone@example.org")
+    annual_sources.fetch_sources(
+        datetime(2026, 11, 18, tzinfo=UTC), env_file=tmp_path / "missing.env"
+    )
+    assert requested == ["https://www.bls.gov/one.htm"]
+
+
+def test_every_keyed_source_is_kept_from_the_refresh():
+    catalog = raw.read_source_catalog()
+    o11 = set(catalog.filter(pl.col("role").is_in(sorted(SOURCE_ROLES)))["file"])
+    cited = set(read_funding_table()["source_file"])
+    assert cited <= o11 | KEYED_EARLIER_SOURCES
+    assert KEYED_EARLIER_SOURCES <= cited
 
 
 def test_source_catalog_has_one_local_path_per_available_source():
@@ -245,3 +308,47 @@ def test_live_qcew_header_has_not_changed(monkeypatch):
         "Year,Quarter,Area,Field,Initial Value,First Revised Value,"
         "Second Revised Value,Third Revised Value,Fourth Revised Value,Final Value"
     )
+
+
+def test_o11_sources_are_catalogued_and_archived():
+    import funding_sources
+
+    from ces_revisions.annual.funding_tables import FUNDING_TABLE
+
+    catalog = pl.read_csv(raw.RAW_DIR / raw.SOURCE_CATALOG, infer_schema_length=0)
+    by_role = {
+        role: catalog.filter(pl.col("role") == role).rows(named=True)
+        for role in ("budget_justification", "transition_brief", "price_deflator")
+    }
+    years = [*range(2011, 2024), 2025, 2026]
+    assert [row["source_id"] for row in by_role["budget_justification"]] == [
+        f"cbj-{year}" for year in years
+    ]
+    assert [row["source_id"] for row in by_role["transition_brief"]] == [
+        "bls-transition-brief"
+    ]
+    [deflator] = by_role["price_deflator"]
+    vintage = deflator["file"].removeprefix("alfred/gdpdef-").removesuffix(".json")
+    assert deflator["source_id"] == f"gdpdef-{vintage}"
+    assert vintage in deflator["source_locator"]
+    assert "api_key" not in deflator["url"]
+    for row in [*by_role["budget_justification"], *by_role["transition_brief"]]:
+        text = raw.RAW_DIR / funding_sources.derived(row["file"])
+        assert (raw.RAW_DIR / row["file"]).is_file()
+        if row["role"] == "budget_justification":
+            funding_sources.validate_cbj_text(text.read_text(encoding="utf-8"))
+        else:
+            funding_sources.validate_brief_text(text.read_text(encoding="utf-8"))
+    assert (raw.RAW_DIR / funding_sources.derived(deflator["file"])).is_file()
+    manifest = annual_sources.read_manifest(raw.RAW_DIR / raw.MANIFEST)
+    new = {
+        path
+        for row in [*by_role.values()]
+        for item in row
+        for path in (item["file"], funding_sources.derived(item["file"]))
+    }
+    kept = manifest.filter(
+        ~pl.col("file").is_in([*new, raw.SOURCE_CATALOG, FUNDING_TABLE])
+    )["fetched_at"]
+    assert kept.len() > 0
+    assert set(kept) == {"2026-09-16T14:54:07Z"}

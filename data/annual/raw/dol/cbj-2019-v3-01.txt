@@ -1,0 +1,2701 @@
+              FY 2019
+
+CONGRESSIONAL BUDGET JUSTIFICATION
+
+    BUREAU OF LABOR STATISTICS
+This page is intentionally left blank.
+                                 BUREAU OF LABOR STATISTICS
+
+                                               TABLE OF CONTENTS
+
+
+Appropriation Language ..................................................................................................... 1
+Summary of Changes .......................................................................................................... 3
+Summary Budget Authority and FTE by Activity .............................................................. 4
+Budget Authority by Object Class ...................................................................................... 5
+Authorizing Statutes............................................................................................................ 6
+Appropriation History ......................................................................................................... 7
+Overview ............................................................................................................................. 8
+Organization Chart ............................................................................................................ 11
+Cross-Cutting Measures .................................................................................................... 13
+Budget Activities
+  Labor Force Statistics ................................................................................................... 15
+  Prices and Cost of Living.............................................................................................. 33
+  Compensation and Working Conditions ....................................................................... 43
+  Productivity and Technology ........................................................................................ 53
+  Executive Direction and Staff Services ........................................................................ 61
+This page is intentionally left blank.
+                         BUREAU OF LABOR STATISTICS
+
+                              APPROPRIATION LANGUAGE
+
+                                        Federal Funds
+
+                                SALARIES AND EXPENSES
+
+       For necessary expenses for the Bureau of Labor Statistics, including advances or
+reimbursements to State, Federal, and local agencies and their employees for services rendered,
+$544,827,000, together with not to exceed $64,559,000 which may be expended from the
+Employment Security Administration account in the Unemployment Trust Fund.
+
+Note—A full-year 2018 appropriation for this account was not enacted at the time the budget
+was prepared; therefore, the budget assumes this account is operating under the Continuing
+Appropriations Act, 2018 (Division D of P.L. 115–56, as amended). The amounts included for
+2018 reflect the annualized level provided by the continuing resolution.
+
+
+
+
+                                            BLS - 1
+                               BUREAU OF LABOR STATISTICS
+
+                            AMOUNTS AVAILABLE FOR OBLIGATION
+                                                 (Dollars in Thousands)
+                                                         FY 2017              FY 2018             FY 2019
+                                                         Enacted           Full Year C.R.         Request
+                                                   FTE        Amount      FTE     Amount      FTE    Amount
+A. Appropriation                                   2,185     $544,000     2,090   $544,000    2,090   $544,827
+    Rescission reduction pursuant to P.L. 115-
+    56 for FY 2018                                     0           $0         0    -$3,696        0         $0
+Subtotal Appropriation                             2,185     $544,000     2,090   $540,304    2,090   $544,827
+Offsetting Collections From:
+  Reimbursements                                     154       $32,145     152     $31,901     152     $32,082
+  Trust Funds                                          0       $65,000       0     $65,000       0     $64,559
+    Rescission reduction pursuant to
+    P.L. 115-56 for FY 2018                            0            $0       0       -$441       0          $0
+  Trust Funds, Revised                                 0       $65,000       0     $64,559       0     $64,559
+Subtotal Offsetting Collections                      154       $97,145     152     $96,460     152     $96,641
+
+
+B. Gross Budget Authority                          2,339     $641,145     2,242   $636,764    2,242   $641,468
+Offsetting Collections To:
+  Reimbursements                                    -154      -$32,145    -152     -$31,901   -152    -$32,082
+Subtotal                                            -154      -$32,145    -152     -$31,901   -152    -$32,082
+
+
+C. Budget Authority Before Committee               2,185     $609,000     2,090   $604,863    2,090   $609,386
+Offsetting Collections From:
+  Reimbursements                                     154       $32,145     152     $31,901     152     $32,082
+Subtotal                                             154       $32,145     152     $31,901     152     $32,082
+
+
+D. Total Budgetary Resources                       2,339     $641,145     2,242   $636,764    2,242   $641,468
+Unobligated Balance Expiring:
+  Budget Authority Before Committee                  -32         -$668       0          $0       0         $0
+  Reimbursements                                      -2       -$3,336       0          $0       0         $0
+Subtotal                                             -34       -$4,004       0          $0       0         $0
+
+
+E. Total, Estimated Obligations                    2,305     $637,141     2,242   $636,764    2,242   $641,468
+
+
+
+
+                                                       BLS - 2
+                                   BUREAU OF LABOR STATISTICS
+
+                                              SUMMARY OF CHANGES
+                                                    (Dollars in Thousands)
+
+                                      FY 2018                           FY 2019
+                                   Full Year C.R.                       Request                            Net Change
+  Budget Authority
+   General Funds                                 $540,304                           $544,827                            +$4,523
+   Trust Funds                                    $64,559                            $64,559                                 $0
+   Total                                         $604,863                           $609,386                            +$4,523
+
+  Full Time Equivalents
+   General Funds                                     2,090                             2,090                                    0
+   Trust Funds                                           0                                 0                                    0
+   Total                                             2,090                             2,090                                    0
+
+                                                                                          FY 2019 Change
+       Explanation of Change              FY 2018 Base           Trust Funds           General Funds                Total
+                                        FTE      Amount       FTE      Amount       FTE         Amount       FTE        Amount
+Increases:
+ A. Built-Ins:
+   To Provide For:
+   One day more of pay                  2,090    $271,087         0            $0      0           $1,081       0           $1,081
+   Rental payments to GSA                   0     $38,404         0            $0      0            $333        0            $333
+   Other Federal sources (DHS
+   Charges)                                 0      $6,091         0            $0      0              $54       0            $54
+   Built-Ins Subtotal                   2,090   +$315,582         0            $0      0          +$1,468       0        +$1,468
+
+ B. Programs:
+  Core statistical program operations   2,090    $604,863         0            $0      0           $2,979       0           $2,979
+  Streamlining functions across
+  federal statistical agencies              0          $0         0           $0       0           $2,158       0         $2,158
+  Programs Subtotal                     2,090    $604,863         0          +$0       0          +$5,137       0        +$5,137
+
+Total Increase                          2,090   +$604,863         0          +$0       0          +$6,605       0        +$6,605
+
+Decreases:
+ A. Built-Ins:
+  To Provide For:
+  Federal Employees' Compensation
+  Act (FECA)                            2,090        $193         0            $0      0             -$51       0              -$51
+  Reduction to absorb built-ins             0     $57,376         0            $0      0          -$1,417       0           -$1,417
+  Built-Ins Subtotal                    2,090     $57,569         0            $0      0          -$1,468       0           -$1,468
+
+ B. Programs:
+  HR Consolidation                       183      $35,391         0            $0      0            -$614       0            -$614
+  Programs Subtotal                      183      $35,391         0            $0      0            -$614       0            -$614
+
+Total Decrease                          2,090    +$89,610         0            $0      0          -$2,082       0           -$2,082
+
+Total Change                            2,090   +$604,863         0            $0      0          +$4,523       0        +$4,523
+
+
+
+
+                                                          BLS - 3
+                                            BUREAU OF LABOR STATISTICS
+
+                                     SUMMARY BUDGET AUTHORITY AND FTE BY ACTIVITY
+                                                         (Dollars in Thousands)
+
+                                                   FY 2017                     FY 2018                 FY 2019            Diff. FY 19 Request /
+                                                   Enacted                  Full Year C.R.             Request            FY 18 Full Year C.R.
+                                             FTE       Amount          FTE          Amount       FTE       Amount         FTE         Amount
+Labor Force Statistics                        522        $267,705           509      $267,260     509       $273,957            0         $6,697
+General Funds                                 522            202,705        509        202,701    509        209,398            0          6,697
+Unemployment Trust Funds                           0          65,000           0        64,559         0         64,559         0                 0
+
+
+Prices and Cost of Living                    1,022       $210,357       1,008        $208,944    1,008      $207,235            0        -$1,709
+General Funds                                1,022           210,357    1,008          208,944   1,008       207,235            0         -1,709
+
+
+Compensation and Working Conditions           356            $84,344        337        $82,517    337        $80,947            0        -$1,570
+General Funds                                 356             84,344        337         82,517    337            80,947         0         -1,570
+
+
+Productivity and Technology                    55            $10,974          53       $10,751     53        $10,622            0          -$129
+General Funds                                  55             10,974          53        10,751     53            10,622         0           -129
+
+
+Executive Direction and Staff Services        198            $35,620        183        $35,391    183        $36,625            0         $1,234
+General Funds                                 198             35,620        183         35,391    183            36,625         0          1,234
+
+
+Total                                        2,153       $609,000       2,090        $604,863    2,090      $609,386            0         $4,523
+ General Funds                               2,153       $544,000       2,090        $540,304    2,090      $544,827            0         $4,523
+ Unemployment Trust Funds                          0         $65,000           0       $64,559         0     $64,559            0              $0
+
+NOTE: FY 2017 reflects actual FTE.
+
+
+
+
+                                                                  BLS - 4
+                            BUREAU OF LABOR STATISTICS
+
+                          BUDGET AUTHORITY BY OBJECT CLASS
+                                           (Dollars in Thousands)
+                                                                                              Diff. FY 19
+                                                                                               Request /
+                                                                       FY 2018                  FY 18
+                                                          FY 2017      Full Year   FY 2019     Full Year
+                                                          Enacted        C.R.      Request       C.R.
+       Full-Time Equivalent
+        Full-Time Permanent                                  1,908         1,822      1,808          -14
+        Other                                                  277           268        282           14
+        Reimbursable                                           154           152        152            0
+       Total                                                 2,339         2,242      2,242            0
+       Average ES Salary                                  $177,000      $180,000   $181,000       $1,000
+       Average GM/GS Grade                                    11.2          11.3       11.3            0
+       Average GM/GS Salary                                $92,000       $94,000    $95,000       $1,000
+
+11.1   Full-time permanent                                $189,008      $190,418   $190,930          $512
+11.3   Other than full-time permanent                       12,486        13,251     13,596           345
+11.5   Other personnel compensation                          3,873         3,880      2,502        -1,378
+11.9   Total personnel compensation                        205,367       207,549    207,028          -521
+12.1   Civilian personnel benefits                          66,836        67,611     67,888           277
+13.0   Benefits for former personnel                            56            56         56             0
+21.0   Travel and transportation of persons                  5,729         5,393      5,949           556
+22.0   Transportation of things                                  0             0          0             0
+23.1   Rental payments to GSA                               33,285        38,404     38,737           333
+23.2   Rental payments to others                               109            69        109            40
+23.3   Communications, utilities, and miscellaneous
+       charges                                               5,066         5,290      5,366           76
+24.0   Printing and reproduction                             1,544         1,501      1,589           88
+25.1   Advisory and assistance services                         33            33         33            0
+25.2   Other services from non-Federal sources              15,182        11,907     17,531        5,624
+25.3   Other goods and services from Federal sources 1/    130,377       126,979    128,651        1,672
+25.5   Research and development contracts                   10,448         6,320     12,591        6,271
+25.7   Operation and maintenance of equipment               55,273        57,376     44,751      -12,625
+26.0   Supplies and materials                                  980         1,139      1,217           78
+31.0   Equipment                                             6,669         3,404      5,869        2,465
+41.0   Grants, subsidies, and contributions                 72,046        71,832     72,021          189
+42.0   Insurance claims and indemnities                          0             0          0            0
+       Total                                              $609,000      $604,863   $609,386       $4,523
+
+1/ Other goods and services from Federal sources
+      Working Capital Fund                                   $35,054     $32,398    $32,398           $0
+      DHS Services                                             5,768       6,091      6,145           54
+      Census Bureau                                           87,683      86,240     88,625        2,385
+
+
+
+
+                                                   BLS - 5
+                         BUREAU OF LABOR STATISTICS
+
+                                  AUTHORIZING STATUTES
+
+                                                       Statute No. /        Expiration
+                    Legislation                          US Code              Date
+An Act to Establish the Bureau of Labor, 1884       29 U.S.C. 1 et. seq.       n/a
+(amended by Act of 1913 to establish the
+Department of Labor)
+
+The Wagner-Peyser Act of 1933, as amended           29 U.S.C. 49 et. seq.      n/a
+
+Veterans’ Employment, Training, and                  38 U.S.C. 4110A           n/a
+Counseling Amendments of 1988
+
+Trade Act of 1974                                     19 U.S.C. 2393           n/a
+
+Federal Employees Pay Comparability Act             5 U.S.C. 5301-5304         n/a
+
+Occupational Safety and Health Act of 1970             29 U.S.C. 673           n/a
+
+
+
+
+                                          BLS - 6
+                               BUREAU OF LABOR STATISTICS
+
+                                      APPROPRIATION HISTORY
+                                               (Dollars in Thousands)
+          Budget
+        Estimates to              House                 Senate
+         Congress               Allowance              Allowance             Appropriation              FTE
+2009        $592,806    1/                               $598,306    1/            $597,182    1/      2,376
+2010         611,623                611,623                                         611,447    2/      2,393
+2011         645,351                611,447    3/         632,488    3/             610,224    4/      2,338
+2012         647,030                                      611,224                   609,071    5/      2,313
+2013         618,207                                                                577,213    6/      2,239
+2014         613,794                                                                592,212            2,232
+2015         610,082                                                                592,212            2,234
+2016         632,737                                                                609,000            2,195
+2017         640,943                                      609,000                   609,000            2,185
+2018         607,842                607,936                                                    7/               7/
+
+2019         609,386                                                                                   2,090
+
+1/   Includes a comparative transfer from ODEP to BLS of $550 and -0- FTE.
+2/   Does not reflect a transfer from the BLS to EBSA of $2,700 and -0- FTE.
+3/   Reflects a full-year continuing resolution funding level passed by the Full House.
+4/   Reflects a rescission of $1,223 pursuant to P.L. 112-10.
+5/   Reflects a rescission of $1,153 pursuant to P.L. 112-74.
+6/   Reflects a 0.2% across-the-board rescission pursuant to P.L. 113-6 and the sequestration reduction pursuant to
+     the Balanced Budget and Emergency Deficit Control Act of 1985.
+7/   A full-year 2018 appropriation for this account was not enacted at the time the budget was prepared.
+
+
+
+
+                                                      BLS - 7
+                          BUREAU OF LABOR STATISTICS
+
+                                          OVERVIEW
+
+Introduction
+
+The Bureau of Labor Statistics (BLS) of the U.S. Department of Labor (DOL) is the principal
+federal statistical agency responsible for measuring labor market activity, working conditions,
+and price changes in the economy. Its mission is to collect, analyze, and disseminate some of the
+nation’s most sensitive and important economic data to support public and private decision-
+making. Like all federal statistical agencies, the BLS executes its statistical mission with
+independence. The BLS serves the general public, the U.S. Congress, DOL and other federal
+agencies, state and local governments, and business and labor by providing data products that are
+accurate, objective, relevant, timely, and accessible, as well as technical assistance and
+consulting services. Policies and decisions based on BLS data affect virtually all Americans, and
+the wide range of BLS data products is necessary to fulfill the diverse needs of a broad customer
+base. For FY 2019, the BLS requests $609,386,000, which is a $4,523,000 increase over the
+FY 2018 Full Year Continuing Resolution (CR) level of $604,863,000, and 2,090 FTE.
+
+The June 27, 1884, Act that established the BLS states, “The general design and duties of the
+Bureau of Labor Statistics shall be to acquire and diffuse among the people of the United States
+useful information on subjects connected with labor, in the most general and comprehensive
+sense of that word, and especially upon its relation to the capital, the hours of labor, social,
+intellectual, and moral prosperity.”
+
+Several BLS series are used in the administration of federal programs. For example, the Internal
+Revenue Service (IRS) ties changes in federal income tax brackets to annual changes in the
+Consumer Price Index (CPI). Beginning with tax year 2018, the chained CPI will be used to
+calculate tax brackets. The IRS also uses this CPI data to adjust income eligibility thresholds for
+the Earned Income Tax Credit (EITC). Select CPIs and Employment Cost Indexes also are used
+in updates to the Medicare Prospective Payment System, and Consumer Expenditure (CE) data
+are used to adjust the U.S. cost of living allowances for U.S. military locations. Changes in BLS
+data have direct effects on overall federal budget expenditures, including federal allocations to
+state and local jurisdictions. States and local jurisdictions use Local Area Unemployment
+Statistics data to allocate federal funds from assistance programs in such areas as employment,
+training, public works, and welfare assistance. Businesses use BLS data to make employee wage
+and benefit decisions, and private citizens make relocation decisions based on unemployment
+data for states, metro areas, and major cities.
+
+The BLS contributes to DOL’s Vision of Helping American workers gain and hold good, safe
+jobs by providing timely and accurate data on the economic conditions of workers and their
+families while adhering to the highest quality standards. The BLS conforms to the conceptual
+framework of the Interagency Council on Statistical Policy’s “Guidelines for Reporting
+Performance by Statistical Agencies” and the Office of Management and Budget’s Statistical
+Policy Directives. The BLS reports the full cost to produce its data products. The BLS also
+measures accuracy, timeliness, relevance, dissemination, and mission achievement. These six
+criteria are common among statistical agencies, because they represent critical aspects of a
+statistical program’s performance. Using these common concepts as a basis for measuring and
+
+                                             BLS - 8
+                         BUREAU OF LABOR STATISTICS
+
+reporting on statistical agency outcomes helps to inform decision-makers more consistently
+about the performance of statistical agencies. As the BLS continues to improve the information
+that it makes available to decision-makers, the BLS will reflect these changes in its performance
+measures and targets in budget submissions and other documents.
+
+(1) Labor Force Statistics – The Budget request of $273,957,000 and 509 FTE will provide
+funds to support the production, analysis, and publication of data on payroll employment and the
+civilian labor force, employment and unemployment, persons not in the labor force, labor
+demand and turnover, wages, hours, earnings, occupational employment, time use, and
+employment projections.
+
+In FY 2019, resources permitting, the BLS will explore expanding collection capabilities for
+additional Current Employment Statistics and QCEW information by adding a new Electronic
+Data Interchange (EDI) Center. The BLS also will explore the feasibility of collecting the
+Occupational Employment Statistics program data via the EDI Center. More information on this
+reform proposal can be found on BLS-24.
+
+(2) Prices and Cost of Living – The Budget request of $207,235,000 and 1,008 FTE will
+provide funds to support the production, analysis, and publication of a wide variety of
+information on price changes in the U.S. economy, specifically the CPI, the Producer Price
+Index, the U.S. Import and Export Price Indexes from the International Price Program, and data
+from the CE Survey.
+
+In FY 2019, the BLS expects to improve survey efficiencies by incorporating questions from the
+Telephone Point of Purchase Survey (TPOPS) into the CE Survey thereby eliminating TPOPS as
+a stand-alone survey. More information on this reform proposal can be found on BLS-36.
+
+(3) Compensation and Working Conditions – The Budget request of $80,947,000 and
+337 FTE will provide funds to support the production, analysis, and publication of a diverse set
+of measures of employee compensation; work stoppage statistics; and the compilation of data on
+work-related injuries, illnesses, and fatalities.
+
+(4) Productivity and Technology – The Budget request of $10,622,000 and 53 FTE will
+provide funds to support the production, analysis, and publication of data on productivity trends
+in the U.S. economy, as well as in major sectors and individual industries; and the examination
+of the factors underlying productivity growth.
+
+(5) Executive Direction and Staffing Services – The Budget requests $36,625,000 and 183
+FTE. This request level supports a review of how the Administration can streamline Federal
+statistical functions across multiple Federal statistical agencies in order to increase cost-
+effectiveness, improve data quality, and reduce respondent burden. The FY 2019 request also
+includes a program decrease of $614,000 to reflect the Department’s consolidation of human
+resources functions into the Office of the Assistant Secretary for Administration and
+Management, as described in the Working Capital Fund budget. The remaining funding will
+provide funds to support agency-wide policy and management direction, and centralized program
+support activities, such as data dissemination, field operations, the Internet Data Collection
+
+                                             BLS - 9
+                          BUREAU OF LABOR STATISTICS
+
+Facility, and statistical methods research necessary to produce and release statistical and research
+output in a reliable, secure, timely, and effective manner.
+
+
+
+
+                                             BLS - 10
+                                                BUREAU OF LABOR STATISTICS
+
+
+                                       ORGANIZATION CHART
+                                                        OFFICE OF THE COMMISSIONER
+
+                                                                 COMMISSIONER
+
+                                                                    VACANT
+
+
+                                                              DEPUTY COMMISSIONER
+
+                                                              WILLIAM J. WIATROWSKI
+
+
+
+
+        OFFICE OF EMPLOYMENT             OFFICE OF PRICES AND                     OFFICE OF COMPENSATION              OFFICE OF PRODUCTIVITY
+         AND UNEMPLOYMENT                 LIVING CONDITIONS                            AND WORKING                        AND TECHNOLOGY
+              STATISTICS                                                                CONDITIONS
+
+       ASSOCIATE COMMISSIONER          ASSOCIATE COMMISSIONER                   ASSOCIATE COMMISSIONER                ASSOCIATE COMMISSIONER
+
+         MICHAEL W. HORRIGAN              DAVID M. FRIEDMAN                           KRISTEN A. MONACO                  LUCY P. ELDRIDGE
+
+
+
+
+OFFICE OF TECHNOLOGY AND          OFFICE OF SURVEY                 OFFICE OF                 OFFICE OF PUBLICATIONS            OFFICE OF FIELD
+    SURVEY PROCESSING            METHODS RESEARCH                ADMINISTRATION               AND SPECIAL STUDIES               OPERATIONS
+
+ASSOCIATE COMMISSIONER         ASSOCIATE COMMISSIONER      ASSOCIATE COMMISSIONER           ASSOCIATE COMMISSIONER         ASSOCIATE COMMISSIONER
+
+    CAROL M. MULLINS                  VACANT               NANCY F. RUIZ DE GAMBOA              MICHAEL D. LEVI                 JAY A. MOUSA
+
+
+
+
+                                                                   BLS - 11
+                                                         BUREAU OF LABOR STATISTICS
+
+                                                            BLS CROSS-CUTTING MEASURES
+                                                                                                                                           FY 2018
+                                                                                                                     FY 2017               Full Year       FY 2019
+                                                                                                                     Enacted                 C.R.          Request
+                                                                                                              Target        Result          Target          Target
+BLS 5.1 CCM.01.T         Percentage of timeliness targets achieved for the Principal Federal Economic
+                         Indicators (PFEIs) 1/ 2/                                                             100%           100%            100%            100%
+BLS 5.1 CCM.02.A         Percentage of accuracy targets achieved for the PFEIs 1/ 3/                          100%           100%            100%            100%
+BLS 5.1 CCM.03.R         Percentage of relevance targets achieved for the PFEIs 1/ 4/                         100%           100%            100%            100%
+BLS 5.1 CCM.04           Average number of BLS website page views each month (Dissemination)                16,400,000     15,514,973    15,600,000      15,600,000
+BLS 5.1 CCM.05           Customer satisfaction with the BLS website through the ForeSee Experience Index
+                         (FXI) (Mission Achievement) 5/                                                         76             75              76             76
+
+1/ PFEI programs are Current Employment Statistics, Current Population Survey, Consumer Price Index, Producer Price Index, International Price Program, Employment
+   Cost Index, and Major Sector Productivity.
+2/ Measure reflects seven timeliness measures for the PFEI programs.
+3/ Measure reflects 20 accuracy measures for the PFEI programs.
+4/ Measure reflects eight relevance measures for the PFEI programs.
+5/ The BLS will continue to use the ForeSee Experience Index (FXI), formerly known as the E-Government Satisfaction Index (EGSI), to measure customer feedback with its
+   website.
+
+
+
+
+                                                                              BLS - 13
+                              LABOR FORCE STATISTICS
+
+                   BUDGET AUTHORITY BEFORE THE COMMITTEE
+                                         (Dollars in Thousands)
+                                                                                        Diff. FY 19
+                                                                                         Request /
+                                                                FY 2018                   FY 18
+                                                  FY 2017      Full Year    FY 2019     Full Year
+                                                  Enacted         C.R.      Request        C.R.
+   Activity Appropriation                           $267,705     $267,260    $273,957         $6,697
+   FTE                                                   522          509         509              0
+  NOTE: FY 2017 reflects actual FTE. Authorized FTE for FY 2017 was 526.
+
+Introduction
+
+Labor Force Statistics programs produce, analyze, and publish data on payroll employment and
+the civilian labor force, employment and unemployment, persons not in the labor force, labor
+demand and turnover, wages, hours, earnings, occupational employment, time use, and
+employment projections. The programs prepare studies that cover a broad range of topics,
+including annual analyses of labor market developments, occupational analyses, characteristics
+of special worker groups, time-use patterns of workers and nonworkers, and labor force
+experiences of displaced workers. In addition, these programs develop information about the
+labor market and labor force trends 10 years into the future. They also make assessments of the
+effect on employment of specified changes in economic conditions and/or changes in federal
+programs and policies.
+
+Labor Force Statistics programs are authorized by an Act dated July 7, 1930, which provides that
+the BLS shall prepare “...full and complete statistics of the volume of and changes in
+employment...” (29 U.S.C. 1 and 2). Programs in this area help fulfill many requirements of the
+Wagner-Peyser Act as amended by the Workforce Innovation and Opportunity Act (WIOA) of
+2014, including requirements that the Secretary of Labor “...develop and maintain the elements
+of the workforce and labor market information system ...” as well as the development and
+maintenance of national projections of employment opportunities by occupation and industry.
+This legislation requires the development of information on jobs in demand to support states’
+efforts to better train for the hiring needs of business.
+
+Current Population Survey
+
+The Current Population Survey (CPS), a monthly household survey, provides a comprehensive
+body of information on the employment and unemployment experience of the nation’s
+population, classified by age, sex, race, Hispanic origin, and a variety of other characteristics.
+The CPS also provides key inputs into the Local Area Unemployment Statistics (LAUS) models
+for estimating employment and unemployment for states and selected local areas.
+
+Labor force statistics from the CPS, together with data from the Current Employment
+Statistics (CES) program, are among the earliest economic indicators available each month and
+represent the nation’s most comprehensive measures of national employment and
+unemployment. The CPS is a primary source of data on employment status, characteristics of
+the labor force, and emerging trends and changes in the employment and unemployment status
+
+
+                                              BLS - 15
+                             LABOR FORCE STATISTICS
+
+among various groups of workers. These BLS data serve as aids in: monitoring the performance
+of the job market, developing more complete data for labor force planning, determining the
+factors affecting changes in the labor force participation of different population groups, and
+evaluating earnings trends for specific demographic groups.
+
+The BLS data available from this program include:
+
+    o Employment status of the working-age population by age, sex, race, Hispanic origin,
+      marital status, family relationship, educational attainment, professional certification/
+      license attainment, disability status, veteran status, and nativity (i.e., foreign born or
+      native born);
+    o Employed persons by occupation, industry, class of worker, hours of work, full- and part-
+      time status, and reason for working part time (i.e., economic or noneconomic);
+    o Unemployed persons by occupation, industry, and class of worker; duration of
+      unemployment; reasons for unemployment; and methods used to find employment;
+    o Characteristics and job-seeking intentions of persons not in the labor force, including
+      information on discouraged workers and others of significant public policy interest;
+    o Special topics on particular sub-groups of the population, such as women maintaining
+      families, working women with children, or on particular topics, such as work experience
+      and status of high school graduates and dropouts; and
+    o Information on weekly and hourly earnings by demographic group, full- and part-time
+      employment status, occupation, and industry.
+
+•   In FY 2019, the BLS and the Census Bureau will continue to jointly sponsor and oversee the
+    monthly sample survey, with BLS supporting a sample of about 60,000 households.
+    Households are contacted through in-person and telephone interviews. Data generally relate
+    to the calendar week that includes the 12th day of the month.
+
+LABOR MARKET INFORMATION COOPERATIVE STATISTICAL PROGRAM
+
+The BLS operates the CES, Quarterly Census of Employment and Wages (QCEW),
+Occupational Employment Statistics (OES), and LAUS programs in cooperation with the states
+and territories. As noted within their respective descriptions, these programs compose the BLS
+Labor Market Information (LMI) Cooperative Statistical Program, which is conducted in
+accordance with the provisions of the Wagner-Peyser Act as amended by WIOA. The BLS uses
+cooperative agreements to fund the states for these programs. BLS regional staff, under the
+direction of the Office of Field Operations in the national office, negotiate and monitor LMI
+cooperative agreements.
+
+•   Resources permitting, the BLS will explore expanding collection capabilities for additional
+    CES and QCEW information by adding a new Electronic Data Interchange (EDI) Center.
+    The BLS also will explore the feasibility of collecting the OES program data via the EDI
+    Center. More information can be found on BLS-24.
+
+
+
+
+                                            BLS - 16
+                             LABOR FORCE STATISTICS
+
+Current Employment Statistics
+
+The CES program collects information on employment, hours, and earnings from the payroll
+records of employers. The BLS produces national, state, and major metropolitan area data.
+These data are released in partnership with the State Workforce Agencies (SWAs), which
+provide additional state analysis and help disseminate the estimates. National data available
+from the CES program include: nonfarm employment for detailed industry classifications; all
+employee average weekly hours and average hourly and weekly earnings; production worker
+average weekly hours and average hourly and weekly earnings; manufacturing worker overtime
+hours; indexes of aggregate hours and payroll; and diffusion indexes of employment change for
+the nation. Diffusion indexes are a measure of the dispersion of employment change, indicating
+how widespread employment increases and decreases are across industries. The program also
+provides similar data for all states, most metropolitan statistical areas (MSAs), and metropolitan
+divisions, but with less industry detail.
+
+The payroll statistics from the CES program, along with data from the CPS, are among the
+earliest economic indicators available each month and measure the health of the U.S. economy in
+terms of job creation, average earnings, and average length of workweek. These data serve as
+direct input into other major U.S. economic indicators, including the Index of Leading Economic
+Indicators, the Index of Coincident Economic Indicators, the advance and preliminary Personal
+Income estimates produced by the Bureau of Economic Analysis (BEA), the Industrial
+Production Index, and productivity measures. In addition to their critical use as economic
+indicators, the private sector uses these data in plant location planning, wage negotiations,
+economic research and planning, regional analysis, and industry studies.
+
+•   In FY 2019, each month, the BLS will survey about 147,000 businesses and government
+    agencies (composed of approximately 634,000 individual worksites) nationwide. The sample
+    is stratified by state, industry, and the employment size of the business. Respondents provide
+    data for the payroll period that includes the 12th day of the month.
+
+Quarterly Census of Employment and Wages
+
+The QCEW program provides national, state, MSA, and county data on monthly employment
+and quarterly total wages and the number of establishments, by 6-digit North American Industry
+Classification System (NAICS) code and size of establishment, with a six month lag after each
+quarter. These data originate largely from the administrative records of the Unemployment
+Insurance (UI) system in each state. The program includes all employees covered by state and
+federal UI laws, or about 97 percent of total non-farm employment. The workers excluded from
+the UI files are railroad employees, members of the Armed Forces, self-employed persons,
+unpaid family workers, and some agricultural and private household employees.
+
+The BLS uses these data to construct an up-to-date “universe” file, or sample frame, of the
+establishments reporting under the state and federal UI systems, from which it selects samples
+for its establishment-based surveys, such as the CES, OES, Job Openings and Labor Turnover
+Survey (JOLTS), Employment Cost Index, Occupational Safety and Health Statistics (OSHS),
+and Producer Price Index. The QCEW program is responsible for maintaining the accuracy of
+
+                                             BLS - 17
+                             LABOR FORCE STATISTICS
+
+each establishment’s industry code, county code, size class, physical location address, mailing
+address, and other information that directly affects the quality of the survey programs' samples.
+
+In addition, the BLS uses data from this program as the annual employment benchmark by
+industry in the CES, OES, OSHS, and JOLTS programs. Total wages and salaries from the
+QCEW program compose about 48 percent of Personal Income, as measured by the BEA, for the
+nation, states, and counties. The QCEW wage data are the largest single input to the Personal
+Income component of the National Income and Product Accounts. QCEW data also underlie
+state UI actuarial systems (tax rates, employer contributions, and benefit levels). Other uses
+include state and local labor force information, industry trends, forecasting, transportation
+planning, local economic development planning, and allocating about $407 billion in FY 2016 in
+federal funds under such programs as the State Children’s Health Insurance Program. Economic
+research, regional analysis, marketing studies by private industry, industry analysis, and plant
+location studies are further uses of data from this program. The rich industry and geographic
+detail—all 6-digit NAICS industries by county—makes these among the most prized data for
+state and local implementation of the statutory requirements. QCEW also shares data with the
+BEA, Census Bureau, Employment and Training Administration (ETA), National Oceanic and
+Atmospheric Administration, and other agencies to assist with their ongoing production and
+special studies. For example, each quarter, QCEW provides hundreds of thousands of industry
+codes to the Census Bureau for mostly new and small businesses, which improves data quality
+and decreases respondent burden and costs for the Census Bureau. QCEW data also are the basis
+for the BLS Business Employment Dynamics series. These series cover gross job gains and
+losses, data on establishment age and survival, and firm size. In addition, the series include data
+on establishment births, openings and expansions; and deaths, closings and contractions, by
+major industry and state. QCEW data also are used to prepare maps and tabulations of the
+economic impacts of natural disasters for state and federal officials, and are used on an ongoing
+basis to document recovery efforts in affected areas.
+
+In addition, there is a wide array of uses at the state level. For example, decision-makers use
+QCEW data as an input into the state and local occupational employment projects, for revenue
+projections, and by workforce information boards for job training. QCEW data also assist local
+economic developers in identifying occupational needs for attracting businesses. States also rely
+on QCEW data to conduct longitudinal analysis of firms, cluster analysis (e.g., biotech, science,
+technology, engineering, and mathematics (STEM) jobs, healthcare, tourism, and high and low
+wage industries), and high growth business analyses; plan for local services and local
+transportation; determine wage rates; and define UI extended benefit triggers.
+
+•   In FY 2019, the SWAs, in cooperation with the BLS, will collect employment and wage data
+    from an estimated 10 million establishments subject to UI laws. The UI data are
+    supplemented with two BLS collections, the Multiple Worksite Report (MWR) and Annual
+    Refiling Survey (ARS), which are necessary to provide accurate industry and geographical
+    measures at the local level. First, in the MWR, each quarter, over 142,000 multi-unit firms
+    (representing more than 1.7 million worksites and about 42 percent of the employment)
+    report their employment and wages for each establishment, which improves the geographic
+    and industrial accuracy of these key data. Second, in the ARS, the SWAs will contact
+    approximately one-third of all establishments in the private sector with three or more
+
+                                            BLS - 18
+                             LABOR FORCE STATISTICS
+
+    employees, about 1,200,000 establishments, to maintain the accuracy of their industry coding
+    under the NAICS and to update geographical information, such as addresses, which are
+    integral to its use as a sample frame for other BLS business surveys. While the majority of
+    establishments are contacted on a three-year cycle, some establishments in industries that
+    exhibit lower rates of change are selected for a six-year cycle.
+
+Occupational Employment Statistics
+
+The OES program is the only comprehensive source of regularly produced occupational
+employment and wage rate information for the U.S. economy, as well as states, the District of
+Columbia, Guam, Puerto Rico, the Virgin Islands, all metropolitan areas and divisions, and
+balance-of-state areas for each state. The OES program produces employment and wage
+estimates by nonfarm industry and occupation.
+
+Uses of the data include evaluating employment and wages by industry, occupation, and
+geographic area; foreign labor certification; projecting occupational demand for the nation and
+states; vocational planning; estimating social security receipts, and as an input to calculating
+reimbursement rates for Medicare and Medicaid providers; identifying STEM related
+employment and wages for the National Science Foundation; calculating occupational injury
+rates; as an input to the President’s Pay Agent report; and industry skill and technology studies.
+
+The OES portions of the BLS public website generate some of the highest levels of activity
+among all program areas. In addition, OES data are the foundation of the industry-occupation
+matrix used in the Employment Projections (EP) program to produce national occupational
+projections. These data are a critical input to the states’ production of jobs in demand to support
+WIOA. OES employment and wage data are used throughout the Occupational Outlook
+Handbook (OOH) and related career publications, as well as in similar products produced by the
+SWAs for state and local areas.
+
+•   In FY 2019, the SWAs, in cooperation with the BLS, will collect employment and wage
+    information from semi-annual sample panels of approximately 180,000 establishments, for a
+    total of 360,000 for the year. Respondents provide data for a payroll period that includes the
+    12th day of the survey month.
+
+Local Area Unemployment Statistics
+
+The LAUS program provides timely information on labor force and unemployment trends for
+states and local areas. The LAUS program issues monthly estimates for regions and states two
+weeks after the release of national estimates in The Employment Situation. Metropolitan area
+estimates, as well as all remaining sub-state area estimates, are issued about one-and-a-half
+weeks later. LAUS estimates serve as economic indicators and are a major source of information
+for labor market research, analysis, and planning. In addition to economic analysis, another
+important use of LAUS data is in the allocation of federal funds to states and local jurisdictions
+covered by 25 assistance programs across 9 Departments and independent agencies in areas such
+as employment, training, public works, and welfare assistance.
+
+
+
+                                             BLS - 19
+                              LABOR FORCE STATISTICS
+
+Using data from the CPS, CES, and state UI programs, the LAUS program uses time-series
+models to produce monthly estimates for all states, the District of Columbia, New York City, the
+Los Angeles-Long Beach-Glendale metropolitan division, and the balances of New York and
+California. Time-series models also are used for the Chicago, Miami, and Seattle metropolitan
+divisions, the Cleveland and Detroit metropolitan areas, and the five respective balance-of-state
+areas. The LAUS program also seasonally adjusts the resultant model-based estimates for these
+areas. Estimates for counties in non-New England states and cities and towns in New England
+are produced through a building-block approach that also utilizes data from several sources,
+including the CES, QCEW, CPS, and state UI programs, as well as the American Community
+Survey and Population Estimates Program of the Census Bureau, and are adjusted to statewide
+measures of employment and unemployment. The remainder of the sub-state area estimates are
+produced using a disaggregation technique.
+
+Each month, the SWAs, in cooperation with the BLS, develop the labor force, employment, and
+unemployment estimates. The LAUS program runs the state model-based estimates. Also, the
+LAUS program is responsible for the concepts, definitions, and technical procedures that states
+use in the preparation of sub-state labor force and unemployment estimates. Both the SWAs and
+the BLS analyze and publish the LAUS state and sub-state estimates each month.
+
+•   In FY 2019, the BLS will generate monthly estimates of employment and unemployment for
+    approximately 7,800 geographic areas, including all states, labor market areas, counties,
+    cities with a population of 25,000 or more, and cities and towns in New England with
+    populations of at least 1,000. The BLS will continue to generate monthly seasonally-
+    adjusted estimates for non-modeled metropolitan areas and metropolitan divisions.
+
+National Longitudinal Surveys
+
+The National Longitudinal Surveys (NLS) provide a set of data on the labor force experience
+(current labor force status, employment status, work history, and characteristics of current/last
+job), as well as significant life events, of two groups of the U.S. population. These data are
+essential to understanding changes in labor force behavior of groups over time and informing
+policymakers at all levels of government.
+
+Cross-sectional data, such as those from the CPS, primarily provide snapshots of the labor
+market and are used to track changes in the labor force behavior of groups over time. The NLS
+focuses on capturing long-run changes in individual labor force behavior by interviewing the
+same individuals over extended time periods. Economists, sociologists, and other researchers in
+government, the academic community, and private organizations use NLS data to examine and
+inform policymakers at all levels of government about a variety of issues such as:
+
+    o   Employment and earnings of workers in the labor market;
+    o   Educational experience, achievement, and the transition from school to work;
+    o   The effects of training on future employment and wages;
+    o   The ability to advance out of low-wage jobs;
+    o   Relationships between work and various indicators of family well-being;
+    o   The long-term effects of unemployment; and
+
+                                             BLS - 20
+                              LABOR FORCE STATISTICS
+
+    o The retirement behavior of older workers and the problems of the elderly.
+
+In 1979, a cohort was fielded to research the “baby boomer” generation, with a sample of over
+12,000 young men and women who were 14-21 years of age as of December 31, 1978. This
+survey, conducted every year through 1994, is known as the 1979 National Longitudinal Survey
+of Youth (NLSY79). In 1994, the survey began operating on a biennial interview cycle.
+
+In 1997, the BLS began the 1997 National Longitudinal Survey of Youth (NLSY97), a survey
+consisting of 9,000 individuals aged 12-16 as of December 31, 1996. This survey contains an
+oversample of blacks and Hispanics. The young age of this sample (when compared with past
+NLS cohorts) reflects the increased emphasis on early labor market activity and other aspects of
+youths’ lives that have an impact on their labor market successes and their general success in
+becoming productive adults. The long-term objectives of the study are to relate early
+development and influences to later-life outcomes. In 2011, the NLSY97 survey began
+operating on a biennial interview cycle.
+
+•   In FY 2019, the NLS program will begin collection of round 19 of the NLSY97. The NLS
+    program also will complete data collection of round 28 of the NLSY79.
+
+Job Openings and Labor Turnover Survey
+
+The JOLTS program provides monthly national measures on labor demand by broad industry
+groups and by firm size. These measures complement the unemployment rate, which measures
+labor supply. Data published include the levels and rates for job openings, hires, and total
+separations, as well as three breakouts of separations: quits, layoffs and discharges, and other
+separations. These data items also are provided at the total nonfarm level for four regions. Thus,
+policymakers and analysts have a better understanding of imbalances between the demand for
+and the supply of labor, and improved tools for assessing the presence of labor shortages in the
+U.S. labor market. JOLTS data are used for labor market analysis and by the Federal Reserve on
+decisions on monetary policy. These data also provide evidence of upward pressures on wage
+rates.
+
+•   In FY 2019, each month, the BLS will continue to collect data from a sample of
+    16,000 businesses and derive estimates on levels and rates of job openings, hires, and
+    separations (quits, layoffs and discharges, and other separations) at the national level for
+    major industry groups, and at the regional level for total nonfarm employment.
+
+American Time Use Survey
+
+The American Time Use Survey (ATUS) provides nationally representative estimates of how
+Americans spend their time during an average day, both for weekdays and weekends. Data from
+the ATUS enable researchers to develop broader assessments of national well-being and national
+production than otherwise would be available. The ATUS is the only federal survey that
+provides data on the full range of nonmarket activities, from childcare to volunteering. ATUS
+data provide widely used information about how Americans balance work with family and
+community commitments.
+
+                                              BLS - 21
+                             LABOR FORCE STATISTICS
+
+Analysts use these data about time-use, combined with information about respondents’
+demographics, labor force status, and household composition, to examine how much time is
+being invested in childcare and eldercare in U.S. society; how time-use varies based on marital
+and employment status; and how much time people spend in education, among other questions.
+The availability of national time-use data also facilitates comparisons of time-use patterns in the
+United States with patterns in other countries, including alternative measures of Gross Domestic
+Product (GDP) developed by some countries that include measures of the value of non-market
+work. Depending on sponsor availability, modules periodically are added to the survey.
+Additional uses of ATUS data include supplying information to other BLS programs, including
+the EP program; federal agencies and forums, such as the BEA, and the Federal Interagency
+Forums on Aging-Related and Child and Family Statistics; and international organizations, such
+as the Organization for Economic Cooperation and Development.
+
+•   In FY 2019, each month, the BLS and the Census Bureau will survey about 900 individuals,
+    ages 15 and older, drawn from households that recently have completed the monthly CPS.
+
+Employment Projections
+
+The EP program produces long-term (10-year) projections for the labor force, the overall
+economy, and industry and occupational employment and job openings by occupation. National
+employment projections from BLS are used by each state to develop state and area projections,
+which are funded by the ETA. Projections are a critical component of workforce development
+systems and serve as the basis for determining jobs in demand. Determining jobs in demand
+helps align education and training programs with the hiring needs of businesses and is a key
+component of WIOA. Projections also are used for individual career decision purposes by
+students, parents, counselors, dislocated workers, jobseekers, and career changers. The program
+relies on a wide variety of data from the OES, CES, CPS, and QCEW programs, and from other
+federal agencies, such as the BEA and the Census Bureau.
+
+Labor force and labor force participation rate projections for detailed demographic groups are
+produced every two years using CPS data and Census Bureau population projections. These
+projections are used as an input to the preparation of the overall economic, industry, and
+occupational projections, and to further analyze the demographic characteristics of future
+workers and future training and education needs.
+
+The overall economic projections include the GDP, the demand and income composition of the
+GDP, and the industrial structure of the U.S. economy. These projections are prepared under
+specific assumptions for government economic policies and for basic economic variables, such
+as exports and imports, unemployment, and productivity. Projections of industry final demand,
+output, and employment, as well as input-output tables, also are produced. These data are the
+basis for evaluating alternative policy options affecting the medium- and long-term outlook,
+developing estimates of occupational requirements by industry, and evaluating the future size
+and composition of the labor force.
+
+Finally, a national industry-occupation employment matrix and the industry projections are used
+to project employment by occupation. EP staff analyze the occupational structure of detailed
+
+                                             BLS - 22
+                                     LABOR FORCE STATISTICS
+
+industries and evaluate the expected impact of changes in demographics, technology, product
+mix, business practices, and other factors on the demand for specific occupations. The matrix
+quantifies in detail the distribution of occupational employment by industry for both the current
+and projected years. The 2016-26 matrix, which was released in FY 2018, covered projections
+for 819 detailed occupations in 336 detailed industries. In addition to the projections of openings
+resulting from job growth, the EP program also estimates openings resulting from existing
+workers who separate from their occupation, either by transferring to a new occupation or exiting
+the labor force entirely.
+
+The EP program also produces the Occupational Outlook Handbook (OOH). This web-based
+publication provides information on the type of work; education, training, and other
+qualifications; employment; job outlook; wages; similar occupations; and sources of additional
+information for hundreds of occupations. The program also produces Career Outlook, a career
+information web-based publication that presents a wide variety of supplemental information on
+occupational employment prospects, educational requirements, and earnings. Guidance and
+career counselors across the country use the information in these publications to advise students
+and adults/jobseekers on job training and future employment opportunities. Individuals also use
+these publications for personal career planning and development. The most widely used BLS
+website is the OOH, and the information in the OOH is presented in numerous private
+publications and websites on vocational guidance and career planning.
+
+•   In FY 2019, the EP program will update the OOH with new wage data and produce 35 web
+    postings for Career Outlook.
+
+Five-Year Budget Activity History
+              Fiscal Year                                    Funding                                     FTE
+                                                       (Dollars in Thousands)
+                  2014                                       $265,383                                        527
+                  2015                                       $259,177                                        529
+                  2016                                       $262,892                                        522
+                  2017                                       $267,705                                        526
+                  2018                                          $0                                            0
+
+NOTE: A full-year 2018 appropriation for this account was not enacted at the time the budget was prepared.
+
+
+Funding Mechanism
+
+As previously discussed, the LMI Cooperative Statistical Program is operated in cooperation
+with the States and territories. Section 14 of the Wagner-Peyser Act (29 USC 49l-1) authorizes
+the Secretary of Labor to reimburse the States to provide data for national statistical programs.
+Since 1917, the BLS has entered into cooperative arrangements to fund and use employment
+statistics collected by the States and territories.
+
+On an annual basis, the BLS contracts with the Census Bureau to conduct the CPS. Under the
+agreement of November 18, 1959, between the Secretary of Labor and the Secretary of
+Commerce, the BLS obtains budgetary support for this program and annually reimburses the
+
+                                                         BLS - 23
+                            LABOR FORCE STATISTICS
+
+Census Bureau for the collection and related support services associated with the monthly CPS
+and selected supplements. The authority for the Census Bureau to enter into this agreement is
+13 U.S.C. 8(b). The authority for the BLS to enter into this agreement is 29 U.S.C. 2.
+
+FY 2019
+
+In FY 2019, the BLS will continue the production of core data series and undertake the following
+new work in the areas of Labor Force Statistics:
+
+  The CPS will publish data from the new Unemployment Insurance Non-Filers Supplement.
+
+  The CES program will continue to evaluate potential methodological improvements in
+  benchmarking.
+
+  The QCEW program will continue to develop a new state system (QUEST). The QCEW
+  program also will continue to test the feasibility of adding quick response surveys after the
+  ARS. If testing confirms the feasibility of accelerating the QCEW deliverable by one week,
+  then plans will be developed to implement this acceleration. Additionally, the QCEW
+  program will continue to match large establishments of multi-unit businesses with industry
+  codes that are different on the BLS and Census Bureau business registers, in order to improve
+  the consistency of BLS and Census products and thereby improve measures at the BEA.
+
+  The OES program will begin to implement the 2018 Standard Occupation Classification
+  (SOC) system in its program. In addition, OES will continue research to improve the
+  estimation methodology and, if research is successful, implement changes to estimation
+  methods. Estimation changes may mitigate some of the impacts of reduced sample sizes,
+  which otherwise would reduce the quality and quantity of published data. For example, due
+  to a reduction in sample that occurred in FY 2018, OES estimates published in FY 2019 no
+  longer will include metropolitan divisions, and the number of balance of state estimates in
+  some states will be reduced.
+
+  The LAUS program will continue to work with state partners to review the estimates
+  produced with the fourth generation time-series models and the redesigned sub-state
+  methodology. LAUS will continue to research additional methodological enhancements to
+  improve estimation. The LAUS program will make improvements to its subnational
+  estimation systems.
+
+  In FY 2019, resources permitting, the OEUS will explore expanding collection capabilities for
+  additional CES and QCEW information by adding a new EDI Center. The OEUS also will
+  explore the feasibility of collecting the OES program data via the EDI Center. On a monthly
+  basis, the current EDI Center processes data for approximately 85 firms for CES, accounting
+  for over 300,000 incoming records and 9.5 million in employment. For QCEW, the quarterly
+  files account for over 250 firms covering almost 600,000 incoming records and employment
+  of 14.1 million. Expanding the EDI operation will allow for more efficient data collection
+  and reduced respondent burden for these programs, of which the CES is a Principal Federal
+  Economic Indicator.
+
+                                           BLS - 24
+                            LABOR FORCE STATISTICS
+
+  The NLS program will release data from round 18 and begin collection of round 19 of the
+  NLSY97. The NLS program also will release data from round 27 and complete data
+  collection of round 28 of the NLSY79.
+
+  The JOLTS expects to continue to publish experimental firm size estimates. The JOLTS also
+  expects to continue publishing Federal Reserve District estimates. If user input is positive,
+  the JOLTS will develop plans to make these firm size and Federal Reserve District estimates a
+  permanent part of the official program outputs. The program also expects to produce
+  experimental data for each state.
+
+  In partnership with the Women’s Bureau, the ATUS will finish collecting and processing a
+  2018 Leave and Job Flexibilities Module and publish a news release of 2017-18 data on
+  workers’ access to leave and job flexibilities, along with public use files containing data from
+  the 2017-18 Leave and Job Flexibilities Modules.
+
+  The EP program will continue work on the 2018-28 economic and employment projections.
+  Release for the projections is targeted for fall 2019. The EP program also will update the
+  OOH with new wage data and produce 35 web postings for Career Outlook.
+
+FY 2018
+
+A full-year 2018 appropriation for this account was not enacted at the time the budget was
+prepared; therefore, the budget assumes this account is operating under the Continuing
+Appropriations Act, (Division D of P.L. 115–56, as amended). The amounts included for 2018
+reflect the annualized level provided by the continuing resolution. The Department will provide
+an Operating Plan after a full-year appropriation bill is enacted.
+
+FY 2017
+
+In FY 2017, the BLS continued the production of core data series and undertook the following
+new work in the areas of Labor Force Statistics:
+
+  The CPS fielded the Contingent Worker Supplement. BLS worked with the Census Bureau to
+  update specifications for the UI Non-Filers Supplement with funding through a reimbursable
+  agreement.
+
+  The CES program continued to evaluate potential methodological improvements in areas such
+  as benchmarking, and potential new data products such as industry employment by size and
+  age of firm.
+
+  The QCEW program continued to match large establishments of multi-unit businesses with
+  industry codes that are different on the BLS and Census Bureau business registers. For these
+  businesses, BLS is seeking to identify the correct industry code, with each agency changing
+  codes as warranted. The result is improved consistency of BLS and Census products and
+  improved measures at the BEA. The QCEW program implemented the NAICS 2017
+  standard.
+
+                                            BLS - 25
+                         LABOR FORCE STATISTICS
+
+The OES program modernized data collection efforts with more electronic collection and
+processing and continued work on the 2018 SOC system.
+
+The LAUS program continued to work with state partners to review the estimates produced
+with the fourth generation time-series models and the redesigned sub-state methodology.
+LAUS continued to research additional methodological enhancements to improve estimation.
+The LAUS program improved geographic coding functionality in PROMIS resulting from the
+use of new residency assignment software.
+
+The NLS program released data from round 17 and began collection of round 18 of the
+NLSY97. The NLS program also released data from round 26 and completed data collection
+of round 27 of the NLSY79.
+
+The JOLTS continued the quarterly release of establishment-based size class estimates and
+published experimental firm size class estimates. The JOLTS also researched alternative
+improvements to the current imputation method for potential implementation in FY 2018.
+
+With funding from the Economic Research Service of the United States Department of
+Agriculture, the ATUS completed the collection of 2016 Eating and Health (EH) Module data
+and released 2015 EH Module data files. The ATUS began collecting and processing a 2017
+module on Workers’ Access to Leave and Job Flexibilities. The program also published a
+news release on eldercare.
+
+The EP program continued work on the 2016-26 economic and employment projections.
+Release for the projections occurred in early FY 2018. The EP program also updated the
+OOH with new wage data and produced 35 web postings for Career Outlook.
+
+
+
+
+                                        BLS - 26
+                                                               LABOR FORCE STATISTICS
+
+                                                     DETAILED WORKLOAD AND PERFORMANCE
+                                                                                                                                        FY 2018
+                                                                                                                       FY 2017          Full Year   FY 2019
+                                                                                                                       Enacted            C.R.      Request
+                                                                                                                Target        Result     Target      Target
+Labor Force Statistics
+
+                         Principal Federal Economic Indicators 1/
+
+                         Current Population Survey
+BLS 5.1 CPS.01.P         Monthly series 2/                                                                      14,900        14,926     14,700      14,700
+BLS 5.1 CPS.02.P         Other series published annually, quarterly, or irregularly 3/                          18,000        18,530     19,300      19,300
+BLS 5.1 CPS.03.T         Percentage of monthly releases on schedule (12 of 12) 2/                               100%          100%       100%        100%
+BLS 5.1 CPS.04.A         Number of months that a change of at least 0.19 percentage points in the monthly
+                         national unemployment rate is statistically significant at the 90% confidence level
+                         (for an unemployment rate of 6%)                                                         12           12          12          12
+
+                         Current Employment Statistics
+BLS 5.1 CES.01.P         National monthly and annual series (published and unpublished) maintained 2/           26,700        26,709     26,400      26,400
+BLS 5.1 CES.02.P         State and local area monthly and annual series maintained                              23,800        23,800     23,800      23,800
+BLS 5.1 CES.03.T         Percentage of national monthly releases on schedule (24 out of 24) 2/                  100%          100%       100%        100%
+BLS 5.1 CES.04.T         Percentage of state and local area monthly releases on schedule (24 out of 24) 4/      100%          100%       100%        100%
+BLS 5.1 CES.05.A         Mean absolute benchmark revision of total nonfarm employment (averaged across
+                         five years)                                                                            <0.4%         0.1%       <0.4%       <0.4%
+BLS 5.1 CES.06.A         Number of not seasonally adjusted 1st - 3rd closing revisions of total nonfarm
+                         employment > 0.1%                                                                        <2            0          <2          <2
+
+                         Other Programs
+
+                         Quarterly Census of Employment and Wages
+BLS 5.1 QCEW.01.W        Covered employment and wages for states and counties at 1-, 2-, 3-, 4-, 5-, and 6-
+                         digit NAICS industries published quarterly                                            3,600,000    3,600,000   3,600,000   3,600,000
+BLS 5.1 QCEW.02.W        Establishment records (current and longitudinal) maintained by the Longitudinal
+                         Data Base System 5/                                                                   9,884,000    9,763,357   9,900,000   9,950,000
+BLS 5.1 QCEW.03.P        Business Employment Dynamics (BED) series maintained on job creation and
+                         destruction levels and rates                                                           83,700        83,726     83,700      83,700
+
+
+
+
+                                                                                 BLS - 27
+                                                            LABOR FORCE STATISTICS
+
+                                                                                                                               FY 2018
+                                                                                                               FY 2017         Full Year   FY 2019
+                                                                                                               Enacted           C.R.      Request
+                                                                                                        Target        Result    Target      Target
+BLS 5.1 QCEW.04.P       Quarterly press releases on County Employment and Wages; and Business
+                        Employment Dynamics                                                               8             8         8          8
+
+                        Occupational Employment Statistics
+BLS 5.1 OES.01.P        National annual series published 6/                                             135,000      140,347   126,500     123,000
+
+                        Local Area Unemployment Statistics
+BLS 5.1 LAUS.01.P       Number of employment and unemployment estimates for states and local areas                                         102,600
+                        published monthly and annually 7/                                               108,100      108,100   102,600
+BLS 5.1 LAUS.02.T       Percentage of monthly and annual releases on schedule (25 out of 25) 8/          100%         100%      100%        100%
+BLS 5.1 LAUS.03.A       Percentage of the month-to-month changes in seasonally adjusted unemployment
+                        rates that are < 0.4 percentage points                                          ≥90%          98.7%     ≥90%        ≥90%
+BLS 5.1 LAUS.04.A       Number of states with annual average unemployment rate revisions > 0.4
+                        percentage points                                                                 ≤8            0         ≤8         ≤8
+
+                        National Longitudinal Surveys
+BLS 5.1 NLS.01.O        Number of journal articles published that examine NLS data 9/                    145           173       150         150
+
+                        Job Openings and Labor Turnover Survey
+BLS 5.1 JOLTS.01.P      Monthly and annual estimates                                                     1,088        1,088      1,088      1,088
+
+                        American Time Use Survey
+BLS 5.1 ATUS.01.P       Annual estimates 10/                                                             8,400        9,400     10,600      9,400
+
+                        Employment Projections
+BLS 5.1 EP.01.W         Number of industries for which the BLS publishes economic and employment
+                        projections (2-year cycle)                                                       n/a           n/a       205         n/a
+BLS 5.1 EP.02.A         Percentage of total employment covered by projections in the 2-year cycle        n/a           n/a      100%         n/a
+BLS 5.1 EP.03.P         Detailed occupations covered in the Occupational Outlook Handbook 11/            576           576       576         576
+BLS 5.1 EP.04.P         Career Outlook web postings 11/ 12/                                               35            40        35          35
+
+1/ The two PFEIs produced by the CPS and CES programs are The Employment Situation and Real Earnings.
+2/ This measure only relates to PFEIs.
+
+
+
+                                                                             BLS - 28
+                                                                LABOR FORCE STATISTICS
+
+3/ In FY 2017, CPS began producing on an annual basis many series that were previously produced on a monthly basis. These series, associated with race and ethnicity, were
+    based on small sample sizes, and annual estimates are more robust. The increase in FY 2018 and FY 2019 reflects the Contingent Worker Supplement (fielded in
+    May 2017) and UI Non-Filers Supplement (to be fielded in May and September 2018) sponsored by DOL.
+4/ This measure includes two monthly news releases: Regional and State Employment and Unemployment and Metropolitan Area Employment and Unemployment. Due to
+    the schedule of the Metropolitan Area Employment and Unemployment release, the number of annual releases may fluctuate from the average of 24.
+5/ This measure is dependent on economic conditions. Targets are based on current economic trends.
+6/ The FY 2018 and FY 2019 targets reflect the estimated impact of an approximate 5 percent sample reduction.
+7/ The number of estimates typically increases each year as cities that newly exceed the LAUS population threshold of 25,000 are added, however, the FY 2018 and FY 2019
+    targets reflect LAUS forgoing estimation of 441 New England Minor Civil Divisions with populations less than 1,000.
+8/ The LAUS program publishes two monthly news releases, Regional and State Employment and Unemployment and Metropolitan Area Employment and Unemployment,
+    and one annual release, Regional and State Unemployment. Due to the schedule of the Metropolitan Area Employment and Unemployment release, the number of annual
+    releases may fluctuate from the average of 25. For example, in FY 2012, there were 24 releases of state and local area data.
+9/ The targets are based on historical results. The FY 2017 result exceeded the target due to the publication of articles for the 50th anniversary of NLS and are not indicative
+    of future expectations.
+10/ In even fiscal years, ATUS updates a number of tables with multiyear estimates that are published on the BLS website. In FY 2017 ATUS exceeded its target by
+    publishing new estimates on educational attainment, and for leisure and other activities.
+11/ Content is updated on a continual or rolling basis throughout the year.
+12/ In FY 2017, EP exceeded its target as the result comprised of Quick Tips and more robust articles and infographics. Quick Tips is discontinued. Therefore, EP expects
+    FY 2018 and FY 2019 results to be more in line with the target.
+
+Workload Narrative
+The BLS fulfills the societal need for accurate, objective, relevant, timely, and accessible economic information. Labor Force Statistics programs
+produce, analyze, and publish data on payroll employment and the civilian labor force, employment and unemployment, persons not in the labor
+force, labor demand and turnover, wages, hours, earnings, occupational employment, time use, and employment projections. On an annual basis,
+the BLS identifies individual improvements that can be made by each Budget Activity. For example, in FY 2019, the CES program will evaluate
+potential methodological improvements in benchmarking.
+
+
+
+
+                                                                                  BLS - 29
+                                LABOR FORCE STATISTICS
+
+                           BUDGET ACTIVITY BY OBJECT CLASS
+                                           (Dollars in Thousands)
+                                                                                                Diff. FY 19
+                                                                       FY 2018                   Request /
+                                                          FY 2017      Full Year    FY 2019     FY 18 Full
+                                                          Enacted        C.R.       Request     Year C.R.
+11.1   Full-time permanent                                 $52,589       $53,984     $54,201           $217
+11.3   Other than full-time permanent                          357              0           0             0
+11.5   Other personnel compensation                          1,057          1,022         633          -389
+11.9   Total personnel compensation                         54,003         55,006     54,834           -172
+12.1   Civilian personnel benefits                          17,882         18,229     18,299             70
+13.0   Benefits for former personnel                             0              0           0             0
+21.0   Travel and transportation of persons                    847            894       1,022           128
+22.0   Transportation of things                                  0              0           0             0
+23.1   Rental payments to GSA                                7,749          9,024       9,474           450
+23.2   Rental payments to others                                18             18          18             0
+23.3   Communications, utilities, and miscellaneous
+       charges                                               2,671         2,806       2,871            65
+24.0   Printing and reproduction                             1,177         1,112       1,177            65
+25.1   Advisory and assistance services                          0             0           0             0
+25.2   Other services from non-Federal sources              10,084         7,614       8,113           499
+25.3   Other goods and services from Federal sources 1/     67,815        65,428      67,586         2,158
+25.5   Research and development contracts                   10,448         6,320      12,591         6,271
+25.7   Operation and maintenance of equipment               26,852        34,521      31,104        -3,417
+26.0   Supplies and materials                                  252           366         402            36
+31.0   Equipment                                             2,907         1,363       1,907           544
+41.0   Grants, subsidies, and contributions                 65,000        64,559      64,559             0
+42.0   Insurance claims and indemnities                          0             0           0             0
+       Total                                              $267,705      $267,260    $273,957        $6,697
+
+1/ Other goods and services from Federal sources
+      Working Capital Fund                                    $8,155      $7,537       $7,537           $0
+      DHS Services                                             1,487       1,570        1,584           14
+      Census Bureau                                           57,508      55,700       57,800        2,100
+
+
+
+
+                                                   BLS - 30
+               LABOR FORCE STATISTICS
+
+                      CHANGES IN FY 2019
+                       (Dollars in Thousands)
+
+Activity Changes
+ Built-Ins
+  To Provide For:
+  Costs of pay adjustments                                   $0
+  Personnel benefits                                          0
+  Federal Employees’ Compensation Act (FECA)                  0
+  One day more of pay                                       287
+  Benefits for former personnel                               0
+  Travel and transportation of persons                        0
+  Transportation of things                                    0
+  Rental payments to GSA                                     79
+  Rental payments to others                                   0
+  Communications, utilities, and miscellaneous charges        0
+  Printing and reproduction                                   0
+  Advisory and assistance services                            0
+  Other services from non-Federal sources                     0
+  Working Capital Fund                                        0
+  Other Federal sources (Census Bureau)                       0
+  Other Federal sources (DHS Charges)                        14
+  Other goods and services from Federal sources               0
+  Research and development contracts                          0
+  Operation and maintenance of equipment                   -380
+  Supplies and materials                                      0
+  Equipment                                                   0
+  Grants, subsidies, and contributions                        0
+  Insurance claims and indemnities                            0
+ Built-Ins Subtotal                                          $0
+
+ Net Program                                             $1,494
+  Direct FTE                                                  0
+
+                                             Estimate     FTE
+
+   Base                                      $272,463      509
+   Program Increase                            $1,494        0
+   Program Decrease                                $0        0
+
+
+
+
+                              BLS - 31
+                            PRICES AND COST OF LIVING
+
+                   BUDGET AUTHORITY BEFORE THE COMMITTEE
+                                         (Dollars in Thousands)
+                                                                                         Diff. FY 19
+                                                                                          Request /
+                                                                FY 2018                    FY 18
+                                                  FY 2017      Full Year     FY 2019     Full Year
+                                                  Enacted         C.R.       Request        C.R.
+   Activity Appropriation                           $210,357     $208,944     $207,235       -$1,709
+   FTE                                                  1,022       1,008        1,008             0
+  NOTE: FY 2017 reflects actual FTE. Authorized FTE for FY 2017 was 1,045.
+
+Introduction
+
+Prices and Cost of Living programs collect, compile, and disseminate a wide variety of
+information on price change in the U.S. economy, and conduct research and analysis to improve
+the economic statistics produced. The programs include Consumer Prices and Price
+Indexes (CPI), Producer Prices and Price Indexes (PPI), the International Price Program (IPP),
+and the Consumer Expenditure (CE) Survey. In addition to meeting general statutory
+responsibilities assigned to the BLS (29 U.S.C. 1 and 2), these programs produce data that form
+the basis for adjusting or setting payments, benefits, or other income as required by many laws
+and private sector contracts.
+
+Consumer Prices and Price Indexes
+
+The CPI program, the nation’s principal gauge of inflation, provides measures of price change
+for all urban areas, four Census regions, three population size classes, and several local areas.
+Indexes are produced for two population groups: all urban consumers, and urban wage earners
+and clerical workers. For the population of all urban consumers, there are two indexes: the
+traditional index (CPI-U) and the superlative index, also known as the chained-CPI (C-CPI-U).
+The C-CPI-U reflects the effect of substitutions that consumers make across item categories in
+response to changes in relative prices. The indexes for all urban consumers cover about
+95 percent of the U.S. population. The index for the other population group, the CPI-W, covers
+urban wage earners and clerical workers, about 30 percent of the U.S. population. The CPI is
+based on a market basket representing all goods and services that consumers purchase for
+everyday living. Published measures include various monthly, bi-monthly, and semi-annual
+indexes; annual average indexes; and monthly average retail prices for selected items.
+
+The numerous uses of the CPI data include: primary measure of price change at the consumer
+level; indicator of inflationary trends in the economy; measure of the purchasing power of the
+consumer dollar; aid in formulation and evaluation of economic policy; adjustment mechanism
+for payments under many government programs, including payments to Social Security
+beneficiaries, retired military and federal civil service employees and survivors; adjustments to
+the official U.S. poverty measure, rental/lease agreements, and payments from trust funds and
+wills; deflator of earnings to provide a measure of real earnings; factor in collective bargaining
+and wage and pension adjustments; and adjustment factor for the income tax structure, including
+exemptions, standard deductions, and brackets. These last adjustments are intended to prevent
+inflation from automatically generating tax rate increases.
+
+
+                                              BLS - 33
+                            PRICES AND COST OF LIVING
+
+Through personal visits, telephone interviews, and selected data accessed from the internet, the
+program collects prices for food, rent, utilities, and a few other items monthly in all areas, and
+most other commodities and services monthly in the three largest areas, and bi-monthly in other
+areas.
+
+•   In FY 2019, the BLS will collect approximately 94,000 commodity and service prices
+    (monthly) and 96,000 Rent/Rental equivalence prices (annually).
+
+Producer Prices and Price Indexes
+
+The PPI program measures average changes in prices received by domestic producers for their
+output. It is an industry-based survey that provides monthly price indexes for virtually all
+agricultural, mining, and manufacturing industries, for selected construction industries, and for a
+number of service industries. Indexes are available for two different product classification
+systems. The commodity classification system organizes products by similarity of end use or
+material composition and features comprehensive intermediate demand and final demand
+indexes that are designed to facilitate the analysis of the transmission of inflation through the
+economy. The industry classification system organizes products by industry of origin. PPI’s net
+inputs to industry indexes, a new experimental data product introduced in FY 2014, provide
+information on the average change in prices for domestic inputs consumed by a limited number
+of industries.
+
+Indexes from the PPI program are used extensively as: major indicators of inflationary trends in
+the economy; deflators of nominal dollar values over time; escalators of long-term contracts;
+market research tools; inventory valuation measures; and major inputs to the evaluation and
+formulation of economic policy.
+
+•   In FY 2019, the BLS will collect approximately 88,000 price quotations.
+
+International Price Program
+
+The IPP measures price change of commodities in U.S. foreign trade classified by end use,
+NAICS, and the Harmonized System. The IPP also publishes a limited number of price indexes
+of international services, as well as U.S. imports by locality of origin.
+
+Various uses of IPP data include: deflation of the Foreign Trade sector of the National
+Accounts; assessment of effects of import and export price changes on the U.S. economy;
+exchange rate analysis; analysis of price behavior in international markets, including assessing
+U.S. competitiveness, calculating changes in the volume of net exports; and analysis and
+formulation of economic policy.
+
+•   In FY 2019, the BLS will collect data from a probability sample of establishments and
+    products. Approximately 2,000 exporters and 3,000 importers will report approximately
+    21,000 prices monthly.
+
+
+
+
+                                             BLS - 34
+                                   PRICES AND COST OF LIVING
+
+Consumer Expenditure Survey
+
+The CE Survey provides information on consumers’ expenditures and income. Detailed data
+from this program are published as comprehensive, annual expenditure estimates for a large
+number of demographic characteristics, such as income, family size, and region.
+
+These estimates are used for a variety of purposes, including revisions of weights and item
+samples of the CPI, economic policy analysis of particular segments of the population, market
+research, and economic research and analysis.
+
+The CE Survey is composed of two surveys: an interview and a diary. The quarterly Interview
+Survey is designed to collect data on major expenditures that respondents can recall for three
+months. The weekly Diary Survey is designed to obtain expenditure data on small, frequently-
+purchased items.
+
+•   In FY 2019, the Census Bureau will conduct the survey for the BLS in 91 geographic areas
+    of the United States, collecting 12,000 weekly expenditure diaries and 24,600 quarterly
+    interviews. Also, the BLS expects to improve survey efficiencies by incorporating questions
+    from the Telephone Point of Purchase Survey (TPOPS) into the CE Survey thereby
+    eliminating TPOPS as a stand-alone survey. More information on this reform proposal can
+    be found on BLS-36.
+
+Five-Year Budget Activity History
+              Fiscal Year                                  Funding                                       FTE
+                                                    (Dollars in Thousands)
+                  2014                                     $200,585                                      1,099
+                  2015                                     $206,012                                      1,088
+                  2016                                     $213,548                                      1,074
+                  2017                                     $210,357                                      1,045
+                  2018                                         $0                                          0
+NOTE: A full-year 2018 appropriation for this account was not enacted at the time the budget was prepared.
+
+FY 2019
+
+In FY 2019, the BLS will continue the production of core data series and undertake the following
+new work in the areas of Prices and Cost of Living:
+
+    The CPI program will continue introducing an updated geographic area sample based on the
+    2010 Decennial Census. The CPI plans to begin initiation of Commodities and Services
+    (C&S) samples and begin pricing of Housing samples in the second wave of new primary
+    sampling units (PSUs).
+
+    The Industrial Price programs (IPP and PPI) will continue modernizing the IPS Initiation
+    System.
+
+
+                                                         BLS - 35
+                           PRICES AND COST OF LIVING
+
+  The PPI program will continue expanding its net inputs to industry data series to include
+  publishing approximately 200 new indexes.
+
+  The IPP program will publish new international competitiveness measures between the U.S.
+  and major trading partners and evaluate these measures for their quality and goodness of fit.
+
+  The CE Survey will continue work on the redesign of its survey, based on the results of the
+  reassessment and other related projects completed in FY 2018.
+
+  Prices and Cost of Living expects to improve survey efficiencies by incorporating questions
+  from TPOPS into the CE Survey. The TPOPS and the CE Survey are independent household
+  surveys supplying input data needed to construct the U.S. CPI. While the surveys collect
+  some unique data, they both target the same population in the same set of metropolitan and
+  micropolitan areas for a similar set of consumer goods and services. The BLS will improve
+  survey efficiencies by incorporating the unique TPOPS questions into the CE Survey, thereby
+  eliminating TPOPS as a stand-alone survey, as well as its overhead costs, addressing the
+  critical need for a cost-effective alternative to TPOPS, and reducing global respondent
+  burden.
+
+FY 2018
+
+A full-year 2018 appropriation for this account was not enacted at the time the budget was
+prepared; therefore, the budget assumes this account is operating under the Continuing
+Appropriations Act, (Division D of P.L. 115–56, as amended). The amounts included for 2018
+reflect the annualized level provided by the continuing resolution. The Department will provide
+an Operating Plan after a full-year appropriation bill is enacted.
+
+FY 2017
+
+In FY 2017, the BLS continued the production of core data series and undertook the following
+new work in the areas of Prices and Cost of Living:
+
+  The CPI program continued to introduce an updated geographic area sample based on the
+  2010 Decennial Census. The new sample is scheduled to be introduced into the CPI
+  calculation process by 2022. During the transition, the urban geographic sample will be
+  reduced from the current set of 87 PSUs to 75 PSUs, resulting in larger sample sizes in the
+  remaining PSUs.
+
+  The IPP and PPI programs continued to deliver additional pieces of their new joint initiation
+  system for use in production, including completing a field test of the primary IPS Initiation
+  System generated collection materials that are needed for initiating respondents. This system
+  ultimately will allow field economists to initiate collection for establishments that are sampled
+  in each program’s survey and enable national office economists and statisticians to validate
+  these data. The IPP and PPI programs continued to coordinate business processes for
+  repricing in preparation for the development of a joint repricing system for managing and
+  editing monthly microdata. In addition, the IPP deployed a new Estimation and Index Review
+
+                                            BLS - 36
+                       PRICES AND COST OF LIVING
+
+System into the production environment for the calculation and review of import and export
+indexes. This deployment will mitigate the risk of legacy system failure and improve review
+efficiencies.
+
+The PPI program developed new data visualizations for internal analysis and evaluated them
+as analytical content that might be provided for public use.
+
+The CE program implemented biennial questionnaire changes researched and developed
+during FY 2016.
+
+
+
+
+                                        BLS - 37
+                                                          PRICES AND COST OF LIVING
+
+
+                                                  DETAILED WORKLOAD AND PERFORMANCE
+                                                                                                                                   FY 2018
+                                                                                                                   FY 2017         Full Year   FY 2019
+                                                                                                                   Enacted           C.R.      Request
+                                                                                                            Target        Result    Target      Target
+Prices and Cost of Living
+
+                       Principal Federal Economic Indicators
+
+                       Consumer Prices and Price Indexes
+BLS 5.1 CPI.01.W       Price quotations collected/processed monthly                                         94,000        94,000    94,000     94,000
+BLS 5.1 CPI.02.W       Rent/Rental equivalence price quotations for annual collection                       96,000        96,000    96,000     96,000
+BLS 5.1 CPI.03.P       Indexes published monthly 1/                                                          6,200         6,200    8,700       9,500
+BLS 5.1 CPI.04.T       Percentage of monthly releases on schedule (12 out of 12)                            100%          100%      100%       100%
+BLS 5.1 CPI.05.A       Number of months that the standard error on the 12-month change in the U.S. City                               12         12
+                       Average All Items CPI-U Index is < 0.25 percentage points                              12           12
+BLS 5.1 CPI.06.I       Average Age of Housing Sample (years) 2/                                                4            4         4           3
+
+                       Producer Prices and Price Indexes
+BLS 5.1 PPI.01.W       Price quotations collected/processed monthly 3/                                      93,500        93,500    88,000     88,000
+BLS 5.1 PPI.02.P       Indexes published monthly 4/                                                         10,700        10,777    10,700     10,900
+BLS 5.1 PPI.03.A       Percentage of industry product line indexes published monthly                         82%           82%       82%        82%
+BLS 5.1 PPI.04.T       Percentage of monthly releases on schedule (12 out of 12)                            100%          100%      100%       100%
+                       Percentage of domestic output, within the scope of the PPI, which the PPI covers:
+BLS 5.1 PPI.05.A       Goods produced 5/                                                                    97.6%         97.6%     98.1%      98.1%
+BLS 5.1 PPI.06.A       Construction 5/                                                                      34.0%         34.0%     30.8%      30.8%
+BLS 5.1 PPI.07.A       Services produced 5/                                                                 71.5%         71.5%     72.3%      72.3%
+BLS 5.1 PPI.08.A       Total production 5/                                                                  76.6%         76.6%     77.4%      77.4%
+BLS 5.1 PPI.09.A       Number of revisions of the one-month percentage change between the first and
+                       final release of the Final Demand Index (not seasonally adjusted) > 0.4 percentage
+                       points                                                                                 <2            0         <2         <2
+
+                       International Price Program
+BLS 5.1 IPP.01.W       Price quotations collected/processed monthly                                         21,000        21,864    21,000     21,000
+BLS 5.1 IPP.02.P       Indexes published monthly 6/                                                          1,050         1,076    1,050       1,050
+BLS 5.1 IPP.03.T       Percentage of monthly releases on schedule (12 out of 12)                            100%          100%      100%       100%
+
+
+                                                                              BLS - 38
+                                                             PRICES AND COST OF LIVING
+
+                                                                                                                                                  FY 2018
+                                                                                                                          FY 2017                 Full Year        FY 2019
+                                                                                                                          Enacted                   C.R.           Request
+                                                                                                                   Target        Result            Target           Target
+                         Percentage of U.S. foreign trade imports covered by the IPP:
+BLS 5.1 IPP.04.A         Goods in trade                                                                             100%            100%            100%             100%
+BLS 5.1 IPP.05.A         Services in trade                                                                          10%             10%              10%             10%
+BLS 5.1 IPP.06.A         Total in trade                                                                             84%             84%              84%             84%
+                         Percentage of U.S. foreign trade exports covered by the IPP:
+BLS 5.1 IPP.07.A         Goods in trade                                                                             100%            100%            100%             100%
+BLS 5.1 IPP.08.A         Services in trade                                                                           8%              8%              8%               8%
+BLS 5.1 IPP.09.A         Total in trade                                                                             72%             72%              72%             72%
+BLS 5.1 IPP.10.A         Number of revisions of the one-month percentage change between the first and
+                         final release of the Import Price Index > 0.5 percentage points                             <2               0               <2              <2
+BLS 5.1 IPP.11.A         Number of revisions of the one-month percentage change between the first and
+                         final release of the Export Price Index > 0.3 percentage points                             <2               0               <2              <2
+
+                         Other Programs
+
+                         Consumer Expenditure Surveys
+BLS 5.1 CE.01.W          Complete Weekly Expenditure Diaries:
+                         Number collected from Consumer Units                                                      12,000          12,476           12,000          12,000
+BLS 5.1 CE.02.W          Complete Quarterly Interviews:
+                         Number of Consumer Unit Interviews                                                        24,600          24,927           24,600          24,600
+
+1/ The FY 2018 and FY 2019 targets reflect an increase in indexes published monthly due to the conversion of semi-annual indexes to bi-monthly indexes.
+2/ The average age of the housing sample is calculated at the end of the fiscal year based on the sample reflected in published indexes. The average age will continue to
+   decrease until it is about three years during FY 2019, at which time this measure will be completed.
+3/ In FY 2018, the target reflects the impact of increased use of alternative data sources that improve index quality but which often use different and unique data collection
+   processes.
+4/ In FY 2017, PPI exceeded its target due to publishing more new net inputs to industry indexes than expected and adding new regional construction indexes. In FY 2019,
+   PPI expects to publish additional new net inputs to industry indexes.
+5/ Beginning in FY 2018, target reflects an update to coverage measures that will occur in FY 2018, which are based on Census Value of Shipments (VOS).
+6/ In FY 2017, IPP exceeded its target due to more indexes meeting publication status criteria.
+
+
+
+
+                                                                                 BLS - 39
+                                                   PRICES AND COST OF LIVING
+
+Workload Narrative
+
+The BLS fulfills the societal need for accurate, objective, relevant, timely, and accessible economic information. The Prices and Cost of Living
+programs collect, compile, and disseminate a wide variety of information on price change in the U.S. economy, and conduct research and analysis
+to improve the economic statistics produced. On an annual basis, the BLS identifies individual improvements each Budget Activity can make.
+For example, in FY 2019, the CE Survey and TPOPS will continue work on the integration of outlet questions into the CE questionnaire, with the
+ultimate goal of supporting the CPI outlets frame requirements.
+
+
+
+
+                                                                   BLS - 40
+                              PRICES AND COST OF LIVING
+
+                           BUDGET ACTIVITY BY OBJECT CLASS
+                                           (Dollars in Thousands)
+                                                                                                 Diff. FY 19
+                                                                        FY 2018                   Request /
+                                                          FY 2017       Full Year    FY 2019     FY 18 Full
+                                                          Enacted         C.R.       Request     Year C.R.
+11.1   Full-time permanent                                 $75,670        $75,927     $75,957            $30
+11.3   Other than full-time permanent                       11,594          13,095     13,439            344
+11.5   Other personnel compensation                          1,438           1,704       1,084          -620
+11.9   Total personnel compensation                         88,702          90,726     90,480           -246
+12.1   Civilian personnel benefits                          28,952          29,407     29,528            121
+13.0   Benefits for former personnel                             0               0           0             0
+21.0   Travel and transportation of persons                  3,688           3,593       3,643            50
+22.0   Transportation of things                                  0               0           0             0
+23.1   Rental payments to GSA                               14,798          16,874     16,232           -642
+23.2   Rental payments to others                                24              24          24             0
+23.3   Communications, utilities, and miscellaneous
+       charges                                               1,094          1,144       1,144             0
+24.0   Printing and reproduction                                34             62          64             2
+25.1   Advisory and assistance services                          0              0           0             0
+25.2   Other services from non-Federal sources               3,803          2,960       5,092         2,132
+25.3   Other goods and services from Federal sources 1/     47,899         47,909      47,342          -567
+25.5   Research and development contracts                        0              0           0             0
+25.7   Operation and maintenance of equipment               18,808         14,605      10,781        -3,824
+26.0   Supplies and materials                                  376            426         426             0
+31.0   Equipment                                             2,179          1,214       2,479         1,265
+41.0   Grants, subsidies, and contributions                      0              0           0             0
+42.0   Insurance claims and indemnities                          0              0           0             0
+       Total                                              $210,357       $208,944    $207,235       -$1,709
+
+1/ Other goods and services from Federal sources
+      Working Capital Fund                                    $15,087     $13,944     $13,944            $0
+      DHS Services                                              2,096       2,213       2,232            19
+      Census Bureau                                            30,135      30,500      30,785           285
+
+
+
+
+                                                   BLS - 41
+             PRICES AND COST OF LIVING
+
+                      CHANGES IN FY 2019
+                         (Dollars in Thousands)
+
+Activity Changes
+ Built-Ins
+  To Provide For:
+  Costs of pay adjustments                                      $0
+  Personnel benefits                                             0
+  Federal Employees’ Compensation Act (FECA)                     0
+  One day more of pay                                          442
+  Benefits for former personnel                                  0
+  Travel and transportation of persons                           0
+  Transportation of things                                       0
+  Rental payments to GSA                                       146
+  Rental payments to others                                      0
+  Communications, utilities, and miscellaneous charges           0
+  Printing and reproduction                                      0
+  Advisory and assistance services                               0
+  Other services from non-Federal sources                        0
+  Working Capital Fund                                           0
+  Other Federal sources (Census Bureau)                          0
+  Other Federal sources (DHS Charges)                           19
+  Other goods and services from Federal sources                  0
+  Research and development contracts                             0
+  Operation and maintenance of equipment                      -607
+  Supplies and materials                                         0
+  Equipment                                                      0
+  Grants, subsidies, and contributions                           0
+  Insurance claims and indemnities                               0
+ Built-Ins Subtotal                                             $0
+
+ Net Program                                                  $919
+  Direct FTE                                                     0
+
+                                                  Estimate   FTE
+
+   Base                                           $206,316   1,008
+   Program Increase                                   $919       0
+   Program Decrease                                     $0       0
+
+
+
+
+                              BLS - 42
+                 COMPENSATION AND WORKING CONDITIONS
+
+                    BUDGET AUTHORITY BEFORE THE COMMITTEE
+                                           (Dollars in Thousands)
+                                                                                         Diff. FY 19
+                                                                                          Request /
+                                                                  FY 2018                  FY 18
+                                                    FY 2017      Full Year    FY 2019    Full Year
+                                                    Enacted        C.R.       Request       C.R.
+     Activity Appropriation                            $84,344      $82,517    $80,947       -$1,570
+     FTE                                                   356          337        337             0
+    NOTE: FY 2017 reflects actual FTE. Authorized FTE for FY 2017 was 369.
+
+Introduction
+
+Compensation and Working Conditions programs produce a diverse set of measures of employee
+compensation; compile work stoppages statistics; compile data on work-related injuries,
+illnesses, and fatalities; and conduct research to improve the measurement process. The
+programs fall into two major categories: Compensation Levels and Trends, and Occupational
+Safety and Health Statistics (OSHS).
+
+COMPENSATION LEVELS AND TRENDS
+
+Compensation Levels and Trends programs include the National Compensation Survey (NCS)
+and Work Stoppages Statistics (WSS). The NCS outputs include the Employment Cost
+Index (ECI), a quarterly measure of wage-push inflation used by many economists and
+policymakers, and the Employee Benefits Survey (EBS). Data from the EBS measures the
+incidence and provisions of employment-based retirement, health care coverage, and other
+benefits. EBS data frequently are used to establish benchmarks when considering changes to
+national benefits policies. Together with additional data on wages, salaries, and work stoppages,
+the programs meet general statutory requirements assigned to the BLS (29 U.S.C. 1, 2, and 4)
+and specific legal requirements, including the requirements of the Federal Employees’ Pay
+Comparability Act of 1990 (FEPCA) [5 U.S.C. 5301-5304].
+
+NATIONAL COMPENSATION SURVEY
+
+The NCS provides comprehensive measures of occupational earnings (computed in conjunction
+with the Occupational Employment Statistics (OES) program), compensation cost levels and
+trends, benefit incidence, and detailed benefit provisions. This includes the ECI and EBS. The
+NCS also supports the Occupational Requirements Survey (ORS), funded by the Social Security
+Administration (SSA). The ORS gathers job-related information regarding physical demands,
+environmental conditions, mental and cognitive demands, and vocational preparation
+requirements.
+
+•   In FY 2019, the BLS will collect data from a sample of about 11,400 private industry
+    establishments and state and local governments providing both wage and benefit information.
+    The BLS collects data from a sample of occupations within establishments in private industry
+    and state and local governments through a combination of personal visits, mail, telephone,
+    and electronic contacts.
+
+
+                                                BLS - 43
+               COMPENSATION AND WORKING CONDITIONS
+
+Employment Cost Index
+
+The ECI measures quarterly changes in total compensation (wages and salaries, and employer
+costs for employee benefits) for the civilian economy. The ECI coverage includes all private
+industry, and state and local government workers; and excludes federal government, farm,
+household, self-employed, and unpaid family workers. Indexes for compensation, wages and
+salaries, and benefit costs are available for selected industry and occupational groups and for
+workers in private industry by bargaining status and geographic region. In addition, the
+Employer Costs for Employee Compensation (ECEC) publication provides quarterly estimates of
+compensation costs per hour worked for those same categories as well as by establishment
+employment size, and full- and part-time employment status.
+
+The ECI provides the estimate for the national pay adjustment for federal General Schedule (GS)
+workers in compliance with the FEPCA and information from the ECI is used in combination
+with data from the OES program to provide estimates of pay by area, occupation, and work level
+that are used to recommend the locality pay adjustments required under FEPCA. The ECI also
+provides the basis for pay adjustments for Congress, federal judges, and top government officials
+specified in the Ethics Reform Act, as well as the basis for pay adjustments for the military. The
+Centers for Medicare and Medicaid Services uses the ECI to determine allowable increases in
+Medicare reimbursements for hospital and physician charges. In addition, the Wage and Hour
+Division uses the ECI to set benefit costs required by the Service Contract Act. Other uses of
+ECI data include: setting and evaluating monetary policy; macro-economic forecasting;
+collective bargaining and other pay determinations; estimating compensation in the National
+Income and Product Accounts; contract cost escalation; and studies on the structure of employee
+compensation.
+
+•   In FY 2019, the BLS will publish 278 indexes and 332 levels quarterly, using a sample of
+    11,400 establishments.
+
+Employee Benefits Survey
+
+The EBS provides comprehensive data on the incidence and provisions of employee benefit
+plans in private industry and state and local governments. The benefits measured by the survey
+evolve to keep pace with changes in labor market practices. Examples of benefits included are:
+vacation and sick leave; long-term disability; health and life insurance; retirement plans; and
+health savings accounts. Incidence measures include the percentage of workers with access to
+and participating in employer-provided benefit plans, as well as take-up rates, an estimate of the
+percentage of workers with access to a plan who participate in the plan.
+
+The BLS provides data on benefit incidence and provisions by full- and part-time status of
+employees, bargaining status, wage intervals, goods-producing and service-producing industries,
+establishment employment size, and by Census division. The BLS also provides statistics on
+both the employee and employer contributions to medical plan premiums. The EBS reports data
+separately for selected occupational groups in private industry and state and local governments
+representing virtually all of the total civilian economy.
+
+
+
+                                             BLS - 44
+               COMPENSATION AND WORKING CONDITIONS
+
+The varied uses of these data include: benefit administration and program development in public
+and private sectors; collective bargaining; conciliation and arbitration in the public and private
+sectors; and Congress and the President’s consideration of legislation affecting the welfare of
+workers, including changes to retirement benefit plans, especially among small employers, and
+expanded sick leave policies. EBS data are used in studies that provide more details on health
+care services and limitations applicable to all covered Americans. This information is essential
+to policymakers because employer-provided benefits are a primary source of health, disability,
+and retirement plans for American workers.
+
+•   In FY 2019, the BLS will collect data on benefit incidence and provisions from a sample of
+    11,400 establishments and will complete an analysis of health and retirement plans obtained
+    from a sample of 3,350 private establishments.
+
+WORK STOPPAGES STATISTICS
+
+The BLS compiles data on Work Stoppages to meet general statutory requirements assigned to
+the BLS (29 U.S.C. 4) “to investigate the causes of, and facts relating to, all controversies and
+disputes between employers and employees.” The program produces monthly and annual data
+on major strikes and lockouts. The BLS collects from secondary sources the number of work
+stoppages, workers involved, and days idle.
+
+OCCUPATIONAL SAFETY AND HEALTH STATISTICS
+
+OSHS assists employers and policymakers in focusing their safety and health efforts, and allows
+workers to be better informed about workplace hazards by providing relevant data on injuries,
+illnesses, and fatalities that affect America’s workers. It includes the Survey of Occupational
+Injuries and Illnesses (SOII) and the Census of Fatal Occupational Injuries (CFOI). The
+Occupational Safety and Health Act of 1970 (29 U.S.C. 673) requires the Secretary of Labor
+(who, in turn, authorizes the BLS) to compile statistics and to “promote, encourage, or directly
+engage in programs of studies, information, and communication concerning occupational safety
+and health statistics and make grants to states or political subdivisions thereof to assist them in
+developing and administering programs dealing with occupational safety and health statistics.”
+The survey of non-fatal injuries and illnesses and the fatal injury census serve as the nation’s
+primary public health surveillance system for job-related injuries and illnesses.
+
+The BLS conducts the SOII to estimate the incidence rate and number of workplace injuries and
+illnesses and to gather information on the more seriously injured and ill workers and the
+circumstances of their injuries and illnesses. The BLS also conducts an annual fatal injury
+census that compiles a complete roster of job-related fatal injuries, and provides detailed
+information on the fatally-injured workers and the circumstances of the injuries leading to their
+deaths. These data include the events or exposures incurred by the worker, and the nature and
+source of the injury or illness.
+
+OSHS produces a variety of articles and papers highlighting specific aspects of the safety and
+health of the nation’s workplaces and workers. In recent years, these have included new insights
+concerning occupational injuries, illnesses, and fatalities to specific groups (such as contractor
+
+                                             BLS - 45
+                COMPENSATION AND WORKING CONDITIONS
+
+workers, and psychiatric aides and technicians), in a specific industry (such as oil and gas
+extraction and public transportation), and details of selected types of injuries and illnesses (such
+as road construction fatalities and those involving insects). Other areas of research have focused
+on injuries and illnesses that have led to job transfer or restriction, and the expanded use of
+computer-assisted coding to review or assign codes for injury and illness circumstances.
+
+SURVEY OF OCCUPATIONAL INJURIES AND ILLNESSES
+
+The SOII provides injury and illness information by industry, worker characteristics, and the
+circumstances of the injury or illness. The survey estimates injury and illness incidence rates by
+nature of injury and event, industry, occupation, gender, and age for the nation and participating
+states. These estimates cover private industry and state and local government workers.
+
+Government agencies, and industry, insurance, academic, public health, labor union, and private
+researchers analyze trends in these data. They also study the detailed circumstances of the
+injuries and illnesses to assess the overall occupational safety and health of workers and to
+identify ways to reduce injuries and illnesses, including potential changes in safety and health
+regulations or programs. Individual establishments compare their rates to those of their industry
+to benchmark their worker safety and health performance. Other researchers analyze the data to
+identify particular risks by occupation or event.
+
+•   In FY 2019, the BLS will conduct the annual survey in a 50/50 cost-sharing partnership with
+    41 states, 3 territories, and 1 city, and collect the injury and illness data in nonparticipating
+    states through its regional offices to produce national data. The BLS will collect information,
+    which is based on the records of job-related injuries and illnesses that the Occupational
+    Safety and Health Administration (OSHA) requires many employers to keep and report to its
+    employees annually, from a sample of approximately 230,000 establishments. Additionally,
+    the survey collects detailed information on case circumstances and worker characteristics for
+    approximately 250,000 injury or illness cases that require days away from work to
+    recuperate.
+
+CENSUS OF FATAL OCCUPATIONAL INJURIES
+
+The CFOI provides detailed information on fatally-injured workers by industry and state,
+characteristics of workers, and the circumstances leading to their deaths. The program collects
+data from a wide variety of documents, such as death certificates, medical examiner records,
+media reports, and reports of fatalities submitted to federal and state workers’ compensation and
+regulatory agencies. These diverse data sources allow the BLS and its state partners to compile a
+complete roster of fatal occupational injuries to workers in private and public sector
+establishments and to the self-employed.
+
+The program provides a comprehensive count of work-related fatal injuries at the national and
+state level, by industry, and by occupation, as well as detailed information about the fatal
+incident. The detailed data include information on the characteristics of the fatally-injured
+workers (age, gender, race and ethnicity, and occupation), the nature and sources of the injury
+and the circumstances leading to the fatality. Providing these details allows the BLS and other
+
+                                             BLS - 46
+                    COMPENSATION AND WORKING CONDITIONS
+
+researchers to produce special analyses on specific types of work-related fatal injuries, such as
+those associated with mine cave-ins, crane collapses, and explosions, and allows government,
+business, labor, and researchers to design strategies to reduce fatalities.
+
+•   In FY 2019, the BLS will conduct the fatal injury census in a 50/50 cost-sharing partnership
+    with 46 states, 3 territories, and 2 cities. The BLS will collect fatal injury reports for the
+    nonparticipating states and publish data for the nation.
+
+Five-Year Budget Activity History
+              Fiscal Year                                  Funding                                       FTE
+                                                    (Dollars in Thousands)
+                  2014                                     $81,506                                           360
+                  2015                                     $81,935                                           361
+                  2016                                     $85,793                                           349
+                  2017                                     $84,344                                           369
+                  2018                                         $0                                             0
+NOTE: A full-year 2018 appropriation for this account was not enacted at the time the budget was prepared.
+
+FY 2019
+
+In FY 2019, the BLS will continue the production of core data series and will undertake the
+following new work in the areas of Compensation and Working Conditions:
+
+    The NCS will publish detailed information on the provisions of health benefit plans provided
+    to private sector workers.
+
+    With funding from the SSA, ORS will continue its five-year collection cycle using a sampling
+    methodology that is expected to maximize occupational specific estimates without an increase
+    in sample size.
+
+    The OSHS will begin the decennial update to the Occupational Injuries and Illnesses
+    Classification Structure (OIICS), after extensive outreach efforts to collect feedback on
+    improving the system from stakeholders and the public.
+
+    The SOII will release a report on the pilot test collecting occupational injury and illness
+    information from workers. The report will include injury and illness estimates for several
+    broad industry and occupation categories, as detail permits, and an assessment of the
+    feasibility of employing a household survey to complement SOII data.
+
+FY 2018
+
+A full-year 2018 appropriation for this account was not enacted at the time the budget was
+prepared; therefore, the budget assumes this account is operating under the Continuing
+Appropriations Act, 2018 (Division D of P.L. 115–56, as amended). The amounts included for
+
+
+                                                         BLS - 47
+               COMPENSATION AND WORKING CONDITIONS
+
+2018 reflect the annualized level provided by the continuing resolution. The Department will
+provide an Operating Plan after a full-year appropriation bill is enacted.
+
+FY 2017
+
+In FY 2017, the BLS continued the production of core data series and undertook the following
+new work in the areas of Compensation and Working Conditions:
+
+  The NCS completed the transition to a national sample design in order to preserve the
+  reliability of the ECI and EBS. NCS also published detailed information on the provision of
+  retirement plans, defined benefit plans, and defined contribution plans provided to public
+  sector workers from a new sample of State and local government establishments. With
+  funding from the SSA, the BLS continued full-scale collection of occupational information on
+  the physical demands, environmental conditions, specific vocational preparation, and
+  cognitive demands for a variety of occupations. In addition, the first set of estimates for ORS
+  were released, containing information on the occupational requirements of work, including
+  the physical and cognitive demands, and the environmental conditions of work.
+
+  The SOII expanded the use of computer-assisted coding to automatically classify some
+  detailed circumstances of workplace injuries and illnesses. The SOII released data that
+  incorporated computer-assisted coding to assign some detailed circumstance codes, as well as
+  occupation codes, for some injuries and illnesses. Additionally, the SOII continued to collect
+  and evaluate occupational injury and illness data for Federal workers and to collect and
+  publish estimates for detailed case information for cases with days of job transfer and
+  restriction from select industries.
+
+  As part of its efforts to further explore causes of the undercount of injuries and illnesses and
+  ways to mitigate it, the SOII began a pilot test designed to evaluate the feasibility of collecting
+  occupational injury and illness information from workers.
+
+  In the first half of FY 2017, beginning with reference year 2015 data, the CFOI released
+  annual counts of fatal work-related injuries only once per reference year and eliminated the
+  preliminary data release. This new release schedule improved processes by releasing final
+  data several months earlier than in past years, and eliminates confusion over having two sets
+  of published numbers for the same reference year. The BLS contacted major stakeholders
+  about the change prior to implementation and they unanimously were supportive.
+
+
+
+
+                                             BLS - 48
+                                          COMPENSATION AND WORKING CONDITIONS
+
+                                                 DETAILED WORKLOAD AND PERFORMANCE
+                                                                                                                                FY 2018
+                                                                                                               FY 2017          Full Year   FY 2019
+                                                                                                               Enacted            C.R.      Request
+                                                                                                        Target        Result     Target      Target
+Compensation and Working Conditions
+
+                     Principal Federal Economic Indicator
+
+                     Employment Cost Index
+BLS 5.1 ECI.01.W     Number of establishments                                                           11,400        11,400     11,400      11,400
+BLS 5.1 ECI.02.T     Percentage of quarterly releases on schedule (4 out of 4)                          100%          100%       100%        100%
+BLS 5.1 ECI.03.A     Number of quarters that the standard error for the percentage change in the 3-
+                     month civilian compensation less incentive paid occupations index is < 0.3           4             4          4           4
+BLS 5.1 ECI.04.P     Number of indexes published quarterly (not seasonally adjusted)                     278           278        278         278
+BLS 5.1 ECI.05.P     Number of levels published quarterly                                                332           332        332         332
+
+                     Other Programs
+
+                     Employee Benefits Survey
+BLS 5.1 EBS.01.W     Number of establishments (benefit incidence)                                       11,400        11,400     11,400      11,400
+BLS 5.1 EBS.02.P     Number of annual releases                                                             3            3          3           3
+BLS 5.1 EBS.03.W     Number of establishments (detailed provisions) 1/                                   1,590        1,590      3,350       3,350
+
+                     Work Stoppages Statistics
+BLS 5.1 WSS.01.P     Number of monthly and annual releases                                                13           13          13          13
+
+                     Survey of Occupational Injuries and Illnesses 2/
+BLS 5.1 SOII.01.W    Number of participating states, territories, and cities 3/                          45            45         45          45
+BLS 5.1 SOII.02.W    Number of establishments surveyed                                                 230,000       231,679    232,141     230,000
+BLS 5.1 SOII.03.W    Cases for which case circumstances and worker characteristics are collected and
+                     coded 4/                                                                          255,000       253,707    250,945     250,000
+BLS 5.1 SOII.04.P    Number of national industry estimates produced                                     22,000        22,230     21,775      21,000
+BLS 5.1 SOII.05.P    Number of national estimates produced on the characteristics of the worker and
+                     circumstances of the injury or illness                                            2,200,000    2,217,118   2,165,397   2,100,000
+
+
+
+
+                                                                             BLS - 49
+                                               COMPENSATION AND WORKING CONDITIONS
+
+                                                                                                                                                 FY 2018
+                                                                                                                         FY 2017                 Full Year         FY 2019
+                                                                                                                         Enacted                   C.R.            Request
+                                                                                                                  Target        Result            Target            Target
+                         Percentage of employment for which national estimates are produced:
+BLS 5.1 SOII.06.A        Private Sector 5/                                                                          92%            92%              92%              92%
+BLS 5.1 SOII.07.A        Public Sector                                                                              87%            87%              87%              87%
+BLS 5.1 SOII.08.A        The margin of error on the annual estimate of the national incidence rate for total
+                         job-related injuries and illnesses at the 95% confidence level (calendar year data)      <+0.10           +0.02           +0.02            <+0.10
+
+                         Census of Fatal Occupational Injuries 6/
+BLS 5.1 CFOI.01.W        Number of participating states, territories, and cities 7/                                 51              51              51               51
+BLS 5.1 CFOI.02.W        Number of source documents per fatal injury                                                3.6             4.4             4.5              4.5
+BLS 5.1 CFOI.03.A        Percentage of employment covered by fatal occupational injury statistics                  100%            100%            100%             100%
+
+1/ The number of establishments returned to the FY 2016 level with the private sample in FY 2018.
+2/ The BLS reported results for the 2015 SOII in FY 2017. In FY 2018, the BLS reported results for the 2016 SOII; in FY 2019, the BLS will report results for the 2017
+   SOII. FY 2018 reflects results from the 2016 SOII released in first quarter 2018.
+3/ The BLS collects data for those states not participating in the Federal/State Cooperative program to produce nationwide estimates.
+4/ The FY 2018 target reflects an overall decrease in the number of cases reported by employers.
+5/ The SOII does not collect data on several groups of private industry employees, including: self-employed nonagricultural workers; self-employed agricultural workers;
+   wage and salary agricultural workers; railroad workers; domestic workers, and unpaid family workers.
+6/ In FY 2017, the BLS reported results for the 2015 CFOI. In FY 2018, BLS reported the results for the 2016 CFOI and in FY 2019 the BLS will report results for the
+   2017 CFOI. FY 2018 reflects results from the 2016 CFOI released in first quarter 2018.
+7/ The BLS collects data for those states not participating in the Federal/State Cooperative program to produce nationwide counts of fatal work injuries. The targets reflects
+   46 states, 3 territories and 2 cities.
+
+Workload Narrative
+The BLS fulfills the societal need for accurate, objective, relevant, timely, and accessible economic information. The Compensation and
+Working Conditions programs produce a diverse set of measures of employee compensation, work stoppage statistics, and work-related injuries,
+illnesses, and fatalities to inform public and private decision-making. On an annual basis, the BLS identifies individual improvements that can be
+made by each Budget Activity. For example, in FY 2019, OSHS will begin the decennial update to the OIICS, after extensive outreach efforts to
+collect feedback on improving the system from stakeholders and the public.
+
+
+
+
+                                                                                  BLS - 50
+                COMPENSATION AND WORKING CONDITIONS
+
+                           BUDGET ACTIVITY BY OBJECT CLASS
+                                            (Dollars in Thousands)
+                                                                                                 Diff. FY 19
+                                                                        FY 2018                   Request /
+                                                           FY 2017      Full Year    FY 2019     FY 18 Full
+                                                           Enacted        C.R.       Request     Year C.R.
+11.1   Full-time permanent                                  $34,807       $34,759     $34,915           $156
+11.3   Other than full-time permanent                           377              0           0             0
+11.5   Other personnel compensation                             722            695         454          -241
+11.9   Total personnel compensation                          35,906         35,454     35,369            -85
+12.1   Civilian personnel benefits                           11,551         11,575     11,625             50
+13.0   Benefits for former personnel                              0              0           0             0
+21.0   Travel and transportation of persons                     989            786       1,057           271
+22.0   Transportation of things                                   0              0           0             0
+23.1   Rental payments to GSA                                 7,937          9,244       8,681          -563
+23.2   Rental payments to others                                 57             17          57            40
+23.3   Communications, utilities, and miscellaneous
+       charges                                                    994       1,044       1,044             0
+24.0   Printing and reproduction                                  318         297         318            21
+25.1   Advisory and assistance services                            33          33          33             0
+25.2   Other services from non-Federal sources                    849         749       1,466           717
+25.3   Other goods and services from Federal sources 1/        11,344      10,599      10,655            56
+25.5   Research and development contracts                           0           0           0             0
+25.7   Operation and maintenance of equipment                   6,284       4,559       1,944        -2,615
+26.0   Supplies and materials                                     192         167         192            25
+31.0   Equipment                                                  844         720       1,044           324
+41.0   Grants, subsidies, and contributions                     7,046       7,273       7,462           189
+       Total                                                  $84,344     $82,517     $80,947       -$1,570
+
+1/ Other goods and services from Federal sources
+      Working Capital Fund                                     $9,499      $8,779       $8,779           $0
+      DHS Services                                              1,421       1,500        1,513           13
+      Census Services                                              40          40           40            0
+
+
+
+
+                                                   BLS - 51
+  COMPENSATION AND WORKING CONDITIONS
+
+                      CHANGES IN FY 2019
+                       (Dollars in Thousands)
+
+Activity Changes
+ Built-Ins
+  To Provide For:
+  Costs of pay adjustments                                 $0
+  Personnel benefits                                        0
+  Federal Employees’ Compensation Act (FECA)                0
+  One day more of pay                                     206
+  Benefits for former personnel                             0
+  Travel and transportation of persons                      0
+  Transportation of things                                  0
+  Rental payments to GSA                                   80
+  Rental payments to others                                 0
+  Communications, utilities, and miscellaneous charges      0
+  Printing and reproduction                                 0
+  Advisory and assistance services                          0
+  Other services from non-Federal sources                   0
+  Working Capital Fund                                      0
+  Other Federal sources (Census Bureau)                     0
+  Other Federal sources (DHS Charges)                      13
+  Other goods and services from Federal sources             0
+  Research and development contracts                        0
+  Operation and maintenance of equipment                 -299
+  Supplies and materials                                    0
+  Equipment                                                 0
+  Grants, subsidies, and contributions                      0
+ Built-Ins Subtotal                                        $0
+
+ Net Program                                             $363
+  Direct FTE                                                0
+
+                                             Estimate    FTE
+
+   Base                                       $80,584    337
+   Program Increase                              $363      0
+   Program Decrease                                $0      0
+
+
+
+
+                              BLS - 52
+                       PRODUCTIVITY AND TECHNOLOGY
+
+                   BUDGET AUTHORITY BEFORE THE COMMITTEE
+                                         (Dollars in Thousands)
+                                                                                        Diff. FY 19
+                                                                                         Request /
+                                                                FY 2018                   FY 18
+                                                  FY 2017      Full Year     FY 2019    Full Year
+                                                  Enacted        C.R.        Request       C.R.
+   Activity Appropriation                            $10,974      $10,751     $10,622          -$129
+   FTE                                                    55            53         53              0
+  NOTE: FY 2017 reflects actual FTE. Authorized FTE for FY 2017 was 57.
+
+Introduction
+
+Productivity and Technology programs meet several major needs for economic statistics. Data
+from these programs measure productivity trends in the U.S. economy, as well as in major
+sectors and individual industries. These programs also analyze trends in order to examine the
+factors underlying productivity change and growth in the economy. Data produced by the
+Productivity and Technology programs aid economic policymakers, business leaders, and
+researchers in analyzing current economic activity. In addition, these data are used as economic
+indicators; in studies of relationships between productivity, wages, prices, profits, and
+employment; and as an aid in understanding sources of economic growth. The productivity
+measurement programs are authorized by an act dated June 7, 1940 (29 U.S.C. 2b), which directs
+that the BLS “make continuing studies of productivity and labor costs in the manufacturing,
+mining, transportation, distribution, and other industries.” The BLS carries out its mandate to
+produce impartial and objective essential economic data for the nation in the area of productivity
+as described below for each program.
+
+Major Sector Productivity
+
+The BLS develops quarterly and annual measures of labor productivity for broad sectors of the
+economy: business, nonfarm business, manufacturing, and nonfinancial corporations. These data
+are used to analyze current economic activity, study the relationships between productivity,
+wages, prices, profits, and employment, and to aid in understanding sources of economic growth.
+Data available include indexes and percentage changes for output per hour worked, unit labor
+costs, real and current dollar compensation per hour, and unit non-labor payments.
+
+In addition, the BLS develops annual indexes and percentage changes of multifactor
+productivity, output per combined inputs of capital and labor, for the private business and private
+nonfarm business sectors. The BLS also develops annual multifactor productivity measures for
+18 manufacturing industries (roughly corresponding to 3-digit NAICS industries), as well as for
+the total manufacturing, durable goods manufacturing, and nondurable goods manufacturing
+sectors. In addition, 42 non-manufacturing industries comprising the private business sector and
+the total economy multifactor productivity measures are also made available annually. The
+measures for industries are constructed as output per combined inputs of labor, capital, energy,
+materials, and purchased services. The multifactor data help explain trends in output per hour
+worked and form a basis for research on the sources of productivity advancement and the
+identification of policy options that can affect the pace of productivity change. For example,
+
+
+                                              BLS - 53
+                             PRODUCTIVITY AND TECHNOLOGY
+
+multifactor productivity data from the BLS continue to be used to set the payment schedule of
+physicians treating patients under the Medicare program.
+
+The BLS uses data from its own programs, and obtains data from the BEA and other sources, to
+calculate productivity and related measures for major sectors of the U.S. economy.
+
+Industry Productivity Studies
+
+The BLS develops annual measures of labor productivity and multifactor productivity for a large
+number of detailed industries. These industry productivity measures are used to compare trends
+in efficiency across industries, to analyze and compare trends in production costs, to examine the
+effects of technological improvements, and to understand the sources of aggregate productivity
+growth.
+
+Labor productivity measures are developed for all 3- and 4-digit NAICS mining, manufacturing,
+trade, and food services industries and an extensive selection of other service-providing
+industries. Measures include productivity, unit labor costs, and related indexes; rates of change;
+and levels of industry employment, hours worked, nominal value of production, and labor
+compensation.
+
+The BLS develops multifactor productivity measures relating output to the combined inputs of
+capital, labor, and intermediate purchases (energy, materials, and purchased services) for all
+4-digit NAICS manufacturing industries, as well as for air transportation and the line-haul
+railroads industry.
+
+The BLS uses data from its own programs, and obtains data from the Census Bureau and other
+sources, to calculate productivity and related measures for detailed industries.
+
+Five-Year Budget Activity History
+              Fiscal Year                                  Funding                                       FTE
+                                                    (Dollars in Thousands)
+                  2014                                     $10,203                                           60
+                  2015                                     $10,477                                           58
+                  2016                                     $10,795                                           52
+                  2017                                     $10,974                                           57
+                  2018                                         $0                                             0
+NOTE: A full-year 2018 appropriation for this account was not enacted at the time the budget was prepared.
+
+
+
+
+                                                         BLS - 54
+                       PRODUCTIVITY AND TECHNOLOGY
+
+FY 2019
+
+In FY 2019, the BLS will continue the production of core data series and undertake the following
+new work in the areas of Productivity and Technology:
+
+   The MSP will incorporate data from the 2018 comprehensive revision published by the
+   Bureau of Economic Analysis into its measures.
+
+   The IPS will explore the possibility of expanding industry coverage.
+
+   The OPT will continue the multi-year collaborative “micro-productivity” project with the
+   Census Bureau’s Center for Economic Studies.
+
+FY 2018
+
+A full-year 2018 appropriation for this account was not enacted at the time the budget was
+prepared; therefore, the budget assumes this account is operating under the Continuing
+Appropriations Act, (Division D of P.L. 115–56, as amended). The amounts included for 2018
+reflect the annualized level provided by the continuing resolution. The Department will provide
+an Operating Plan after a full-year appropriation bill is enacted.
+
+FY 2017
+
+In FY 2017, the BLS continued the production of core data series and undertook the following
+new work in the areas of Productivity and Technology:
+
+   The MSP completed acceptance testing for all SAS programs of its production systems,
+   including the incorporation of intellectual property products into the private business MFP
+   SAS production system.
+
+   The IPS converted the productivity estimation portions of its production system to a SAS
+   software platform.
+
+   The OPT published a productivity user guide, “Productivity 101,” on the BLS public website
+   and continued to improve data accessibility and enhance the presentation of productivity data
+   on the website. The OPT continued the collaborative “micro-productivity” project with the
+   Census Bureau’s Center for Economic Studies and completed a report that describes how to
+   incorporate Statistics Canada data on asset service lives into multifactor productivity
+   estimates.
+
+
+
+
+                                            BLS - 55
+                                                       PRODUCTIVITY AND TECHNOLOGY
+
+                                                     DETAILED WORKLOAD AND PERFORMANCE
+                                                                                                                                                 FY 2018
+                                                                                                                         FY 2017                 Full Year        FY 2019
+                                                                                                                         Enacted                   C.R.           Request
+                                                                                                                  Target        Result            Target           Target
+Productivity and Technology
+
+                         Principal Federal Economic Indicator
+
+                         Major Sector Productivity
+BLS 5.1 MSP.01.P         Series updated                                                                              44              44              44              44
+BLS 5.1 MSP.02.T         Percentage of initial and revised quarterly Productivity and Costs releases on
+                         schedule (8 out of 8)                                                                     100%            100%            100%             100%
+BLS 5.1 MSP.03.A         Percentage of business sector output covered by published quarterly labor
+                         productivity measures                                                                     100%            100%            100%             100%
+
+                         Other Programs
+
+                         Industry Productivity Studies
+BLS 5.1 IPS.01.P         Series updated 1/ 2/ 3/                                                                   4,280           4,280           4,290           4,020
+BLS 5.1 IPS.02.A         Percentage of industries covered by labor productivity measures 2/ 4/                     64.3%           64.3%           64.4%           64.4%
+
+                         Other Output Measures
+BLS 5.1 OPT.01.P         Number of industries and sectors with multifactor productivity measures 5/                 111             111             111              111
+BLS 5.1 OPT.02.P         Major studies, articles, technical papers, and special reports 6/                           21              21              21               19
+
+1/ The number of labor productivity series updated is based on coverage of NAICS 2-, 3-, 4-, and 5-digit industries, and not 6-digit NAICS industries, because the
+   availability of source data at the 6-digit level is subject to frequent changes.
+2/ Beginning in FY 2018, IPS will add Urban Transit to the industries covered by labor productivity measures.
+3/ Due to delays in the release of the 2017 Economic Census data, 270 IPS series will not be updated in FY 2019.
+4/ The percentage of industries covered by labor productivity measures is based on the coverage of NAICS 4-digit industries.
+5/ Although all measures will be available to data users in FY 2019, 88 industries and sectors with multifactor productivity measures will not be updated due to delays in the
+   release of the 2017 Economic Census data.
+6/ In FY 2019, the number of major studies, articles, technical paper, and special reports will decrease as a result of shifting resources to higher priority products.
+
+
+
+
+                                                                                 BLS - 56
+                                              PRODUCTIVITY AND TECHNOLOGY
+
+Workload Narrative
+
+The BLS fulfills the societal need for accurate, objective, relevant, timely, and accessible economic information. The Productivity and
+Technology programs produce data on productivity trends in the U.S. economy, as well as in major sectors and individual industries, and examine
+the factors underlying productivity change. On an annual basis, the BLS identifies individual improvements that can be made by each Budget
+Activity. For example, in FY 2019, the MSP program will incorporate data from the 2018 comprehensive revision published by the BEA.
+
+
+
+
+                                                                   BLS - 57
+                         PRODUCTIVITY AND TECHNOLOGY
+
+                           BUDGET ACTIVITY BY OBJECT CLASS
+                                           (Dollars in Thousands)
+                                                                                                 Diff. FY 19
+                                                                        FY 2018                   Request /
+                                                          FY 2017       Full Year    FY 2019     FY 18 Full
+                                                          Enacted         C.R.       Request     Year C.R.
+11.1   Full-time permanent                                  $5,769          $5,758     $5,782            $24
+11.3   Other than full-time permanent                            0               0           0             0
+11.5   Other personnel compensation                             97              96          70           -26
+11.9   Total personnel compensation                          5,866           5,854       5,852            -2
+12.1   Civilian personnel benefits                           1,973           1,957       1,965             8
+13.0   Benefits for former personnel                             0               0           0             0
+21.0   Travel and transportation of persons                     10              25          32             7
+22.0   Transportation of things                                  0               0           0             0
+23.1   Rental payments to GSA                                  918           1,069       1,112            43
+23.2   Rental payments to others                                 0               0           0             0
+23.3   Communications, utilities, and miscellaneous
+       charges                                                     25          25          25             0
+24.0   Printing and reproduction                                    0           0           0             0
+25.1   Advisory and assistance services                             0           0           0             0
+25.2   Other services from non-Federal sources                     87          52          87            35
+25.3   Other goods and services from Federal sources 1/         1,303       1,196       1,206            10
+25.5   Research and development contracts                           0           0           0             0
+25.7   Operation and maintenance of equipment                     688         534         239          -295
+26.0   Supplies and materials                                      20          13          20             7
+31.0   Equipment                                                   84          26          84            58
+41.0   Grants, subsidies, and contributions                         0           0           0             0
+       Total                                                  $10,974     $10,751     $10,622         -$129
+
+1/ Other goods and services from Federal sources
+      Working Capital Fund                                     $1,069        $988        $988            $0
+      DHS Services                                                164         174         176             2
+      Census Bureau                                                 0           0           0             0
+
+
+
+
+                                                   BLS - 58
+         PRODUCTIVITY AND TECHNOLOGY
+
+                      CHANGES IN FY 2019
+                       (Dollars in Thousands)
+
+Activity Changes
+ Built-Ins
+  To Provide For:
+  Costs of pay adjustments                                 $0
+  Personnel benefits                                        0
+  Federal Employees’ Compensation Act (FECA)                0
+  One day more of pay                                      32
+  Benefits for former personnel                             0
+  Travel and transportation of persons                      0
+  Transportation of things                                  0
+  Rental payments to GSA                                    9
+  Rental payments to others                                 0
+  Communications, utilities, and miscellaneous charges      0
+  Printing and reproduction                                 0
+  Advisory and assistance services                          0
+  Other services from non-Federal sources                   0
+  Working Capital Fund                                      0
+  Other Federal sources (Census Bureau)                     0
+  Other Federal sources (DHS Charges)                       2
+  Other goods and services from Federal sources             0
+  Research and development contracts                        0
+  Operation and maintenance of equipment                  -43
+  Supplies and materials                                    0
+  Equipment                                                 0
+  Grants, subsidies, and contributions                      0
+ Built-Ins Subtotal                                        $0
+
+ Net Program                                              $47
+  Direct FTE                                                0
+
+                                             Estimate    FTE
+
+   Base                                       $10,575     53
+   Program Increase                               $47      0
+   Program Decrease                                $0      0
+
+
+
+
+                              BLS - 59
+               EXECUTIVE DIRECTION AND STAFF SERVICES
+
+                  BUDGET AUTHORITY BEFORE THE COMMITTEE
+                                         (Dollars in Thousands)
+                                                                                       Diff. FY 19
+                                                                                        Request /
+                                                                FY 2018                  FY 18
+                                                  FY 2017      Full Year    FY 2019    Full Year
+                                                  Enacted        C.R.       Request       C.R.
+   Activity Appropriation                            $35,620      $35,391    $36,625         $1,234
+   FTE                                                   198          183        183              0
+  NOTE: FY 2017 reflects actual FTE. Authorized FTE for FY 2017 was 188.
+
+Introduction
+
+Executive Direction and Staff Services provide agency-wide policy and management direction,
+and centralized program support activities. Major goals of these programs are the development
+and improvement of economic and statistical programs, efficient management of ongoing
+programs, and provision of the technical, administrative, information technology, dissemination,
+and publication services necessary to produce and release statistical and research output in a
+reliable, secure, timely, and effective manner.
+
+Office of the Commissioner
+
+The Commissioner and Deputy Commissioner, in cooperation with program and support offices,
+plan, direct, and manage all BLS activities. The Commissioner and the Deputy Commissioner
+also represent the agency in both national and international forums, including those with the U.S.
+Congress, the Administration, and economic and statistical organizations.
+
+Administration
+
+The Administrative programs are responsible for planning, executing, and evaluating a broad and
+responsive management and administrative program that supports the programmatic and
+technical responsibilities of the BLS. Major functions of this program include budget
+formulation and execution; budget and performance integration; strategic planning; grants
+management; accounting and payment services; administrative and management information
+systems; human resources management; payroll and benefits services; workforce development
+and training; employee and labor management relations; administration of equal employment
+opportunity programs within BLS; procurement and contract administration; facilities and space
+management; security of the National Office; safety, and health; print, mail, property, and
+records management; management of statistical confidentiality policy (Confidential Information
+Protection and Statistical Efficiency Act); and information system security compliance (Federal
+Information Security Modernization Act); management control and oversight; employee ethics;
+and legal guidance and legislative research.
+
+Technology and Survey Processing
+
+The Technology and Survey Processing program provides overall planning and execution of
+information technology (IT) activities. This includes the development, maintenance, and
+
+
+                                              BLS - 61
+               EXECUTIVE DIRECTION AND STAFF SERVICES
+
+operation of systems that are used for collecting and editing survey data, producing the PFEIs
+and other statistical measures, and disseminating BLS data to the public. The program is
+responsible for maintaining and managing BLS IT infrastructure and ensuring the security of
+BLS IT systems and data, as well as adherence to the Federal Information Technology
+Acquisition Reform Act. This infrastructure includes the Internet Data Collection Facility, a
+Web-based data collection system that allows respondents of numerous BLS surveys to have a
+single entry point when reporting data over the internet. The program also maintains and
+manages the BLS Central Storage Facility, a secure, high performance system for sharing,
+managing, protecting, and backing up data and applications. The program researches and
+evaluates new IT tools, technologies, and software for use in the BLS IT infrastructure and
+ensures that IT activities in the BLS are conducted in accordance with the applicable statutes and
+regulations governing federal IT activities.
+
+Publications
+
+The Publications program provides overall direction and coordination of the entire range of
+publications and information dissemination activities of the BLS. Utilizing current technology to
+improve efficiency and customer service, this program makes the statistical materials and
+research findings of the agency available to the public and responds to inquiries from the public
+and the media on a timely basis. Information is available to the public 24 hours a day via the
+BLS website. Information specialists are available during business hours to answer requests
+submitted by e-mail, telephone, mail, telecommunications devices for the deaf, fax, or in person.
+Data and analyses are reviewed, edited, cleared, and made available online or in print as news
+releases, periodicals, bulletins, reports, brochures, and flyers. Publications developed or
+coordinated within this program, including the Monthly Labor Review, The Economics Daily, the
+BLS Handbook of Methods, Beyond the Numbers, Spotlight on Statistics, and the Customer
+Service Guide, provide a general overview of the work of the BLS, technical information about
+its many programs, and comprehensive analyses across all programs.
+
+Survey Methods Research
+
+The Survey Methods Research program evaluates the effectiveness and soundness of the survey
+methods currently used by BLS programs, investigates alternative methods to determine their
+appropriateness for BLS programs, and develops new methods for improving the efficiency and
+quality of BLS programs. It also conducts research on cross-program issues, consults with
+program offices on an ongoing basis, and supports ongoing improvement activities for the major
+statistical programs.
+
+The program consists of two parts: the Behavioral Science Research Center and the
+Mathematical Statistics Research Center. Research conducted by the Behavioral Science
+Research Center concentrates on the measurement and reduction of nonsampling error through,
+for example, questionnaire design studies, investigations into respondent-interviewer
+interactions, usability studies of computer-assisted data collection systems, the development of
+response-level data quality measures, analysis of survey nonresponse, the use of focus groups,
+and surveys of key stakeholders for BLS statistical programs. Research conducted by the
+Mathematical Statistics Research Center focuses on estimating and increasing the efficiency of
+
+                                            BLS - 62
+                   EXECUTIVE DIRECTION AND STAFF SERVICES
+
+sample designs and estimators in order to improve BLS data and statistics. This includes the
+development of innovative and computationally intensive methods for analyzing complex survey
+data, utilizing unstructured text fields, addressing confidentiality constraints, integrating
+alternative data sources, seasonal adjustment, and handling missing data. In support of the BLS
+website, dissemination-related research activities conducted by this program address the areas of
+human-computer interaction, information seeking and retrieval, disclosure limitation, knowledge
+management, and data that describe other data (i.e., metadata).
+
+Field Operations
+
+The Field Operations program consists of a national office component and six regional offices.
+The national office provides overall operations planning and allocates workload and resources to
+regional offices. It monitors and evaluates national operation performance, provides technical
+direction and training, and provides collection expertise to other programs as they plan their
+survey approaches. The regional offices manage their workload and resources as assigned to
+complete various tasks, such as collecting survey data, providing and administering federal/state
+grants, monitoring and evaluating state work on BLS grants, disseminating region-specific data
+and information, and providing outreach to local and national audiences.
+
+Five-Year Budget Activity History
+              Fiscal Year                                  Funding                                       FTE
+                                                    (Dollars in Thousands)
+                  2014                                     $34,535                                           186
+                  2015                                     $34,611                                           198
+                  2016                                     $35,972                                           198
+                  2017                                     $35,620                                           188
+                  2018                                         $0                                             0
+NOTE: A full-year 2018 appropriation for this account was not enacted at the time the budget was prepared.
+
+
+
+
+                                                         BLS - 63
+               EXECUTIVE DIRECTION AND STAFF SERVICES
+
+FY 2019
+
+In FY 2019, the Executive Direction and Staff Services programs will continue to provide
+agency-wide policy and management direction as described above, including all centralized
+support services in the administrative, publications, information technology, field operations, and
+statistical methods research areas.
+
+Also in FY 2019, the request supports a review of how the Administration can streamline Federal
+statistical functions across multiple Federal statistical agencies in order to increase cost-
+effectiveness, improve data quality, and reduce respondent burden.
+
+In addition, the FY 2019 request includes a program decrease of $614,000 to reflect the
+Department’s consolidation of human resources functions into the Office of the Assistant
+Secretary for Administration and Management (OASAM), as described in the Working Capital
+Fund (WCF) budget.
+
+FY 2018
+
+A full-year 2018 appropriation for this account was not enacted at the time the budget was
+prepared; therefore, the budget assumes this account is operating under the Continuing
+Appropriations Act, 2018 (Division D of P.L. 115–56, as amended). The amounts included for
+2018 reflect the annualized level provided by the continuing resolution. The Department will
+provide an Operating Plan after a full-year appropriation bill is enacted.
+
+FY 2017
+
+In FY 2017, the Executive Direction and Staff Services programs continued to provide agency-
+wide policy and management direction, including all centralized support services in the
+administrative, publications, information technology, field operations, and statistical methods
+research areas.
+
+
+
+
+                                            BLS - 64
+                                          EXECUTIVE DIRECTION AND STAFF SERVICES
+
+
+                                                 DETAILED WORKLOAD AND PERFORMANCE
+                                                                                                                                    FY 2018
+                                                                                                                   FY 2017          Full Year   FY 2019
+                                                                                                                   Enacted            C.R.      Request
+                                                                                                              Target       Result    Target      Target
+Executive Direction and Staff Services
+
+BLS 5.1 ED.01           Percentage of time the LAN infrastructure is available to support the production of
+                        economic labor statistics                                                             ≥99.00%     99.97%    ≥99.00%     ≥99.00%
+BLS 5.1 ED.02           Number of financial audit findings                                                      <3           0        <3          <3
+
+ Workload Narrative
+
+ The BLS fulfills the societal need for accurate, objective, relevant, timely, and accessible economic information. On an annual basis,
+ the BLS identifies individual improvements that can be made by each Budget Activity. For example, in FY 2019, the BLS will continue
+ to maximize the amount of time in which Local Area Network Infrastructure is available to support the production of economic labor
+ statistics.
+
+
+
+
+                                                                             BLS - 65
+                EXECUTIVE DIRECTION AND STAFF SERVICES
+
+                           BUDGET ACTIVITY BY OBJECT CLASS
+                                           (Dollars in Thousands)
+                                                                                                 Diff. FY 19
+                                                                        FY 2018                   Request /
+                                                          FY 2017       Full Year    FY 2019     FY 18 Full
+                                                          Enacted         C.R.       Request     Year C.R.
+11.1   Full-time permanent                                 $20,173        $19,990     $20,075            $85
+11.3   Other than full-time permanent                          158             156         157             1
+11.5   Other personnel compensation                            559             363         261          -102
+11.9   Total personnel compensation                         20,890          20,509     20,493            -16
+12.1   Civilian personnel benefits                           6,478           6,443       6,471            28
+13.0   Benefits for former personnel                            56              56          56             0
+21.0   Travel and transportation of persons                    195              95         195           100
+22.0   Transportation of things                                  0               0           0             0
+23.1   Rental payments to GSA                                1,883           2,193       3,238         1,045
+23.2   Rental payments to others                                10              10          10             0
+23.3   Communications, utilities, and miscellaneous
+       charges                                                    282         271         282            11
+24.0   Printing and reproduction                                   15          30          30             0
+25.1   Advisory and assistance services                             0           0           0             0
+25.2   Other services from non-Federal sources                    359         532       2,773         2,241
+25.3   Other goods and services from Federal sources 1/         2,016       1,847       1,862            15
+25.5   Research and development contracts                           0           0           0             0
+25.7   Operation and maintenance of equipment                   2,641       3,157         683        -2,474
+26.0   Supplies and materials                                     140         167         177            10
+31.0   Equipment                                                  655          81         355           274
+41.0   Grants, subsidies, and contributions                         0           0           0             0
+42.0   Insurance claims and indemnities                             0           0           0             0
+       Total                                                  $35,620     $35,391     $36,625        $1,234
+
+1/ Other goods and services from Federal sources
+      Working Capital Fund                                     $1,244      $1,150       $1,150           $0
+      DHS Services                                                600         634          640            6
+      Census Bureau                                                 0           0            0            0
+
+
+
+
+                                                   BLS - 66
+ EXECUTIVE DIRECTION AND STAFF SERVICES
+
+                     CHANGES IN FY 2019
+                      (Dollars in Thousands)
+
+Activity Changes
+ Built-Ins
+  To Provide For:
+  Costs of pay adjustments                               $0
+  Personnel benefits                                      0
+  One day more of pay                                   114
+  Federal Employees’ Compensation Act (FECA)            -51
+  Benefits for former personnel                           0
+  Travel and transportation of persons                    0
+  Transportation of things                                0
+  Rental payments to GSA                                 19
+  Rental payments to others                               0
+  Communications, utilities, and miscellaneous
+  charges                                                  0
+  Printing and reproduction                                0
+  Advisory and assistance services                         0
+  Other services from non-Federal sources                  0
+  Working Capital Fund                                     0
+  Other Federal sources (Census Bureau)                    0
+  Other Federal sources (DHS Charges)                      6
+  Other goods and services from Federal sources            0
+  Research and development contracts                       0
+  Operation and maintenance of equipment                 -88
+  Supplies and materials                                   0
+  Equipment                                                0
+  Grants, subsidies, and contributions                     0
+  Insurance claims and indemnities                         0
+ Built-Ins Subtotal                                       $0
+
+ Net Program                                          $1,700
+  Direct FTE                                               0
+
+                                           Estimate    FTE
+
+  Base                                      $34,925     183
+  Program Increase                           $2,314       0
+  Program Decrease                            -$614       0
+
+
+
+
+                            BLS - 67
+

@@ -1,5 +1,7 @@
 # Stage 4 — Revision Size and BLS Funding and Staffing Implementation Plan
 
+**Status: COMPLETE (2026-12-13)** — executed via executing-plans; nothing deferred
+
 > **For agentic workers:** REQUIRED SUB-SKILL: implement this plan task-by-task via executing-plans (default F1). Steps use checkbox (`- [ ]`) syntax for tracking.
 
 > Roadmap: specs/ces-revision-drivers-roadmap.md, Stage 4 — on plan completion, tick the stage and re-validate later stages against what shipped.
@@ -12,7 +14,7 @@ Process (default F1): executing-plans inline, as plans 15 and 16. Test first for
 
 **Tech Stack:** Python 3.14, Polars, NumPy, SciPy (t quantiles), pytest, ruff, `pdftotext` (poppler). No new dependency. `statsmodels` appears only in a `/tmp` cross-check through `uv run --with statsmodels`.
 
-**Spec:** `specs/ces-revision-drivers-stage-4.md`, approved 2026-11-18, as of commit b715a0c. Executors read the spec beside this plan.
+**Spec:** `specs/completed/ces-revision-drivers-stage-4.md`, approved 2026-11-18, as of commit b715a0c. Executors read the spec beside this plan.
 
 ## Global Constraints
 
@@ -79,7 +81,7 @@ The owner approved the plan with these defaults on 2026-11-19 ("Approve as is").
   - `SummaryTable`, a frozen dataclass: `years: tuple[int, ...]` (each distinct four-digit year after `FY` in the header lines, in order of first appearance), `lines: tuple[SummaryLine, ...]`, `notes: tuple[str, ...]` (each non-blank line after the last value line, stripped). Its method `cell(label: str, *, parent: str | None = None, column: int = 0) -> tuple[int, int]` gives `(values[2·column], values[2·column + 1])` of the one line with that label (and parent, when given). It raises `KeyError` naming the label when no line or more than one line matches.
   - `summary_table(text: str) -> SummaryTable`. The block runs from the `SUMMARY_HEADING` line to the first later line that holds only `BLS - <n>`, or to the end. Header lines are the block's lines before its first value line. A value line ends in at least two number tokens. A number token is whitespace-delimited, may start with `-`, `$` or `-$`, may hold thousands commas, and parses to an `int`. A label is the text before the first number token, stripped, with a trailing `\d+/` split off into `marker`. It raises `ValueError("no summary table of budget authority and FTE by activity")` when no line matches `SUMMARY_HEADING`, and a `ValueError` naming the heading when the block has no `Total` line.
 
-- [ ] **Step 1: Write the failing tests** in `tests/test_funding_tables.py`. The first three read the committed text files under `raw.RAW_DIR`:
+- [x] **Step 1: Write the failing tests** in `tests/test_funding_tables.py`. The first three read the committed text files under `raw.RAW_DIR`:
   - `test_reads_the_fy2024_cbj_first_column`: on `dol/cbj-2024-v3-01.txt`, `years == (2022, 2023, 2024)`, `cell("Total") == (1951, 687952)`, `cell("General Funds", parent="Total") == (1951, 619952)`, `cell("Unemployment Trust Funds", parent="Total") == (0, 68000)`, `cell("Headquarters Relocation") == (0, 28470)`, and `"NOTE: FY 2022 reflects actual FTE." in notes`
   - `test_reads_dollar_amounts_and_a_later_column`: on `dol/cbj-2027-v3-01.txt`, `years[:2] == (2025, 2026)`, `cell("Total") == (2019, 703952)`, `cell("Total", column=1) == (1773, 708500)`, `cell("General Funds", parent="Total") == (2019, 635952)`, `cell("Labor Market Information") == (0, 68000)`, and the Employment and Unemployment Statistics line's `values[-2:] == (-6, -21603)`
   - `test_activity_labels_of_the_committed_cbjs`: the labels of lines whose `parent` is their own label, `Total` left out, are the six of spec § What the two CBJs on disk show for FY2024, in table order, and Employment and Unemployment Statistics, Labor Market Information, Prices and Cost of Living, Compensation and Working Conditions, Productivity and Technology, and Executive Direction and Staff Services for FY2027
@@ -87,11 +89,12 @@ The owner approved the plan with these defaults on 2026-11-19 ("Approve as is").
   - `test_totals_of_other_tables_stay_outside_the_block`: a synthetic text with a `Total Change   2,023   +$697,952` line before the heading, a block with its own `Total`, a `BLS - 6` footer, and a `Total   9   9` line after the footer: `cell("Total")` returns the block's own pair
   - `test_a_footnote_marker_is_split_from_its_label`: a block line `Total 1/     2,000    $600,000` gives `label == "Total"`, `marker == "1/"` and `values == (2000, 600000)`
   - `test_an_ambiguous_label_is_refused`: on the FY2024 text, `cell("General Funds")` without `parent` raises `KeyError`
-- [ ] **Step 2: Run the tests to verify they fail.** Run: `uv run pytest tests/test_funding_tables.py -q`. Expected: a collection error, `ModuleNotFoundError: No module named 'ces_revisions.annual.funding_tables'`.
-- [ ] **Step 3: Implement** the module as the Interfaces state. Its docstring names O11 and the spec.
-- [ ] **Step 4: Run the tests to verify they pass.** Run: the Step 2 command. Expected: 7 passed.
-- [ ] **Step 5: Commit.** `git add src/ces_revisions/annual/funding_tables.py tests/test_funding_tables.py`, then `git commit -m "Read the summary table of a BLS budget justification (O11)"`.
-- [ ] **Step 6: Prove the tests.** Run executing-plans' mutant gate on this task's diff. Expected: every mutant killed, or each survivor ruled in the ledger.
+- [x] **Step 2: Run the tests to verify they fail.** Run: `uv run pytest tests/test_funding_tables.py -q`. Expected: a collection error, `ModuleNotFoundError: No module named 'ces_revisions.annual.funding_tables'`.
+- [x] **Step 3: Implement** the module as the Interfaces state. Its docstring names O11 and the spec.
+  > Deviation: `SummaryTable.years` orders the header years by their column offset, not line order, because the FY2027 CBJ puts one year label above the others (ledger ruling).
+- [x] **Step 4: Run the tests to verify they pass.** Run: the Step 2 command. Expected: 7 passed.
+- [x] **Step 5: Commit.** `git add src/ces_revisions/annual/funding_tables.py tests/test_funding_tables.py`, then `git commit -m "Read the summary table of a BLS budget justification (O11)"`.
+- [x] **Step 6: Prove the tests.** Run executing-plans' mutant gate on this task's diff. Expected: every mutant killed, or each survivor ruled in the ledger.
 
 ### Task 2: The manifest stamp rule, and the O11 fetch and promote commands
 
@@ -118,7 +121,7 @@ The owner approved the plan with these defaults on 2026-11-19 ("Approve as is").
   - `promote(groups: list[str], now: datetime, staging: Path = STAGING_DIR, raw_dir: Path = raw.RAW_DIR) -> int`: refuses with exit 1, writing nothing, when a named group lacks a staged payload or its derived file, when a target file exists in `raw_dir`, or when the catalog already has the `source_id` or `file`. Otherwise it copies each payload and its derived file, appends one catalog row per payload (`status` `available`, with `source_id`, `role`, `url`, `file` and `source_locator`, the other columns empty), and rewrites the manifest with `manifest_frame(fetched_at=<now>, previous=<current manifest>)`. Each new file's `fetched_at` is then set to its payload's staged fetch time. The catalog's own row takes the new hash and `now`.
   - `main(argv: list[str] | None = None) -> int` with `fetch-dol` (network) and `promote GROUP...` (offline).
 
-- [ ] **Step 1: Write the failing tests.**
+- [x] **Step 1: Write the failing tests.**
 
   In `tests/test_annual_raw.py`:
   - `test_manifest_frame_keeps_the_stamp_of_unchanged_files`: with `previous` stamping files `a` and `b` at `2026-09-16T14:54:07Z`, where `b`'s bytes have since changed and `c` is new, a frame stamped `2026-11-18T12:00:00Z` keeps `a`'s old stamp and gives `b` and `c` the new one
@@ -138,14 +141,15 @@ The owner approved the plan with these defaults on 2026-11-19 ("Approve as is").
   - `test_promote_adds_files_catalog_and_manifest_rows`: with a raw directory holding one source, its catalog row and its manifest row, `promote(["dol"])` copies each PDF and its text, appends 16 catalog rows after the existing one, and adds 32 manifest rows stamped with the staged fetch times. The existing catalog row and the existing source's manifest row are unchanged, the catalog's manifest row has its new hash and the run's stamp, and the manifest lists every file with its SHA-256 and size.
   - `test_promote_refuses_an_incomplete_group`: one payload unstaged: exit 1, and the raw directory unchanged
   - `test_promote_refuses_to_overwrite`: a target already in the raw directory: exit 1, and its bytes unchanged
-- [ ] **Step 2: Run the tests to verify they fail.** Run: `uv run pytest tests/test_annual_raw.py tests/test_annual_sources.py tests/test_funding_sources.py -q`. Expected: `ModuleNotFoundError: No module named 'funding_sources'`, and the three new annual tests fail.
-- [ ] **Step 3: Implement** the changes and the script as the Interfaces state. Add the CLAUDE.md lines:
+- [x] **Step 2: Run the tests to verify they fail.** Run: `uv run pytest tests/test_annual_raw.py tests/test_annual_sources.py tests/test_funding_sources.py -q`. Expected: `ModuleNotFoundError: No module named 'funding_sources'`, and the three new annual tests fail.
+- [x] **Step 3: Implement** the changes and the script as the Interfaces state. Add the CLAUDE.md lines:
   - `uv run python scripts/funding_sources.py fetch-dol  # network, owner's yes: stage the O11 budget justifications and the BLS transition brief in data/annual/cache/o11/`
   - `uv run python scripts/funding_sources.py promote dol alfred  # offline: add staged O11 sources to data/annual/raw/ with catalog and manifest rows`
-- [ ] **Step 4: Run the tests to verify they pass.** Run: the Step 2 command, then `uv run pytest -m "not slow and not network" -q`. Expected: all pass, `test_manifest_matches_every_committed_annual_source` included.
-- [ ] **Step 5: Commit.** `git add` the five changed or new source files, CLAUDE.md and the three test files, then `git commit -m "Add the O11 fetch and promote commands, and keep the stamps of unchanged annual sources"`.
-- [ ] **Step 6: Review.** Dispatch one task-reviewer with this task's brief, the Step 4 output and the diff of the Step 5 commit. It checks the Global Constraints on `data/annual/raw/`, the contact address and the manifest stamps. Fix each finding test first, or rule it in the ledger, before Task 3.
-- [ ] **Step 7: Prove the tests.** Run executing-plans' mutant gate on this task's diff. Expected: every mutant killed, or each survivor ruled in the ledger.
+  > Deviation: `fetch_dol` also skips a payload already in the committed catalog or `data/annual/raw/` (task-reviewer finding). At the final review, `annual_sources.py fetch` also skips `KEYED_EARLIER_SOURCES`, the two CBJs catalogued before O11 that the keyed table cites (Codex finding).
+- [x] **Step 4: Run the tests to verify they pass.** Run: the Step 2 command, then `uv run pytest -m "not slow and not network" -q`. Expected: all pass, `test_manifest_matches_every_committed_annual_source` included.
+- [x] **Step 5: Commit.** `git add` the five changed or new source files, CLAUDE.md and the three test files, then `git commit -m "Add the O11 fetch and promote commands, and keep the stamps of unchanged annual sources"`.
+- [x] **Step 6: Review.** Dispatch one task-reviewer with this task's brief, the Step 4 output and the diff of the Step 5 commit. It checks the Global Constraints on `data/annual/raw/`, the contact address and the manifest stamps. Fix each finding test first, or rule it in the ledger, before Task 3.
+- [x] **Step 7: Prove the tests.** Run executing-plans' mutant gate on this task's diff. Expected: every mutant killed, or each survivor ruled in the ledger.
 
 ### Task 3: The dol.gov and ALFRED runs, and the committed sources
 
@@ -167,22 +171,25 @@ This task writes `data/annual/raw/`.
   - `fetch_alfred(vintage: date, now: datetime, staging: Path = STAGING_DIR) -> int`: one `retrying_download(alfred_url(vintage), "")`, then stages `alfred/gdpdef-<YYYY-MM-DD>.zip` and its `.csv`, with source id `gdpdef-<YYYY-MM-DD>`, role `price_deflator` and locator `GDPDEF, ALFRED vintage <YYYY-MM-DD>`, in group `alfred`. A failed check moves the zip to `unvouched/` and exits 1.
   - The command `fetch-alfred --vintage YYYY-MM-DD` (network).
 
-- [ ] **Step 1: Baseline the annual tables.** Run: `uv run python scripts/annual_sources.py build`, then `cp data/annual/panel/manifest.json /tmp/o11-annual-before.json`.
-- [ ] **Step 2: Fetch from dol.gov.** Ask the owner for a yes to run `fetch-dol`. On the yes only, run: `/usr/bin/time -p uv run python scripts/funding_sources.py fetch-dol`. Expected: exit 0, and 16 payloads staged. On exit 1, stop and report the URL and the reason to the owner. Do not search for another address (spec § Sources to fetch). A rerun after the ruling needs its own yes. Record each run's wall time in the ledger.
-- [ ] **Step 3: Read the ALFRED form.** Ask the owner for one yes that covers the ALFRED run: one GET of `ALFRED_FORM_URL` now, and one download in Step 5. On the yes only, fetch the form page with a `/tmp` script under `uv run python -I` that sends the bare `User-Agent: ces-revisions/0.1.0` through `urllib`, and read its HTML: the form's action, its method, the field names and values for Levels, the output format, Zipped CSV and the observation range, and the latest vintage date in its list. Record them in the ledger. If the download needs an API key, a sign-in or a cookie, stop and report to the owner: a key is a secret and never enters the repo.
-- [ ] **Step 4: Write `fetch-alfred` test first.** In `tests/test_funding_sources.py`:
+- [x] **Step 1: Baseline the annual tables.** Run: `uv run python scripts/annual_sources.py build`, then `cp data/annual/panel/manifest.json /tmp/o11-annual-before.json`.
+- [x] **Step 2: Fetch from dol.gov.** Ask the owner for a yes to run `fetch-dol`. On the yes only, run: `/usr/bin/time -p uv run python scripts/funding_sources.py fetch-dol`. Expected: exit 0, and 16 payloads staged. On exit 1, stop and report the URL and the reason to the owner. Do not search for another address (spec § Sources to fetch). A rerun after the ruling needs its own yes. Record each run's wall time in the ledger.
+  > Deviation: dol.gov refused the bare User-Agent with HTTP 403. On the owner's ruling (2026-12-13), dol.gov requests carry the contact address and no other O11 request does. The second run staged all 16 payloads.
+- [x] **Step 3: Read the ALFRED form.** Ask the owner for one yes that covers the ALFRED run: one GET of `ALFRED_FORM_URL` now, and one download in Step 5. On the yes only, fetch the form page with a `/tmp` script under `uv run python -I` that sends the bare `User-Agent: ces-revisions/0.1.0` through `urllib`, and read its HTML: the form's action, its method, the field names and values for Levels, the output format, Zipped CSV and the observation range, and the latest vintage date in its list. Record them in the ledger. If the download needs an API key, a sign-in or a cookie, stop and report to the owner: a key is a secret and never enters the repo.
+  > Deviation: the ALFRED form timed out twice (60 s, 120 s). On the owner's ruling (2026-12-13), `GDPDEF` comes from the FRED API with the owner's `FRED_API_KEY`, which no output, file or recorded URL holds.
+- [x] **Step 4: Write `fetch-alfred` test first.** In `tests/test_funding_sources.py`:
   - `test_alfred_url_asks_for_one_vintage_of_gdpdef`: `alfred_url(date(2026,10,29))` equals the exact URL that Step 3's fields give
   - `test_alfred_payload_returns_the_csv_of_its_vintage`: a synthetic zip with one CSV from 1947-01-01 to 2026-07-01, its header naming `GDPDEF` and the vintage, returns that CSV's bytes
   - `test_alfred_payload_refuses_another_vintage_or_a_short_series`: a header with another vintage, a series that ends at 2026-01-01, and a zip with two members each raise `ValueError`
   - `test_fetch_alfred_stages_the_zip_and_its_csv`: with `retrying_download` patched, the two files and one provenance row are staged, and the contact passed is `""`
 
   The synthetic header follows the payload layout that Step 3's form promises (`GDPDEF_<YYYYMMDD>` columns when the form says so). If the form submits by POST, first add `data: bytes | None = None` to `archive_inventory.open_url`, test first: a POST through `fake_https.serve_https` keeps the bare User-Agent. Run the tests to see them fail, implement, and run them to see them pass. Add the CLAUDE.md line: `uv run python scripts/funding_sources.py fetch-alfred --vintage YYYY-MM-DD  # network, owner's yes: stage one ALFRED vintage of GDPDEF`. `git add scripts/funding_sources.py tests/test_funding_sources.py CLAUDE.md`, and `scripts/archive_inventory.py` with its test if the POST change was needed. Then `git commit -m "Add the O11 GDPDEF vintage fetch"`, and run executing-plans' mutant gate on that commit's diff.
-- [ ] **Step 5: Fetch the vintage.** Under Step 3's yes, run: `/usr/bin/time -p uv run python scripts/funding_sources.py fetch-alfred --vintage <the latest date from Step 3>`. Expected: exit 0. If the real payload's layout differs from Step 4's fixture, it lands in `unvouched/`. Fix `alfred_payload` test first on an excerpt of it, and rerun with a new yes. Record the wall time.
-- [ ] **Step 6: Promote.** Run: `uv run python scripts/funding_sources.py promote dol alfred` (`main` passes the run's time as `now`), then `uv run python scripts/annual_sources.py manifest`. Expected: the second command changes nothing more. `git status` lists only new files under `data/annual/raw/dol/` and `data/annual/raw/alfred/`, and the two changed CSVs. `git diff data/annual/raw/manifest.csv` shows added lines only.
-- [ ] **Step 7: Check the existing annual tables.** Run: `uv run python scripts/annual_sources.py build`, then compare `data/annual/panel/manifest.json` with `/tmp/o11-annual-before.json` in a `/tmp` script. Expected: the `artifacts` objects are equal, and only `annual_source_manifest_sha256` differs.
-- [ ] **Step 8: Pin the sources.** In `tests/test_annual_sources.py`, add `test_o11_sources_are_catalogued_and_archived`: the catalog has 15 `budget_justification` rows (`cbj-2011` to `cbj-2023`, `cbj-2025`, `cbj-2026`), one `transition_brief` row and one `price_deflator` row whose locator holds the date in its file name. Each new PDF has its text beside it, each CBJ text passes `validate_cbj_text`, and every manifest row of a file that existed before, `source-catalog.csv` aside, keeps `2026-09-16T14:54:07Z`.
-- [ ] **Step 9: Verify.** Run: `uv run pytest -m "not slow and not network" -q`. Expected: all pass.
-- [ ] **Step 10: Commit.** `git add data/annual/raw tests/test_annual_sources.py`, and any Step 5 fix. Then `git commit -m "Commit the O11 sources: 15 budget justifications, the BLS transition brief and one GDPDEF vintage"`.
+- [x] **Step 5: Fetch the vintage.** Under Step 3's yes, run: `/usr/bin/time -p uv run python scripts/funding_sources.py fetch-alfred --vintage <the latest date from Step 3>`. Expected: exit 0. If the real payload's layout differs from Step 4's fixture, it lands in `unvouched/`. Fix `alfred_payload` test first on an excerpt of it, and rerun with a new yes. Record the wall time.
+  > Deviation: `fetch-alfred` downloads the vintage from the FRED API (`realtime_start = realtime_end = 2026-11-25`) and writes its JSON and a derived CSV, not a ZIP.
+- [x] **Step 6: Promote.** Run: `uv run python scripts/funding_sources.py promote dol alfred` (`main` passes the run's time as `now`), then `uv run python scripts/annual_sources.py manifest`. Expected: the second command changes nothing more. `git status` lists only new files under `data/annual/raw/dol/` and `data/annual/raw/alfred/`, and the two changed CSVs. `git diff data/annual/raw/manifest.csv` shows added lines only.
+- [x] **Step 7: Check the existing annual tables.** Run: `uv run python scripts/annual_sources.py build`, then compare `data/annual/panel/manifest.json` with `/tmp/o11-annual-before.json` in a `/tmp` script. Expected: the `artifacts` objects are equal, and only `annual_source_manifest_sha256` differs.
+- [x] **Step 8: Pin the sources.** In `tests/test_annual_sources.py`, add `test_o11_sources_are_catalogued_and_archived`: the catalog has 15 `budget_justification` rows (`cbj-2011` to `cbj-2023`, `cbj-2025`, `cbj-2026`), one `transition_brief` row and one `price_deflator` row whose locator holds the date in its file name. Each new PDF has its text beside it, each CBJ text passes `validate_cbj_text`, and every manifest row of a file that existed before, `source-catalog.csv` aside, keeps `2026-09-16T14:54:07Z`.
+- [x] **Step 9: Verify.** Run: `uv run pytest -m "not slow and not network" -q`. Expected: all pass.
+- [x] **Step 10: Commit.** `git add data/annual/raw tests/test_annual_sources.py`, and any Step 5 fix. Then `git commit -m "Commit the O11 sources: 15 budget justifications, the BLS transition brief and one GDPDEF vintage"`.
 
 ### Task 4: The OPM recon and the OPM rule
 
@@ -194,9 +201,10 @@ This task writes `data/annual/raw/`.
 **Interfaces (pass branch only):**
 - Produces, in `scripts/funding_sources.py`: `opm_months(latest: date) -> list[date]`, the Septembers of 2009–2025 that the source covers and `latest` for FY2026. `opm_count(payload: bytes) -> int`, which raises `ValueError` unless the payload names `BUREAU OF LABOR STATISTICS` and gives one count. `fetch_opm(now, staging)`, which stages one response per month in group `opm`, role `opm_headcount`, with the version that OPM labels it in its locator. The request and the payload layout follow Step 1's response.
 
-- [ ] **Step 1: Run the recon (F8).** Ask the owner for a yes to the recon, and name its two requests in the ask: the API page, then one data request. On the yes only, run a `/tmp` script under `uv run python -I` with the bare User-Agent: read `https://data.opm.gov/get-data/api-access`, then make one request for the on-board count of agency subelement BUREAU OF LABOR STATISTICS for September 2025. The rule passes when one response gives that count, with no API key and without the full employment file. A count of 2,165 matches the review's figure for September 30, 2025, which confirms the concept. Record the request, the outcome and the wall time in the ledger.
-- [ ] **Step 2: Fail branch.** Record "OPM left out" and the reason in the ledger, for the findings' Data and sources and Limits (Task 8). Key no `opm_headcount` row, and go to Task 5.
+- [x] **Step 1: Run the recon (F8).** Ask the owner for a yes to the recon, and name its two requests in the ask: the API page, then one data request. On the yes only, run a `/tmp` script under `uv run python -I` with the bare User-Agent: read `https://data.opm.gov/get-data/api-access`, then make one request for the on-board count of agency subelement BUREAU OF LABOR STATISTICS for September 2025. The rule passes when one response gives that count, with no API key and without the full employment file. A count of 2,165 matches the review's figure for September 30, 2025, which confirms the concept. Record the request, the outcome and the wall time in the ledger.
+- [x] **Step 2: Fail branch.** Record "OPM left out" and the reason in the ledger, for the findings' Data and sources and Limits (Task 8). Key no `opm_headcount` row, and go to Task 5.
 - [ ] **Step 3: Pass branch.** Write `fetch-opm` test first, with synthetic payloads in the layout of Step 1's response: `test_opm_months_are_the_septembers_and_the_latest_month`, `test_opm_count_refuses_a_payload_without_bls`, and `test_fetch_opm_stages_one_response_per_month`. Then ask the owner for a second yes, and run `/usr/bin/time -p uv run python scripts/funding_sources.py fetch-opm`. Commit the command and its tests with `git commit -m "Add the O11 OPM headcount fetch"`, and run executing-plans' mutant gate on that commit's diff. Then `promote opm`, `annual_sources.py manifest`, the Task 3 Step 7 check, the gate, and `git commit -m "Commit OPM's BLS on-board counts for O11"`.
+  > Skipped: the recon showed no cheap BLS count (whole 26–75 MiB monthly files, no agency filter), so the fail branch ran and the spec's OPM rule leaves OPM out; nothing deferred.
 
 ### Task 5: The keyed table and its checks
 
@@ -222,19 +230,20 @@ This task writes `data/annual/raw/`.
     - `accepts(ruling: str | None, kind: str) -> bool`: true only for a ruling written `<kind>: <ruling> (owner, YYYY-MM-DD)` with that `kind` (F7).
 - The rows: each budget series for FY2009–FY2026 (72 rows), `fte_actual` for FY2009–FY2025 (17), `fte_plan` for FY2026 (1), `brief_fte_actual` for FY2009–FY2016 (8), and `opm_headcount` as Task 4 allows. Fiscal year `f` comes from the first column of `dol/cbj-<f + 2>-v3-01.pdf`. FY2026 comes from column 1 of `dol/cbj-2027-v3-01.pdf`, so a CBJ row's column is `f − (cbj year − 2)`. A locator names the table, the column heading and the line, for example `Summary Budget Authority and FTE by Activity, FY 2022 Revised Enacted, Total`, and the brief's locator names its slide title and column.
 
-- [ ] **Step 1: Write the failing tests of the checks** in `tests/test_funding_tables.py`, on synthetic text blocks built in the file and on the two CBJ texts committed before O11:
+- [x] **Step 1: Write the failing tests of the checks** in `tests/test_funding_tables.py`, on synthetic text blocks built in the file and on the two CBJ texts committed before O11:
   - `test_unlisted_lines_name_an_unknown_activity`: a block with a `Working Capital Fund` line gives `("Working Capital Fund",)`, and the FY2024 and FY2027 tables give `()` (Review Focus 4)
   - `test_actual_fte_year_reads_the_note`: `NOTE: FY 2021 reflects actual FTE.` gives 2021, `NOTE:  fy 2022 Reflects Actual FTE` gives 2022, a block with no such note gives `None`, and the FY2024 table gives 2022
   - `test_basis_markers_find_a_marker_and_a_comparable_heading`: a `Total 1/` line gives `"1/"`, a header line `FY 2022 Comparable` is returned, and the FY2024 and FY2027 tables give `()`
   - `test_one_time_amount_sums_the_one_time_lines`: the FY2024 table's column 0 gives 28470, its column 1 gives 0, and the FY2027 table's column 0 gives 0
   - `test_a_ruling_counts_only_for_its_own_kind`: `accepts("definition_break: keep as published (owner, 2026-11-20)", "definition_break")` is true, the same ruling with kind `fte_concept` is false, and a ruling without its `(owner, …)` date, an empty one and `None` are false
   - `test_read_funding_table_refuses_bad_rows`: synthetic `tmp_path` tables with a repeated year and series, an unknown series, and a wrong unit each raise `ValueError`
-- [ ] **Step 2: Run the tests to verify they fail.** Run: `uv run pytest tests/test_funding_tables.py -q`. Expected: `ImportError` for `unlisted_lines`.
-- [ ] **Step 3: Implement** the constants, `read_funding_table` and the five check functions.
-- [ ] **Step 4: Run the tests to verify they pass.** Run: the Step 2 command. Expected: all pass.
-- [ ] **Step 5: Commit.** `git add src/ces_revisions/annual/funding_tables.py tests/test_funding_tables.py`, then `git commit -m "Add the O11 keyed-table reader and its source checks"`.
-- [ ] **Step 6: Prove the tests.** Run executing-plans' mutant gate on this commit's diff. Expected: every mutant killed, or each survivor ruled in the ledger.
-- [ ] **Step 7: Write the tests on the keyed table** in `tests/test_funding_tables.py`. They call the Step 3 functions on the committed table and sources, and fail until Step 8 keys the table:
+- [x] **Step 2: Run the tests to verify they fail.** Run: `uv run pytest tests/test_funding_tables.py -q`. Expected: `ImportError` for `unlisted_lines`.
+- [x] **Step 3: Implement** the constants, `read_funding_table` and the five check functions.
+  > Deviation: `SummaryTable` gains `header` for `basis_markers`, and the reader joins wrapped activity labels (CBJ 2011, 2013) and reads bare-year headings (CBJ 2016). At the final review, `test_every_basis_footnote_is_keyed_with_a_ruling` ties the noted rows to each first-column year's footnotes.
+- [x] **Step 4: Run the tests to verify they pass.** Run: the Step 2 command. Expected: all pass.
+- [x] **Step 5: Commit.** `git add src/ces_revisions/annual/funding_tables.py tests/test_funding_tables.py`, then `git commit -m "Add the O11 keyed-table reader and its source checks"`.
+- [x] **Step 6: Prove the tests.** Run executing-plans' mutant gate on this commit's diff. Expected: every mutant killed, or each survivor ruled in the ledger.
+- [x] **Step 7: Write the tests on the keyed table** in `tests/test_funding_tables.py`. They call the Step 3 functions on the committed table and sources, and fail until Step 8 keys the table:
   - `test_one_row_per_year_and_series`: the row counts and fiscal-year ranges above
   - `test_cbj_values_tie_to_their_summary_table`: for each row from a CBJ, with `table = summary_table(<the PDF's .txt>)` and its column, `table.years[column] == fiscal_year`. Total and FTE rows equal `table.cell("Total", column=column)`. The fund rows equal `cell(<fund line>, parent="Total", column=column)`. The one-time row equals `one_time_amount(table, column)`.
   - `test_general_and_trust_funds_add_to_the_total`: in each fiscal year
@@ -243,12 +252,13 @@ This task writes `data/annual/raw/`.
   - `test_brief_values_appear_in_the_brief`: each `brief_fte_actual` value, with or without its thousands comma, is in the brief's text
   - `test_basis_markers_carry_a_note_and_a_ruling`: where `basis_markers` of a row's CBJ is not empty, that year's Total and FTE rows have a `note`. Every row with a `note` has a ruling that `accepts` as `definition_break` or `one_time_in_standing`, and every non-empty `owner_ruling` `accepts` as one of `RULING_KINDS`.
   - `test_the_review_figures`: independent of the reader, from `docs/ces-revisions-review.md`. FY2009: Total 597,182 and trust funds 78,264, and brief actual FTE 2,210. FY2022: actual FTE 1,951, Total 687,952 and one-time 28,470. FY2023 actual FTE 2,036. FY2024 actual FTE 2,062. FY2025: actual FTE 2,019 and Total 703,952. FY2026: plan 1,773 and Total 708,500.
-- [ ] **Step 8: Key the table.** Read each CBJ's summary table in its text file, and its PDF page where the layout is unclear, and type the values (Global Constraints, Keying). For each first column, read the column heading, the lines and the footnotes below the table, and copy the text of any basis marker into `note`. Read the brief for FY2009–FY2016 actual FTE. Add the OPM rows if Task 4 passed. Record the keying time in the ledger.
-- [ ] **Step 9: Run the tests.** Run: `uv run pytest tests/test_funding_tables.py -q`. A CBJ that `summary_table` cannot read (a table across a page break, an older layout) gets a failing test on its committed text first, then the reader fix. List every other failure as a stop, and fix none of them.
-- [ ] **Step 10: Ask the batched question (F2).** If Step 9 left stops, put one question to the owner for each kind (an unlisted line, the FTE concept, a definition break, one-time money inside a standing line). Each question lists every CBJ, year and line it covers, quotes the source text, and gives a recommended default. Record each ruling where it applies: an activity line in `STANDING_LINES` or `ONE_TIME_LINES` with a comment citing the ruling, otherwise in the rows' `owner_ruling`, by its kind (F7). Task 6 may run while the answer is pending. Task 7 may not start before every stop is ruled.
-- [ ] **Step 11: Rehash.** Run: `uv run python scripts/annual_sources.py manifest`. Expected: `git diff data/annual/raw/manifest.csv` adds the table's row only. Then repeat Task 3 Step 7. Expected: the same result.
-- [ ] **Step 12: Verify.** Run: `uv run pytest -m "not slow and not network" -q`. Expected: all pass.
-- [ ] **Step 13: Commit.** `git add data/annual/raw src/ces_revisions/annual/funding_tables.py tests/test_funding_tables.py`, then `git commit -m "Key BLS funding and staffing for FY2009-2026 and check it against the sources (O11)"`. If Step 9 or Step 10 changed the reader or the line lists, run the mutant gate on that change.
+- [x] **Step 8: Key the table.** Read each CBJ's summary table in its text file, and its PDF page where the layout is unclear, and type the values (Global Constraints, Keying). For each first column, read the column heading, the lines and the footnotes below the table, and copy the text of any basis marker into `note`. Read the brief for FY2009–FY2016 actual FTE. Add the OPM rows if Task 4 passed. Record the keying time in the ledger.
+- [x] **Step 9: Run the tests.** Run: `uv run pytest tests/test_funding_tables.py -q`. A CBJ that `summary_table` cannot read (a table across a page break, an older layout) gets a failing test on its committed text first, then the reader fix. List every other failure as a stop, and fix none of them.
+- [x] **Step 10: Ask the batched question (F2).** If Step 9 left stops, put one question to the owner for each kind (an unlisted line, the FTE concept, a definition break, one-time money inside a standing line). Each question lists every CBJ, year and line it covers, quotes the source text, and gives a recommended default. Record each ruling where it applies: an activity line in `STANDING_LINES` or `ONE_TIME_LINES` with a comment citing the ruling, otherwise in the rows' `owner_ruling`, by its kind (F7). Task 6 may run while the answer is pending. Task 7 may not start before every stop is ruled.
+  > Deviation: the owner ruled four stops on 2026-12-13: the FY2010 and FY2018 Totals kept as published, the CBJ's 2,147 kept as FY2016 actual FTE, and the FY2019 FTE kept and flagged in Limits.
+- [x] **Step 11: Rehash.** Run: `uv run python scripts/annual_sources.py manifest`. Expected: `git diff data/annual/raw/manifest.csv` adds the table's row only. Then repeat Task 3 Step 7. Expected: the same result.
+- [x] **Step 12: Verify.** Run: `uv run pytest -m "not slow and not network" -q`. Expected: all pass.
+- [x] **Step 13: Commit.** `git add data/annual/raw src/ces_revisions/annual/funding_tables.py tests/test_funding_tables.py`, then `git commit -m "Key BLS funding and staffing for FY2009-2026 and check it against the sources (O11)"`. If Step 9 or Step 10 changed the reader or the line lists, run the mutant gate on that change.
 
 ### Task 6: Fiscal years, the deflator and real budget authority
 
@@ -266,17 +276,17 @@ This task writes `data/annual/raw/`.
   - `fiscal_year_deflator(gdpdef: pl.DataFrame) -> pl.DataFrame`: `fiscal_year`, `quarters` (count) and `deflator`, the mean of its quarters when there are 4, else null. A quarter belongs to the fiscal year of its start month.
   - `real_budget_authority(table: pl.DataFrame, deflators: pl.DataFrame) -> pl.DataFrame`: per fiscal year, `budget_authority_total`, `budget_authority_one_time` and `real_budget_authority` (`pl.Float64`, in FY2025 thousands of dollars), null when that year's deflator is null. `ValueError` when the FY2025 deflator is null.
 
-- [ ] **Step 1: Write the failing tests.**
+- [x] **Step 1: Write the failing tests.**
   - `test_fiscal_year_follows_the_reference_month`: 2008-10 gives 2009, 2009-09 gives 2009, 2025-09 gives 2025, 2025-10 gives 2026, and 2026-07 gives 2026
   - `test_the_deflator_averages_q4_of_the_year_before_and_q1_to_q3`: quarters starting 2024-07, 2024-10, 2025-01, 2025-04 and 2025-07 with values 9, 1, 2, 3 and 4 give FY2025 a deflator of 2.5, and the 2024-07 quarter goes to FY2024
   - `test_a_year_missing_a_quarter_has_no_deflator`: FY2026 with three quarters has `quarters == 3` and a null deflator (Review Focus 2)
   - `test_real_budget_authority_subtracts_one_time_and_rebases_to_fy2025`: total 700, one-time 100, $`d_f`$ 2 and $`d_{2025}`$ 4 give 1200.0. In FY2025 the real value equals total less one-time. A year with a null deflator keeps its total and has a null real value.
   - In `tests/test_funding_tables.py`, `test_read_gdpdef_reads_the_committed_vintage`: the date equals the one in the `price_deflator` catalog row, the first quarter is 1947-01-01, and the last is 2026-04-01 or later
-- [ ] **Step 2: Run the tests to verify they fail.** Run: `uv run pytest tests/test_funding_staffing.py tests/test_funding_tables.py -q`. Expected: `ModuleNotFoundError: No module named 'ces_revisions.funding_staffing'`.
-- [ ] **Step 3: Implement** the functions. The module docstring names O11, the spec and the fit, as `ces_revisions.collection_window`'s does.
-- [ ] **Step 4: Run the tests to verify they pass.** Run: the Step 2 command. Expected: all pass.
-- [ ] **Step 5: Commit.** `git add` the four files, then `git commit -m "Map months to fiscal years and deflate BLS budget authority (O11)"`.
-- [ ] **Step 6: Prove the tests.** Run executing-plans' mutant gate on this task's diff.
+- [x] **Step 2: Run the tests to verify they fail.** Run: `uv run pytest tests/test_funding_staffing.py tests/test_funding_tables.py -q`. Expected: `ModuleNotFoundError: No module named 'ces_revisions.funding_staffing'`.
+- [x] **Step 3: Implement** the functions. The module docstring names O11, the spec and the fit, as `ces_revisions.collection_window`'s does.
+- [x] **Step 4: Run the tests to verify they pass.** Run: the Step 2 command. Expected: all pass.
+- [x] **Step 5: Commit.** `git add` the four files, then `git commit -m "Map months to fiscal years and deflate BLS budget authority (O11)"`.
+- [x] **Step 6: Prove the tests.** Run executing-plans' mutant gate on this task's diff.
 
 ### Task 7: The samples, the fits and the tables
 
@@ -298,7 +308,7 @@ This task writes `data/annual/raw/`.
   - `pandemic_table(sample: pl.DataFrame) -> pl.DataFrame`: per fiscal year of the `pandemic` rows, `months` and the four `REVISION_COLUMNS` means.
   - `lapse_table(sample: pl.DataFrame) -> pl.DataFrame`: per `lapse` month, `reference_month`, `fiscal_year`, `release_date` and the four `REVISION_COLUMNS` absolute revisions, null where none.
 
-- [ ] **Step 1: Write the failing tests** in `tests/test_funding_staffing.py`, on small synthetic frames built in the file:
+- [x] **Step 1: Write the failing tests** in `tests/test_funding_staffing.py`, on small synthetic frames built in the file:
   - `test_revision_sample_labels_each_month`: 2008-09 is left out, 2008-10 is `main` in FY2009, 2013-09 is `lapse`, 2020-05 is `pandemic`, 2025-12 is `fy2026`, and 2026-01 is `lapse`
   - `test_fits_recover_an_exact_slope`: 4 fiscal years of 12 months each, a covariate that is not linear in the year, and an outcome of 3 × covariate + a calendar-month effect + 5 × `five_week`, give `coefficient == pytest.approx(3)`, `n == 48` and `clusters == 4` in both forms. The trend form also recovers 3 when 2 × fiscal year is added to the outcome.
   - `test_contrasts_and_their_intervals`: the budget contrast is the coefficient times `math.log(0.9)`, the FTE contrast is minus the coefficient, and the half-width is `stats.t.ppf(0.975, clusters - 1) × contrast_se`
@@ -308,11 +318,12 @@ This task writes `data/annual/raw/`.
   - `test_a_year_without_months_keeps_its_row`: FY2021 has `n_f_s == 0`, `n_f_t == 0` and null means, and the table has 18 rows (Review Focus 1)
   - `test_fy2026_takes_the_plan_and_is_marked`: FY2026's `fte` is the `fte_plan` value and `fte_is_plan` is true, and no other year is a plan
   - `test_lapse_table_keeps_missing_revisions_null`: a lapse month with no F→T row has null `NSA_F_T` and `SA_F_T`
-- [ ] **Step 2: Run the tests to verify they fail.** Run: `uv run pytest tests/test_funding_staffing.py -q`. Expected: `ImportError` for `revision_sample`.
-- [ ] **Step 3: Implement** the functions as the Interfaces state.
-- [ ] **Step 4: Run the tests to verify they pass.** Run: the Step 2 command. Expected: all pass.
-- [ ] **Step 5: Commit.** `git add src/ces_revisions/funding_staffing.py tests/test_funding_staffing.py`, then `git commit -m "Add the O11 samples, fits and tables"`.
-- [ ] **Step 6: Prove the tests.** Run executing-plans' mutant gate on this task's diff.
+- [x] **Step 2: Run the tests to verify they fail.** Run: `uv run pytest tests/test_funding_staffing.py -q`. Expected: `ImportError` for `revision_sample`.
+- [x] **Step 3: Implement** the functions as the Interfaces state.
+  > Deviation: `leave_one_year_out` gains `refit_clusters`, which the plan's test needs (ledger ruling).
+- [x] **Step 4: Run the tests to verify they pass.** Run: the Step 2 command. Expected: all pass.
+- [x] **Step 5: Commit.** `git add src/ces_revisions/funding_staffing.py tests/test_funding_staffing.py`, then `git commit -m "Add the O11 samples, fits and tables"`.
+- [x] **Step 6: Prove the tests.** Run executing-plans' mutant gate on this task's diff.
 
 ### Task 8: The report command and the findings file
 
@@ -334,27 +345,42 @@ This task writes `data/annual/raw/`.
 
   Means, contrasts, standard errors and limits to one decimal, in thousands of jobs. Dollars in thousands with commas, and FTE as integers with commas. A missing value prints `–`.
 
-- [ ] **Step 1: Write the failing tests** in `tests/test_funding_staffing.py`, importing the script as `import funding_staffing as report_script`. The report tests write `vintage_data.table_changes()` and `vintage_data.collection_days()` to a patched `PANEL_DIR`, and patch `FINDINGS` to a `tmp_path` file with the six marker pairs, as Stage 1's `test_report_fills_the_four_generated_blocks` does:
+- [x] **Step 1: Write the failing tests** in `tests/test_funding_staffing.py`, importing the script as `import funding_staffing as report_script`. The report tests write `vintage_data.table_changes()` and `vintage_data.collection_days()` to a patched `PANEL_DIR`, and patch `FINDINGS` to a `tmp_path` file with the six marker pairs, as Stage 1's `test_report_fills_the_four_generated_blocks` does:
   - `test_report_refuses_without_a_built_panel`: exit 1, and stderr names `scripts/vintage_sources.py build`
   - `test_report_fills_every_generated_block`: exit 0, each block equals its renderer's output, the text outside the blocks is unchanged, and stdout starts `report: `
   - `test_by_year_rows_for_fy2021_and_fy2026`: the FY2021 row starts `| 2021 | 0 | 0 | – | – | – | – |`, and the FY2026 row starts `| 2026 | 7 | 6 |` and holds `1,773 (plan)`
   - `test_without_opm_the_column_shows_a_dash`: with no `opm_headcount` rows, every row's OPM cell is `–` (Review Focus 3)
   - `test_a_year_without_a_deflator_is_marked`: rendered from covariates in which FY2026 has a null real value and `deflator_quarters == 3`, its real budget cell is `– (3 quarters)` (Review Focus 2)
-- [ ] **Step 2: Run the tests to verify they fail.** Run: `uv run pytest tests/test_funding_staffing.py -q`. Expected: `ModuleNotFoundError: No module named 'funding_staffing'`.
-- [ ] **Step 3: Implement** the script after the shape of `scripts/collection_window.py`. Write the findings skeleton: an opening paragraph naming O11, the roadmap's Stage 4, plan 17 and the command, and saying not to edit the tables by hand. Then the sections Question, Answer, Data and sources, Results (the six blocks, each under its own `###` heading, with the fit's formula in a ```` ```math ```` fence above `o11-fits`), Limits and Measured cost. Add the CLAUDE.md lines, the Commands line reading `uv run python scripts/funding_staffing.py report  # rewrite the O11 findings tables from data/panel/ and the keyed funding table (offline; run the vintage build first)`.
-- [ ] **Step 4: Run the tests to verify they pass.** Run: the Step 2 command. Expected: all pass.
-- [ ] **Step 5: Commit.** `git add scripts/funding_staffing.py specs/ces-revision-drivers-stage-4-findings.md CLAUDE.md tests/test_funding_staffing.py`, then `git commit -m "Add the O11 report command and the findings skeleton"`.
-- [ ] **Step 6: Make the real run (F11).** Run: `uv sync`, `rm -rf data/panel`, `/usr/bin/time -p uv run python scripts/vintage_sources.py build`, then `/usr/bin/time -p uv run python scripts/funding_staffing.py report`. Expected: the counts of F12 in the by-year and pandemic blocks, 16 rows in the lapse block, and G = 16 in every fit. Record both wall times.
-- [ ] **Step 7: Cross-check the fits.** In `/tmp`, refit the 16 fits with `uv run --with statsmodels python` and `OLS(...).fit(cov_type="cluster", cov_kwds={"groups": fiscal_year})`. Expected: coefficients and standard errors agree to 1e-6. Pin the reference values on `vintage_data` and the committed sources as `test_fits_match_an_independent_statsmodels_fit`, which needs no statsmodels at run time.
-- [ ] **Step 8: Write the findings prose** from the generated numbers.
+- [x] **Step 2: Run the tests to verify they fail.** Run: `uv run pytest tests/test_funding_staffing.py -q`. Expected: `ModuleNotFoundError: No module named 'funding_staffing'`.
+- [x] **Step 3: Implement** the script after the shape of `scripts/collection_window.py`. Write the findings skeleton: an opening paragraph naming O11, the roadmap's Stage 4, plan 17 and the command, and saying not to edit the tables by hand. Then the sections Question, Answer, Data and sources, Results (the six blocks, each under its own `###` heading, with the fit's formula in a ```` ```math ```` fence above `o11-fits`), Limits and Measured cost. Add the CLAUDE.md lines, the Commands line reading `uv run python scripts/funding_staffing.py report  # rewrite the O11 findings tables from data/panel/ and the keyed funding table (offline; run the vintage build first)`.
+  > Deviation: each table takes an explicit column alignment, text left and numbers right (ledger ruling).
+- [x] **Step 4: Run the tests to verify they pass.** Run: the Step 2 command. Expected: all pass.
+- [x] **Step 5: Commit.** `git add scripts/funding_staffing.py specs/ces-revision-drivers-stage-4-findings.md CLAUDE.md tests/test_funding_staffing.py`, then `git commit -m "Add the O11 report command and the findings skeleton"`.
+- [x] **Step 6: Make the real run (F11).** Run: `uv sync`, `rm -rf data/panel`, `/usr/bin/time -p uv run python scripts/vintage_sources.py build`, then `/usr/bin/time -p uv run python scripts/funding_staffing.py report`. Expected: the counts of F12 in the by-year and pandemic blocks, 16 rows in the lapse block, and G = 16 in every fit. Record both wall times.
+- [x] **Step 7: Cross-check the fits.** In `/tmp`, refit the 16 fits with `uv run --with statsmodels python` and `OLS(...).fit(cov_type="cluster", cov_kwds={"groups": fiscal_year})`. Expected: coefficients and standard errors agree to 1e-6. Pin the reference values on `vintage_data` and the committed sources as `test_fits_match_an_independent_statsmodels_fit`, which needs no statsmodels at run time.
+- [x] **Step 8: Write the findings prose** from the generated numbers.
   - Answer: for each series and covariate, the no-trend and trend intervals side by side, and what the data rule out, quoted from the span column (spec § Fit). Say that the association is not causal and that the 2025 cuts are not settled (D1). Give the leave-one-year-out result as fragility, not as a bound.
   - Data and sources: every document keyed, the `GDPDEF` vintage date, the OPM outcome with its reason, the fiscal-year rule and that September's collection runs into the next fiscal year, the samples, the one-time subtraction as a deviation from the review's Total (spec § Real budget authority), and each owner ruling from Task 5.
   - Limits: at least the ten items of spec § Findings file and report command.
   - Measured cost: the two wall times of Step 6, each network run's wall time from Tasks 3 and 4, the keying time, and the sessions used.
-- [ ] **Step 9: Verify.** Run: `uv run pytest -m "not slow and not network" -q`, `uv run ruff check` and `uv run ruff format --check`. Expected: all pass. Rerun the report, and check that `shasum` of the findings file is unchanged, which shows the blocks are stable.
-- [ ] **Step 10: Commit.** `git add` the findings file and the test file, then `git commit -m "Report revision size against BLS funding and staffing (O11)"`.
-- [ ] **Step 11: Prove the tests.** Run executing-plans' mutant gate on this task's code diff.
+- [x] **Step 9: Verify.** Run: `uv run pytest -m "not slow and not network" -q`, `uv run ruff check` and `uv run ruff format --check`. Expected: all pass. Rerun the report, and check that `shasum` of the findings file is unchanged, which shows the blocks are stable.
+- [x] **Step 10: Commit.** `git add` the findings file and the test file, then `git commit -m "Report revision size against BLS funding and staffing (O11)"`.
+- [x] **Step 11: Prove the tests.** Run executing-plans' mutant gate on this task's code diff.
 
 ## Completion
 
 After Task 8, run executing-plans' final whole-branch review, then writing-plans' Plan Completion Protocol. Its retire commit moves the spec to `specs/completed/`, so that commit must also re-point `specs/deferred_items.md:168`, the only other reference to the spec's live path (brief). The ticking pass leaves the parked Stage 13 item open: its `Done when` also waits on O7 and O16. Step 3a ticks Stage 4 in the roadmap and writes the Handoff section: Stage 8 consumes the findings file, and the keyed table feeds O12, O18 and O7 when the roadmap stages them.
+
+## Handoff to later stages
+
+- **Stage 8 (report, O16).**
+  - **What it consumes.** `specs/ces-revision-drivers-stage-4-findings.md` and the command that regenerates its six tables: `uv run python scripts/funding_staffing.py report`. Run the vintage build first.
+  - **Generated numbers.** The tables rebuild from the committed `data/raw/` and `data/annual/raw/`: the keyed table `manual/bls-funding-staffing.csv`, the CBJ and brief texts under `dol/`, and `alfred/gdpdef-2026-11-25.csv`. So they meet Stage 8's rule for generated numbers.
+  - **Hand-written figures.** The Answer's side-by-side table of intervals and spans, and the prose figures, are hand-written. No test guards them, as with Stages 1 and 9.
+  - **The result.** No association in any of the 16 fits. The data rule out only large associations, and much less for budget than for staffing. The leave-one-year-out table shows that the budget fits with a trend turn on FY2013.
+  - **Limits to carry.** The FY2019 Shared Services FTE break, and the omission of OPM (no cheap count).
+  - **What this changes from the roadmap's Produces.** `GDPDEF` comes from the FRED API on the owner's ruling, not the ALFRED form, and the vintage date is the same (2026-11-25). `FRED_API_KEY` and the contact address are in no committed file.
+  - **Traps.**
+    - `annual_sources.py fetch` must never replace a source that the keyed table cites. It skips the O11 roles and `KEYED_EARLIER_SOURCES`.
+    - `tests/test_annual_sources.py` pins the `fetched_at` stamp of the pre-O11 manifest rows. A later legitimate refresh fails it until that assertion is updated (final-review ruling).
+  - **Ranked lists.** The keyed table is the input that O18 (page traceability), O12 and O7 name, when the roadmap stages them.

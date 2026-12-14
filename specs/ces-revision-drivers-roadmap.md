@@ -102,7 +102,7 @@ The order follows the owner's track ranking. Each core stage is a cheap answer o
 > Stage 3: COMPLETE (2026-11-18) — implemented by plan 16 (specs/plans/completed/16-ces-revision-drivers-stage-3.md). Its Handoff section names what Stage 8 consumes.
 > Next: resume the roadmap.
 
-- [ ] Stage 4: Revision size and BLS funding and staffing, FY2009–2026\
+- [x] Stage 4: Revision size and BLS funding and staffing, FY2009–2026\
       Objective: Measure how revision size moves with BLS's real budget authority and staffing over the fiscal years 2009–2026.\
       Outcomes: O11\
       Track: D\
@@ -111,6 +111,9 @@ The order follows the owner's track ranking. Each core stage is a cheap answer o
       Exit: the findings file reports the mean absolute F→S and F→T revision in each fiscal year beside each funding and staffing series, and their association with its uncertainty (O11). It records the sessions used and the documents keyed.\
       Leaves out: traceability to the document and page of each value: O18 in the Track D Ranked list. Point-in-time awareness: O8 in the Track B Ranked list.\
       ROUTING: brainstorming
+
+> Stage 4: COMPLETE (2026-12-13) — implemented by plan 17 (specs/plans/completed/17-ces-revision-drivers-stage-4.md). Its Handoff section names what Stage 8 consumes.
+> Next: resume the roadmap.
 
 - [ ] Stage 5: Birth–death forecast error and benchmark revisions\
       Objective: Measure how the error of the birth–death forecast relates to the benchmark revision, by supersector and benchmark year.\
