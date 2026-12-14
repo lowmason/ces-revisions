@@ -4,6 +4,7 @@ from functools import cache
 
 import birth_death_benchmark as report_script
 import polars as pl
+import pytest
 from annual_data import artifact
 from archive_inventory import generated_block, replace_generated
 
@@ -190,3 +191,18 @@ def test_proxy_fit_table_gives_each_fit_its_own_form():
         report_script._two(primary.slope),
         report_script._two(secondary.slope),
     ]
+
+
+@pytest.mark.parametrize("present", report_script.INPUTS)
+def test_report_refuses_when_one_input_is_missing(
+    present, tmp_path, monkeypatch, capsys
+):
+    panel = tmp_path / "panel"
+    panel.mkdir()
+    artifact(present.removesuffix(".parquet")).write_parquet(panel / present)
+    monkeypatch.setattr(report_script, "PANEL_DIR", panel)
+    assert report_script.main(["report"]) == 1
+    err = capsys.readouterr().err
+    assert "scripts/annual_sources.py build" in err
+    other = next(name for name in report_script.INPUTS if name != present)
+    assert other in err
