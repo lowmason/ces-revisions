@@ -222,6 +222,35 @@ def test_fetch_skips_the_o11_sources(monkeypatch, tmp_path: Path):
     assert requested == ["https://www.bls.gov/one.htm"]
 
 
+def test_fetch_skips_the_o12_sources(monkeypatch, tmp_path: Path):
+    raw_dir = tmp_path / "raw"
+    raw_dir.mkdir()
+    catalog = pl.DataFrame(
+        {
+            "role": ["statute", "technical_notes"],
+            "status": ["available", "available"],
+            "url": ["https://www.govinfo.gov/one.pdf", "https://www.bls.gov/two.htm"],
+            "file": ["govinfo/one.pdf", "bls/two.htm"],
+        }
+    )
+    requested = []
+
+    def download(url, contact, hosts):
+        requested.append(url)
+        return b"<html>new source</html>", ""
+
+    monkeypatch.setattr(raw, "RAW_DIR", raw_dir)
+    monkeypatch.setattr(raw, "read_source_catalog", lambda: catalog)
+    monkeypatch.setattr(annual_sources.shutil, "which", lambda command: "/pdftotext")
+    monkeypatch.setattr(annual_sources, "download", download)
+    monkeypatch.setattr(annual_sources, "refresh_manifest", lambda now: 0)
+    monkeypatch.setenv("BLS_CONTACT_EMAIL", "someone@example.org")
+    annual_sources.fetch_sources(
+        datetime(2026, 12, 14, tzinfo=UTC), env_file=tmp_path / "missing.env"
+    )
+    assert requested == ["https://www.bls.gov/two.htm"]
+
+
 def test_every_keyed_source_is_kept_from_the_refresh():
     catalog = raw.read_source_catalog()
     o11 = set(catalog.filter(pl.col("role").is_in(sorted(SOURCE_ROLES)))["file"])

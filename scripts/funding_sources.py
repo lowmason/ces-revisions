@@ -59,6 +59,26 @@ GDPDEF_LAST_AT_LEAST = date(2026, 4, 1)
 
 
 @dataclass(frozen=True)
+class AlfredSeries:
+    """One ALFRED series: its catalog role and the quarters its response must hold."""
+
+    series_id: str
+    role: str
+    first: date
+    last_at_least: date
+
+
+ALFRED_SERIES = {
+    "GDPDEF": AlfredSeries(
+        "GDPDEF", "price_deflator", GDPDEF_FIRST, GDPDEF_LAST_AT_LEAST
+    ),
+    "OPHNFB": AlfredSeries(
+        "OPHNFB", "productivity_index", date(1947, 1, 1), date(2025, 7, 1)
+    ),
+}
+
+
+@dataclass(frozen=True)
 class Payload:
     """One source that an O11 network command stages."""
 
@@ -234,11 +254,11 @@ def load_fred_key(env_file: Path = PROJECT_ENV) -> str | None:
     return value.strip() or None
 
 
-def alfred_url(vintage: date) -> str:
-    """The recorded address of one `GDPDEF` vintage: it names no API key."""
+def alfred_url(vintage: date, series: str = "GDPDEF") -> str:
+    """The recorded address of one vintage of a series: it names no API key."""
     day = vintage.isoformat()
     query = {
-        "series_id": "GDPDEF",
+        "series_id": ALFRED_SERIES[series].series_id,
         "realtime_start": day,
         "realtime_end": day,
         "file_type": "json",
@@ -246,15 +266,16 @@ def alfred_url(vintage: date) -> str:
     return f"{FRED_OBSERVATIONS}?{urlencode(query)}"
 
 
-def alfred_source(vintage: date) -> Payload:
+def alfred_source(vintage: date, series: str = "GDPDEF") -> Payload:
     day = vintage.isoformat()
+    name = series.lower()
     return Payload(
         group="alfred",
-        source_id=f"gdpdef-{day}",
-        role="price_deflator",
-        url=alfred_url(vintage),
-        file=f"alfred/gdpdef-{day}.json",
-        source_locator=f"GDPDEF, ALFRED vintage {day}",
+        source_id=f"{name}-{day}",
+        role=ALFRED_SERIES[series].role,
+        url=alfred_url(vintage, series),
+        file=f"alfred/{name}-{day}.json",
+        source_locator=f"{series}, ALFRED vintage {day}",
     )
 
 
@@ -264,12 +285,13 @@ def _next_quarter(quarter: date) -> date:
     return date(quarter.year, quarter.month + 3, 1)
 
 
-def alfred_csv(body: bytes, vintage: date) -> str:
-    """The CSV of one FRED response: every quarter of `GDPDEF` as of `vintage`.
+def alfred_csv(body: bytes, vintage: date, series: str = "GDPDEF") -> str:
+    """The CSV of one FRED response: every quarter of the series as of `vintage`.
 
     `ValueError` unless the response is that vintage in levels, with one numeric value for
-    each quarter from 1947-01-01 through at least 2026-04-01.
+    each quarter from the series' first quarter through at least its last required one.
     """
+    bounds = ALFRED_SERIES[series]
     try:
         response = json.loads(body)
     except ValueError as error:
@@ -282,8 +304,8 @@ def alfred_csv(body: bytes, vintage: date) -> str:
     observations = response.get("observations") or []
     if response.get("count") != len(observations):
         raise ValueError("the response is not complete")
-    lines = [f"observation_date,GDPDEF_{vintage:%Y%m%d}"]
-    expected = GDPDEF_FIRST
+    lines = [f"observation_date,{series}_{vintage:%Y%m%d}"]
+    expected = bounds.first
     for observation in observations:
         if observation.get("realtime_start") != day:
             raise ValueError(f"an observation is not of the {day} vintage")
@@ -296,18 +318,23 @@ def alfred_csv(body: bytes, vintage: date) -> str:
             raise ValueError(f"no value for {expected}") from error
         lines.append(f"{expected},{value}")
         expected = _next_quarter(expected)
-    if len(lines) == 1 or expected <= GDPDEF_LAST_AT_LEAST:
-        raise ValueError(f"the series ends before {GDPDEF_LAST_AT_LEAST}")
+    if len(lines) == 1 or expected <= bounds.last_at_least:
+        raise ValueError(f"the series ends before {bounds.last_at_least}")
     return "\n".join(lines) + "\n"
 
 
-def fetch_alfred(vintage: date, now: datetime, staging: Path = STAGING_DIR) -> int:
-    """Stage one `GDPDEF` vintage and its CSV, keeping the API key out of every record."""
+def fetch_alfred(
+    vintage: date,
+    now: datetime,
+    staging: Path = STAGING_DIR,
+    series: str = "GDPDEF",
+) -> int:
+    """Stage one vintage of a series and its CSV, keeping the API key out of every record."""
     key = load_fred_key()
     if key is None:
         print("the FRED API needs FRED_API_KEY (pass --env-file)", file=sys.stderr)
         return 1
-    payload = alfred_source(vintage)
+    payload = alfred_source(vintage, series)
     done = {row["source_id"] for row in staged_rows(staging)}
     if payload.source_id in done or committed_sources(raw.RAW_DIR) & {
         payload.source_id,
@@ -325,7 +352,7 @@ def fetch_alfred(vintage: date, now: datetime, staging: Path = STAGING_DIR) -> i
     if key.encode() in body:
         return refuse(staging, payload, None, "the response repeats the API key")
     try:
-        text = alfred_csv(body, vintage)
+        text = alfred_csv(body, vintage, series)
     except ValueError as error:
         return refuse(staging, payload, body, str(error))
     target = staging / "raw" / payload.file
@@ -411,9 +438,12 @@ def main(argv: list[str] | None = None) -> int:
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("fetch-dol", help="network: stage the CBJs and the brief")
     alfred_parser = commands.add_parser(
-        "fetch-alfred", help="network: stage one GDPDEF vintage"
+        "fetch-alfred", help="network: stage one vintage of an ALFRED series"
     )
     alfred_parser.add_argument("--vintage", type=date.fromisoformat, required=True)
+    alfred_parser.add_argument(
+        "--series", choices=sorted(ALFRED_SERIES), default="GDPDEF"
+    )
     promote_parser = commands.add_parser("promote", help="offline: promote groups")
     promote_parser.add_argument("groups", nargs="+", choices=["dol", "alfred", "opm"])
     arguments = parser.parse_args(argv)
@@ -421,7 +451,9 @@ def main(argv: list[str] | None = None) -> int:
     if arguments.command == "fetch-dol":
         return fetch_dol(now)
     if arguments.command == "fetch-alfred":
-        return fetch_alfred(arguments.vintage, now)
+        if arguments.series == "GDPDEF":
+            return fetch_alfred(arguments.vintage, now)
+        return fetch_alfred(arguments.vintage, now, series=arguments.series)
     return promote(arguments.groups, now)
 
 
