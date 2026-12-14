@@ -236,3 +236,125 @@ def test_decimals_follow_the_published_precision():
     assert all(len(r["NSA F→S"].split(".")[-1]) == 3 for r in revised)
     covered = [r for r in by_year if r["Coverage (%)"] != report_script.NO_VALUE]
     assert all("." not in r["Coverage (%)"] for r in covered)
+
+
+def _num(text: str) -> float:
+    return float(text.replace("−", "-"))
+
+
+def _bounds(text: str) -> tuple[float, float]:
+    low, high = text.split(" to ")
+    return _num(low), _num(high)
+
+
+def test_by_sector_year_cells_follow_the_table_columns():
+    sample, covariates = _frames()
+    table = sc.sector_year_table(sample, covariates)
+    shown = _data_rows(_expected()["o14-by-sector-year"])
+    assert len(shown) == table.height
+    for cells, row in zip(shown, table.iter_rows(named=True), strict=True):
+        assert cells["Sector"].startswith(row["sector"])
+        assert cells["Benchmark year"] == str(row["benchmark_year"])
+        assert cells["n F→S"] == str(row["months_f_s"])
+        assert cells["n F→T"] == str(row["months_f_t"])
+        for header, column in zip(
+            ("NSA F→S", "NSA F→T", "SA F→S", "SA F→T"),
+            sc.REVISION_COLUMNS,
+            strict=True,
+        ):
+            if row[column] is None:
+                assert cells[header] == report_script.NO_VALUE
+            else:
+                assert _num(cells[header]) == round(row[column], 3)
+        if row["coverage"] is not None:
+            assert _num(cells["Coverage (%)"]) == row["coverage"]
+        if row["rse_value"] is not None:
+            assert _num(cells["RSE (%)"]) == round(row["rse_value"], 1)
+
+
+def test_fit_rows_carry_each_fits_own_figures():
+    sample, covariates = _frames()
+    fits = sc.association_fits(sample, covariates)
+    for reading, block in (
+        ("within", "o14-within-fits"),
+        ("across", "o14-across-fits"),
+    ):
+        wanted = fits.filter(pl.col("reading") == reading).sort(sc.FIT_KEYS)
+        shown = _data_rows(_expected()[block])
+        assert len(shown) == wanted.height
+        for cells, row in zip(shown, wanted.iter_rows(named=True), strict=True):
+            assert cells["Status"] == row["seasonal_status"]
+            assert cells["n"] == str(row["n"])
+            assert cells["G"] == str(row["clusters"])
+            assert _num(cells["Contrast"]) == round(row["contrast"], 3)
+            assert _num(cells["SE"]) == round(row["se"], 3)
+            assert _bounds(cells["95% CI"]) == (
+                round(row["low"], 3),
+                round(row["high"], 3),
+            )
+            assert _bounds(cells[report_script.OPTIMISTIC]) == (
+                round(row["sector_year_low"], 3),
+                round(row["sector_year_high"], 3),
+            )
+
+
+def test_ruled_out_spans_the_within_intervals():
+    within = _data_rows(_expected()["o14-within-fits"])
+    for row in _data_rows(_expected()["o14-ruled-out"]):
+        group = [
+            _bounds(fit["95% CI"])
+            for fit in within
+            if (fit["Covariate"], fit["Status"], fit["Transition"])
+            == (row["Covariate"], row["Status"], row["Transition"])
+        ]
+        assert len(group) == 2
+        assert _num(row["Lowest bound"]) == min(low for low, _ in group)
+        assert _num(row["Highest bound"]) == max(high for _, high in group)
+
+
+def test_benchmark_month_rows_pair_each_fit_with_its_refit():
+    sample, covariates = _frames()
+    refits = sc.benchmark_month_refits(sample, covariates).sort(sc.FIT_KEYS)
+    shown = _data_rows(_expected()["o14-benchmark-months"])
+    assert len(shown) == refits.height == 24
+    for cells, row in zip(shown, refits.iter_rows(named=True), strict=True):
+        assert cells["n"] == str(row["n"])
+        assert cells["Refit n"] == str(row["refit_n"])
+        assert int(cells["Refit n"]) < int(cells["n"])
+        assert _num(cells["Contrast"]) == round(row["contrast"], 3)
+        assert _num(cells["Refit contrast"]) == round(row["refit_contrast"], 3)
+        assert _bounds(cells["Refit 95% CI"]) == (
+            round(row["refit_low"], 3),
+            round(row["refit_high"], 3),
+        )
+        assert (
+            abs(_num(cells["Change"]) - (row["refit_contrast"] - row["contrast"]))
+            < 0.001
+        )
+
+
+def test_leave_one_out_rows_name_the_unit_and_its_range():
+    shown = _data_rows(_expected()["o14-leave-one-out"])
+    assert len(shown) == 48
+    assert {row["Left out"] for row in shown} == {"Benchmark years", "Supersectors"}
+    for row in shown:
+        assert _num(row["Smallest"]) <= _num(row["Contrast without it"])
+        assert _num(row["Contrast without it"]) <= _num(row["Largest"])
+        label = row["Most influential"]
+        assert label.startswith(
+            "Benchmark year 20"
+            if row["Left out"] == "Benchmark years"
+            else "Supersector "
+        )
+
+
+def test_apart_rows_hold_both_groups_for_each_sector():
+    sample, covariates = _frames()
+    table = sc.apart_table(sample, covariates)
+    shown = _data_rows(_expected()["o14-apart"])
+    assert {row["Group"] for row in shown} == {"Pandemic", "Lapse-delayed"}
+    for cells, row in zip(shown, table.iter_rows(named=True), strict=True):
+        assert cells["Months"] == str(row["months"])
+        assert cells["Sector"].startswith(row["sector"])
+        if row["coverage"] is not None:
+            assert _num(cells["Coverage (%)"]) == round(row["coverage"], 1)
