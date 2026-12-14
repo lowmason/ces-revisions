@@ -188,3 +188,43 @@ def test_constants_follow_the_plan():
     assert fsl.OMB_TOLERANCE == 500
     assert fsl.OMB_EXPLAINED == (2010, 2011)
     assert fsl.OVERLAP_TOLERANCE == 50
+
+
+def test_budget_k_gives_each_year_one_row_where_the_constructions_meet():
+    long = _frame(
+        [
+            ("budget_authority_general_funds_omb", 1983, 1),
+            ("budget_authority_general_funds_omb", 1984, 2),
+            ("budget_authority_trust_funds_enacted", 1984, 10),
+        ]
+    )
+    frame = fsl.budget_k(long, _frame([]))
+    assert frame["fiscal_year"].to_list() == [1983, 1984]
+    assert frame["budget_k"].to_list() == [1, 12]
+
+
+def test_raw_fte_takes_fy2009_from_o11_where_the_appendix_overlaps():
+    long = _frame(
+        [
+            ("fte_direct_actual", 2008, 2300),
+            ("fte_direct_actual", 2009, 2399),
+            ("fte_direct_actual", 2016, 2000),
+        ]
+    )
+    stage4 = _frame([("fte_actual", 2009, 2400), ("fte_actual", 2016, 2001)])
+    got = fsl.raw_fte(long, stage4)
+    assert got["fiscal_year"].to_list() == [2008, 2009, 2016]
+    assert got["fte"].to_list() == [2300, 2400, 2001]
+    assert got["source"].to_list() == ["Appendix", "O11", "O11"]
+
+
+def test_general_fund_reaches_the_plan_year():
+    stage4 = _frame(
+        [
+            ("budget_authority_general_funds", 2025, 5),
+            ("budget_authority_general_funds", 2026, 6),
+            ("budget_authority_general_funds", 2027, 7),
+        ]
+    )
+    got = fsl.general_fund(_frame([]), stage4)
+    assert got["fiscal_year"].to_list() == [2025, 2026]
