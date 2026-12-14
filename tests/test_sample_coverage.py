@@ -7,6 +7,7 @@ from datetime import date
 import polars as pl
 import pytest
 
+from ces_revisions.collection_window import five_week_interval
 from ces_revisions.sample_coverage import (
     GOVERNMENT,
     SECTORS,
@@ -423,3 +424,58 @@ def test_run_checks_names_each_check():
         run_checks(changes.head(0), panel.head(0), _sample_panel(), sample.head(0))
         == []
     )
+
+
+def test_a_downward_revision_has_a_positive_size():
+    changes, panel, days = _first_to_later(date(2015, 6, 1), first=45, later=30)
+    assert revision_sample(changes, panel, days)["revision"].to_list() == [
+        pytest.approx(0.25)
+    ]
+
+
+def test_pandemic_months_include_both_boundaries():
+    months = [date(2020, 2, 1), date(2020, 3, 1), date(2021, 12, 1), date(2022, 1, 1)]
+    parts = [_first_to_later(m) for m in months]
+    changes = pl.concat(p[0] for p in parts)
+    panel = pl.concat(p[1] for p in parts)
+    sample = revision_sample(changes, panel, _days(*months))
+    labels = dict(zip(sample["reference_month"], sample["sample"], strict=True))
+    assert [labels[m] for m in months] == ["main", "pandemic", "pandemic", "main"]
+
+
+def test_the_five_week_flag_follows_the_calendar():
+    months = [date(2015, 6, 1), date(2015, 7, 1)]
+    parts = [_first_to_later(m) for m in months]
+    changes = pl.concat(p[0] for p in parts)
+    panel = pl.concat(p[1] for p in parts)
+    sample = revision_sample(changes, panel, _days(*months)).sort("reference_month")
+    assert sample["five_week"].to_list() == [five_week_interval(m) for m in months]
+    assert sample["five_week"].to_list() == [False, True]
+
+
+def test_sectors_outside_the_sample_never_enter():
+    changes, panel, days = _first_to_later(date(2015, 6, 1), sector="99")
+    assert revision_sample(changes, panel, days).height == 0
+    assert key_failures(changes, panel) == []
+
+
+def test_two_first_levels_fail_the_key_check():
+    month = date(2015, 6, 1)
+    changes = _changes([_change("F", 30, month=month)])
+    panel = _panel([_level(6000, month=month), _level(6001, month=month)])
+    failures = key_failures(changes, panel)
+    assert len(failures) == 1
+    assert "2015-06" in failures[0]
+
+
+def test_two_change_rows_do_not_hide_in_other_statuses():
+    month = date(2015, 6, 1)
+    changes = _changes(
+        [
+            _change("F", 30, month=month),
+            _change("S", 45, month=month),
+            _change("S", 46, month=month, status="SA"),
+        ]
+    )
+    panel = _panel([_level(6000, month=month)])
+    assert key_failures(changes, panel) == []
