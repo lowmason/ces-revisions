@@ -1,6 +1,6 @@
 # O13 findings: the birth–death forecast and the benchmark revision, total private and the supersector proxy
 
-Outcome O13 of the [ces-revision-drivers roadmap](ces-revision-drivers-roadmap.md), Stage 5, implemented by [plan 18](plans/18-ces-revision-drivers-stage-5.md). `uv run python scripts/birth_death_benchmark.py report` writes the seven tables below from the built `data/annual/panel/`. Do not edit them by hand.
+Outcome O13 of the [ces-revision-drivers roadmap](ces-revision-drivers-roadmap.md), Stage 5, implemented by [plan 18](plans/completed/18-ces-revision-drivers-stage-5.md). `uv run python scripts/birth_death_benchmark.py report` writes the seven tables below from the built `data/annual/panel/`. Do not edit them by hand.
 
 ## Question
 

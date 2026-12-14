@@ -1,6 +1,6 @@
 """O13: the CES net birth-death forecast against the benchmark revision.
 
-The design is `specs/ces-revision-drivers-stage-5.md`. This part holds the
+The design is `specs/completed/ces-revision-drivers-stage-5.md`. This part holds the
 forecast in force for each month, the April-to-March benchmark spans, the
 method-change regimes, and the four source checks that run before any fit.
 Everything is NSA and in thousands of jobs. Sector `00` is total private in

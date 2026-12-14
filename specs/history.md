@@ -138,3 +138,12 @@ Differences from the design:
 - Deviation (Task 5): the owner ruled four stops on 2026-12-13: the FY2010 and FY2018 Totals kept as published, the CBJ's 2,147 kept as FY2016 actual FTE, and the FY2019 FTE kept and flagged in Limits. Source: plan, Task 5.
 - Deviation (Task 7): `leave_one_year_out` gains `refit_clusters`, which the plan's test needs (ledger ruling). Source: plan, Task 7.
 - Deviation (Task 8): each table takes an explicit column alignment, text left and numbers right (ledger ruling). Source: plan, Task 8.
+
+## 18-ces-revision-drivers-stage-5 — 2026-12-13
+Plan: specs/plans/completed/18-ces-revision-drivers-stage-5.md · Spec: specs/completed/ces-revision-drivers-stage-5.md (retired) · Roadmap: specs/ces-revision-drivers-roadmap.md, Stage 5
+
+Differences from the design:
+- Ruling (Task 4): (owner, 2026-12-13) the null 2023 supersector-10 final contribution (source cell `(1)`, footnote "absolute revision is less than 0.05 percent") counts as 0 in `proxy_sample`, so the proxy n stays 220 — coded in `proxy_sample` only, through `FOOTNOTED_ZERO_CONTRIBUTIONS`, and named in the findings' Limits as a ninth item; the annual build and the keyed CSV stay unchanged and any other null still refuses — a different cell value would change one of 220 proxy rows.
+- Deviation (Task 2): a public helper `slope_fit(...)` builds a `SlopeFit` from a clustered fit for Task 3, and one test, `test_moments_use_the_sample_divisor`, was added. Source: plan, Task 2.
+- Deviation (Task 4): the Limits section has nine items, not the eight of the plan, and the primary proxy fit has 32 coefficients, not the spec's 31 (plan open item 9). Source: plan, Task 4.
+- Deferred: 1 item. Source: specs/deferred_items.md, § 18-ces-revision-drivers-stage-5.
