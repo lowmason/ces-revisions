@@ -294,3 +294,33 @@ def test_a_pdf_source_keeps_the_same_line_rule():
     same = "1001 Direct civilian full-time equivalent employment ..... 2,341\n"
     assert tie("govinfo/app-2012.pdf", same, label, ("2,341",))
     assert tie("govinfo/app-2013.htm", same, label, ("2,341",))
+
+
+def test_footnote_reductions_read_a_marker_printed_above_the_row():
+    got = funding_tables_long.footnote_reductions(
+        _text("cbj-2009-v3-01.txt"), [1999, 2000, 2001]
+    )
+    assert got == {1999: 1167, 2000: 267, 2001: 697}
+
+
+_MARKER_ABOVE = """\
+                                    APPROPRIATION HISTORY
+         Budget
+        Congress              Allowance             Allowance          Appropriation            FTE
+
+                                                                                         1/
+2001      $100                 $100                  $100                       $90            10
+             2/
+2002      $100                 $100                  $100                       $90            10
+2003      $100                 $100                  $100                       $90            10
+
+1/  Reflects a reduction of $11 pursuant to P.L. 1.
+2/  Reflects a reduction of $22 pursuant to P.L. 2.
+
+                                         BLS - 1
+"""
+
+
+def test_a_marker_above_counts_only_in_the_appropriation_cell_of_its_own_row():
+    got = funding_tables_long.footnote_reductions(_MARKER_ABOVE, [2001, 2002, 2003])
+    assert got == {2001: 11, 2002: 0, 2003: 0}

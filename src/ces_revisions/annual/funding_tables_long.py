@@ -168,6 +168,17 @@ def _footnotes(lines: list[str]) -> dict[int, str]:
     return notes
 
 
+def _marker_line_above(block: list[str], index: int) -> list[str]:
+    """The line above a row when it holds only footnote markers, which some tables
+    print over the cell they mark."""
+    if index == 0:
+        return []
+    above = block[index - 1].split()
+    if above and all(_MARKER.match(token) for token in above):
+        return [block[index - 1]]
+    return []
+
+
 def footnote_reductions(text: str, years: Iterable[int]) -> dict[int, int]:
     """The reductions and rescissions footnoted on each asked year's Appropriation cell."""
     lines = text.splitlines()
@@ -192,8 +203,8 @@ def footnote_reductions(text: str, years: Iterable[int]) -> dict[int, int]:
         raise ValueError("the appropriation history has no footnotes")
     notes = _footnotes(block[first_note:])
     rows = {
-        int(found.group(1)): line
-        for line in block[:first_note]
+        int(found.group(1)): _marker_line_above(block, i) + [line]
+        for i, line in enumerate(block[:first_note])
         if (found := _YEAR_ROW.match(line))
     }
     result: dict[int, int] = {}
@@ -201,7 +212,8 @@ def footnote_reductions(text: str, years: Iterable[int]) -> dict[int, int]:
         if year not in rows:
             raise ValueError(f"no row for {year}")
         total = 0
-        for token in re.finditer(r"\S+", rows[year]):
+        tokens = [t for line in rows[year] for t in re.finditer(r"\S+", line)]
+        for token in tokens:
             if not _MARKER.match(token.group()) or token.start() < cell_end:
                 continue
             note = notes.get(int(token.group()[:-1]), "")
