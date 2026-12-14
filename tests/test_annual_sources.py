@@ -299,6 +299,8 @@ def test_live_qcew_header_has_not_changed(monkeypatch):
 def test_o11_sources_are_catalogued_and_archived():
     import funding_sources
 
+    from ces_revisions.annual.funding_tables import FUNDING_TABLE
+
     catalog = pl.read_csv(raw.RAW_DIR / raw.SOURCE_CATALOG, infer_schema_length=0)
     by_role = {
         role: catalog.filter(pl.col("role") == role).rows(named=True)
@@ -331,8 +333,8 @@ def test_o11_sources_are_catalogued_and_archived():
         for item in row
         for path in (item["file"], funding_sources.derived(item["file"]))
     }
-    kept = manifest.filter(~pl.col("file").is_in([*new, raw.SOURCE_CATALOG]))[
-        "fetched_at"
-    ]
+    kept = manifest.filter(
+        ~pl.col("file").is_in([*new, raw.SOURCE_CATALOG, FUNDING_TABLE])
+    )["fetched_at"]
     assert kept.len() > 0
     assert set(kept) == {"2026-09-16T14:54:07Z"}
