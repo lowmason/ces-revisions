@@ -444,6 +444,11 @@ def test_html_to_text_drops_scripts_and_breaks_on_divs():
     assert text.splitlines() == ["a", "b", "c", "  d"]
 
 
+def test_html_to_text_starts_a_line_at_a_block_start():
+    text = long.html_to_text(b"<html>Salaries and expenses<p>1,975</p></html>")
+    assert text.splitlines() == ["Salaries and expenses", "1,975"]
+
+
 def test_check_text_needs_the_bureau_and_the_history_heading():
     statute = _document("statutes", "PL98-139")
     cbj = _document("cbj", "CBJ2008")
