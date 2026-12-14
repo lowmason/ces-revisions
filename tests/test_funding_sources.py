@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 import csv
+import json
 import tempfile
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from pathlib import Path
 
 import archive_inventory
@@ -360,9 +361,19 @@ def test_main_dispatches_each_command(monkeypatch):
         "promote",
         lambda groups, now: calls.append(("promote", groups)) or 0,
     )
+    monkeypatch.setattr(
+        funding_sources,
+        "fetch_alfred",
+        lambda vintage, now: calls.append(("fetch-alfred", vintage)) or 0,
+    )
     assert funding_sources.main(["fetch-dol"]) == 0
     assert funding_sources.main(["promote", "dol", "alfred"]) == 0
-    assert calls == [("fetch-dol",), ("promote", ["dol", "alfred"])]
+    assert funding_sources.main(["fetch-alfred", "--vintage", "2026-11-25"]) == 0
+    assert calls == [
+        ("fetch-dol",),
+        ("promote", ["dol", "alfred"]),
+        ("fetch-alfred", VINTAGE),
+    ]
 
 
 def test_a_committed_source_is_never_fetched_again(monkeypatch, tmp_path: Path):
@@ -376,3 +387,144 @@ def test_a_committed_source_is_never_fetched_again(monkeypatch, tmp_path: Path):
     source = FakeSource(monkeypatch, raw_dir)
     assert funding_sources.fetch_dol(NOW, tmp_path / "staging") == 0
     assert [url for url, *_ in source.requests] == _urls()[2:]
+
+
+VINTAGE = date(2026, 11, 25)
+SENTINEL = "sentinel-fred-key-0123456789"
+
+
+def _quarters(first: date, last: date) -> list[date]:
+    quarters = [first]
+    while quarters[-1] < last:
+        q = quarters[-1]
+        quarters.append(date(q.year + (q.month == 10), (q.month + 2) % 12 + 1, 1))
+    return quarters
+
+
+def _fred_body(
+    vintage: date = VINTAGE,
+    last: date = date(2026, 7, 1),
+    skip: date | None = None,
+    value: str = "100.5",
+) -> bytes:
+    day = vintage.isoformat()
+    observations = [
+        {
+            "realtime_start": day,
+            "realtime_end": day,
+            "date": q.isoformat(),
+            "value": value,
+        }
+        for q in _quarters(date(1947, 1, 1), last)
+        if q != skip
+    ]
+    return json.dumps(
+        {
+            "realtime_start": day,
+            "realtime_end": day,
+            "units": "lin",
+            "count": len(observations),
+            "observations": observations,
+        }
+    ).encode()
+
+
+class FakeFred:
+    """Answers the FRED API with `body`, recording each requested URL and contact."""
+
+    def __init__(self, monkeypatch: pytest.MonkeyPatch, body: bytes | Exception):
+        empty = Path(tempfile.mkdtemp(prefix="o11-raw-"))
+        monkeypatch.setattr(raw, "RAW_DIR", empty)
+        monkeypatch.setattr(funding_sources, "load_fred_key", lambda: SENTINEL)
+        self.body = body
+        self.requests: list[tuple[str, str]] = []
+        monkeypatch.setattr(funding_sources, "retrying_download", self.download)
+
+    def download(self, url: str, contact: str, **_) -> tuple[bytes, str]:
+        self.requests.append((url, contact))
+        if isinstance(self.body, Exception):
+            raise self.body
+        return self.body, ""
+
+
+def test_alfred_url_pins_one_vintage_and_names_no_key():
+    assert funding_sources.alfred_url(VINTAGE) == (
+        "https://api.stlouisfed.org/fred/series/observations?series_id=GDPDEF"
+        "&realtime_start=2026-11-25&realtime_end=2026-11-25&file_type=json"
+    )
+
+
+def test_alfred_csv_returns_the_series_of_its_vintage():
+    text = funding_sources.alfred_csv(_fred_body(), VINTAGE)
+    lines = text.splitlines()
+    assert lines[0] == "observation_date,GDPDEF_20261125"
+    assert lines[1] == "1947-01-01,100.5"
+    assert lines[-1] == "2026-07-01,100.5"
+    assert len(lines) == 1 + len(_quarters(date(1947, 1, 1), date(2026, 7, 1)))
+
+
+@pytest.mark.parametrize(
+    "body",
+    [
+        _fred_body(vintage=date(2026, 10, 29)),
+        _fred_body(last=date(2026, 1, 1)),
+        _fred_body(skip=date(1990, 4, 1)),
+        _fred_body(value="."),
+        b"<html>not json</html>",
+    ],
+    ids=["another-vintage", "short", "gap", "missing-value", "not-json"],
+)
+def test_alfred_csv_refuses_a_payload_that_is_not_the_vintage(body: bytes):
+    with pytest.raises(ValueError):
+        funding_sources.alfred_csv(body, VINTAGE)
+
+
+def test_fetch_alfred_stages_the_json_and_its_csv(monkeypatch, tmp_path: Path):
+    fred = FakeFred(monkeypatch, _fred_body())
+    assert funding_sources.fetch_alfred(VINTAGE, NOW, tmp_path) == 0
+    url = funding_sources.alfred_url(VINTAGE)
+    assert fred.requests == [(f"{url}&api_key={SENTINEL}", "")]
+    staged = tmp_path / "raw" / "alfred"
+    assert (staged / "gdpdef-2026-11-25.json").read_bytes() == _fred_body()
+    assert (staged / "gdpdef-2026-11-25.csv").read_text() == (
+        funding_sources.alfred_csv(_fred_body(), VINTAGE)
+    )
+    [row] = funding_sources.staged_rows(tmp_path)
+    assert row["group"] == "alfred"
+    assert row["source_id"] == "gdpdef-2026-11-25"
+    assert row["role"] == "price_deflator"
+    assert row["url"] == url
+    assert row["file"] == "alfred/gdpdef-2026-11-25.json"
+    assert row["source_locator"] == "GDPDEF, ALFRED vintage 2026-11-25"
+
+
+def test_fetch_alfred_needs_a_key_before_any_request(
+    monkeypatch, tmp_path: Path, capsys
+):
+    fred = FakeFred(monkeypatch, _fred_body())
+    monkeypatch.setattr(funding_sources, "load_fred_key", lambda: None)
+    assert funding_sources.fetch_alfred(VINTAGE, NOW, tmp_path) == 1
+    assert fred.requests == []
+    assert "FRED_API_KEY" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize(
+    "answer",
+    [
+        RuntimeError(f"https://api.stlouisfed.org/?api_key={SENTINEL} failed"),
+        _fred_body(last=date(2026, 1, 1)),
+        f'{{"error_message": "Bad Request. api_key {SENTINEL}"}}'.encode(),
+        _fred_body(),
+    ],
+    ids=["network-failure", "short-series", "key-echoed", "success"],
+)
+def test_the_fred_key_reaches_no_output_or_file(
+    monkeypatch, tmp_path: Path, capsys, answer
+):
+    FakeFred(monkeypatch, answer)
+    funding_sources.fetch_alfred(VINTAGE, NOW, tmp_path)
+    captured = capsys.readouterr()
+    assert SENTINEL not in captured.out + captured.err
+    for path in tmp_path.rglob("*"):
+        if path.is_file():
+            assert SENTINEL.encode() not in path.read_bytes(), path

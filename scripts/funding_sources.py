@@ -4,7 +4,8 @@ O11 (`specs/ces-revision-drivers-stage-4.md`) needs the BLS volumes of the Depar
 Labor's budget justifications, the DOL BLS transition brief and one ALFRED vintage of
 `GDPDEF`. `fetch-dol` (network) stages them in the gitignored `data/annual/cache/o11/`,
 and `promote` (offline) adds whole groups to `data/annual/raw/` with catalog and
-manifest rows. dol.gov refuses a User-Agent without a contact address, so `fetch-dol`
+manifest rows. `fetch-alfred` (network) stages one vintage of `GDPDEF` from the FRED API
+with the owner's FRED_API_KEY, which no output, file or recorded URL ever holds. dol.gov refuses a User-Agent without a contact address, so `fetch-dol`
 sends BLS_CONTACT_EMAIL to dol.gov hosts only (owner's ruling, 2026-12-13), dropping it on
 any redirect to another host, and never prints it. No other O11 request carries it.
 `annual_sources.py fetch` skips these roles, so it never replaces them.
@@ -14,20 +15,25 @@ from __future__ import annotations
 
 import argparse
 import csv
+import json
+import os
 import shutil
 import subprocess
 import sys
 from dataclasses import asdict, dataclass
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from pathlib import Path
+from urllib.parse import urlencode
 
 import archive_inventory
 from annual_sources import (
+    PROJECT_ENV,
     load_contact_email,
     read_manifest,
     retrying_download,
     validate_payload,
 )
+from dotenv import dotenv_values
 
 from ces_revisions.annual import raw
 from ces_revisions.annual.funding_tables import SUMMARY_HEADING
@@ -46,7 +52,10 @@ PROVENANCE_COLUMNS = (
 )
 CBJ_YEARS = (*range(2011, 2024), 2025, 2026)
 BUREAU = "bureau of labor statistics"
-DERIVED_SUFFIX = {".pdf": ".txt", ".zip": ".csv"}
+DERIVED_SUFFIX = {".pdf": ".txt", ".zip": ".csv", ".json": ".csv"}
+FRED_OBSERVATIONS = "https://api.stlouisfed.org/fred/series/observations"
+GDPDEF_FIRST = date(1947, 1, 1)
+GDPDEF_LAST_AT_LEAST = date(2026, 4, 1)
 
 
 @dataclass(frozen=True)
@@ -217,6 +226,119 @@ def fetch_dol(now: datetime, staging: Path = STAGING_DIR) -> int:
     return 0
 
 
+def load_fred_key(env_file: Path = PROJECT_ENV) -> str | None:
+    """The owner's FRED API key; an exported value wins. Never print or store it."""
+    value = os.environ.get("FRED_API_KEY")
+    if value is None:
+        value = dotenv_values(env_file).get("FRED_API_KEY") or ""
+    return value.strip() or None
+
+
+def alfred_url(vintage: date) -> str:
+    """The recorded address of one `GDPDEF` vintage: it names no API key."""
+    day = vintage.isoformat()
+    query = {
+        "series_id": "GDPDEF",
+        "realtime_start": day,
+        "realtime_end": day,
+        "file_type": "json",
+    }
+    return f"{FRED_OBSERVATIONS}?{urlencode(query)}"
+
+
+def alfred_source(vintage: date) -> Payload:
+    day = vintage.isoformat()
+    return Payload(
+        group="alfred",
+        source_id=f"gdpdef-{day}",
+        role="price_deflator",
+        url=alfred_url(vintage),
+        file=f"alfred/gdpdef-{day}.json",
+        source_locator=f"GDPDEF, ALFRED vintage {day}",
+    )
+
+
+def _next_quarter(quarter: date) -> date:
+    if quarter.month == 10:
+        return date(quarter.year + 1, 1, 1)
+    return date(quarter.year, quarter.month + 3, 1)
+
+
+def alfred_csv(body: bytes, vintage: date) -> str:
+    """The CSV of one FRED response: every quarter of `GDPDEF` as of `vintage`.
+
+    `ValueError` unless the response is that vintage in levels, with one numeric value for
+    each quarter from 1947-01-01 through at least 2026-04-01.
+    """
+    try:
+        response = json.loads(body)
+    except ValueError as error:
+        raise ValueError("the response is not JSON") from error
+    day = vintage.isoformat()
+    if (response.get("realtime_start"), response.get("realtime_end")) != (day, day):
+        raise ValueError(f"the response is not the {day} vintage")
+    if response.get("units") != "lin":
+        raise ValueError("the response is not in levels")
+    observations = response.get("observations") or []
+    if response.get("count") != len(observations):
+        raise ValueError("the response is not complete")
+    lines = [f"observation_date,GDPDEF_{vintage:%Y%m%d}"]
+    expected = GDPDEF_FIRST
+    for observation in observations:
+        if observation.get("realtime_start") != day:
+            raise ValueError(f"an observation is not of the {day} vintage")
+        if observation.get("date") != expected.isoformat():
+            raise ValueError(f"the quarter {expected} is missing")
+        value = observation.get("value", "")
+        try:
+            float(value)
+        except ValueError as error:
+            raise ValueError(f"no value for {expected}") from error
+        lines.append(f"{expected},{value}")
+        expected = _next_quarter(expected)
+    if len(lines) == 1 or expected <= GDPDEF_LAST_AT_LEAST:
+        raise ValueError(f"the series ends before {GDPDEF_LAST_AT_LEAST}")
+    return "\n".join(lines) + "\n"
+
+
+def fetch_alfred(vintage: date, now: datetime, staging: Path = STAGING_DIR) -> int:
+    """Stage one `GDPDEF` vintage and its CSV, keeping the API key out of every record."""
+    key = load_fred_key()
+    if key is None:
+        print("the FRED API needs FRED_API_KEY (pass --env-file)", file=sys.stderr)
+        return 1
+    payload = alfred_source(vintage)
+    done = {row["source_id"] for row in staged_rows(staging)}
+    if payload.source_id in done or committed_sources(raw.RAW_DIR) & {
+        payload.source_id,
+        payload.file,
+    }:
+        return 0
+    try:
+        body, last_modified = retrying_download(
+            f"{payload.url}&{urlencode({'api_key': key})}", ""
+        )
+    except Exception as error:  # noqa: BLE001 - any error text may hold the key
+        return refuse(
+            staging, payload, None, f"download failed ({type(error).__name__})"
+        )
+    if key.encode() in body:
+        return refuse(staging, payload, None, "the response repeats the API key")
+    try:
+        text = alfred_csv(body, vintage)
+    except ValueError as error:
+        return refuse(staging, payload, body, str(error))
+    target = staging / "raw" / payload.file
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_bytes(body)
+    (staging / "raw" / derived(payload.file)).write_text(text, encoding="utf-8")
+    record(
+        staging,
+        asdict(payload) | {"last_modified": last_modified, "fetched_at": stamp(now)},
+    )
+    return 0
+
+
 def promote(
     groups: list[str],
     now: datetime,
@@ -288,12 +410,18 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("fetch-dol", help="network: stage the CBJs and the brief")
+    alfred_parser = commands.add_parser(
+        "fetch-alfred", help="network: stage one GDPDEF vintage"
+    )
+    alfred_parser.add_argument("--vintage", type=date.fromisoformat, required=True)
     promote_parser = commands.add_parser("promote", help="offline: promote groups")
     promote_parser.add_argument("groups", nargs="+", choices=["dol", "alfred", "opm"])
     arguments = parser.parse_args(argv)
     now = datetime.now(UTC)
     if arguments.command == "fetch-dol":
         return fetch_dol(now)
+    if arguments.command == "fetch-alfred":
+        return fetch_alfred(arguments.vintage, now)
     return promote(arguments.groups, now)
 
 
