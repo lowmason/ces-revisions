@@ -2,16 +2,30 @@
 
 from __future__ import annotations
 
+import math
 from datetime import date
 
 import polars as pl
 import pytest
+from scipy import stats
 
 from ces_revisions.annual.funding_tables import FUNDING_SCHEMA
+from ces_revisions.collection_window import five_week_interval
 from ces_revisions.funding_staffing import (
+    COVARIATES,
+    FORMS,
+    REVISION_COLUMNS,
+    covariates,
     fiscal_year,
     fiscal_year_deflator,
+    fiscal_year_table,
+    funding_fits,
+    lapse_table,
+    leave_one_year_out,
+    pandemic_table,
     real_budget_authority,
+    revision_sample,
+    ruled_out,
 )
 
 
@@ -60,10 +74,16 @@ def _keyed(rows: list[tuple[int, str, int]]) -> pl.DataFrame:
                 "value": value,
                 "unit": "thousands of dollars",
                 "concept": "nominal",
+                "reference_date": None,
+                "source_file": "",
+                "source_locator": "",
+                "note": "",
+                "owner_ruling": "",
             }
             for year, series, value in rows
-        ]
-    ).cast({name: FUNDING_SCHEMA[name] for name in ("fiscal_year", "value")})
+        ],
+        schema=FUNDING_SCHEMA,
+    )
 
 
 def test_real_budget_authority_subtracts_one_time_and_rebases_to_fy2025():
@@ -125,3 +145,300 @@ def test_a_year_without_a_deflator_row_keeps_its_total():
     real = real_budget_authority(table, deflators)
     assert real["fiscal_year"].to_list() == [2008, 2025]
     assert real["real_budget_authority"].to_list() == [None, 900.0]
+
+
+# Task 7: samples, fits and tables, on synthetic frames.
+
+STATUSES = ("NSA", "SA")
+TRANSITIONS_ = ("F_S", "F_T")
+
+
+def _month(year: int, month: int) -> date:
+    return date(year, month, 1)
+
+
+def _fy_months(fy: int) -> list[date]:
+    return [_month(fy - 1, m) for m in (10, 11, 12)] + [
+        _month(fy, m) for m in range(1, 10)
+    ]
+
+
+def _revisions(
+    rows: list[tuple[date, float]],
+    *,
+    lapse: frozenset[date] = frozenset(),
+    pandemic: frozenset[date] = frozenset(),
+    skip: frozenset[tuple[date, str]] = frozenset(),
+) -> pl.DataFrame:
+    """Rows in `absolute_revisions`'s layout, one value for every status and transition."""
+    return pl.DataFrame(
+        [
+            {
+                "reference_month": month,
+                "seasonal_status": status,
+                "transition": transition,
+                "absolute_revision": value,
+                "collection_days": 15,
+                "lapse_delayed": month in lapse,
+                "period": "pandemic" if month in pandemic else "main",
+                "five_week": five_week_interval(month),
+            }
+            for month, value in rows
+            for status in STATUSES
+            for transition in TRANSITIONS_
+            if (month, transition) not in skip
+        ]
+    )
+
+
+def _days(months: list[date]) -> pl.DataFrame:
+    return pl.DataFrame(
+        {
+            "reference_month": months,
+            "release_date": [
+                date(m.year + (m.month == 12), m.month % 12 + 1, 7) for m in months
+            ],
+        }
+    )
+
+
+def _sample(rows, **kwargs) -> pl.DataFrame:
+    revisions = _revisions(rows, **kwargs)
+    return revision_sample(revisions, _days(sorted({month for month, _ in rows})))
+
+
+def _covariates(values: dict[int, float]) -> pl.DataFrame:
+    return pl.DataFrame(
+        {
+            "fiscal_year": list(values),
+            "log_real_budget": list(values.values()),
+            "fte_hundreds": list(values.values()),
+        },
+        schema={
+            "fiscal_year": pl.Int32,
+            "log_real_budget": pl.Float64,
+            "fte_hundreds": pl.Float64,
+        },
+    )
+
+
+COVARIATE = {2010: 1.0, 2011: 4.0, 2012: 2.0, 2013: 7.0}
+
+
+def _exact_rows(trend: float = 0.0, shift: dict[int, float] | None = None):
+    shift = shift or {}
+    return [
+        (
+            month,
+            3 * value
+            + 0.5 * month.month
+            + 5 * five_week_interval(month)
+            + trend * fy
+            + shift.get(fy, 0.0),
+        )
+        for fy, value in COVARIATE.items()
+        for month in _fy_months(fy)
+    ]
+
+
+def test_revision_sample_labels_each_month():
+    months = [_month(2008, 9), _month(2008, 10), _month(2013, 9), _month(2020, 5)]
+    months += [_month(2025, 12), _month(2026, 1)]
+    sample = _sample(
+        [(month, 1.0) for month in months],
+        lapse=frozenset({_month(2013, 9), _month(2026, 1)}),
+        pandemic=frozenset({_month(2020, 5)}),
+    )
+    labels = dict(
+        sample.filter(pl.col("seasonal_status") == "NSA", pl.col("transition") == "F_S")
+        .select("reference_month", "sample")
+        .iter_rows()
+    )
+    assert labels == {
+        _month(2008, 10): "main",
+        _month(2013, 9): "lapse",
+        _month(2020, 5): "pandemic",
+        _month(2025, 12): "fy2026",
+        _month(2026, 1): "lapse",
+    }
+    assert (
+        sample.filter(pl.col("reference_month") == _month(2008, 10))[
+            "fiscal_year"
+        ].to_list()
+        == [2009] * 4
+    )
+    assert sample["release_date"].null_count() == 0
+
+
+def _fit(fits: pl.DataFrame, covariate: str, form: str) -> dict:
+    return fits.filter(
+        pl.col("seasonal_status") == "NSA",
+        pl.col("transition") == "F_S",
+        pl.col("covariate") == covariate,
+        pl.col("form") == form,
+    ).row(0, named=True)
+
+
+# An exact fit leaves no residual, so its CR1 variance can round below zero.
+@pytest.mark.filterwarnings("ignore:invalid value encountered in sqrt:RuntimeWarning")
+def test_fits_recover_an_exact_slope():
+    fits = funding_fits(_sample(_exact_rows()), _covariates(COVARIATE))
+    assert fits.height == 16
+    for covariate in COVARIATES:
+        for form in FORMS:
+            fit = _fit(fits, covariate, form)
+            assert fit["coefficient"] == pytest.approx(3)
+            assert (fit["n"], fit["clusters"]) == (48, 4)
+    trended = funding_fits(_sample(_exact_rows(trend=2.0)), _covariates(COVARIATE))
+    assert _fit(trended, "budget", "trend")["coefficient"] == pytest.approx(3)
+
+
+def test_contrasts_and_their_intervals():
+    noisy = [(month, value + (month.month % 3)) for month, value in _exact_rows()]
+    fits = funding_fits(_sample(noisy), _covariates(COVARIATE))
+    budget = _fit(fits, "budget", "no_trend")
+    fte = _fit(fits, "fte", "no_trend")
+    assert budget["contrast"] == pytest.approx(budget["coefficient"] * math.log(0.9))
+    assert fte["contrast"] == pytest.approx(-fte["coefficient"])
+    for fit, factor in ((budget, abs(math.log(0.9))), (fte, 1.0)):
+        assert fit["contrast_se"] == pytest.approx(factor * fit["se"])
+        half = stats.t.ppf(0.975, fit["clusters"] - 1) * fit["contrast_se"]
+        assert fit["contrast_low"] == pytest.approx(fit["contrast"] - half)
+        assert fit["contrast_high"] == pytest.approx(fit["contrast"] + half)
+
+
+def test_only_main_rows_enter_the_fits():
+    noisy = [(month, value + (month.month % 3)) for month, value in _exact_rows()]
+    plain = funding_fits(_sample(noisy), _covariates(COVARIATE))
+    sample = pl.concat(
+        [
+            _sample(noisy),
+            _sample(
+                [
+                    (_month(2025, 12), 999.0),
+                    (_month(2020, 5), 999.0),
+                    (_month(2013, 9), 999.0),
+                ],
+                lapse=frozenset({_month(2013, 9)}),
+                pandemic=frozenset({_month(2020, 5)}),
+            ),
+        ]
+    )
+    covariates = _covariates(COVARIATE | {2014: 1.5, 2020: 2.5, 2026: 3.5})
+    assert funding_fits(sample, covariates).equals(plain)
+
+
+# An exact fit leaves no residual, so its CR1 variance can round below zero.
+@pytest.mark.filterwarnings("ignore:invalid value encountered in sqrt:RuntimeWarning")
+def test_leave_one_year_out_names_the_year_that_moves_the_contrast_most():
+    values = COVARIATE | {2014: 3.0, 2015: 5.0}
+    rows = [
+        (month, 3 * value + 0.5 * month.month + (40.0 if fy == 2013 else 0.0))
+        for fy, value in values.items()
+        for month in _fy_months(fy)
+    ]
+    loo = leave_one_year_out(_sample(rows), _covariates(values))
+    assert loo.height == 16
+    row = loo.filter(
+        pl.col("seasonal_status") == "NSA",
+        pl.col("transition") == "F_S",
+        pl.col("covariate") == "fte",
+        pl.col("form") == "no_trend",
+    ).row(0, named=True)
+    assert row["influential_year"] == 2013
+    assert row["min_contrast"] <= row["max_contrast"]
+    assert row["influential_contrast"] == pytest.approx(-3)
+    assert set(loo["refit_clusters"]) == {5}
+
+
+def test_ruled_out_spans_both_intervals():
+    fits = pl.DataFrame(
+        {
+            "seasonal_status": ["NSA", "NSA"],
+            "transition": ["F_S", "F_S"],
+            "covariate": ["budget", "budget"],
+            "form": ["no_trend", "trend"],
+            "contrast_low": [-3.0, -1.0],
+            "contrast_high": [1.0, 4.0],
+        }
+    )
+    row = ruled_out(fits).row(0, named=True)
+    assert (row["low"], row["high"]) == (-3.0, 4.0)
+
+
+def _full_covariates() -> pl.DataFrame:
+    rows = [
+        (year, "budget_authority_total", 600_000 + year) for year in range(2009, 2027)
+    ]
+    rows += [(year, "budget_authority_one_time", 0) for year in range(2009, 2027)]
+    rows += [(year, "fte_actual", 2000 + year) for year in range(2009, 2026)]
+    rows += [(2026, "fte_plan", 1773)]
+    table = _keyed(rows)
+    quarters = [date(2008, 10, 1)]
+    while quarters[-1] < date(2026, 4, 1):
+        q = quarters[-1]
+        quarters.append(date(q.year + (q.month == 10), (q.month + 2) % 12 + 1, 1))
+    gdpdef = _gdpdef({q: 100.0 for q in quarters})
+    return covariates(table, fiscal_year_deflator(gdpdef))
+
+
+def test_fy2026_takes_the_plan_and_is_marked():
+    frame = _full_covariates()
+    assert frame["fiscal_year"].to_list() == list(range(2009, 2027))
+    plan = frame.filter(pl.col("fte_is_plan"))
+    assert plan["fiscal_year"].to_list() == [2026]
+    assert plan["fte"].to_list() == [1773]
+    assert frame.filter(pl.col("fiscal_year") == 2025)["fte"].to_list() == [4025]
+    fy2026 = frame.filter(pl.col("fiscal_year") == 2026).row(0, named=True)
+    assert fy2026["deflator_quarters"] == 3
+    assert fy2026["real_budget_authority"] is None
+    fy2025 = frame.filter(pl.col("fiscal_year") == 2025).row(0, named=True)
+    assert fy2025["log_real_budget"] == pytest.approx(math.log(602_025))
+    assert fy2025["fte_hundreds"] == pytest.approx(40.25)
+    assert frame["opm_headcount"].null_count() == 18
+
+
+def test_a_year_without_months_keeps_its_row():
+    rows = [(month, 1.0) for fy in (2020, 2022) for month in _fy_months(fy)]
+    table = fiscal_year_table(_sample(rows), _full_covariates())
+    assert table.height == 18
+    fy2021 = table.filter(pl.col("fiscal_year") == 2021).row(0, named=True)
+    assert (fy2021["n_f_s"], fy2021["n_f_t"]) == (0, 0)
+    assert all(fy2021[column] is None for column in REVISION_COLUMNS)
+    fy2022 = table.filter(pl.col("fiscal_year") == 2022).row(0, named=True)
+    assert (fy2022["n_f_s"], fy2022["NSA_F_S"]) == (12, 1.0)
+
+
+def test_fiscal_year_table_refuses_unequal_nsa_and_sa_counts():
+    sample = _sample([(month, 1.0) for month in _fy_months(2022)])
+    sample = sample.filter(
+        ~(
+            (pl.col("seasonal_status") == "SA")
+            & (pl.col("reference_month") == _month(2022, 3))
+        )
+    )
+    with pytest.raises(ValueError, match="2022"):
+        fiscal_year_table(sample, _full_covariates())
+
+
+def test_pandemic_table_counts_months_by_fiscal_year():
+    rows = [(_month(2020, 5), 2.0), (_month(2020, 6), 4.0), (_month(2020, 11), 6.0)]
+    sample = _sample(rows, pandemic=frozenset(month for month, _ in rows))
+    table = pandemic_table(sample)
+    assert table["fiscal_year"].to_list() == [2020, 2021]
+    assert table["months"].to_list() == [2, 1]
+    assert table["NSA_F_S"].to_list() == [3.0, 6.0]
+
+
+def test_lapse_table_keeps_missing_revisions_null():
+    month = _month(2025, 11)
+    sample = _sample(
+        [(month, 2.0)], lapse=frozenset({month}), skip=frozenset({(month, "F_T")})
+    )
+    [row] = lapse_table(sample).rows(named=True)
+    assert row["reference_month"] == month
+    assert row["fiscal_year"] == 2026
+    assert row["release_date"] == date(2025, 12, 7)
+    assert (row["NSA_F_S"], row["SA_F_S"]) == (2.0, 2.0)
+    assert row["NSA_F_T"] is None
+    assert row["SA_F_T"] is None
