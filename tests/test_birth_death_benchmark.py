@@ -447,3 +447,153 @@ def test_anchor_differences_list_only_differing_years():
         (2019, -505.0, -489.0, -16.0, None),
         (2025, -862.0, -861.0, -1.0, "unexplained"),
     ]
+
+
+def _bump(frame: pl.DataFrame, month: date, sector: str, column: str) -> pl.DataFrame:
+    return frame.with_columns(
+        pl.when((pl.col("reference_month") == month) & (pl.col("sector") == sector))
+        .then(pl.col(column) + 1)
+        .otherwise(pl.col(column))
+        .alias(column)
+    )
+
+
+def test_the_supersector_check_covers_spans_2004_to_2026_only(in_force: pl.DataFrame):
+    first = supersector_sum_failures(
+        _bump(in_force, date(2003, 6, 1), "30", "forecast")
+    )
+    last = supersector_sum_failures(_bump(in_force, date(2025, 6, 1), "30", "forecast"))
+    assert len(first) == 1
+    assert "2003-06" in first[0]
+    assert len(last) == 1
+    assert "2025-06" in last[0]
+    after = supersector_sum_failures(
+        _bump(in_force, date(2026, 6, 1), "30", "forecast")
+    )
+    assert after == []
+
+
+def test_a_month_of_total_private_off_by_one_fails(in_force: pl.DataFrame):
+    failures = supersector_sum_failures(
+        _bump(in_force, date(2015, 6, 1), TOTAL_PRIVATE, "forecast")
+    )
+    assert len(failures) == 1
+    assert "2015-06" in failures[0]
+
+
+def test_the_month_count_check_covers_spans_2004_to_2026(in_force: pl.DataFrame):
+    def drop(month: date, sector: str) -> pl.DataFrame:
+        return in_force.filter(
+            ~((pl.col("reference_month") == month) & (pl.col("sector") == sector))
+        )
+
+    first = month_count_failures(drop(date(2003, 6, 1), "10"))
+    last = month_count_failures(drop(date(2025, 6, 1), TOTAL_PRIVATE))
+    assert len(first) == 1
+    assert "2004" in first[0]
+    assert len(last) == 1
+    assert "2026" in last[0]
+    assert TOTAL_PRIVATE in last[0]
+    outside = month_count_failures(drop(date(2026, 6, 1), "10"))
+    assert outside == []
+
+
+def test_a_missing_sector_fails_the_month_count_check(in_force: pl.DataFrame):
+    failures = month_count_failures(in_force.filter(pl.col("sector") != "55"))
+    assert len(failures) == 2026 - 2004 + 1
+    assert all("55" in message for message in failures)
+
+
+def test_forecast_sums_add_the_forecasts_in_force(
+    in_force: pl.DataFrame, sums: pl.DataFrame
+):
+    expected = (
+        in_force.filter(
+            pl.col("reference_month").is_between(date(2011, 4, 1), date(2012, 3, 1))
+        )
+        .filter(pl.col("sector") == "20")["forecast"]
+        .to_list()
+    )
+    row = sums.filter(
+        (pl.col("benchmark_year") == 2012) & (pl.col("sector") == "20")
+    ).row(0, named=True)
+    assert len(expected) == 12
+    assert row["forecast_sum"] == sum(expected)
+    assert row["forecast_sum"] != max(expected)
+
+
+def test_an_unknown_schedule_kind_is_refused(schedule: pl.DataFrame):
+    odd = schedule.head(1).with_columns(pl.lit("revised").alias("schedule_kind"))
+    with pytest.raises(ValueError, match="revised"):
+        forecasts_in_force(pl.concat([schedule, odd]))
+
+
+def test_a_duplicated_preliminary_row_is_refused(schedule: pl.DataFrame):
+    duplicate = schedule.filter(
+        (pl.col("reference_month") == date(2013, 2, 1))
+        & (pl.col("sector") == "30")
+        & (pl.col("schedule_kind") == "preliminary")
+    )
+    with pytest.raises(ValueError, match=r"2013-02.*30"):
+        forecasts_in_force(pl.concat([schedule, duplicate]))
+
+
+def test_the_contribution_check_covers_2003_to_2025():
+    for year in (2003, 2025):
+        failures = contribution_failures(
+            benchmarks_frame(contribution_totals={year: 1.0})
+        )
+        assert len(failures) == 1
+        assert str(year) in failures[0]
+
+
+def test_ten_contributions_fail_even_when_they_sum_to_the_total():
+    frame = benchmarks_frame()
+    rebalanced = frame.with_columns(
+        pl.when(
+            (pl.col("benchmark_year") == 2010)
+            & (pl.col("row_kind") == "sector_contribution")
+            & (pl.col("sector") == "10")
+        )
+        .then(pl.col("revision_thousands") + 1.0)
+        .otherwise(pl.col("revision_thousands"))
+        .alias("revision_thousands")
+    ).filter(
+        ~(
+            (pl.col("benchmark_year") == 2010)
+            & (pl.col("row_kind") == "sector_contribution")
+            & (pl.col("sector") == "90")
+        )
+    )
+    failures = contribution_failures(rebalanced)
+    assert len(failures) == 1
+    assert "2010" in failures[0]
+
+
+def test_a_year_with_no_article_total_fails_the_contribution_check():
+    frame = benchmarks_frame().with_columns(
+        pl.when((pl.col("benchmark_year") == 2012) & (pl.col("row_kind") == "anchor"))
+        .then(None)
+        .otherwise(pl.col("article_revision_thousands"))
+        .cast(pl.Float64)
+        .alias("article_revision_thousands")
+    )
+    failures = contribution_failures(frame)
+    assert len(failures) == 1
+    assert "2012" in failures[0]
+
+
+def test_anchor_differences_ignore_preliminary_anchors():
+    frame = benchmarks_frame(
+        article_totals={2019: -505.0}, table_5_totals={2019: -489.0}
+    )
+    frame = frame.with_columns(
+        pl.when(
+            (pl.col("benchmark_status") == "preliminary")
+            & (pl.col("benchmark_year") == 2015)
+        )
+        .then(1.0)
+        .otherwise(pl.col("article_revision_thousands"))
+        .alias("article_revision_thousands")
+    )
+    assert anchor_differences(frame)["benchmark_year"].to_list() == [2019]
