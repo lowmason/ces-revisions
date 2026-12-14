@@ -1327,3 +1327,56 @@ def test_se_is_on_the_scale_of_the_contrast():
     assert fit.se == pytest.approx(_year_clustered_se(group), rel=1e-9)
     half = stats.t.ppf(0.975, len(FIT_YEARS) - 1) * _year_clustered_se(group)
     assert fit.low == pytest.approx(fit.contrast - half, rel=1e-9)
+
+
+def _outside_inputs():
+    """Seed 78 puts the full trend-form contrast below every refit without a supersector.
+
+    Coverage and the revisions of 2004-2007 are random. The years 2018-2021 carry only
+    `rse_change`, so that every covariate has rows to fit.
+    """
+    rng = np.random.default_rng(78)
+    early, late = FIT_YEARS[:4], FIT_YEARS[6:10]
+    values = {(s, y): float(rng.lognormal(0, 1)) for s in FIT_SECTORS for y in early}
+    noise = rng.standard_t(2, len(values) * 12)
+    cell = rng.normal(0, 3, len(values))
+
+    def revision(si, yi, month, five):
+        if yi >= len(early):
+            return _exact_revision(si, yi, month, five)
+        k = si * len(early) + yi
+        return float(noise[k * 12 + month - 1] + cell[k])
+
+    covariate_rows = [
+        {
+            "benchmark_year": year,
+            "sector": sector,
+            "coverage": values.get((sector, year)),
+            "rse_level": values.get((sector, year)),
+            "rse_change": _covariate_value(si, yi) / 100 if year in late else None,
+        }
+        for si, sector in enumerate(FIT_SECTORS)
+        for yi, year in enumerate((*early, *late))
+    ]
+    cov = pl.DataFrame(covariate_rows, schema=_fit_covariates().schema)
+    return _fit_sample(revision, years=(*early, *late)), cov
+
+
+@EXACT
+def test_min_and_max_contrast_span_the_refits_alone():
+    sample, cov = _outside_inputs()
+    loo = leave_one_out(sample, cov)
+    row = _fit_row(loo, form="trend", dropped="supersector")
+    group = _group(fit_frame(sample, cov, "coverage"))
+    refits = [
+        fit_contrast(
+            group.filter(pl.col("sector") != sector),
+            "coverage",
+            reading="within",
+            form="trend",
+        ).contrast
+        for sector in FIT_SECTORS
+    ]
+    assert row["contrast"] < min(refits)
+    assert row["min_contrast"] == pytest.approx(min(refits))
+    assert row["max_contrast"] == pytest.approx(max(refits))
