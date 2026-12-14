@@ -447,6 +447,14 @@ class FakeFred:
         return self.body, ""
 
 
+def _with(body: bytes, **fields) -> bytes:
+    response = json.loads(body)
+    observations = fields.pop("observation_vintage", None)
+    if observations is not None:
+        response["observations"][5]["realtime_start"] = observations
+    return json.dumps(response | fields).encode()
+
+
 def test_alfred_url_pins_one_vintage_and_names_no_key():
     assert funding_sources.alfred_url(VINTAGE) == (
         "https://api.stlouisfed.org/fred/series/observations?series_id=GDPDEF"
@@ -467,12 +475,26 @@ def test_alfred_csv_returns_the_series_of_its_vintage():
     "body",
     [
         _fred_body(vintage=date(2026, 10, 29)),
+        _with(_fred_body(), realtime_start="2026-10-29", realtime_end="2026-10-29"),
+        _with(_fred_body(), observation_vintage="2026-10-29"),
+        _with(_fred_body(), units="pch"),
+        _with(_fred_body(), count=1000),
         _fred_body(last=date(2026, 1, 1)),
         _fred_body(skip=date(1990, 4, 1)),
         _fred_body(value="."),
         b"<html>not json</html>",
     ],
-    ids=["another-vintage", "short", "gap", "missing-value", "not-json"],
+    ids=[
+        "another-vintage",
+        "response-vintage",
+        "observation-vintage",
+        "percent-change",
+        "incomplete",
+        "short",
+        "gap",
+        "missing-value",
+        "not-json",
+    ],
 )
 def test_alfred_csv_refuses_a_payload_that_is_not_the_vintage(body: bytes):
     with pytest.raises(ValueError):
@@ -528,3 +550,25 @@ def test_the_fred_key_reaches_no_output_or_file(
     for path in tmp_path.rglob("*"):
         if path.is_file():
             assert SENTINEL.encode() not in path.read_bytes(), path
+
+
+def test_a_committed_vintage_is_never_fetched_again(monkeypatch, tmp_path: Path):
+    fred = FakeFred(monkeypatch, _fred_body())
+    committed = raw.RAW_DIR / "alfred" / "gdpdef-2026-11-25.json"
+    committed.parent.mkdir(parents=True)
+    committed.write_bytes(_fred_body())
+    assert funding_sources.fetch_alfred(VINTAGE, NOW, tmp_path) == 0
+    assert fred.requests == []
+
+
+def test_download_sends_the_contact_by_its_host_rule(monkeypatch):
+    import annual_sources
+
+    dol = "https://www.dol.gov/x.pdf"
+    seen = serve_https(monkeypatch)
+    annual_sources.download(dol, CONTACT, archive_inventory.is_dol_host)
+    annual_sources.download(dol, CONTACT)
+    assert seen == [
+        (dol, f"ces-revisions/0.1.0 ({CONTACT})"),
+        (dol, "ces-revisions/0.1.0"),
+    ]

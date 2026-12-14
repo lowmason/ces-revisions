@@ -179,10 +179,10 @@ def refuse(staging: Path, payload: Payload, body: bytes | None, reason: str) -> 
 def committed_sources(raw_dir: Path) -> set[str]:
     """The source ids and files already in `raw_dir`, which no fetch requests again."""
     catalog = raw_dir / raw.SOURCE_CATALOG
-    if not catalog.exists():
-        return set()
-    with catalog.open(newline="", encoding="utf-8") as handle:
-        rows = list(csv.DictReader(handle))
+    rows = []
+    if catalog.exists():
+        with catalog.open(newline="", encoding="utf-8") as handle:
+            rows = list(csv.DictReader(handle))
     files = {row["file"] for row in rows} | {
         str(path.relative_to(raw_dir)) for path in raw_dir.rglob("*") if path.is_file()
     }
