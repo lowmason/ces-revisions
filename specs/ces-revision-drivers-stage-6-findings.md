@@ -6,16 +6,45 @@ Outcome O14 of the [ces-revision-drivers roadmap](ces-revision-drivers-roadmap.m
 
 Is the absolute revision of CES employment, in percent of the sector's first-print level, larger in the supersectors and benchmark years where the sample is thinner? Sample coverage and the relative standard error (RSE) of Table 1 of BLS's annual benchmark article measure how thin the sample is.
 
+The answer has two readings, and the findings report both:
+
+1. **Within a sector (primary).** When a supersector's coverage falls below its own usual level, do its revisions grow?
+2. **Across sectors (secondary).** Do supersectors with thinner samples revise more?
+
 ## Answer
 
-Written in plan 19 Task 5.
+Not within a sector. When a supersector's coverage moves away from its own usual level, its revisions do not move with it in a way that the data can detect. All eight within intervals for coverage contain zero. The data rule out only associations that are large beside the revisions themselves. Higher RSE goes with larger revisions in some fits, but those fits have only 7 benchmark years, and part of that link is built in. No association in these findings is causal.
+
+Revisions and contrasts are in percentage points of the sector's first-print level. A coverage contrast is the change in the revision for 10 points more coverage. So a thinner sample with larger revisions shows as a negative coverage contrast, or as a positive RSE contrast. The table gives the within coverage fits: each form's contrast and 95% interval, then the span of the two intervals, which is the range that the data do not rule out (D3).
+
+| Series | Trend: contrast | Trend: 95% CI | Year effects: contrast | Year effects: 95% CI | Span |
+|---|---:|---:|---:|---:|---:|
+| NSA F→S | −0.011 | −0.034 to 0.012 | 0.010 | −0.012 to 0.032 | −0.034 to 0.032 |
+| NSA F→T | −0.014 | −0.035 to 0.008 | 0.010 | −0.013 to 0.034 | −0.035 to 0.034 |
+| SA F→S | −0.008 | −0.026 to 0.009 | 0.005 | −0.009 to 0.019 | −0.026 to 0.019 |
+| SA F→T | −0.024 | −0.051 to 0.004 | 0.000 | −0.022 to 0.022 | −0.051 to 0.022 |
+
+- **Coverage within a sector.** Every interval contains zero, and the sign depends on the form. The four trend contrasts are negative (−0.024 to −0.008). The four year-effects contrasts are 0.000 to 0.010. The data rule out that 10 points less coverage went with a revision more than 0.034 points larger for NSA F→S, 0.035 for NSA F→T, 0.026 for SA F→S and 0.051 for SA F→T. These are the lowest bounds of the spans, with the sign changed. In the same way, the data rule out that 10 points more coverage went with a revision more than 0.032, 0.034, 0.019 and 0.022 points larger.
+- **Scale of those bounds.** The bounds are not small. Manufacturing's SA F→S means in the first table run from 0.016 (2015) to 0.080 (2008). And 10 points is more than coverage moves in some supersectors over the whole span: other services runs from 6 to 8 percent, and construction from 8 to 13. So the within fits cannot find a small effect (Limits).
+- **The optimistic interval.** For SA F→T with a trend, the sector-year interval (−0.043 to −0.004) excludes zero. That interval treats the supersectors and months of a year as independent, so it is optimistic. The interval clustered by benchmark year contains zero, and it carries the finding.
+- **Change RSE, 2018–2025 (few clusters, partly built in).** The contrasts are 0.003 to 0.007 for 0.1 point more RSE. The intervals contain zero for NSA F→S, NSA F→T and SA F→S in both forms. For SA F→T the contrast is 0.007 in both forms, with intervals of 0.001 to 0.013 (trend) and 0.002 to 0.013 (year effects). Without the benchmark-affected months, the SA F→T intervals contain zero (−0.002 to 0.013 in both forms).
+- **Level RSE, 2003–2009 (few clusters, partly built in).** The contrasts are 0.005 to 0.011 for 0.1 point more RSE. The intervals exclude zero for NSA F→S, SA F→S and SA F→T in both forms. For NSA F→T they contain zero (−0.003 to 0.013). The link rests on one supersector. Without mining and logging, the contrast moves to −0.001 for NSA F→S and NSA F→T, 0.001 for SA F→S and 0.003 for SA F→T, in both forms. Mining and logging has the widest level-RSE range of any supersector, 1.3 to 3.1 percent.
+- **Why RSE is labeled so.** Each RSE fit has 7 benchmark years as clusters, so its interval uses t on 6 degrees of freedom. RSE is BLS's own estimate of sampling error, so some link to revision size is expected by construction. F→S revisions come mostly from late reporters, which RSE does not measure. The two regimes measure different things and are never spliced.
+- **Across sectors (secondary, confounded by sector traits).** For NSA, the coverage contrast is 0.004 in all four fits, and every interval excludes zero (lowest bound 0.001). So supersectors with more coverage had slightly larger NSA revisions, which is the opposite of the thin-sample question. For SA, the coverage contrasts are −0.003 to −0.001, and their upper bounds reach zero at three decimals. Every across RSE contrast is positive (0.007 to 0.010), and every interval excludes zero. Sector traits confound all of these fits. They describe the supersectors and do not measure an effect of coverage or RSE.
+- **Fragility: leave one out.** Every refit of a coverage trend fit stays negative, from −0.029 to −0.003. The refits of the coverage year-effects fits run from −0.006 to 0.016. Of the benchmark years, 2003 moves each coverage year-effects contrast most. Without it, the four contrasts fall to 0.002, 0.003, 0.000 and −0.005. For change RSE, 2023 moves 6 of the 8 benchmark-year refits most, and its removal raises the contrast (for NSA F→T with a trend, from 0.006 to 0.011). Without 2022, the NSA F→T year-effects contrast falls to 0.000. This table measures how fragile a fit is. It does not bound the statement above.
+- **Fragility: benchmark months.** A refit without the benchmark-affected months moves a coverage contrast by at most 0.007 (NSA F→T with a trend, from −0.014 to −0.007). It moves an RSE contrast by at most 0.002. Every coverage refit interval still contains zero. Like the leave-one-out table, this check shows fragility and is not a bound.
+
+The association is not causal, in either reading. The fits hold constant only the supersector, the calendar month, the 5-week indicator and a trend or year effects. Sector traits confound the across reading (Limits).
 
 ## Data and sources
 
-- **Revisions.** The absolute F→S and F→T revision of each of the 11 supersectors and of total nonfarm, NSA and SA, in percent of the sector's first-print employment level. The changes come from `stage_changes.parquet` and the levels from `panel.parquet`, both of the built `data/panel/`, and only from `cesvinall`. The month's own level is the denominator, not the benchmark employment of Table 1.
-- **Coverage and RSE.** `sample_panel.parquet` of the built `data/annual/panel/`: one row for each sector and benchmark year. Coverage is an active-report proxy. RSE has two regimes, the level (2003 to 2009) and the one-month change (2018 on). The two are never spliced.
+- **Revisions.** The absolute F→S and F→T revision of each of the 11 supersectors and of total nonfarm, NSA and SA, in percent of the sector's first-print employment level: `revision = 100 * abs(later_change - first_change) / first_level`, in thousands over thousands, for the same sector and seasonal status. The changes come from `stage_changes.parquet` and the F levels from `panel.parquet`, both of the built `data/panel/`, and only from `cesvinall`. The month's own level is the denominator, not the benchmark employment of Table 1.
+- **Lapse-delayed months.** `collection_days.parquet` of the built `data/panel/` flags each lapse-delayed month.
+- **Coverage and RSE.** `sample_panel.parquet` of the built `data/annual/panel/`: one row for each sector and benchmark year. Coverage is an active-report proxy. RSE has two regimes, the level (2003 to 2009) and the one-month change (2018 on). The two are never spliced. The 2016 and 2017 tables give the change RSE for total nonfarm and government only, so the private supersectors have no RSE in those years, and the change fits start in 2018.
 - **Benchmark year.** A reference month takes the table of benchmark year b when it falls from April of b to March of b + 1. The 2012 table is missing, so those months have no coverage, and no month gets a carried-forward value.
 - **Samples.** The main sample leaves out the pandemic months (2020-03 to 2021-12) and the lapse-delayed months. The last table reports those months apart. Total nonfarm appears in the tables only, never in a fit. `DROPPED_MONTHS` (2025-09 and 2025-10) leave before any check runs.
+- **Benchmark years in each fit.** Coverage: 2003–2025 less 2012 (no table) and 2020 (no months in the main sample), 21 years, with n 2563 for F→S and 2552 for F→T. Level RSE: 2003–2009, 7 years. Government has no level RSE, so these fits hold 10 supersectors (n 830). Change RSE: 2018–2025 less 2020, 7 years, with all 11 supersectors (n 748 for F→S and 737 for F→T).
+- **Benchmark-affected months.** A month is benchmark-affected when the release of its later estimate falls in a later calendar year than the release of its first print (open item 1). This rule picks out December for F→S, and November and December for F→T. These months stay in the main fits. The benchmark-month check refits each within fit without them.
 - **Checks.** Five checks run before any table is written. The report stops and names the failure if one fails.
 - **Contrasts.** Coverage: the change in the revision, in percentage points, for 10 points more coverage. RSE: the same for 0.1 percentage point more RSE, the rounding unit of the published value. G is the number of benchmark years, which are the clusters.
 - **Fit.** Each fit regresses the revision `r` on the covariate `x` with month dummies and a 5-week indicator, by ordinary least squares with CR1 errors clustered by benchmark year. 95% intervals use t on G − 1 degrees of freedom.
@@ -541,7 +570,8 @@ The months kept apart from the fits: mean scaled absolute revision by supersecto
 
 - Coverage moves about 2.8 points within a sector, so the within fit bounds the effect and cannot find a small one.
 - Coverage is an active-report proxy, not the matched sample.
-- RSE is a model of sampling error, so a link to revisions is partly built in. Its two regimes measure different things, and 2010–2015 has none.
+- RSE is a model of sampling error, so a link to revisions is partly built in. Its two regimes measure different things, and 2010–2015 has none. In 2016 and 2017 the private supersectors have none either.
+- Each RSE fit has only 7 benchmark years as clusters, so its intervals use t on 6 degrees of freedom and rest on few clusters.
 - RSE values are rounded to 0.1 percent, which is coarse beside their within-sector range.
 - The 2012 table is missing, and the span rule assigns each month by its own position, not by what was published by its release.
 - The across reading is confounded by sector traits.
@@ -550,4 +580,6 @@ The months kept apart from the fits: mean scaled absolute revision by supersecto
 
 ## Measured cost
 
-Written in plan 19 Task 5.
+- **Report.** On the Mac, with `data/panel/` and `data/annual/panel/` already built, `/usr/bin/time -p` gave 1.66 s of wall time for `uv run python scripts/sample_coverage.py report`. The two builds were not rerun or timed for this measurement.
+- **Network and models.** None. The stage fetches nothing, and every fit is OLS on the Mac.
+- **Sessions.** Plan 19 was executed in one session by subagent-driven-development. The plan, spec and brainstorming sessions before it are not counted here, because the repo does not record their number.
