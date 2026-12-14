@@ -173,3 +173,48 @@ def test_footnote_reductions_of_the_cbj_2015_table():
 def test_a_reduction_without_an_amount_is_refused():
     with pytest.raises(ValueError, match="2013"):
         funding_tables_long.footnote_reductions(_text("cbj-2015-v3-01.txt"), [2013])
+
+
+def test_whole_number_edges():
+    tie = funding_tables_long.ties_on_line
+    assert not tie("Total 0.2,092", "Total", ("2,092",))
+    assert not tie("Total 3,2,092", "Total", ("2,092",))
+    assert tie("Total $2,092, next", "Total", ("2,092",))
+    assert not tie("Total 2,092,5", "Total", ("2,092",))
+    assert tie("Total 2,092", "Total", ("9", "2,092"))
+    assert not funding_tables_long.ties_anywhere("2,092.5", ("2,092",))
+    assert funding_tables_long.ties_anywhere("x 2092", ("2,092", "2092"))
+
+
+_SYNTHETIC = """\
+                                    APPROPRIATION HISTORY
+         Budget
+        Congress              Allowance             Allowance          Appropriation            FTE
+
+2001      $100   1/            $100   2/             $100    2/                  $90   3/ 4/    10
+2002      $100                 $100                  $100                       $90            10
+
+1/  Reflects a reduction of $999 pursuant to P.L. 1.
+2/  Does not reflect a reduction of $5.
+3/  Reflects a rescission of $1,200 pursuant to
+    P.L. 2 and a reduction of $30.
+4/  Includes a transfer of $7.
+
+                                         BLS - 1
+2003      $100                 $100                  $100                       $90   9/       10
+"""
+
+
+def test_footnotes_count_only_the_appropriation_cell_and_its_reflects_notes():
+    got = funding_tables_long.footnote_reductions(_SYNTHETIC, [2002, 2001])
+    assert got == {2002: 0, 2001: 1230}
+    assert funding_tables_long.footnote_reductions(_SYNTHETIC, []) == {}
+
+
+def test_a_missing_row_or_table_is_refused():
+    with pytest.raises(ValueError, match="1999"):
+        funding_tables_long.footnote_reductions(_SYNTHETIC, [1999])
+    with pytest.raises(ValueError):
+        funding_tables_long.footnote_reductions("nothing here", [2001])
+    with pytest.raises(ValueError, match="2003"):
+        funding_tables_long.footnote_reductions(_SYNTHETIC, [2003])
