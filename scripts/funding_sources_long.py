@@ -123,16 +123,18 @@ STATUTES = (
 # Early Appendix and Budget editions: id, FRASER path or govinfo URL, PDF pages.
 EARLY_EDITIONS = (
     *(
-        (f"APP{year}", f"usbapp/bus_app_{year}.pdf", (page,))
-        for year, page in (
-            (1981, 659),
-            (1982, 666),
-            (1983, 609),
-            (1984, 577),
-            (1985, 550),
-            (1986, 577),
-            (1987, 689),
-            (1988, 563),
+        (f"APP{year}", f"usbapp/bus_app_{year}.pdf", pages)
+        for year, pages in (
+            (1981, (659,)),
+            (1982, (666,)),
+            (1983, (609,)),
+            # Page 577 holds the Personnel Summary; the heading and the account
+            # code are on page 576 (owner's ruling, 2026-12-14).
+            (1984, (576, 577)),
+            (1985, (550,)),
+            (1986, (577,)),
+            (1987, (689,)),
+            (1988, (563,)),
         )
     ),
     ("APP1989", "usbapp/bus_app_1989.pdf", (554, 555)),

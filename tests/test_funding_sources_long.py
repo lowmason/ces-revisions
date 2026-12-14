@@ -186,12 +186,27 @@ def test_documents_hold_the_recon_addresses_and_pages():
     ]
     pages = {d.source_id: d.pages for d in early}
     assert pages["APP1981"] == (659,)
+    assert pages["APP1984"] == (576, 577)
+    assert {
+        source_id: pages[source_id]
+        for source_id in (f"APP{year}" for year in range(1981, 1989))
+    } == {
+        "APP1981": (659,),
+        "APP1982": (666,),
+        "APP1983": (609,),
+        "APP1984": (576, 577),
+        "APP1985": (550,),
+        "APP1986": (577,),
+        "APP1987": (689,),
+        "APP1988": (563,),
+    }
     assert pages["APP1989"] == (554, 555)
     assert pages["BUD1990"] == (491, 493)
     assert pages["BUD1993"] == (694, 695)
     assert pages["APP1996"] == (19,)
     assert pages["GM85"] == (273,)
     by_id = {d.source_id: d for d in early}
+    assert by_id["APP1984"].source_locator.endswith("PDF page 576, 577")
     assert by_id["APP1989"].url == (
         "https://fraser.stlouisfed.org/files/docs/publications/usbapp/bus_app_1989.pdf"
     )
