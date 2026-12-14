@@ -124,9 +124,7 @@ def test_documents_cover_every_group():
     assert {d.role for d in documents} <= HISTORY_SOURCE_ROLES
     for document in documents:
         assert all(page >= 1 for page in document.pages)
-        if document.role == "budget_justification_history":
-            assert document.pages == (), document.source_id
-        elif document.file.endswith(".pdf"):
+        if document.file.endswith(".pdf"):
             assert document.pages, document.source_id
         else:
             assert document.pages == (), document.source_id
@@ -227,7 +225,15 @@ def test_documents_hold_the_recon_addresses_and_pages():
         2012: (30, 31),
     }
     assert later["APP2018"].file == "govinfo/app-2018.htm"
+    assert by_id["BUD1990"].source_locator == (
+        "Budget by Agency and Account table: p. 9-116 (Unemployment trust fund line) "
+        "and p. 9-118 (PDF pages 491 and 493), Bureau of Labor Statistics"
+    )
+    assert by_id["BUD1990"].source_locator.split(",")[-1].strip() == (
+        "Bureau of Labor Statistics"
+    )
     cbj = long.documents("cbj")
+    assert [d.pages for d in cbj] == [(8, 10, 12), (6, 9, 18)]
     assert [(d.source_id, d.role, d.url, d.file) for d in cbj] == [
         (
             f"CBJ{year}",
@@ -320,6 +326,10 @@ def test_a_large_pdf_with_two_pages_records_both(monkeypatch, tmp_path: Path):
 
 def test_a_large_pdf_without_pages_stops_the_run(monkeypatch, tmp_path: Path, capsys):
     source = FakeSource(monkeypatch)
+    # No real PDF lists no pages; give CBJ2008 none to reach the refusal.
+    documents = long.documents("cbj")
+    documents[0] = dataclasses.replace(documents[0], pages=())
+    monkeypatch.setitem(long.GROUP_DOCUMENTS, "cbj", lambda: list(documents))
     cbj = _document("cbj", "CBJ2008")
     source.bodies[cbj.url] = _pdf(5_000_001)
     assert long.fetch("cbj", NOW, tmp_path) == 1
@@ -501,6 +511,31 @@ def test_a_failed_download_stops_the_run(monkeypatch, tmp_path: Path, capsys):
     assert _provenance(tmp_path) == []
 
 
+@pytest.mark.parametrize("failure", ["download", "text"])
+def test_a_failed_cbj_fetch_never_shows_the_contact(
+    monkeypatch, tmp_path: Path, capsys, failure: str
+):
+    monkeypatch.setenv("BLS_CONTACT_EMAIL", CONTACT)
+    source = FakeSource(monkeypatch)
+    if failure == "download":
+
+        def fail(url, contact, *, hosts=archive_inventory.is_bls_host):
+            source.requests.append((url, contact, hosts))
+            raise RuntimeError(f"{url} failed after 5 attempts")
+
+        monkeypatch.setattr(long, "retrying_download", fail)
+    else:
+        source.texts["cbj-2008-v3-01.pdf"] = "Bureau of Labor Statistics\n"
+    assert long.fetch("cbj", NOW, tmp_path) == 1
+    assert source.requests[0][1] == CONTACT
+    captured = capsys.readouterr()
+    assert "CBJ-2008-V3-01.pdf" in captured.err
+    assert CONTACT not in captured.out + captured.err
+    for path in tmp_path.rglob("*"):
+        if path.is_file():
+            assert CONTACT.encode() not in path.read_bytes(), path
+
+
 def test_an_invalid_payload_stops_the_run(monkeypatch, tmp_path: Path, capsys):
     source = FakeSource(monkeypatch)
     cbj = _document("cbj", "CBJ2008")
@@ -574,10 +609,6 @@ def _snapshot(raw_dir: Path) -> dict[str, bytes]:
 def _staged_cbj(monkeypatch, tmp_path: Path, large: bool = True) -> Path:
     source = FakeSource(monkeypatch)
     if large:
-        # A justification volume is never cut in practice; give CBJ2008 a page to cut.
-        cbj = long.documents("cbj")
-        cbj[0] = dataclasses.replace(cbj[0], pages=(7,))
-        monkeypatch.setitem(long.GROUP_DOCUMENTS, "cbj", lambda: list(cbj))
         source.bodies[_document("cbj", "CBJ2008").url] = _pdf(5_000_001)
     staging = tmp_path / "staging"
     assert long.fetch("cbj", STAGED, staging) == 0
@@ -617,7 +648,7 @@ def test_promote_adds_catalog_register_and_manifest_rows(monkeypatch, tmp_path: 
             "source_url": cbj2008.url,
             "source_sha256": hashlib.sha256(_pdf(5_000_001)).hexdigest(),
             "source_bytes": "5000001",
-            "taken": "pages 7",
+            "taken": "pages 8,10,12",
         }
     ]
     manifest = _manifest(raw_dir)

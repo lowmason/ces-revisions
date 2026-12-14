@@ -78,6 +78,11 @@ OMB_COMMIT = "b97742cb07ee5e14c150aad4003d45c951905b5e"
 GOVINFO = "https://www.govinfo.gov/content/pkg"
 FRASER = "https://fraser.stlouisfed.org/files/docs/publications"
 BLS_SCHEDULE = "Bureau of Labor Statistics, Salaries and Expenses (16-0200-0-1-505)"
+# The FY1990 Budget has no BLS schedule: its table names the BLS line on two pages.
+BUD1990_LOCATOR = (
+    "Budget by Agency and Account table: p. 9-116 (Unemployment trust fund line) "
+    "and p. 9-118 (PDF pages 491 and 493), Bureau of Labor Statistics"
+)
 
 
 @dataclass(frozen=True)
@@ -93,8 +98,6 @@ class Document:
     pages: tuple[int, ...] = ()
 
 
-# The CBJ2008 and CBJ2009 pages were not part of the recon. Each Stage 4 justification
-# volume is under 1.2 MB, so these are expected whole; a larger one stops the fetch.
 # Statutes: id, volume, first page of the PDF, the BLS paragraph's Statutes page and
 # its PDF pages (the paragraph's page and the next).
 STATUTES = (
@@ -155,6 +158,9 @@ LATER_PART = {
     **dict.fromkeys(range(2014, 2016), 15),
     **dict.fromkeys(range(2016, 2019), 16),
 }
+# The PDF pages of each justification's Amounts Available for Obligation, Summary
+# Budget Authority and FTE by Activity, and Appropriation History tables.
+CBJ_PAGES = {2008: (8, 10, 12), 2009: (6, 9, 18)}
 LATER_PDF_PAGES = {2009: (26, 27), 2010: (23, 24), 2011: (29, 30), 2012: (30, 31)}
 
 
@@ -194,7 +200,9 @@ def _early_appendix() -> list[Document]:
             kind = "bud" if source_id.startswith("BUD") else "app"
             url, file = f"{FRASER}/{where}", f"fraser/{kind}-{year}.pdf"
         locator = BLS_SCHEDULE
-        if pages:
+        if source_id == "BUD1990":
+            locator = BUD1990_LOCATOR
+        elif pages:
             locator += ", PDF page " + ", ".join(str(page) for page in pages)
         documents.append(
             Document(
@@ -263,8 +271,9 @@ def _cbj() -> list[Document]:
             ),
             file=f"dol/cbj-{year}-v3-01.pdf",
             source_locator=f"FY{year} BLS budget justification, Appropriation History",
+            pages=pages,
         )
-        for year in (2008, 2009)
+        for year, pages in CBJ_PAGES.items()
     ]
 
 
