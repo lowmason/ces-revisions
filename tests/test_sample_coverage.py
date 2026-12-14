@@ -755,3 +755,18 @@ def test_coverage_follows_the_sector_in_both_tables():
         (pl.col("sector") == "30") & (pl.col("group") == "pandemic")
     ).row(0, named=True)
     assert thirty["coverage"] == 2021.0
+
+
+def test_the_status_columns_keep_nsa_and_sa_apart():
+    month = date(2019, 6, 1)
+    sample = _revisions(
+        _revision_row(month, 0.1, status="NSA"),
+        _revision_row(month, 0.5, status="SA"),
+        _revision_row(month, 0.2, status="NSA", transition="F_T"),
+        _revision_row(month, 0.9, status="SA", transition="F_T"),
+    )
+    row = _cell(sector_year_table(sample, covariates(_covariate_panel())), "20", 2019)
+    assert row["NSA_F_S"] == pytest.approx(0.1)
+    assert row["SA_F_S"] == pytest.approx(0.5)
+    assert row["NSA_F_T"] == pytest.approx(0.2)
+    assert row["SA_F_T"] == pytest.approx(0.9)
