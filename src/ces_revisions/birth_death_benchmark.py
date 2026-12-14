@@ -701,6 +701,14 @@ def year_refit_summary(refits: pl.DataFrame, full: SlopeFit) -> dict:
 
 FORECAST_UNIT = 100.0
 
+# Final contributions that the article prints as the footnote marker `(1)`, "absolute revision
+# is less than 0.05 percent", with no number (the panel's footnotes list is empty for them).
+# The owner ruled on 2026-12-13 that each counts as 0 in the proxy sample, so n stays 220.
+# Any other null or missing contribution is still refused.
+FOOTNOTED_ZERO_CONTRIBUTIONS = {
+    (2023, "10"): "Table 3, PDF page 6 of the 2023 article: mining and logging, `(1)`",
+}
+
 
 def proxy_sample(in_force: pl.DataFrame, benchmarks: pl.DataFrame) -> pl.DataFrame:
     """One row per private supersector and benchmark year 2004 to 2025.
@@ -733,7 +741,12 @@ def proxy_sample(in_force: pl.DataFrame, benchmarks: pl.DataFrame) -> pl.DataFra
             if summed is None or year not in span:
                 missing.append(f"{year} supersector {code}: no forecast sum")
                 continue
-            if contribution is None or contribution["revision_thousands"] is None:
+            revision = (
+                None if contribution is None else contribution["revision_thousands"]
+            )
+            if revision is None and (year, code) in FOOTNOTED_ZERO_CONTRIBUTIONS:
+                revision = 0.0
+            if contribution is None or revision is None:
                 missing.append(f"{year} supersector {code}: no final contribution")
                 continue
             rows.append(
@@ -741,7 +754,7 @@ def proxy_sample(in_force: pl.DataFrame, benchmarks: pl.DataFrame) -> pl.DataFra
                     "benchmark_year": year,
                     "supersector": code,
                     "forecast_sum": summed,
-                    "revision": contribution["revision_thousands"],
+                    "revision": revision,
                     "source_locator": contribution["source_locator"],
                     "regime": span[year]["regime"],
                     "straddles": span[year]["straddles"],

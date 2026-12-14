@@ -978,6 +978,36 @@ def test_a_missing_forecast_sum_is_refused():
         proxy_sample(short, benchmarks)
 
 
+def _null_contribution(benchmarks: pl.DataFrame, code: str, year: int) -> pl.DataFrame:
+    return benchmarks.with_columns(
+        pl.when(
+            (pl.col("sector") == code)
+            & (pl.col("benchmark_year") == year)
+            & (pl.col("row_kind") == "sector_contribution")
+        )
+        .then(None)
+        .otherwise(pl.col("revision_thousands"))
+        .alias("revision_thousands")
+    )
+
+
+def test_a_footnoted_zero_contribution_counts_as_zero():
+    in_force, benchmarks = synthetic_proxy_inputs()
+    sample = proxy_sample(in_force, _null_contribution(benchmarks, "10", 2023))
+    assert sample.height == 220
+    row = sample.filter(
+        (pl.col("benchmark_year") == 2023) & (pl.col("supersector") == "10")
+    ).row(0, named=True)
+    assert row["revision"] == 0.0
+
+
+@pytest.mark.parametrize(("code", "year"), [("10", 2022), ("20", 2023), ("10", 2024)])
+def test_any_other_null_contribution_is_still_refused(code, year):
+    in_force, benchmarks = synthetic_proxy_inputs()
+    with pytest.raises(ValueError, match=rf"{year} supersector {code}"):
+        proxy_sample(in_force, _null_contribution(benchmarks, code, year))
+
+
 def test_proxy_leave_one_out_reuses_the_helpers():
     sample = synthetic_proxy_sample().with_columns(
         ((pl.col("benchmark_year") * 3 + pl.col("supersector").cast(pl.Int32) * 5) % 7)
