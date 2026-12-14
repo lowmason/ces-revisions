@@ -254,3 +254,43 @@ def test_omb_value_wants_exactly_one_bls_row():
 def test_ties_anywhere_reads_across_a_line_break():
     forms = funding_tables_long.printed_forms(20420, "thousands of dollars", True)
     assert funding_tables_long.ties_anywhere("about 20.4\n   million dollars", forms)
+
+
+_HTML_ROW = """\
+Identification code 16-0200-0-1-505
+2011 actual
+1001
+Direct civilian full-time equivalent employment
+2,313
+2,313
+2001
+Reimbursable civilian full-time equivalent employment
+6
+"""
+
+
+def test_an_html_row_ties_on_the_line_after_its_label():
+    tie = funding_tables_long.ties_in_source
+    label = "Direct civilian full-time equivalent employment"
+    assert tie("govinfo/app-2013.htm", _HTML_ROW, label, ("2,313",))
+    assert tie("govinfo/app-2013.htm", _HTML_ROW, "Reimbursable civilian", ("6",))
+    assert funding_tables_long.HTML_ROW_WINDOW == 1
+
+
+def test_an_html_value_beyond_the_window_or_past_the_next_label_does_not_tie():
+    tie = funding_tables_long.ties_in_source
+    label = "Direct civilian full-time equivalent employment"
+    late = "Direct civilian full-time equivalent employment\n1\n2,313\n"
+    assert not tie("govinfo/app-2013.htm", late, label, ("2,313",))
+    past = "Direct civilian full-time equivalent employment\nOther label\n2,313\n"
+    assert not tie("govinfo/app-2013.htm", past, label, ("2,313",))
+    assert not tie("govinfo/app-2013.htm", _HTML_ROW, label, ("6",))
+
+
+def test_a_pdf_source_keeps_the_same_line_rule():
+    tie = funding_tables_long.ties_in_source
+    label = "Direct civilian full-time equivalent employment"
+    assert not tie("govinfo/app-2012.pdf", _HTML_ROW, label, ("2,313",))
+    same = "1001 Direct civilian full-time equivalent employment ..... 2,341\n"
+    assert tie("govinfo/app-2012.pdf", same, label, ("2,341",))
+    assert tie("govinfo/app-2013.htm", same, label, ("2,341",))

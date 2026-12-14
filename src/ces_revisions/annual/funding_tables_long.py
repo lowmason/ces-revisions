@@ -46,9 +46,11 @@ LONG_SERIES: dict[str, tuple[str, str]] = {
     "appendix_trust_funds_enacted": _ENACTED,
 }
 LONG_RULING_KINDS = ("image_keyed", "definition_break")
+HTML_ROW_WINDOW = 1
 APPROPRIATION_HEADING = re.compile(r"^\s*APPROPRIATION\s+HISTORY\s*$")
 
 _WHITESPACE = re.compile(r"\s+")
+_LETTER = re.compile(r"[A-Za-z]")
 _MARKER = re.compile(r"^\d+/$")
 _YEAR_ROW = re.compile(r"^\s*((?:19|20)\d{2})\s")
 _FOOTNOTE = re.compile(r"^\s*(\d+)/\s+(.*\S)\s*$")
@@ -103,6 +105,32 @@ def ties_on_line(text: str, label: str, forms: tuple[str, ...]) -> bool:
         if wanted in squeezed.casefold() and any(p.search(squeezed) for p in patterns):
             return True
     return False
+
+
+def _ties_in_row(text: str, label: str, forms: tuple[str, ...], window: int) -> bool:
+    wanted = _squeeze(label).casefold()
+    patterns = [_whole(form) for form in forms]
+    lines = [_squeeze(line) for line in text.splitlines()]
+    for start, line in enumerate(lines):
+        if wanted not in line.casefold():
+            continue
+        for offset, candidate in enumerate(lines[start : start + window + 1]):
+            if offset and _LETTER.search(candidate):
+                break
+            if any(p.search(candidate) for p in patterns):
+                return True
+    return False
+
+
+def ties_in_source(
+    source_file: str, text: str, label: str, forms: tuple[str, ...]
+) -> bool:
+    """Tie a value to its row: on the label's line, or for a text from HTML, which
+    prints one table cell per line, within `HTML_ROW_WINDOW` lines after it and before
+    the next line with a word."""
+    if source_file.endswith(".htm"):
+        return _ties_in_row(text, label, forms, HTML_ROW_WINDOW)
+    return ties_on_line(text, label, forms)
 
 
 def ties_anywhere(text: str, forms: tuple[str, ...]) -> bool:
