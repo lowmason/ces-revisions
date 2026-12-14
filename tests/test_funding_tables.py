@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import csv
+import re
 from datetime import date
 from pathlib import Path
 
@@ -405,6 +406,49 @@ def test_brief_values_appear_in_the_brief():
     ):
         value = row["value"]
         assert str(value) in text or f"{value:,}" in text, row["fiscal_year"]
+
+
+# Spec § Checks before any fit: a footnote that changes the basis of a first-column value stops
+# the work until the owner rules. These are the three the owner ruled on (2026-12-13).
+NOTED_BASIS = {
+    (2010, "budget_authority_total"),
+    (2018, "budget_authority_total"),
+    (2019, "fte_actual"),
+}
+
+
+def _basis_footnotes(table, year: int) -> list[str]:
+    """The note sentences that name the first-column year, or all years, other than the
+    actual-FTE note and the authorized-FTE level."""
+    sentences = re.split(r"(?<=\.)\s+", " ".join(" ".join(table.notes).split()))
+    return [
+        sentence
+        for sentence in sentences
+        if (re.search(rf"\bFY {year}\b", sentence) or "all years" in sentence)
+        and not re.search(r"reflects actual FTE\.$", sentence)
+        and not sentence.startswith("Authorized FTE for")
+    ]
+
+
+def test_every_basis_footnote_is_keyed_with_a_ruling():
+    keyed = _keyed()
+    found = set()
+    for row in keyed.filter(
+        pl.col("series") == "budget_authority_total",
+        pl.col("source_file").str.starts_with("dol/cbj-"),
+    ).iter_rows(named=True):
+        table, _ = _summary(row)
+        if _basis_footnotes(table, row["fiscal_year"]):
+            found.add(row["fiscal_year"])
+    noted = keyed.filter(pl.col("note").is_not_null())
+    assert {(r["fiscal_year"], r["series"]) for r in noted.iter_rows(named=True)} == (
+        NOTED_BASIS
+    )
+    assert found == {year for year, _ in NOTED_BASIS}
+    for row in noted.iter_rows(named=True):
+        text = (raw.RAW_DIR / _cbj(row)[0]).read_text(encoding="utf-8")
+        assert row["note"][:40] in " ".join(text.split()), row["fiscal_year"]
+        assert accepts(row["owner_ruling"], "definition_break"), row["fiscal_year"]
 
 
 def test_basis_markers_carry_a_note_and_a_ruling():

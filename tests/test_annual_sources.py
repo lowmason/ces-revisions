@@ -12,6 +12,11 @@ from bls_contact import require_bls_contact
 from fake_https import serve_https
 
 from ces_revisions.annual import raw
+from ces_revisions.annual.funding_tables import (
+    KEYED_EARLIER_SOURCES,
+    SOURCE_ROLES,
+    read_funding_table,
+)
 
 
 def manifest_rows() -> list[dict[str, str]]:
@@ -188,13 +193,14 @@ def test_fetch_skips_the_o11_sources(monkeypatch, tmp_path: Path):
     raw_dir.mkdir()
     catalog = pl.DataFrame(
         {
-            "role": ["budget_justification", "technical_notes"],
-            "status": ["available", "available"],
+            "role": ["budget_justification", "sample_metadata", "technical_notes"],
+            "status": ["available", "available", "available"],
             "url": [
                 "https://www.dol.gov/cbj.pdf",
+                "https://www.dol.gov/CBJ-2024-V3-01.pdf",
                 "https://www.bls.gov/one.htm",
             ],
-            "file": ["dol/cbj.pdf", "bls/one.htm"],
+            "file": ["dol/cbj.pdf", "dol/cbj-2024-v3-01.pdf", "bls/one.htm"],
         }
     )
     requested = []
@@ -214,6 +220,14 @@ def test_fetch_skips_the_o11_sources(monkeypatch, tmp_path: Path):
         datetime(2026, 11, 18, tzinfo=UTC), env_file=tmp_path / "missing.env"
     )
     assert requested == ["https://www.bls.gov/one.htm"]
+
+
+def test_every_keyed_source_is_kept_from_the_refresh():
+    catalog = raw.read_source_catalog()
+    o11 = set(catalog.filter(pl.col("role").is_in(sorted(SOURCE_ROLES)))["file"])
+    cited = set(read_funding_table()["source_file"])
+    assert cited <= o11 | KEYED_EARLIER_SOURCES
+    assert KEYED_EARLIER_SOURCES <= cited
 
 
 def test_source_catalog_has_one_local_path_per_available_source():

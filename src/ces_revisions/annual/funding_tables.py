@@ -26,6 +26,9 @@ FUND_LINES = ("General Funds", "Unemployment Trust Funds")
 SOURCE_ROLES = frozenset(
     {"budget_justification", "transition_brief", "price_deflator", "opm_headcount"}
 )
+# Two CBJs that were catalogued before O11 under another role, and that the keyed table cites.
+# `annual_sources.py fetch` keeps them as committed, as it keeps the O11 roles.
+KEYED_EARLIER_SOURCES = frozenset({"dol/cbj-2024-v3-01.pdf", "dol/cbj-2027-v3-01.pdf"})
 
 FUNDING_TABLE = "manual/bls-funding-staffing.csv"
 FUNDING_SCHEMA = {
