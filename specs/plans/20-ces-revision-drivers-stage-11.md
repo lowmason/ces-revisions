@@ -80,6 +80,8 @@
 
 The owner's design decisions of 2026-12-14 are D1–D9 in the spec.
 
+- Plan review (owner, 2026-12-14): approved the plan with the defaults of all 8 open items, and the copy patch. Open items 1 and 3 amend the spec in Task 2 Step 1 and Task 4 Step 1. Open item 2 leaves CBJ2010 unfetched. Applies to Tasks 2–8.
+
 ---
 
 ### Task 1: The ALFRED series argument and the productivity reader
