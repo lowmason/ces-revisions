@@ -502,7 +502,9 @@ live.
 ## ces-revision-drivers-roadmap — 2026-12-13
 
 The owner parked Stage 10 of `specs/ces-revision-drivers-roadmap.md` at the
-resume of this day. The roadmap stays live.
+resume of this day. At a later resume of the same day, after Stage 4, the
+owner stopped Track D, and its two Ranked-list items, O12 and O18, park here.
+The roadmap stays live.
 - [ ] O6 of `specs/ces-revision-drivers-roadmap.md`: the news/noise split of
       each supersector's revisions, with benchmark and seasonal revisions
       inside the model (Stage 10). The GPU rule's formula
@@ -519,3 +521,23 @@ resume of this day. The roadmap stays live.
       Done when: a findings file reports each supersector's posterior news
       share with intervals from a fit that meets Req 18, or the owner drops
       the item.
+- [ ] O12 of `specs/ces-revision-drivers-roadmap.md`: how revision size
+      moves with BLS funding and staffing back to FY1979, from archived
+      budget justifications keyed by hand, with their definition breaks.
+      Stage 4 (O11, `specs/ces-revision-drivers-stage-4-findings.md`) found no
+      association over FY2009–FY2025. Its staffing intervals are narrow, and
+      its budget intervals with a trend are wide, so more years could narrow
+      only the budget answer. The keyed table
+      `data/annual/raw/manual/bls-funding-staffing.csv` and
+      `src/ces_revisions/funding_staffing.py` are the base to extend. Parked
+      Stage 27 under § ces-revisions-roadmap waits on this item. Size: design.
+      Done when: a findings file reports the O11 association over FY1979–
+      FY2025 with its uncertainty, or the owner drops the item.
+- [ ] O18 of `specs/ces-revision-drivers-roadmap.md`: a page reference in
+      its budget document for each value of
+      `data/annual/raw/manual/bls-funding-staffing.csv` (98 rows). Its tests
+      already check every CBJ value against the summary table of that CBJ's
+      text, and the brief's values against the brief's text, so this adds the
+      page only. The owner approved O18 on 2026-11-15. Size: plan. Done when:
+      every row of the keyed table names its document and page, and a test checks
+      each page against the document, or the owner drops the item.
