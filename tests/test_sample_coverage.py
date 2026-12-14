@@ -479,3 +479,34 @@ def test_two_change_rows_do_not_hide_in_other_statuses():
     )
     panel = _panel([_level(6000, month=month)])
     assert key_failures(changes, panel) == []
+
+
+def test_a_cesnaicsrev_sector_with_levels_still_never_enters():
+    month = date(2015, 6, 1)
+    changes = _changes(
+        [
+            _change("F", 30, month=month, sector="10", source="cesnaicsrev"),
+            _change("S", 45, month=month, sector="10", source="cesnaicsrev"),
+        ]
+    )
+    panel = _panel([_level(6000, month=month, sector="10")])
+    assert revision_sample(changes, panel, _days(month)).height == 0
+    assert key_failures(changes, panel) == []
+
+
+def test_span_check_accepts_the_last_table_year_and_rejects_the_next():
+    last = _sample(_sample_row(date(2025, 6, 1)), _sample_row(date(2026, 1, 1)))
+    assert span_failures(last) == []
+    beyond = _sample(_sample_row(date(2026, 4, 1)))
+    assert "2026-04" in span_failures(beyond)[0]
+
+
+def test_benchmark_month_check_flags_a_true_flag_within_one_year():
+    same_year = _sample_row(
+        date(2015, 6, 1), first=date(2015, 6, 1), later=date(2015, 7, 1), flag=False
+    )
+    assert benchmark_month_failures(_sample(same_year)) == []
+    wrongly_true = _sample_row(
+        date(2015, 6, 1), first=date(2015, 6, 1), later=date(2015, 7, 1), flag=True
+    )
+    assert "2015-06" in benchmark_month_failures(_sample(wrongly_true))[0]
