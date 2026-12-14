@@ -9,14 +9,14 @@ constants below name them apart.
 """
 
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import date
 
 import numpy as np
 import polars as pl
 from scipy import stats
 
-from ces_revisions.collection_window import CONFIDENCE
+from ces_revisions.collection_window import CONFIDENCE, ols_clustered
 
 TOTAL_PRIVATE = "00"
 TOTAL_NONFARM = "00"
@@ -697,3 +697,102 @@ def year_refit_summary(refits: pl.DataFrame, full: SlopeFit) -> dict:
         "influential_year": influential["benchmark_year"],
         "influential_slope": influential["slope"],
     }
+
+
+FORECAST_UNIT = 100.0
+
+
+def proxy_sample(in_force: pl.DataFrame, benchmarks: pl.DataFrame) -> pl.DataFrame:
+    """One row per private supersector and benchmark year 2004 to 2025.
+
+    `forecast_sum` is the supersector's forecast in force summed over the span and
+    `revision` is its final `sector_contribution`. It measures the forecast's size,
+    not its error. Any supersector and year that lacks either side is refused.
+    """
+    forecast = {
+        (row["sector"], row["benchmark_year"]): row["forecast_sum"]
+        for row in forecast_sums(in_force)
+        .filter(pl.col("sector").is_in(PRIVATE_SUPERSECTORS))
+        .iter_rows(named=True)
+    }
+    contributions = {
+        (row["sector"], row["benchmark_year"]): row
+        for row in benchmarks.filter(
+            (pl.col("benchmark_status") == "final")
+            & (pl.col("row_kind") == "sector_contribution")
+            & pl.col("sector").is_in(PRIVATE_SUPERSECTORS)
+        ).iter_rows(named=True)
+    }
+    span = {row["benchmark_year"]: row for row in spans(in_force).iter_rows(named=True)}
+    rows = []
+    missing = []
+    for year in range(FIRST_PROXY_YEAR, LAST_FIT_YEAR + 1):
+        for code in PRIVATE_SUPERSECTORS:
+            summed = forecast.get((code, year))
+            contribution = contributions.get((code, year))
+            if summed is None or year not in span:
+                missing.append(f"{year} supersector {code}: no forecast sum")
+                continue
+            if contribution is None or contribution["revision_thousands"] is None:
+                missing.append(f"{year} supersector {code}: no final contribution")
+                continue
+            rows.append(
+                {
+                    "benchmark_year": year,
+                    "supersector": code,
+                    "forecast_sum": summed,
+                    "revision": contribution["revision_thousands"],
+                    "source_locator": contribution["source_locator"],
+                    "regime": span[year]["regime"],
+                    "straddles": span[year]["straddles"],
+                    "change_marks": span[year]["change_marks"],
+                }
+            )
+    if missing:
+        raise ValueError("incomplete proxy sample: " + "; ".join(missing))
+    return pl.DataFrame(
+        rows,
+        schema={
+            "benchmark_year": pl.Int32,
+            "supersector": pl.String,
+            "forecast_sum": pl.Float64,
+            "revision": pl.Float64,
+            "source_locator": pl.String,
+            "regime": pl.String,
+            "straddles": pl.Boolean,
+            "change_marks": pl.String,
+        },
+    ).sort(["benchmark_year", "supersector"])
+
+
+def _dummies(labels: np.ndarray) -> list[np.ndarray]:
+    return [labels == later for later in np.unique(labels)[1:]]
+
+
+def fit_proxy(sample: pl.DataFrame, *, year_effects: bool) -> SlopeFit:
+    """OLS of the revision on supersector effects and the forecast sum per 100 thousand.
+
+    Benchmark-year effects enter when `year_effects` is true. The dummies come from the
+    rows given, all but the first present, so a subset has no empty column. Errors
+    cluster by benchmark year with the CR1 factor, and the interval and p-value use t on
+    `clusters - 1` degrees of freedom.
+    """
+    years = sample["benchmark_year"].to_numpy()
+    columns = [
+        np.ones(sample.height),
+        *_dummies(sample["supersector"].to_numpy()),
+        *(_dummies(years) if year_effects else []),
+        sample["forecast_sum"].to_numpy() / FORECAST_UNIT,
+    ]
+    x = np.column_stack(columns).astype(float)
+    beta, se = ols_clustered(sample["revision"].to_numpy(), x, years)
+    clusters = int(np.unique(years).size)
+    fit = slope_fit(
+        n=sample.height,
+        clusters=clusters,
+        slope=beta[-1],
+        se=se[-1],
+        df=clusters - 1,
+        r_squared=None,
+    )
+    return replace(fit, p_one=None)

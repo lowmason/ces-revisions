@@ -1,6 +1,7 @@
 """Tests for the O13 forecast in force, spans, regimes and source checks."""
 
 from datetime import date
+from functools import partial
 
 import numpy as np
 import polars as pl
@@ -15,6 +16,7 @@ from ces_revisions.birth_death_benchmark import (
     anchor_differences,
     article_forecast_failures,
     contribution_failures,
+    fit_proxy,
     fit_total_private,
     fitted,
     forecast_reconciliation,
@@ -25,6 +27,7 @@ from ces_revisions.birth_death_benchmark import (
     moments,
     month_count_failures,
     ols_hc3,
+    proxy_sample,
     run_checks,
     span_year,
     spans,
@@ -123,6 +126,7 @@ def benchmarks_frame(
                 "revision_thousands": table_5_totals.get(year, article),
                 "article_revision_thousands": article,
                 "discrepancy_status": None,
+                "source_locator": None,
             }
         )
         rows.append(
@@ -134,6 +138,7 @@ def benchmarks_frame(
                 "revision_thousands": 12345.0,
                 "article_revision_thousands": None,
                 "discrepancy_status": None,
+                "source_locator": None,
             }
         )
         for i, sector in enumerate(sectors):
@@ -147,6 +152,7 @@ def benchmarks_frame(
                     "revision_thousands": share,
                     "article_revision_thousands": None,
                     "discrepancy_status": None,
+                    "source_locator": f"table-2-{year}-{sector}",
                 }
             )
     return pl.DataFrame(
@@ -155,6 +161,7 @@ def benchmarks_frame(
             "benchmark_year": pl.Int32,
             "article_revision_thousands": pl.Float64,
             "discrepancy_status": pl.String,
+            "source_locator": pl.String,
         },
     )
 
@@ -851,3 +858,147 @@ def test_leave_one_year_out_names_the_outlier():
     row = table.filter(pl.col("benchmark_year") == 2011).row(0, named=True)
     assert summary["influential_slope"] == pytest.approx(row["slope"])
     assert isinstance(full, SlopeFit)
+
+
+def proxy_frame(forecast_sum, revision, supersectors=3, years=4) -> pl.DataFrame:
+    """A supersector-major sample with the proxy's columns that the fits read."""
+    codes = PRIVATE_SUPERSECTORS[:supersectors]
+    return pl.DataFrame(
+        {
+            "supersector": [code for code in codes for _ in range(years)],
+            "benchmark_year": [2004 + k for _ in codes for k in range(years)],
+            "forecast_sum": [float(value) for value in forecast_sum],
+            "revision": [float(value) for value in revision],
+        }
+    ).with_columns(pl.col("benchmark_year").cast(pl.Int32))
+
+
+GOLDEN_FORECAST_SUM = [500, 700, 300, 900, 200, 400, 800, 600, 100, 300, 200, 700]
+GOLDEN_REVISION = [1, -2, 0.5, 3, -1, 2, 1, -0.5, 0.2, 1.5, -2, 1]
+
+
+def test_proxy_fits_match_an_independent_fit():
+    sample = proxy_frame(GOLDEN_FORECAST_SUM, GOLDEN_REVISION)
+    primary = fit_proxy(sample, year_effects=True)
+    secondary = fit_proxy(sample, year_effects=False)
+    assert primary.slope == pytest.approx(0.173620, abs=1e-6)
+    assert primary.se == pytest.approx(0.365894, abs=1e-6)
+    assert secondary.slope == pytest.approx(0.220988, abs=1e-6)
+    assert secondary.se == pytest.approx(0.144672, abs=1e-6)
+    for result in (primary, secondary):
+        assert result.clusters == 4
+        assert result.n == 12
+        assert result.p_one is None
+        assert result.r_squared is None
+
+
+def test_an_exact_theta_is_recovered_after_dropping_the_reference_year():
+    forecast = [500.0, 700, 300, 900, 200, 400, 800, 600, 100, 300, 200, 700]
+    supersector_effect = [0.0] * 4 + [2.0] * 4 + [-1.0] * 4
+    year_effect = [0.0, 1.5, -2.0, 0.7] * 3
+    revision = [
+        a + g + 0.3 * f / 100
+        for a, g, f in zip(supersector_effect, year_effect, forecast, strict=True)
+    ]
+    sample = proxy_frame(forecast, revision)
+    assert fit_proxy(sample, year_effects=True).slope == pytest.approx(0.3)
+    subset = sample.filter(pl.col("benchmark_year") != 2004)
+    refit = fit_proxy(subset, year_effects=True)
+    assert refit.slope == pytest.approx(0.3)
+    for year in (2005, 2006, 2007):
+        leave_out = sample.filter(pl.col("benchmark_year") != year)
+        slope = fit_proxy(leave_out, year_effects=True).slope
+        assert np.isfinite(slope)
+        assert slope == pytest.approx(0.3)
+
+
+def synthetic_proxy_inputs(skip: tuple[str, int] | None = None):
+    in_force = forecasts_in_force(schedule_frame())
+    benchmarks = benchmarks_frame()
+    if skip is not None:
+        code, year = skip
+        benchmarks = benchmarks.filter(
+            ~(
+                (pl.col("sector") == code)
+                & (pl.col("benchmark_year") == year)
+                & (pl.col("row_kind") == "sector_contribution")
+            )
+        )
+    return in_force, benchmarks
+
+
+def synthetic_proxy_sample() -> pl.DataFrame:
+    return proxy_sample(*synthetic_proxy_inputs())
+
+
+def test_proxy_sample_has_220_rows_on_a_full_input():
+    sample = synthetic_proxy_sample()
+    assert sample.height == 220
+    assert sample["supersector"].n_unique() == 10
+    assert sorted(sample["benchmark_year"].unique().to_list()) == list(
+        range(2004, 2026)
+    )
+    assert "90" not in sample["supersector"].to_list()
+    assert sample.columns == [
+        "benchmark_year",
+        "supersector",
+        "forecast_sum",
+        "revision",
+        "source_locator",
+        "regime",
+        "straddles",
+        "change_marks",
+    ]
+    row = sample.filter(
+        (pl.col("benchmark_year") == 2015) & (pl.col("supersector") == "20")
+    ).row(0, named=True)
+    assert row["revision"] == pytest.approx(1.0)
+    assert row["source_locator"] == "table-2-2015-20"
+    assert row["regime"] == "quarterly"
+    assert row["forecast_sum"] == pytest.approx(
+        forecast_sums(forecasts_in_force(schedule_frame())).filter(
+            (pl.col("benchmark_year") == 2015) & (pl.col("sector") == "20")
+        )["forecast_sum"][0]
+    )
+
+
+def test_a_missing_contribution_is_refused():
+    in_force, benchmarks = synthetic_proxy_inputs(skip=("30", 2010))
+    with pytest.raises(ValueError, match=r"2010.*30|30.*2010"):
+        proxy_sample(in_force, benchmarks)
+
+
+def test_a_missing_forecast_sum_is_refused():
+    in_force, benchmarks = synthetic_proxy_inputs()
+    short = in_force.filter(
+        ~((pl.col("sector") == "40") & (pl.col("benchmark_year") == 2012))
+    )
+    with pytest.raises(ValueError, match=r"2012.*40|40.*2012"):
+        proxy_sample(short, benchmarks)
+
+
+def test_proxy_leave_one_out_reuses_the_helpers():
+    sample = synthetic_proxy_sample().with_columns(
+        ((pl.col("benchmark_year") * 3 + pl.col("supersector").cast(pl.Int32) * 5) % 7)
+        .cast(pl.Float64)
+        .alias("revision"),
+        (
+            pl.col("forecast_sum")
+            + (
+                (pl.col("benchmark_year") * 11 + pl.col("supersector").cast(pl.Int32))
+                % 13
+            )
+            * 3.0
+        ).alias("forecast_sum"),
+    )
+    fit = partial(fit_proxy, year_effects=True)
+    regimes = leave_one_regime_out(sample, fit)
+    assert regimes["clusters"].to_list() == [14, 13, 18, 21]
+    years = leave_one_year_out(sample, fit)
+    assert years.height == 22
+    assert years["clusters"].to_list() == [21] * 22
+
+
+def test_no_proxy_name_says_error():
+    sample = synthetic_proxy_sample()
+    assert not [column for column in sample.columns if "error" in column]
