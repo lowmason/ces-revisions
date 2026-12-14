@@ -5,6 +5,7 @@ from __future__ import annotations
 import math
 from datetime import date
 
+import numpy as np
 import polars as pl
 import pytest
 from scipy import stats
@@ -241,6 +242,14 @@ def _exact_rows(trend: float = 0.0, shift: dict[int, float] | None = None):
     ]
 
 
+def _noisy_rows() -> list[tuple[date, float]]:
+    """The exact outcome plus noise that no month or year effect absorbs."""
+    return [
+        (month, value + ((month.year * 13 + month.month * 7) % 11) / 4)
+        for month, value in _exact_rows()
+    ]
+
+
 def test_revision_sample_labels_each_month():
     months = [_month(2008, 9), _month(2008, 10), _month(2013, 9), _month(2020, 5)]
     months += [_month(2025, 12), _month(2026, 1)]
@@ -294,13 +303,14 @@ def test_fits_recover_an_exact_slope():
 
 
 def test_contrasts_and_their_intervals():
-    noisy = [(month, value + (month.month % 3)) for month, value in _exact_rows()]
+    noisy = _noisy_rows()
     fits = funding_fits(_sample(noisy), _covariates(COVARIATE))
     budget = _fit(fits, "budget", "no_trend")
     fte = _fit(fits, "fte", "no_trend")
     assert budget["contrast"] == pytest.approx(budget["coefficient"] * math.log(0.9))
     assert fte["contrast"] == pytest.approx(-fte["coefficient"])
     for fit, factor in ((budget, abs(math.log(0.9))), (fte, 1.0)):
+        assert fit["se"] > 0
         assert fit["contrast_se"] == pytest.approx(factor * fit["se"])
         half = stats.t.ppf(0.975, fit["clusters"] - 1) * fit["contrast_se"]
         assert fit["contrast_low"] == pytest.approx(fit["contrast"] - half)
@@ -308,7 +318,7 @@ def test_contrasts_and_their_intervals():
 
 
 def test_only_main_rows_enter_the_fits():
-    noisy = [(month, value + (month.month % 3)) for month, value in _exact_rows()]
+    noisy = _noisy_rows()
     plain = funding_fits(_sample(noisy), _covariates(COVARIATE))
     sample = pl.concat(
         [
@@ -442,3 +452,31 @@ def test_lapse_table_keeps_missing_revisions_null():
     assert (row["NSA_F_S"], row["SA_F_S"]) == (2.0, 2.0)
     assert row["NSA_F_T"] is None
     assert row["SA_F_T"] is None
+
+
+def test_errors_cluster_by_fiscal_year():
+    sample = _sample(_noisy_rows())
+    fit = _fit(funding_fits(sample, _covariates(COVARIATE)), "fte", "no_trend")
+    rows = sample.filter(
+        pl.col("seasonal_status") == "NSA", pl.col("transition") == "F_S"
+    ).sort("reference_month")
+    month = rows["reference_month"].dt.month().to_numpy()
+    years = rows["fiscal_year"].to_numpy()
+    x = np.column_stack(
+        [
+            np.ones(rows.height),
+            [COVARIATE[y] for y in years],
+            rows["five_week"].to_numpy(),
+            *(month == later for later in range(2, 13)),
+        ]
+    ).astype(float)
+    y = rows["absolute_revision"].to_numpy()
+    bread = np.linalg.inv(x.T @ x)
+    residuals = y - x @ (bread @ x.T @ y)
+    scores = np.stack(
+        [x[years == g].T @ residuals[years == g] for g in np.unique(years)]
+    )
+    n, k = x.shape
+    factor = 4 / 3 * (n - 1) / (n - k)
+    se = np.sqrt(np.diag(factor * bread @ (scores.T @ scores) @ bread))[1]
+    assert fit["se"] == pytest.approx(se)
