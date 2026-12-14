@@ -1034,3 +1034,15 @@ def test_the_proxy_uses_final_contributions_only():
     ).row(0, named=True)
     assert row["revision"] == pytest.approx(1.0)
     assert row["source_locator"] == "table-2-2015-20"
+
+
+def test_proxy_rows_carry_their_spans_regime_and_marks():
+    sample = synthetic_proxy_sample()
+    rows = sample.filter(pl.col("supersector") == "10").sort("benchmark_year")
+    by_year = {row["benchmark_year"]: row for row in rows.iter_rows(named=True)}
+    assert by_year[2011]["straddles"] is True
+    assert by_year[2011]["change_marks"] == "2011-01"
+    assert by_year[2011]["regime"] == "annual"
+    assert by_year[2012]["straddles"] is False
+    assert by_year[2012]["change_marks"] == ""
+    assert by_year[2012]["regime"] == "quarterly"
