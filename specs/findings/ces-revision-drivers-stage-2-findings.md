@@ -1,6 +1,6 @@
 # Stage 2 findings: news and noise in the total-nonfarm revisions
 
-Outcome O5 of the [ces-revision-drivers roadmap](ces-revision-drivers-roadmap.md), Stage 2, implemented by [plan 13](plans/completed/13-ces-revision-drivers-stage-2.md) with [plan 11](plans/completed/11-ces-revisions.md). `uv run python scripts/pilot_run.py shares-report docs/runs/stage-6/news-shares.json` writes the table below from the committed `docs/runs/stage-6/news-shares.json`. Do not edit it by hand.
+Outcome O5 of the [ces-revision-drivers roadmap](../ces-revision-drivers-roadmap.md), Stage 2, implemented by [plan 13](../plans/completed/13-ces-revision-drivers-stage-2.md) with [plan 11](../plans/completed/11-ces-revisions.md). `uv run python scripts/pilot_run.py shares-report docs/runs/stage-6/news-shares.json` writes the table below from the committed `docs/runs/stage-6/news-shares.json`. Do not edit it by hand.
 
 ## Question
 

@@ -1,6 +1,6 @@
 # O12 findings: BLS funding and staffing since FY1979 and revision size, total nonfarm
 
-Outcome O12 of the [ces-revision-drivers roadmap](ces-revision-drivers-roadmap.md), written to [the spec](completed/ces-revision-drivers-stage-11.md) and implemented by [plan 20](plans/completed/20-ces-revision-drivers-stage-11.md). `uv run python scripts/funding_staffing_long.py report` writes the nine tables below from the built `data/panel/` and the committed sources in `data/annual/raw/`. Do not edit them by hand.
+Outcome O12 of the [ces-revision-drivers roadmap](../ces-revision-drivers-roadmap.md), written to [the spec](../completed/ces-revision-drivers-stage-11.md) and implemented by [plan 20](../plans/completed/20-ces-revision-drivers-stage-11.md). `uv run python scripts/funding_staffing_long.py report` writes the nine tables below from the built `data/panel/` and the committed sources in `data/annual/raw/`. Do not edit them by hand.
 
 ## Question
 

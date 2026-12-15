@@ -401,7 +401,13 @@ def test_a_marker_above_counts_only_in_the_appropriation_cell_of_its_own_row():
     assert got == {2001: 11, 2002: 0, 2003: 0}
 
 
-WORKBOOK = raw.ROOT / "specs" / "o12-bls-budget-fy1979" / "bls-budget-fy1979-2027.csv"
+WORKBOOK = (
+    raw.ROOT
+    / "specs"
+    / "completed"
+    / "o12-bls-budget-fy1979"
+    / "bls-budget-fy1979-2027.csv"
+)
 OMB_ROW = ("012", "20", "0200", "16")
 REDUCTION_YEARS = range(1998, 2009)
 FTE_YEARS = range(1980, 2017)

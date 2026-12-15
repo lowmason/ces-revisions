@@ -41,7 +41,7 @@ from ces_revisions.birth_death_benchmark import (
 )
 from ces_revisions.vintages.raw import ROOT
 
-FINDINGS = ROOT / "specs" / "ces-revision-drivers-stage-5-findings.md"
+FINDINGS = ROOT / "specs" / "findings" / "ces-revision-drivers-stage-5-findings.md"
 INPUTS = ("birth_death.parquet", "benchmarks.parquet")
 NO_VALUE = "–"
 MINUS = "−"

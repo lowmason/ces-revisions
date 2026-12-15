@@ -1,6 +1,6 @@
 # Stage 9 findings: the window to first closing, the first-closing collection rate and revision size, total nonfarm
 
-Outcomes O3 and O4 of the [ces-revision-drivers roadmap](ces-revision-drivers-roadmap.md), Stage 9, implemented by [plan 15](plans/completed/15-ces-revision-drivers-stage-9.md). `uv run python scripts/first_closing.py report` writes the nine tables below from the built `data/panel/`. Do not edit them by hand.
+Outcomes O3 and O4 of the [ces-revision-drivers roadmap](../ces-revision-drivers-roadmap.md), Stage 9, implemented by [plan 15](../plans/completed/15-ces-revision-drivers-stage-9.md). `uv run python scripts/first_closing.py report` writes the nine tables below from the built `data/panel/`. Do not edit them by hand.
 
 ## Question
 

@@ -249,7 +249,7 @@ def test_shares_report_defaults_to_the_stage_2_findings_file(tmp_path, monkeypat
 
 
 def test_the_default_findings_file_is_the_stage_2_findings():
-    stage_2_findings = "specs/ces-revision-drivers-stage-2-findings.md"
+    stage_2_findings = "specs/findings/ces-revision-drivers-stage-2-findings.md"
     assert pilot_run.FINDINGS == vintage_raw.ROOT / stage_2_findings
 
 

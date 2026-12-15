@@ -21,7 +21,7 @@ from ces_revisions.annual import raw as annual_raw
 from ces_revisions.vintages import raw as vintage_raw
 
 ROOT = vintage_raw.ROOT
-FINDINGS = ROOT / "specs" / "ces-revision-drivers-stage-6-findings.md"
+FINDINGS = ROOT / "specs" / "findings" / "ces-revision-drivers-stage-6-findings.md"
 VINTAGE_PANEL_DIR = vintage_raw.PANEL_DIR
 ANNUAL_PANEL_DIR = annual_raw.PANEL_DIR
 VINTAGE_INPUTS = ("stage_changes.parquet", "panel.parquet", "collection_days.parquet")

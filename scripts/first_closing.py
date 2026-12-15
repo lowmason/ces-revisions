@@ -42,7 +42,7 @@ from ces_revisions.vintages.collection_rates import (
 )
 from ces_revisions.vintages.raw import PANEL_DIR, ROOT
 
-FINDINGS = ROOT / "specs" / "ces-revision-drivers-stage-9-findings.md"
+FINDINGS = ROOT / "specs" / "findings" / "ces-revision-drivers-stage-9-findings.md"
 RATES = "collection_rates.parquet"
 INPUTS = ("collection_days.parquet", "panel.parquet", RATES)
 # Each archived value that differs from LABSTAT's, as (series, month, copy, copy value, LABSTAT

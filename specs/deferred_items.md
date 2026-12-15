@@ -417,7 +417,7 @@ plan 11.
       → done 2026-11-17 (/deferred quick fix)
 
 ## stage-1-scale-model — 2026-11-17
-- [ ] Fit 2 of `specs/stage-1-scale-model/recommendation.md`: the joint fit
+- [ ] Fit 2 of `specs/completed/stage-1-scale-model/recommendation.md`: the joint fit
       (bayesian-workflow run of 2026-11-17; the owner chose Fit 1, its checks
       and SBC for that session). Reparameterize F→T as the increment S→T, pool
       the window effect as `β_k = β + τ_β η_k` with `τ_β ~ HalfNormal(0.05)`,
@@ -450,7 +450,7 @@ plan 11.
       β read as the window's full effect on F→S.
 - [ ] Where the scale model's result lands (recommendation open question 2):
       replace the OLS tables in
-      `specs/ces-revision-drivers-stage-1-findings.md` or sit beside them,
+      `specs/findings/ces-revision-drivers-stage-1-findings.md` or sit beside them,
       and whether the OLS moves to 2003+. The roadmap's exit test names the
       1979–2026 OLS, so this is the owner's decision. Size: design. Done
       when: the owner rules and the findings file follows.
@@ -458,7 +458,7 @@ plan 11.
       of the Stage 1 scale model (Approach C of
       `specs/completed/ces-revision-drivers-stage-9.md`, deferred by its
       Non-goals; added by plan 15 on 2026-11-18).
-      `specs/stage-1-scale-model/recommendation.md` built the model so that C1
+      `specs/completed/stage-1-scale-model/recommendation.md` built the model so that C1
       can enter its log scale, and `data/panel/collection_rates.parquet` now
       supplies C1 from 1981. The fit needs a prior predictive check, SBC and
       four NUTS fits. It also meets the open decision above on where the scale
@@ -485,7 +485,7 @@ live.
 - [ ] O10 of `specs/ces-revision-drivers-roadmap.md`: the share of SA
       revision variance that comes from the change in seasonal adjustment,
       with the seasonal factors reproduced from BLS's archived X-13 files.
-      Stage 3 (O9, `specs/ces-revision-drivers-stage-3-findings.md`) reports
+      Stage 3 (O9, `specs/findings/ces-revision-drivers-stage-3-findings.md`) reports
       that share from the published NSA and SA values. As of 2026-11-18, only
       the 29 releases from June 2014 on that keep the specification,
       prior-adjustment and outlier files can seed a reproduction, and none has
@@ -524,13 +524,13 @@ The roadmap stays live.
 - [x] O12 of `specs/ces-revision-drivers-roadmap.md`: how revision size
       moves with BLS funding and staffing back to FY1979, from archived
       budget justifications keyed by hand, with their definition breaks.
-      Stage 4 (O11, `specs/ces-revision-drivers-stage-4-findings.md`) found no
+      Stage 4 (O11, `specs/findings/ces-revision-drivers-stage-4-findings.md`) found no
       association over FY2009–FY2025. Its staffing intervals are narrow, and
       its budget intervals with a trend are wide, so more years could narrow
       only the budget answer. The keyed table
       `data/annual/raw/manual/bls-funding-staffing.csv` and
       `src/ces_revisions/funding_staffing.py` are the base to extend.
-      `specs/o12-bls-budget-fy1979/handoff.md` describes a funding series for
+      `specs/completed/o12-bls-budget-fy1979/handoff.md` describes a funding series for
       FY1979–FY2027 compiled outside this repository, with its sources and
       checks. It has not passed the keyed-table tests. Parked
       Stage 27 under § ces-revisions-roadmap waits on this item. Size: design.
@@ -555,7 +555,7 @@ The roadmap stays live.
       forecast. The article's Exhibit 6 and the keyed cells in
       `data/annual/raw/manual/birth-death-annual-cells.csv` give actual 437
       and forecast 427, a difference of +10. O13
-      (`specs/ces-revision-drivers-stage-5-findings.md`) fits the table's
+      (`specs/findings/ces-revision-drivers-stage-5-findings.md`) fits the table's
       +10 and quotes both figures in its Limits. Stage 7 of
       `specs/ces-revision-drivers-roadmap.md` owns the review. Size: plan.
       Done when: the review row states both figures and which one the data
