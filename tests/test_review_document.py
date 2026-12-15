@@ -53,7 +53,13 @@ SECTIONS = [
     "Draft disagreements resolved",
     "Annotated bibliography",
 ]
-STAGE_23_STUBS = ["Gap table"]
+GAP_COLUMNS = [
+    "Question",
+    "Closest existing work",
+    "Why it falls short",
+    "Data needed",
+    "Feasibility from public sources",
+]
 LITERATURE_SUBSECTIONS = [
     "Revision stages and sources",
     "Seasonality",
@@ -178,13 +184,6 @@ CONVENTION_BREAKS = {
 
 def test_top_level_sections_appear_in_order():
     assert headings(read_review(), level=2) == SECTIONS
-
-
-@pytest.mark.parametrize("title", STAGE_23_STUBS)
-def test_literature_sections_are_stubs_that_stage_23_writes(title):
-    body = section(read_review(), title, level=2)
-    assert "**Status:** stub" in body
-    assert "Stage 23" in body
 
 
 def test_inventory_groups_are_the_req_3_groups():
@@ -499,3 +498,45 @@ def test_first_closing_rule_is_cited_only_as_the_owners():
     assert mentions
     for block in mentions:
         assert "(owner, 2026-11-17)" in block, block[:80]
+
+
+def gap_rows() -> list[dict[str, str]]:
+    found = tables(section(read_review(), "Gap table", level=2))
+    assert len(found) == 1
+    return found[0]
+
+
+def test_gap_table_has_its_columns_and_no_placeholder():
+    rows = gap_rows()
+    assert len(rows) >= 12
+    assert list(rows[0]) == GAP_COLUMNS
+    for row in rows:
+        assert not [
+            c for c, v in row.items() if v.strip("*_ ").lower() in PLACEHOLDER_CELLS
+        ]
+        assert re.match(r"(High|Medium|Low)\b", row["Feasibility from public sources"])
+        closest = row["Closest existing work"]
+        assert (
+            links(closest)
+            or re.search(r"\]\(\.\./specs/findings/", closest)
+            or "*not found*" in closest
+        )
+
+
+def test_project_findings_are_labeled_and_only_in_the_gap_table():
+    for row in gap_rows():
+        for cell in row.values():
+            if "../specs/findings/" in cell:
+                assert "this project's unpublished result" in cell, cell[:80]
+    text = read_review()
+    outside = text.replace(section(text, "Gap table", level=2), "")
+    assert "../specs/findings/" not in outside
+
+
+def test_gap_links_are_primary_or_grey():
+    urls = links(section(read_review(), "Gap table", level=2))
+    assert [u for u in urls if not is_primary(u) and u not in grey_links()] == []
+    for row in gap_rows():
+        for cell in row.values():
+            if set(links(cell)) & grey_links():
+                assert "*asserted*" in cell, cell[:80]
