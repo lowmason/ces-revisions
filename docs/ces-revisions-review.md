@@ -85,19 +85,55 @@ The window to first closing therefore moves with the release date. A lapse in ap
 
 ### BLS funding
 
-**Status:** stub — Task 5 of plan 21 writes this subsection.
+**Known.** BLS notices tie budget shortfalls to CES output and response. FY2008 funding fell \$30.2 million, or 5.3 percent, below the request. CES dropped hours and earnings for metropolitan areas and its 65 smallest areas, and delayed "a project to reduce monthly data revisions by improving response rates" ([BLS 2008 budget notice](https://www.bls.gov/bls/budgetimpact.htm)). The 2013 sequestration cut more than \$30 million, 5 percent of the appropriation. BLS ended three programs, froze hiring and warned of lower response rates ([BLS 2013 sequestration notice](https://www.bls.gov/bls/sequester_info.htm)). *documented*.
+
+Lapses in appropriations are the other funding channel. BLS was funded through the 2018–19 lapse, and the January 2019 release came out on February 1 ([BLS 2019 lapse note](https://www.bls.gov/bls/what-impact-did-the-lapse-of-appropriation-for-some-federal-agencies-have-on-january-employment-data.htm)), as this review's [2018–19 lapse ruling](#the-december-2018-to-january-2019-lapse-in-appropriations) sets out. The 2025 lapse delayed the September 2025 release to November 20 ([BLS, revised release dates](https://www.bls.gov/bls/2025-lapse-revised-release-dates.htm)). This review's [ruling on the 2025 program cuts](#whether-the-2025-program-cuts-reached-ces) found no 2025 or 2026 notice that cuts the national CES sample. *documented*.
+
+GAO reports that funding constraints may delay a new online mode for the household survey, and that three BLS advisory committees ended in 2025 ([GAO-26-107538](https://www.gao.gov/products/gao-26-107538)). *documented*.
+
+A commentary by CFM states that the BLS budget explains part, but not all, of a decline in the accuracy of early vintages, and that an 8 percent cut is planned for 2026 ([CFM 2025](https://www.cfm.com/penny-wise-data-foolish-funding-cuts-and-revision-errors-at-the-bls/)). *asserted*.
+
+**By revision stage.** The 2008 notice places the funding channel in response, so it acts on the first to second print and second to third print revisions ([BLS 2008 budget notice](https://www.bls.gov/bls/budgetimpact.htm)). No source found here ties funding to the third print to benchmark revision or to the wedge-back. *documented*.
+
+**Open.** No published study found here relates BLS funding to the size of CES revisions. The [gap table](#gap-table) lists that question. *not found*, *unverified*.
 
 ### Sample design
 
-**Status:** stub — Task 5 of plan 21 writes this subsection.
+**Known.** The CES probability sample replaced a quota sample that leaned toward large firms. BLS developed the design in 1995–97, tested it in production in 1998–2002, and phased it in at each benchmark from June 2000 to June 2003, one industry group at a time ([Kelter 2016](https://doi.org/10.21916/mlr.2016.35)). *documented*.
+
+The 2003 change was a bundle. The same year completed the probability sample and brought in birth–death modeling, the conversion from SIC to NAICS, a new method for federal government employment and concurrent seasonal adjustment ([BLS, CES History](https://www.bls.gov/opub/hom/ces/history.htm)). A break at 2003 therefore cannot be traced to the sample alone. In 2014 BLS moved from annual to quarterly sample rotation, to raise response and bring in new sample units sooner ([BLS, CES History](https://www.bls.gov/opub/hom/ces/history.htm)). *documented*.
+
+Huff and Gershunskaya use QCEW counts to separate sampling variability from nonresponse bias, reporting error and births in CES estimates ([Huff and Gershunskaya 2009](https://www.bls.gov/osmr/research-papers/2009/st090050.htm)). *supported*.
+
+**By revision stage.** Sampling error is in every print, and the benchmark corrects it together with modeling error. So the third print to benchmark revision carries the sampling error that accumulated over the year ([BLS, CES Presentation](https://www.bls.gov/opub/hom/ces/presentation.htm)). Sample coverage and relative standard errors are annual, and the two RSE series are not harmonized across their break, as this review's [sample inventory](#sample) records. *documented*.
+
+**Open.** No published study found here relates sample coverage or RSE to the size of CES revisions by industry. The [gap table](#gap-table) lists that question. *not found*, *unverified*.
 
 ### Staffing
 
-**Status:** stub — Task 5 of plan 21 writes this subsection.
+**Known.** BLS staff counts come in three concepts, actual FTE, authorized FTE and on-board headcount, and this review's [FTE ruling](#fte-concepts-authorized-versus-actual-and-fte-versus-headcount) sets out which source gives which. Robertson describes the budget, staff, collection and processing of the CES program ([Robertson 2016](https://www.bls.gov/osmr/research-papers/2016/st160050.htm)). BLS froze hiring in 2008 and again under the 2013 sequestration ([BLS 2008 budget notice](https://www.bls.gov/bls/budgetimpact.htm); [BLS 2013 sequestration notice](https://www.bls.gov/bls/sequester_info.htm)). The [ruling on the 2025 program cuts](#whether-the-2025-program-cuts-reached-ces) found one source that ties planned CES series cuts to reduced staffing, the FY2027 CBJ. *documented*.
+
+The American Statistical Association reports that BLS lost an estimated 22 percent of its staff after FY2024, the figure the claude draft quotes ([Bowen et al. 2025](https://www.amstat.org/docs/default-source/amstat-documents/the-nations-data-at-risk-2025/The-Nations-Data-at-Risk-2025-Report.pdf), *unverified*). *asserted*.
+
+**By revision stage.** CES staff collect and process the reports that enter at the second and third prints ([Robertson 2016](https://www.bls.gov/osmr/research-papers/2016/st160050.htm); [BLS, CES Presentation](https://www.bls.gov/opub/hom/ces/presentation.htm)). So a staffing effect would show first in the first to second print and second to third print revisions. No source found here measures it at any stage. *not found*, *unverified*.
+
+**Open.** No published study found here relates BLS staff, in any of the three concepts, to the size of CES revisions. The [gap table](#gap-table) lists that question. *not found*, *unverified*.
 
 ### Birth–death model
 
-**Status:** stub — Task 5 of plan 21 writes this subsection.
+**Known.** Each month the CES estimator adds a forecast of net employment from business births and deaths to the sample-based estimate ([BLS, CES Calculation](https://www.bls.gov/opub/hom/ces/calculation.htm)). BLS has updated the forecasts every quarter since the January 2011 preliminary estimates, and once a year before that ([BLS, CES birth–death FAQ](https://www.bls.gov/web/empsit/cesbdqa.htm)). BLS research expected the quarterly forecasts to reduce the post-benchmark revision ([Clausen 2011](https://www.bls.gov/osmr/research-papers/2011/st110020.htm)). *documented*.
+
+The model broke down in the pandemic. BLS research found that the ARIMA forecasts failed in COVID-19 and tested covariates from the current sample ([Grieves, Mance and Witt 2023](https://www.bls.gov/osmr/research-papers/2023/st230010.htm)). BLS reports persistent, relatively large forecast errors since the 2020 benchmark. It added current sample information with the 2024 benchmark for April to October 2024, and with the January 2026 preliminary estimates for April 2025 on, together with a regression on the log weighted link relative ([BLS, CES birth–death FAQ](https://www.bls.gov/web/empsit/cesbdqa.htm)). *documented*.
+
+The forecasts are large beside the benchmark revision. For March 2025 the revision was −861,000, the forecasts over the year summed to 1,102,000, and the revision without them would have been +241,000 ([BLS, CES birth–death FAQ](https://www.bls.gov/web/empsit/cesbdqa.htm)). The [net birth–death inventory](#net-birthdeath) lists the series. *documented*.
+
+Robertson finds that the national benchmark, which wedges the March difference back over one year and ignores the quarterly QCEW counts, is not optimal ([Robertson 2021](https://www.bls.gov/osmr/research-papers/2021/st210070.htm)). Loewenstein and Dey propose benchmarking each quarter ([Loewenstein and Dey 2017](https://doi.org/10.21916/mlr.2017.28), *unverified*). BLS's benchmark notes table the preliminary and final revisions ([BLS, CES benchmark technical notes](https://www.bls.gov/web/empsit/cestn.htm), *unverified*). *supported*.
+
+Decker lists better birth–death estimation, beside more data and more frequent benchmarks, as ways to reduce revisions, which he finds small but recently larger ([Decker 2026](https://doi.org/10.3386/w34924)). *asserted*.
+
+**By revision stage.** The forecast error appears when the benchmark replaces the March level, so it is part of the third print to benchmark revision. The wedge-back then spreads it over the 11 months before March ([BLS, CES Calculation](https://www.bls.gov/opub/hom/ces/calculation.htm)). Since 2026 the current sample information also enters the first preliminary estimates ([BLS, CES birth–death FAQ](https://www.bls.gov/web/empsit/cesbdqa.htm)). *documented*.
+
+**Open.** No published study found here relates the birth–death forecast error to the benchmark revision by industry, or tests whether the 2011 and 2024 changes reduced it. The [gap table](#gap-table) lists both questions. *not found*, *unverified*.
 
 ### The general data-revision literature
 
@@ -830,4 +866,5 @@ Each entry is one work that the literature by driver or the gap table cites, wit
 - Mankiw, N. Gregory, and Matthew D. Shapiro (1986). "News or Noise? An Analysis of GNP Revisions." NBER Working Paper 1939. [doi:10.3386/w1939](https://doi.org/10.3386/w1939), accessed 2026-12-15. The origin of the news-versus-noise reading of revisions, for GNP.
 - Wright, Jonathan H. (2013). "Unseasonal Seasonals?" *Brookings Papers on Economic Activity* 2013(2). [doi:10.1353/eca.2013.0017](https://doi.org/10.1353/eca.2013.0017), accessed 2026-12-15. Estimates how the Great Recession distorted seasonal factors for nonfarm payrolls.
 - Decker (2026). "Measuring Payroll Employment: A Note on the Current Employment Statistics." NBER Working Paper 34924. [doi:10.3386/w34924](https://doi.org/10.3386/w34924), accessed 2026-12-15. A primer on CES method with an analysis of recent response and revision patterns.
+- Bowen, Citro, Crosby, Pierson, Potok, and Seeskin (2025). *The Nation's Data at Risk: 2025 Report*. American Statistical Association. [amstat.org PDF](https://www.amstat.org/docs/default-source/amstat-documents/the-nations-data-at-risk-2025/The-Nations-Data-at-Risk-2025-Report.pdf), accessed 2026-12-15. A report on the federal statistical agencies whose text this review could not read, so its BLS staffing figure is cited only as *unverified*.
 - CFM (2025). "Penny Wise, Data Foolish: Funding Cuts and Revision Errors at the BLS." CFM blog post. [cfm.com](https://www.cfm.com/penny-wise-data-foolish-funding-cuts-and-revision-errors-at-the-bls/), accessed 2026-12-15. Commentary that ties the BLS budget to first-print accuracy without an identified design.
