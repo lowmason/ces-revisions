@@ -474,6 +474,13 @@ def _fit_sample(fits: pl.DataFrame, keys: dict) -> tuple[int, int]:
     return sizes["n"][0], sizes["clusters"][0]
 
 
+def _excluding_zero(fits: pl.DataFrame) -> int:
+    """How many fits have an interval wholly above or wholly below zero."""
+    return fits.filter(
+        (pl.col("contrast_low") > 0) | (pl.col("contrast_high") < 0)
+    ).height
+
+
 def _span_contrasts(
     outcome: str,
     drivers: dict[str, str],
@@ -640,9 +647,7 @@ def funding_figures(inputs: PaperInputs) -> OutcomeFigures:
         "revision_percent",
         O12_DIGITS,
     )
-    excluding_zero = o12_fits.filter(
-        (pl.col("contrast_low") > 0) | (pl.col("contrast_high") < 0)
-    ).height
+    excluding_zero = _excluding_zero(o12_fits)
     entries: dict[str, dict] = {
         "o11-budget-contrast-percent": percent,
         "o11-fte-contrast-count": {"kind": "count", "value": FTE_CONTRAST},

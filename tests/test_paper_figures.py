@@ -31,6 +31,8 @@ from ces_revisions.first_closing import (
 )
 from ces_revisions.paper.figures import (
     PaperInputs,
+    _excluding_zero,
+    _fit_sample,
     collection_chain_figures,
     funding_figures,
     input_paths,
@@ -742,3 +744,30 @@ def test_funding_excluding_zero_count_is_over_all_32_fits():
         "kind": "count",
         "value": count,
     }
+
+
+def test_excluding_zero_counts_both_signs_and_not_the_edges():
+    fits = pl.DataFrame(
+        {
+            "contrast_low": [0.1, -0.5, -0.2, 0.0, -0.3, -0.4],
+            "contrast_high": [0.4, -0.1, 0.3, 0.2, 0.0, 0.0],
+        }
+    )
+    # above zero, below zero, straddling, touching zero from above and from below
+    assert _excluding_zero(fits) == 2
+
+
+def test_fit_sample_refuses_forms_that_do_not_share_a_sample():
+    fits = pl.DataFrame(
+        {
+            "seasonal_status": ["NSA"] * 3,
+            "transition": ["F_S"] * 3,
+            "covariate": ["budget", "budget", "fte"],
+            "n": [10, 11, 99],
+            "clusters": [3, 3, 7],
+        }
+    )
+    keys = {"seasonal_status": "NSA", "transition": "F_S", "covariate": "fte"}
+    assert _fit_sample(fits, keys) == (99, 7)
+    with pytest.raises(ValueError, match="share one sample"):
+        _fit_sample(fits, {**keys, "covariate": "budget"})
