@@ -273,7 +273,7 @@ TODO
 
 <!-- BEGIN GENERATED o12-fits -->
 
-| Status | Transition | Covariate | Form | n | G | Contrast (points) | SE | 95% CI | Contrast (thousands of jobs, FY2025 level) |
+| Status | Transition | Covariate | Form | n | G | Contrast, 10% less (points) | SE | 95% CI | Contrast, 10% less (thousands of jobs, FY2025 level) |
 |---|---|---|---|---:|---:|---:|---:|---:|---:|
 | NSA | F→S | Real budget | No trend | 534 | 46 | 0.005 | 0.001 | 0.003 to 0.006 | 7.6 |
 | NSA | F→S | Real budget | Trend | 534 | 46 | 0.005 | 0.001 | 0.003 to 0.007 | 8.1 |
@@ -314,7 +314,7 @@ TODO
 
 <!-- BEGIN GENERATED o12-bridge -->
 
-| Status | Transition | Covariate | Form | n | G | Contrast (points) | 95% CI | Stage 4 contrast | Stage 4 value (thousands of jobs) | Stage 4 95% CI |
+| Status | Transition | Covariate | Form | n | G | Contrast, 10% less (points) | 95% CI | Stage 4 contrast | Stage 4 value (thousands of jobs) | Stage 4 95% CI |
 |---|---|---|---|---:|---:|---:|---:|---|---:|---:|
 | NSA | F→S | Real budget | No trend | 179 | 16 | -0.003 | -0.007 to 0.002 | Real budget −10% | 1.2 | -5.7 to 8.1 |
 | NSA | F→S | Real budget | Trend | 179 | 16 | -0.001 | -0.031 to 0.029 | Real budget −10% | -0.4 | -40.9 to 40.2 |

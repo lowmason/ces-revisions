@@ -603,3 +603,19 @@ def test_the_skeleton_has_every_block_in_order_and_todo_prose():
 def test_main_requires_the_report_command():
     with pytest.raises(SystemExit):
         report_script.main([])
+
+
+def test_the_o12_contrast_headers_name_the_shift():
+    fits_header = report_script.render_fits(pl.DataFrame([_fit_row()])).splitlines()[0]
+    bridge_row = _fit_row(
+        o11_contrast=1.0,
+        o11_contrast_low=0.0,
+        o11_contrast_high=2.0,
+        o11_label="100 fewer FTE",
+    )
+    bridge_header = report_script.render_bridge(
+        pl.DataFrame([bridge_row])
+    ).splitlines()[0]
+    assert "Contrast, 10% less (points)" in fits_header
+    assert "Contrast, 10% less (thousands of jobs, FY2025 level)" in fits_header
+    assert "Contrast, 10% less (points)" in bridge_header

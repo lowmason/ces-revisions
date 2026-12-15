@@ -205,10 +205,10 @@ def render_fits(table: pl.DataFrame) -> str:
         "Form",
         "n",
         "G",
-        "Contrast (points)",
+        "Contrast, 10% less (points)",
         "SE",
         "95% CI",
-        "Contrast (thousands of jobs, FY2025 level)",
+        "Contrast, 10% less (thousands of jobs, FY2025 level)",
     ]
     rows = [
         [
@@ -232,7 +232,7 @@ def render_bridge(table: pl.DataFrame) -> str:
         "Form",
         "n",
         "G",
-        "Contrast (points)",
+        "Contrast, 10% less (points)",
         "95% CI",
         "Stage 4 contrast",
         "Stage 4 value (thousands of jobs)",
