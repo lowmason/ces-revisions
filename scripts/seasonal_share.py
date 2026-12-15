@@ -17,7 +17,7 @@ from ces_revisions.seasonal_share import REGIME_LABELS, seasonal_shares
 from ces_revisions.vintages.accounting import TRANSITIONS
 from ces_revisions.vintages.raw import PANEL_DIR, ROOT
 
-FINDINGS = ROOT / "specs" / "ces-revision-drivers-stage-3-findings.md"
+FINDINGS = ROOT / "specs" / "findings" / "ces-revision-drivers-stage-3-findings.md"
 INPUT = "accounting_decomposition.parquet"
 # The titles of BLS's sample coverage tables (`ces_revisions.annual.sample`), which a test ties to
 # each code.

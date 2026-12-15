@@ -3,5 +3,5 @@
 ``data`` builds one series' design arrays from ``signed_revisions``, ``model`` defines the
 model and its priors, ``checks`` holds the prior and posterior predictive statistics, and
 ``sbc`` checks its calibration. The specification is
-``specs/stage-1-scale-model/recommendation.md``.
+``specs/completed/stage-1-scale-model/recommendation.md``.
 """

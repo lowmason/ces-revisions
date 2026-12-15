@@ -12,7 +12,7 @@ For the primary series (NSA, first to second estimate), the revision scale at a 
 | Sample size | 258 reference months for F→S (January 2003 to July 2026) and 256 for F→T (to June 2026), across 23 reference years. March 2020 to December 2021 is held out, and 2025-09 and 2025-10 are dropped |
 | Key variables | `r`: the signed revision in thousands (later estimate less first); `D_t`: federal business days from the first business day after the 12th to the first release (12 to 26); the 5-week survey-interval flag; the lapse flag (4 months); reference year; calendar month |
 | Question | How does the scale (spread, not mean) of the revision change when the collection window grows from 12 to 19 business days? |
-| Estimand (if causal) | `exp(7β)`: the ratio of revision scale at 19 days to 12, holding reference year, calendar month and the 5-week interval fixed. The design takes `D_t` as set by the calendar given those controls (`specs/stage-1-model-brief.md`) |
+| Estimand (if causal) | `exp(7β)`: the ratio of revision scale at 19 days to 12, holding reference year, calendar month and the 5-week interval fixed. The design takes `D_t` as set by the calendar given those controls (`specs/completed/stage-1-model-brief.md`) |
 
 Each series has a small positive mean (+9 thousand for NSA F→S) and moderate tails (kurtosis 4–5 after local rescaling). The scale has a strong calendar-month pattern, from a mean |r| of about 25 thousand in March–April to 70 in August (NSA F→S). SA F→T is serially dependent (lag-1 autocorrelation 0.35). Values are rounded to whole thousands, which is negligible against a scale of 25–70 thousand.
 
@@ -51,7 +51,7 @@ $`\tilde D_t`$ is `D_t` less its year's mean over the non-lapse months (0 at a l
 | `γ` | Normal(0, 5) thousand per day | Window effect on the mean |
 | `φ` | Normal(0, 10) thousand | 5-week effect on the mean |
 
-The model departs from the recommendation (`specs/stage-1-scale-model/recommendation.md` §6) in four places. Each run's provenance records them:
+The model departs from the recommendation (`specs/completed/stage-1-scale-model/recommendation.md` §6) in four places. Each run's provenance records them:
 
 1. **No benchmark-cell term ω.** From 2004, the flagged cell (December for F→S, November for F→T) is the same calendar month in every year but 2003. One observation would identify ω against that month's effect, and the prior alone would set it. The month effect absorbs it. This does not affect β.
 2. **The window is centered over non-lapse months only.** The lapse months (18–26 days) raise their year's mean by 1.03 days in 2013 and 0.6 days in 2025 and 2026. With partly pooled year effects, that common shift could leak into β.
@@ -189,7 +189,7 @@ The recommendation's direct test refits each series with β's prior SD at 0.05, 
 
 ## Suggested Next Steps
 
-1. **Decide where the result lands** (open question 2 of the recommendation). It could replace the OLS tables in `specs/ces-revision-drivers-stage-1-findings.md` or sit beside them. Those findings are not changed here.
+1. **Decide where the result lands** (open question 2 of the recommendation). It could replace the OLS tables in `specs/findings/ces-revision-drivers-stage-1-findings.md` or sit beside them. Those findings are not changed here.
 2. **Run Fit 2 and the A′ comparison.** Fit 2 is the joint fit with the F→T increment and a pooled β. A′ has a random walk on the year effects. For the LOO comparison, get exact values at the months with Pareto k above 0.7 (`azs.reloo`, one refit each). The year-blocked LOO is unreliable for SA F→T.
 3. **Settle SA F→T.** Confirm the cause of its lag-1 dependence (`bls-data-context`), then add an AR(1) term on the signed residual or keep it secondary.
 4. **Decide on the second release's window** (open question 1) before treating β as the window's full effect on F→S.

@@ -130,7 +130,7 @@ MODEL_NAME = "stage6-pilot"
 LJUNG_BOX_LAGS = 12
 LOO_BLOCKS = ("panel_month", "panel_benchmark_year")
 RULE_BLOCK = "panel_benchmark_year"  # the seasonal rule's close-to-independent blocks
-FINDINGS = ROOT / "specs" / "ces-revision-drivers-stage-2-findings.md"
+FINDINGS = ROOT / "specs" / "findings" / "ces-revision-drivers-stage-2-findings.md"
 SHARES_BLOCK_NAME = "stage-2-shares"
 REFIT_COMMAND = (
     "uv run python scripts/pilot_run.py fit --layout dummy --label stage6-pilot"

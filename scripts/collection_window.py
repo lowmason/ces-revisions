@@ -22,7 +22,7 @@ from ces_revisions.collection_window import (
 )
 from ces_revisions.vintages.raw import PANEL_DIR, ROOT
 
-FINDINGS = ROOT / "specs" / "ces-revision-drivers-stage-1-findings.md"
+FINDINGS = ROOT / "specs" / "findings" / "ces-revision-drivers-stage-1-findings.md"
 INPUTS = ("panel.parquet", "collection_days.parquet")
 STATUSES = ("NSA", "SA")
 COLUMNS = [(status, transition) for status in STATUSES for transition in TRANSITIONS]

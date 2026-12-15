@@ -1,6 +1,6 @@
 # Recommendation: stage-1-scale-model
 
-The problem brief is [`specs/stage-1-model-brief.md`](../stage-1-model-brief.md). The current frequentist answer is in [`specs/ces-revision-drivers-stage-1-findings.md`](../ces-revision-drivers-stage-1-findings.md). **Sample: reference months from January 2003 on** (owner, 2026-11-17, because of the probability-sample redesign), less the held-out March 2020–December 2021 and the dropped 2025-09 and 2025-10.
+The problem brief is [`specs/stage-1-model-brief.md`](../stage-1-model-brief.md). The current frequentist answer is in [`specs/ces-revision-drivers-stage-1-findings.md`](../../findings/ces-revision-drivers-stage-1-findings.md). **Sample: reference months from January 2003 on** (owner, 2026-11-17, because of the probability-sample redesign), less the held-out March 2020–December 2021 and the dropped 2025-09 and 2025-10.
 
 ## Summary
 

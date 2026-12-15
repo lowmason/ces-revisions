@@ -32,7 +32,7 @@ Choices made:
 - Resume of 2026-12-13 (owner): Stage 10 parks, and O6 parks with it in `specs/deferred_items.md`, § ces-revision-drivers-roadmap — 2026-12-13. The Mac grid projects one supersector fit at 72 to 715 hours and its 100-replicate SBC at 34 to 566 days, every case above plan 11's 48-hour cap, and no GPU is measured. O7 and O17 wait on O6, so they stay ranked but cannot be promoted while O6 is parked.
 - Req 11 (owner, 2026-12-13): the birth–death method changes are the four dates of the documented `birth_death_forecast` row of `docs/ces-revisions-review.md`: quarterly forecasts from the January 2011 estimates, the pandemic modification from the final March 2020 estimate, current sample information in the post-benchmark forecasts from the 2024 benchmark, and in the first preliminary estimates from January 2026. Req 11 of the old spec is amended to match. This settles the open question that gated Stage 5.
 - Resume of 2026-12-13, after Stage 4 (owner, "Stop Track D"): Track D stops after Stage 4, and O12 and O18 park in `specs/deferred_items.md`, § ces-revision-drivers-roadmap — 2026-12-13. Stage 4 found no association over FY2009–FY2025, with narrow staffing intervals. O12 could narrow only the budget intervals, at a cost of keying archived CBJs by hand, and the keyed table's tests already check every value against its CBJ text, so O18 would add only the page.
-- Resume of 2026-12-14, after Stage 6 (owner, "yes, unpark O12 as Stage 11"): O12 leaves `specs/deferred_items.md` for Stage 11 in Track D. `specs/o12-bls-budget-fy1979/handoff.md`, compiled outside this repository on 2026-12-13 and 2026-12-14, gives a sourced funding value for every year FY1979–FY2026, and it agrees with the keyed table in all 54 budget cells of FY2009–FY2026. That removes most of O12's keying cost, and it extends budget, the side whose intervals Stage 4 found wide. O18 stays parked.
+- Resume of 2026-12-14, after Stage 6 (owner, "yes, unpark O12 as Stage 11"): O12 leaves `specs/deferred_items.md` for Stage 11 in Track D. `specs/completed/o12-bls-budget-fy1979/handoff.md`, compiled outside this repository on 2026-12-13 and 2026-12-14, gives a sourced funding value for every year FY1979–FY2026, and it agrees with the keyed table in all 54 budget cells of FY2009–FY2026. That removes most of O12's keying cost, and it extends budget, the side whose intervals Stage 4 found wide. O18 stays parked.
 
 | # | Outcome | Track | Rank | Cost (estimate; basis) |
 |---|---|---|---|---|
@@ -59,7 +59,7 @@ Tracks: A — Collection window (research). B — Revision model (research). Spl
 
 ## Open questions
 
-- BLS's [response-rate page](https://www.bls.gov/osmr/response-rates/) gives "10–16 business days" of collection before the first preliminary release. The owner's first-closing rule gives 8 to 15 business days for the 278 releases of 2003–2026 that no lapse delayed, counted from the 13th through the closing day. The page does not say where its count starts. It is also open whether the rule holds for a release that a lapse delayed. Stage 9 went ahead with both open, by decision rather than by finding ([findings](ces-revision-drivers-stage-9-findings.md)). No start rule it tried reproduces BLS's range, so `W_t` starts on the 13th, and a start that moves every release by the same days changes no slope (D3). The four lapse-delayed months stay out of every fit, so the rule is untested for them (D2). A later stage that needs the window's level, or `W_t` for a lapse-delayed month, needs them settled before its plan.
+- BLS's [response-rate page](https://www.bls.gov/osmr/response-rates/) gives "10–16 business days" of collection before the first preliminary release. The owner's first-closing rule gives 8 to 15 business days for the 278 releases of 2003–2026 that no lapse delayed, counted from the 13th through the closing day. The page does not say where its count starts. It is also open whether the rule holds for a release that a lapse delayed. Stage 9 went ahead with both open, by decision rather than by finding ([findings](findings/ces-revision-drivers-stage-9-findings.md)). No start rule it tried reproduces BLS's range, so `W_t` starts on the 13th, and a start that moves every release by the same days changes no slope (D3). The four lapse-delayed months stay out of every fit, so the rule is untested for them (D2). A later stage that needs the window's level, or `W_t` for a lapse-delayed month, needs them settled before its plan.
 
 ## Stages
 
@@ -70,7 +70,7 @@ The order follows the owner's track ranking. Each core stage is a cheap answer o
       Outcomes: O1\
       Track: A\
       Consumes: Built inputs (plan 5): `data/panel/release_index.parquet` (572 releases, 1979-02-02 to 2026-09-04) and the `cesnaicsrev` rows of `data/panel/panel.parquet` (total nonfarm F, S and T same-release changes, 1979-01 to 2026-08, SA and NSA), rebuilt offline by `scripts/vintage_sources.py build`. Built inputs (plan 2): the `collection_business_days` and `federal_holiday` rows of `docs/ces-revisions-review.md`. The `D_t` and smallest-standard lines under Choices made.\
-      Produces: `specs/ces-revision-drivers-stage-1-findings.md`, with the table, the regression and the measured cost. A `D_t` value for every release, which later stages may join.\
+      Produces: `specs/findings/ces-revision-drivers-stage-1-findings.md`, with the table, the regression and the measured cost. A `D_t` value for every release, which later stages may join.\
       Exit: the findings file holds the mean absolute F→S and F→T revision for each `D_t` value, NSA and SA, with March 2020 to December 2021 apart, and the `D_t` coefficient with its standard error from the regression with year and calendar-month controls (O1). It records the wall time of the real run and the sessions used.\
       Leaves out: full validation suites (SBC, prior and posterior predictive checks): O17 in the Track B Ranked list. Point-in-time awareness (`observable_at` for each value): O8 in the Track B Ranked list. Traceability: Stage 8. Manifests and recorded fixtures: none, because the stage adds no source. O3's fetch follows CLAUDE.md's rules for `data/raw/`. The GPU measurement: O6 in the Track B Ranked list.\
       ROUTING: writing-plans
@@ -83,7 +83,7 @@ The order follows the owner's track ranking. Each core stage is a cheap answer o
       Outcomes: O5\
       Track: B\
       Consumes: Plan 11 on branch `claude/ces-revisions-stage-6-bd9ab7`, 22 commits ahead of `main` and 2 behind. Its Tasks 1–12 are committed, with the pilot fit that meets Req 18, the 100-replicate SBC, the prior predictive, the Mac timing grid and the seasonal-layout comparison under `docs/runs/stage-6/`. Its run directories, with the pilot's `inference_data.nc`, are gitignored in `data/runs/` of the main checkout. They moved there on 2026-11-15 from the `ces-revisions-stage-6-bd9ab7` worktree, which was then archived. A worktree that checks out the branch must copy them in. Its `Roadmap:` header still names the old roadmap's Stage 6. Its Task 14 applies the GPU rule first and stops as `unmeasured` without a priced GPU record, so this stage re-scopes Task 14 to the seasonal-state decision alone, recorded as a plan Deviation. Its Task 1 amends `specs/ces-revisions.md`, which this reset moved to `specs/completed/`, so the merge carries that amendment to the new path. Built inputs from plans 1, 5, 6 and 8.\
-      Produces: plan 11 retired, with the pilot model (`ces_revisions.pilot`), the run harness (`ces_revisions.runs`) and the seasonal-state decision on `main`, that decision written from the seasonal-layout comparison and the Mac timing grid. `specs/ces-revision-drivers-stage-2-findings.md`, with the news shares and the measured cost.\
+      Produces: plan 11 retired, with the pilot model (`ces_revisions.pilot`), the run harness (`ces_revisions.runs`) and the seasonal-state decision on `main`, that decision written from the seasonal-layout comparison and the Mac timing grid. `specs/findings/ces-revision-drivers-stage-2-findings.md`, with the news shares and the measured cost.\
       Exit: the findings file reports the posterior news share of the S and T revisions (`share_s`, `share_t`) of total nonfarm, with intervals, from the pilot fit's run directory, or from a refit if that directory is gone (O5). The committed JSON evidence does not hold these shares. Plan 11's header names this roadmap's Stage 2. The plan 1 dispersed-starts item and the plan 5 repeated-EMPLOY item in `specs/deferred_items.md` are ticked. The file records the fit's sampling time and the sessions used.\
       Leaves out: the GPU measurement and the GPU choice (plan 11's Task 13, up to \$40, and the GPU rule and `docs/runs/stage-6/gpu-choice.json` of its Task 14): O6 in the Track B Ranked list. Full validation suites at supersector scale: O17 in the Track B Ranked list.\
       ROUTING: writing-plans
@@ -96,7 +96,7 @@ The order follows the owner's track ranking. Each core stage is a cheap answer o
       Outcomes: O9\
       Track: C\
       Consumes: Built input (plan 5): `data/panel/accounting_decomposition.parquet`, 110 rows for 12 sectors, the F→S, S→T and T→B transitions, and the regimes before 2003, 2003–2019, 2020–2022 and 2023 on, with its Req 9 identity tests.\
-      Produces: `specs/ces-revision-drivers-stage-3-findings.md`, with the shares and the measured cost.\
+      Produces: `specs/findings/ces-revision-drivers-stage-3-findings.md`, with the shares and the measured cost.\
       Exit: the findings file gives, for each sector, transition and regime in the table, the share of SA revision variance from the change in seasonal adjustment, with the identity gap shown (O9). It records the sessions used.\
       Leaves out: nothing. Its input already carries provenance (plan 5).\
       ROUTING: writing-plans
@@ -109,7 +109,7 @@ The order follows the owner's track ranking. Each core stage is a cheap answer o
       Outcomes: O11\
       Track: D\
       Consumes: Built input (plan 2): the institutional rows and the FTE ruling of `docs/ces-revisions-review.md`, which name each series, its source documents and its definition breaks. Built input (plan 5): the stage changes in `data/panel/`. Background: Req 3's institutional row and Req 13 of the old spec.\
-      Produces: a fiscal-year table of funding and staffing, FY2009–2026, with each value's source document. `specs/ces-revision-drivers-stage-4-findings.md`, with the association and the measured cost.\
+      Produces: a fiscal-year table of funding and staffing, FY2009–2026, with each value's source document. `specs/findings/ces-revision-drivers-stage-4-findings.md`, with the association and the measured cost.\
       Exit: the findings file reports the mean absolute F→S and F→T revision in each fiscal year beside each funding and staffing series, and their association with its uncertainty (O11). It records the sessions used and the documents keyed.\
       Leaves out: traceability to the document and page of each value: O18 in the Track D Ranked list. Point-in-time awareness: O8 in the Track B Ranked list.\
       ROUTING: brainstorming
@@ -122,7 +122,7 @@ The order follows the owner's track ranking. Each core stage is a cheap answer o
       Outcomes: O13\
       Track: E\
       Consumes: Built inputs (plan 6): `data/annual/panel/birth_death.parquet` (7,074 rows, with forecast-versus-realized rows, zero for government) and `data/annual/panel/benchmarks.parquet`. The four method-change dates of the Req 11 line under Choices made (Resolved at resume, 2026-12-13).\
-      Produces: `specs/ces-revision-drivers-stage-5-findings.md`, with the association and the measured cost.\
+      Produces: `specs/findings/ces-revision-drivers-stage-5-findings.md`, with the association and the measured cost.\
       Exit: the findings file reports, for each supersector and benchmark year, the birth–death forecast error beside the benchmark revision, with the method-change dates the owner chose marked, and their association with its uncertainty (O13). It records the sessions used.\
       Leaves out: nothing. Its inputs already carry provenance and `observable_at` (plan 6).\
       ROUTING: brainstorming
@@ -135,7 +135,7 @@ The order follows the owner's track ranking. Each core stage is a cheap answer o
       Outcomes: O14\
       Track: F\
       Consumes: Built inputs (plan 6): `data/annual/panel/sample_panel.parquet` (288 rows, Table 1's coverage proxy, RSE with definition-break flags, March 2012 missing). Built input (plan 5): `data/panel/stage_changes.parquet` (12 sectors, 2003-05 to 2026-08).\
-      Produces: `specs/ces-revision-drivers-stage-6-findings.md`, with the association and the measured cost.\
+      Produces: `specs/findings/ces-revision-drivers-stage-6-findings.md`, with the association and the measured cost.\
       Exit: the findings file reports the mean absolute F→S and F→T revision for each supersector and year beside coverage and RSE, with the RSE breaks and the missing 2012 table marked, and their association with its uncertainty (O14). It records the sessions used.\
       Leaves out: nothing. Its inputs already carry provenance and `observable_at` (plans 5 and 6).\
       ROUTING: brainstorming
@@ -148,7 +148,7 @@ The order follows the owner's track ranking. Each core stage is a cheap answer o
       Outcomes: O15\
       Track: G\
       Consumes: Built input (plan 2): `docs/ces-revisions-review.md`, with its inventory sections, rulings and structural tests in `tests/test_review_document.py`. From Stage 5: the deferred 2011 item in `specs/deferred_items.md`, § 18-ces-revision-drivers-stage-5, which this stage owns (plan 18, Handoff; Resolved at resume, 2026-12-14). Background: Req 20 of the old spec, the research brief and the three research drafts.\
-      Produces: the finished review document. `specs/ces-revision-drivers-stage-7-findings.md`, with the measured cost.\
+      Produces: the finished review document. `specs/findings/ces-revision-drivers-stage-7-findings.md`, with the measured cost.\
       Exit: the literature-by-driver, gap-table and bibliography sections exist, every numeric claim, date and citation carries a primary-source citation or an unverified flag, and `uv run pytest tests/test_review_document.py` and `uv run ruff format --check` pass (O15). The findings file records the sessions used and the sources checked.\
       Leaves out: nothing.\
       ROUTING: writing-plans
@@ -167,8 +167,8 @@ The order follows the owner's track ranking. Each core stage is a cheap answer o
       Objective: Measure whether a longer window to first closing raises the first-closing collection rate, how revision size moves with that rate, and how the Stage 1 answer changes when the window ends at first closing, 2003–2026.\
       Outcomes: O3, O4\
       Track: A\
-      Consumes: From Stage 1: the day count `D_t` and the lapse flag of each release in `data/panel/collection_days.parquet`, which the vintage build writes, and `absolute_revisions` in `ces_revisions.collection_window` (plan 12, Handoff; Resolved at resume, 2026-11-15). Built inputs (plan 5): `data/panel/release_index.parquet` and the `cesnaicsrev` rows of `data/panel/panel.parquet`. Added after plan 12's Handoff (Resolved at resume, 2026-11-17): `five_week_interval` (commit a3a54a1) and `signed_revisions` (PR 21) in `ces_revisions.collection_window`, and the Stage 1 scale model in `ces_revisions.scale_model` (PR 21). The first-closing rule and the 2003–2026 sample under Choices made (Resolved at resume, 2026-11-17). Background: Req 3's collection rows of the old spec, the parked Stage 12 item in `specs/deferred_items.md`, and the scale model's `docs/runs/stage-1-scale-model/report.md` and `specs/stage-1-scale-model/recommendation.md`.\
-      Produces: the collection-rate sources in `data/raw/`, from one LABSTAT fetch and the first-published values on Internet Archive pages, each fetched and validated under CLAUDE.md's rules for `data/raw/`, with its manifest row. `specs/ces-revision-drivers-stage-9-findings.md`, with the associations and the measured cost.\
+      Consumes: From Stage 1: the day count `D_t` and the lapse flag of each release in `data/panel/collection_days.parquet`, which the vintage build writes, and `absolute_revisions` in `ces_revisions.collection_window` (plan 12, Handoff; Resolved at resume, 2026-11-15). Built inputs (plan 5): `data/panel/release_index.parquet` and the `cesnaicsrev` rows of `data/panel/panel.parquet`. Added after plan 12's Handoff (Resolved at resume, 2026-11-17): `five_week_interval` (commit a3a54a1) and `signed_revisions` (PR 21) in `ces_revisions.collection_window`, and the Stage 1 scale model in `ces_revisions.scale_model` (PR 21). The first-closing rule and the 2003–2026 sample under Choices made (Resolved at resume, 2026-11-17). Background: Req 3's collection rows of the old spec, the parked Stage 12 item in `specs/deferred_items.md`, and the scale model's `docs/runs/stage-1-scale-model/report.md` and `specs/completed/stage-1-scale-model/recommendation.md`.\
+      Produces: the collection-rate sources in `data/raw/`, from one LABSTAT fetch and the first-published values on Internet Archive pages, each fetched and validated under CLAUDE.md's rules for `data/raw/`, with its manifest row. `specs/findings/ces-revision-drivers-stage-9-findings.md`, with the associations and the measured cost.\
       Exit: the findings file reports how the first-closing collection rate moves with the window to first closing, and how the mean absolute F→S and F→T revisions move with that rate, each with its uncertainty (O3). It reports the Stage 1 regression with the window to first closing in place of `D_t`, with its uncertainty (O4). It records the measured cost of the real run and the sessions used.\
       Leaves out: point-in-time awareness: O8 in the Track B Ranked list. Traceability: Stage 8.\
       ROUTING: brainstorming
@@ -181,7 +181,7 @@ The order follows the owner's track ranking. Each core stage is a cheap answer o
       Outcomes: O6\
       Track: B\
       Consumes: From Stage 2: its Produces on `main`, the pilot model (`ces_revisions.pilot`), the run harness (`ces_revisions.runs`) and `docs/decisions/seasonal-state.md`, and the Stage 2 findings. Built inputs from plans 1, 5, 6 and 8. The GPU work deferred from plan 11, with its \$40 cap and the GPU rule's four open points (`specs/deferred_items.md`, § 11-ces-revisions), and the parked items of § ces-revisions-roadmap that O6 covers. The Where models run and GPUs lines under Choices made.\
-      Produces: the GPU measurement record and the GPU choice. `specs/ces-revision-drivers-stage-10-findings.md`, with the news shares by supersector and the measured cost.\
+      Produces: the GPU measurement record and the GPU choice. `specs/findings/ces-revision-drivers-stage-10-findings.md`, with the news shares by supersector and the measured cost.\
       Exit: the findings file reports the posterior news share of each supersector's revisions, with intervals, from a fit that meets Req 18, with benchmark and seasonal revisions inside the model (O6). It records the GPU measurement, the measured cost of the real run on Lambda, and the sessions used.\
       Leaves out: full validation suites at supersector scale: O17 in the Track B Ranked list. Point-in-time awareness: O8 in the Track B Ranked list. The drivers' effects on revision variance: O7 in the Track B Ranked list.\
       ROUTING: brainstorming
@@ -192,8 +192,8 @@ The order follows the owner's track ranking. Each core stage is a cheap answer o
       Objective: Extend the Stage 4 association back to FY1979, with the definition breaks of the longer series handled.\
       Outcomes: O12\
       Track: D\
-      Consumes: From Stage 4: the keyed table `data/annual/raw/manual/bls-funding-staffing.csv` with its tests, `src/ces_revisions/funding_staffing.py`, `scripts/funding_staffing.py report`, the committed GDPDEF vintage and the Stage 4 findings. That Handoff names the traps, and names the keyed table as O12's input (plan 17, Handoff). The funding series, sources, notes and checks in `specs/o12-bls-budget-fy1979/`, compiled outside this repository and not yet checked by any test. Its handoff lists what it leaves open: staffing before FY1998, the FY1984 trust-fund break, one-time lines, and sources not in `data/annual/raw/`. Built input (plan 5): the stage changes in `data/panel/`. The Where models run line under Choices made. Background: Req 3's institutional row and Req 13 of the old spec.\
-      Produces: the funding and staffing table extended to FY1979, with each value's source under CLAUDE.md's rules for `data/annual/raw/`. `specs/ces-revision-drivers-stage-11-findings.md`, with the association and the measured cost.\
+      Consumes: From Stage 4: the keyed table `data/annual/raw/manual/bls-funding-staffing.csv` with its tests, `src/ces_revisions/funding_staffing.py`, `scripts/funding_staffing.py report`, the committed GDPDEF vintage and the Stage 4 findings. That Handoff names the traps, and names the keyed table as O12's input (plan 17, Handoff). The funding series, sources, notes and checks in `specs/completed/o12-bls-budget-fy1979/`, compiled outside this repository and not yet checked by any test. Its handoff lists what it leaves open: staffing before FY1998, the FY1984 trust-fund break, one-time lines, and sources not in `data/annual/raw/`. Built input (plan 5): the stage changes in `data/panel/`. The Where models run line under Choices made. Background: Req 3's institutional row and Req 13 of the old spec.\
+      Produces: the funding and staffing table extended to FY1979, with each value's source under CLAUDE.md's rules for `data/annual/raw/`. `specs/findings/ces-revision-drivers-stage-11-findings.md`, with the association and the measured cost.\
       Exit: the findings file reports the O11 association over FY1979–FY2025 with its uncertainty, beside the Stage 4 answer, with each definition break marked and the years without a staffing value stated (O12). It records the sessions used and the documents keyed.\
       Leaves out: traceability to the page of each value: O18, parked in `specs/deferred_items.md`. Point-in-time awareness: O8 in the Track B Ranked list.\
       ROUTING: brainstorming

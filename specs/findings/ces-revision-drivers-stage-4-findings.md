@@ -1,6 +1,6 @@
 # Stage 4 findings: BLS funding and staffing and revision size, total nonfarm
 
-Outcome O11 of the [ces-revision-drivers roadmap](ces-revision-drivers-roadmap.md), Stage 4, implemented by [plan 17](plans/completed/17-ces-revision-drivers-stage-4.md). `uv run python scripts/funding_staffing.py report` writes the six tables below from the built `data/panel/` and the committed O11 sources in `data/annual/raw/`. Do not edit them by hand.
+Outcome O11 of the [ces-revision-drivers roadmap](../ces-revision-drivers-roadmap.md), Stage 4, implemented by [plan 17](../plans/completed/17-ces-revision-drivers-stage-4.md). `uv run python scripts/funding_staffing.py report` writes the six tables below from the built `data/panel/` and the committed O11 sources in `data/annual/raw/`. Do not edit them by hand.
 
 ## Question
 

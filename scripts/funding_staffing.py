@@ -32,7 +32,7 @@ from ces_revisions.funding_staffing import (
 )
 from ces_revisions.vintages.raw import PANEL_DIR, ROOT
 
-FINDINGS = ROOT / "specs" / "ces-revision-drivers-stage-4-findings.md"
+FINDINGS = ROOT / "specs" / "findings" / "ces-revision-drivers-stage-4-findings.md"
 INPUTS = ("panel.parquet", "collection_days.parquet")
 ANNUAL_RAW_DIR = annual_raw.RAW_DIR
 NO_VALUE = "–"
