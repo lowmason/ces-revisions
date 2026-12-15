@@ -3,14 +3,18 @@ import math
 import shutil
 import statistics
 from dataclasses import replace
+from functools import cache
 from pathlib import Path
 
+import numpy as np
 import polars as pl
 import pytest
 from paper_data import paper_inputs
 
+from ces_revisions import birth_death_benchmark as bd
 from ces_revisions import funding_staffing as stage4
 from ces_revisions import funding_staffing_long as stage11
+from ces_revisions import sample_coverage as sc
 from ces_revisions.annual.funding_tables import read_funding_table, read_gdpdef
 from ces_revisions.annual.funding_tables_long import read_long_table, read_ophnfb
 from ces_revisions.collection_window import (
@@ -33,12 +37,14 @@ from ces_revisions.paper.figures import (
     PaperInputs,
     _excluding_zero,
     _fit_sample,
+    birth_death_figures,
     collection_chain_figures,
     funding_figures,
     input_paths,
     load_inputs,
     news_share_figures,
     o1_figures,
+    sample_coverage_figures,
     scale_model_figures,
     seasonal_share_figures,
 )
@@ -800,3 +806,353 @@ def test_each_funding_driver_carries_its_own_covariates_span():
                 and c.driver == names[outcome][row["covariate"]]
             ]
             assert [(c.low, c.high) for c in found] == [(row["low"], row["high"])]
+
+
+SERIES_LABELS = [f"{s} {t.replace('_', '→')}" for s, t in SERIES]
+
+
+@cache
+def recomputed_birth_death():
+    """The O13 samples as the stage's `report` builds them (no stop checks)."""
+    inputs = paper_inputs()
+    in_force = bd.forecasts_in_force(inputs.birth_death)
+    total = bd.total_private_sample(inputs.birth_death, inputs.benchmarks, in_force)
+    proxy = bd.proxy_sample(in_force, inputs.benchmarks)
+    return total, proxy
+
+
+@cache
+def recomputed_coverage():
+    """The O14 sample, covariates and fits as the stage's `report` builds them."""
+    inputs = paper_inputs()
+    panel = inputs.panel.filter(
+        pl.col("source") == "cesvinall",
+        pl.col("measure") == "level",
+        pl.col("release_stage") == "F",
+    )
+    sample = sc.revision_sample(inputs.stage_changes, panel, inputs.collection_days)
+    covariates = sc.covariates(inputs.sample_panel)
+    return sample, covariates, sc.association_fits(sample, covariates)
+
+
+O14_DRIVERS = {
+    "coverage": "Sample coverage",
+    "rse_level": "RSE, level (2003–2009)",
+    "rse_change": "RSE, one-month change (2018–2025)",
+}
+
+
+def matching_o14(contrasts, covariate, row):
+    series = f"{row['seasonal_status']} {row['transition'].replace('_', '→')}"
+    found = [
+        c
+        for c in contrasts
+        if c.series == series and c.driver == O14_DRIVERS[covariate]
+    ]
+    assert len(found) == 1
+    return found[0]
+
+
+@pytest.mark.slow
+def test_birth_death_figures_match_the_stage():
+    inputs = paper_inputs()
+    in_force = bd.forecasts_in_force(inputs.birth_death)
+    primary = bd.fit_proxy(
+        bd.proxy_sample(in_force, inputs.benchmarks), year_effects=True
+    )
+    (c,) = birth_death_figures(inputs).contrasts
+    assert (c.low, c.high, c.fit_n) == (primary.low, primary.high, primary.n)
+    assert c.mean_n == c.fit_n and c.mean_clusters == c.fit_clusters == primary.clusters
+
+
+@pytest.mark.slow
+def test_coverage_contrast_is_turned_to_less_coverage():
+    figures = sample_coverage_figures(paper_inputs())
+    _, _, fits = recomputed_coverage()
+    spans = sc.ruled_out(fits)
+    for row in spans.filter(pl.col("covariate") == "coverage").iter_rows(named=True):
+        c = matching_o14(figures.contrasts, "coverage", row)
+        assert (c.low, c.high) == (-row["high"], -row["low"])
+    for c in figures.contrasts:
+        assert c.mean_n == c.fit_n and c.mean_clusters == c.fit_clusters
+
+
+@pytest.mark.slow
+def test_birth_death_contrast_is_the_primary_fit_on_the_whole_proxy_sample():
+    figures = birth_death_figures(paper_inputs())
+    _, proxy = recomputed_birth_death()
+    primary = bd.fit_proxy(proxy, year_effects=True)
+    secondary = bd.fit_proxy(proxy, year_effects=False)
+    assert (primary.low, primary.high) != (secondary.low, secondary.high)
+    (c,) = figures.contrasts
+    years = proxy["benchmark_year"]
+    assert (c.outcome, c.driver, c.series, c.unit) == (
+        "O13",
+        "Birth–death forecast size",
+        "Supersectors",
+        "thousands",
+    )
+    assert c.contrast == "100 thousand more forecast"
+    assert c.sample == f"{years.min()}–{years.max()}"
+    assert c.mean_abs == pytest.approx(
+        sum(abs(v) for v in proxy["revision"]) / proxy.height
+    )
+    assert c.mean_abs != proxy["revision"].mean()
+    assert c.mean_n == proxy.height
+    assert c.mean_clusters == years.n_unique() == primary.clusters
+    assert c.fit_n == primary.n == proxy.height
+
+
+@pytest.mark.slow
+def test_birth_death_entries_match_the_recomputed_fits():
+    figures = birth_death_figures(paper_inputs())
+    entries = figures.entries
+    total, proxy = recomputed_birth_death()
+    fit = bd.fit_total_private(total)
+    rows = total.filter(pl.col("error").is_not_null())
+    # The slope of the revision on the error, by hand with plain least squares.
+    error = rows["error"].to_numpy()
+    revision = rows["private_revision"].to_numpy()
+    by_hand = np.polyfit(error, revision, 1)[0]
+    assert fit.slope == pytest.approx(by_hand)
+    assert entries["o13-total-private-slope"] == {
+        "kind": "number",
+        "value": fit.slope,
+        "digits": 2,
+    }
+    assert entry_interval(figures, "o13-total-private") == (fit.low, fit.high)
+    assert entries["o13-total-private-interval"]["level"] == CONFIDENCE
+    assert entries["o13-total-private-n"] == {"kind": "count", "value": rows.height}
+    assert entries["o13-total-private-r-squared"] == {
+        "kind": "number",
+        "value": fit.r_squared,
+        "digits": 2,
+    }
+    var_r = np.var(revision, ddof=1)
+    var_e = np.var(error, ddof=1)
+    var_u = np.var(rows["remainder"].to_numpy(), ddof=1)
+    cov = 2 * np.cov(error, rows["remainder"].to_numpy(), ddof=1)[0, 1]
+    for name, value in (
+        ("revision", var_r),
+        ("error", var_e),
+        ("remainder", var_u),
+        ("covariance", cov),
+    ):
+        assert entries[f"o13-variance-{name}"] == {
+            "kind": "number",
+            "value": pytest.approx(value),
+            "digits": 0,
+        }
+        assert entries[f"o13-variance-{name}-share"] == {
+            "kind": "number",
+            "value": pytest.approx(value / var_r),
+            "digits": 2,
+        }
+    for label, year_effects in (("primary", True), ("secondary", False)):
+        proxy_fit = bd.fit_proxy(proxy, year_effects=year_effects)
+        prefix = f"o13-proxy-{label}"
+        assert entries[f"{prefix}-theta"] == {
+            "kind": "number",
+            "value": proxy_fit.slope,
+            "digits": 2,
+        }
+        assert entry_interval(figures, prefix) == (proxy_fit.low, proxy_fit.high)
+        assert entries[f"{prefix}-interval"]["level"] == CONFIDENCE
+        assert entries[f"{prefix}-n"] == {"kind": "count", "value": proxy_fit.n}
+        assert entries[f"{prefix}-clusters"] == {
+            "kind": "count",
+            "value": proxy_fit.clusters,
+        }
+    primary = bd.fit_proxy(proxy, year_effects=True)
+    secondary = bd.fit_proxy(proxy, year_effects=False)
+    assert primary.slope != secondary.slope
+    assert entries["o13-forecast-unit"] == {
+        "kind": "number",
+        "value": 100.0,
+        "digits": 0,
+    }
+    assert entries["o13-forecast-unit"]["value"] == bd.FORECAST_UNIT
+    assert set(entries) == {
+        "o13-total-private-slope",
+        "o13-total-private-interval",
+        "o13-total-private-n",
+        "o13-total-private-r-squared",
+        *(
+            f"o13-variance-{name}{suffix}"
+            for name in ("revision", "error", "remainder", "covariance")
+            for suffix in ("", "-share")
+        ),
+        *(
+            f"o13-proxy-{label}-{part}"
+            for label in ("primary", "secondary")
+            for part in ("theta", "interval", "n", "clusters")
+        ),
+        "o13-forecast-unit",
+    }
+
+
+@pytest.mark.slow
+def test_coverage_figures_have_twelve_within_contrasts_in_stage_order():
+    figures = sample_coverage_figures(paper_inputs())
+    assert [(c.driver, c.series) for c in figures.contrasts] == [
+        (O14_DRIVERS[covariate], label)
+        for covariate in sc.COVARIATES
+        for label in SERIES_LABELS
+    ]
+    assert {c.outcome for c in figures.contrasts} == {"O14"}
+    assert {c.unit for c in figures.contrasts} == {"percentage points"}
+
+
+@pytest.mark.slow
+def test_coverage_contrasts_are_the_within_spans_with_coverage_turned():
+    figures = sample_coverage_figures(paper_inputs())
+    _, _, fits = recomputed_coverage()
+    across = (
+        fits.filter(pl.col("reading") == "across")
+        .group_by("covariate", "seasonal_status", "transition")
+        .agg(low=pl.col("low").min(), high=pl.col("high").max())
+    )
+    differs = 0
+    for row in sc.ruled_out(fits).iter_rows(named=True):
+        c = matching_o14(figures.contrasts, row["covariate"], row)
+        if row["covariate"] == "coverage":
+            assert (c.low, c.high) == (-row["high"], -row["low"])
+            assert c.low < c.high
+        else:
+            assert (c.low, c.high) == (row["low"], row["high"])
+        other = across.filter(
+            pl.col("covariate") == row["covariate"],
+            pl.col("seasonal_status") == row["seasonal_status"],
+            pl.col("transition") == row["transition"],
+        ).row(0, named=True)
+        differs += (other["low"], other["high"]) != (row["low"], row["high"])
+    assert differs > 0
+
+
+@pytest.mark.slow
+def test_coverage_denominators_are_each_covariates_own_fit_sample():
+    figures = sample_coverage_figures(paper_inputs())
+    sample, covariates, fits = recomputed_coverage()
+    means = {}
+    for covariate in sc.COVARIATES:
+        frame = sc.fit_frame(sample, covariates, covariate)
+        first, last = sc.COVARIATE_YEARS[covariate]
+        for status, stage in SERIES:
+            rows = frame.filter(
+                (pl.col("seasonal_status") == status) & (pl.col("transition") == stage)
+            )
+            c = matching_o14(
+                figures.contrasts,
+                covariate,
+                {"seasonal_status": status, "transition": stage},
+            )
+            years = rows["benchmark_year"]
+            assert c.mean_abs == rows["revision"].mean()
+            assert c.mean_n == rows.height
+            assert c.mean_clusters == years.n_unique()
+            assert (
+                c.sample == f"benchmark years {years.min()}–{years.max()}, main sample"
+            )
+            assert first <= years.min() and years.max() <= last
+            within = fits.filter(
+                (pl.col("covariate") == covariate)
+                & (pl.col("seasonal_status") == status)
+                & (pl.col("transition") == stage)
+                & (pl.col("reading") == "within")
+            )
+            assert set(within["n"]) == {rows.height}
+            assert set(within["clusters"]) == {c.fit_clusters}
+            means[covariate, status, stage] = c.mean_abs
+    # Three covariates, three different samples, so three different denominators.
+    for status, stage in SERIES:
+        assert len({means[cov, status, stage] for cov in sc.COVARIATES}) == 3
+
+
+@pytest.mark.slow
+def test_coverage_contrast_sizes_are_the_stage_units():
+    figures = sample_coverage_figures(paper_inputs())
+    assert sc.CONTRAST_UNIT == {"coverage": 10.0, "rse_level": 0.1, "rse_change": 0.1}
+    assert figures.entries["o14-coverage-unit"] == {
+        "kind": "number",
+        "value": 10.0,
+        "digits": 0,
+    }
+    for name in ("rse-level", "rse-change"):
+        assert figures.entries[f"o14-{name}-unit"] == {
+            "kind": "number",
+            "value": 0.1,
+            "digits": 1,
+        }
+    texts = {c.driver: c.contrast for c in figures.contrasts if c.series == "NSA F→S"}
+    assert texts == {
+        O14_DRIVERS["coverage"]: "10 points less coverage",
+        O14_DRIVERS["rse_level"]: "0.1 points more RSE (level)",
+        O14_DRIVERS["rse_change"]: "0.1 points more RSE (one-month change)",
+    }
+
+
+@pytest.mark.slow
+def test_coverage_entries_match_the_recomputed_fits():
+    figures = sample_coverage_figures(paper_inputs())
+    _, _, fits = recomputed_coverage()
+    entries = figures.entries
+    assert entries["o14-within-fit-count"] == {"kind": "count", "value": 24}
+    assert entries["o14-across-fit-count"] == {"kind": "count", "value": 24}
+    spans = sc.ruled_out(fits)
+    for row in spans.iter_rows(named=True):
+        turned = row["covariate"] == "coverage"
+        low, high = (-row["high"], -row["low"]) if turned else (row["low"], row["high"])
+        status, stage = row["seasonal_status"], row["transition"]
+        name = (
+            f"o14-{row['covariate'].replace('_', '-')}-"
+            f"{status}-{stage}".lower().replace("_", "-")
+            + "-span"
+        )
+        assert entries[name] == {
+            "kind": "interval",
+            "low": low,
+            "high": high,
+            "digits": 3,
+            "level": CONFIDENCE,
+        }
+    unit_text = {
+        "coverage": "10 points more",
+        "rse_level": "0.1 points more",
+        "rse_change": "0.1 points more",
+    }
+    for reading, key in (("within", "o14-within-fits"), ("across", "o14-across-fits")):
+        own = fits.filter(pl.col("reading") == reading)
+        table = entries[key]
+        assert table["kind"] == "table"
+        assert table["align"] == "lllrrrr"
+        assert len(table["rows"]) == own.height == 24
+        for cells, fit in zip(table["rows"], own.iter_rows(named=True), strict=True):
+            assert cells == [
+                f"{fit['seasonal_status']} {fit['transition'].replace('_', '→')}",
+                f"{O14_DRIVERS[fit['covariate']]} (per {unit_text[fit['covariate']]})",
+                fit["form"],
+                {"kind": "count", "value": fit["n"]},
+                {"kind": "count", "value": fit["clusters"]},
+                {"kind": "number", "value": fit["contrast"], "digits": 3},
+                {
+                    "kind": "interval",
+                    "low": fit["low"],
+                    "high": fit["high"],
+                    "digits": 3,
+                    "level": CONFIDENCE,
+                },
+            ]
+    assert set(entries) == {
+        "o14-coverage-unit",
+        "o14-rse-level-unit",
+        "o14-rse-change-unit",
+        "o14-within-fit-count",
+        "o14-across-fit-count",
+        "o14-within-fits",
+        "o14-across-fits",
+        *(
+            f"o14-{cov}-{status}-{stage}-span".lower().replace("_", "-")
+            for cov in ("coverage", "rse-level", "rse-change")
+            for status, stage in SERIES
+        ),
+    }

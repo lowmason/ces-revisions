@@ -7,8 +7,10 @@ from pathlib import Path
 
 import polars as pl
 
+from ces_revisions import birth_death_benchmark as bd
 from ces_revisions import funding_staffing as stage4
 from ces_revisions import funding_staffing_long as stage11
+from ces_revisions import sample_coverage as sc
 from ces_revisions.annual.funding_tables import (
     FUNDING_TABLE,
     read_funding_table,
@@ -79,6 +81,15 @@ ALFRED_VINTAGES = ("alfred/gdpdef-*.csv", "alfred/ophnfb-*.csv")
 FTE_CONTRAST = 100
 # O12 contrasts are hundredths of a percentage point, so they print to three places.
 O12_DIGITS = 3
+# O14 drivers: each covariate's name carries its own years, so no RSE regime is spliced.
+O14_DRIVERS = {
+    "coverage": "Sample coverage",
+    "rse_level": "RSE, level ({}–{})".format(*sc.COVARIATE_YEARS["rse_level"]),
+    "rse_change": "RSE, one-month change ({}–{})".format(
+        *sc.COVARIATE_YEARS["rse_change"]
+    ),
+}
+O14_DIGITS = 3
 O11_DRIVERS = {"budget": "Real budget authority", "fte": "Actual FTE"}
 O12_DRIVERS = {
     "budget": "Real budget authority",
@@ -669,3 +680,197 @@ def funding_figures(inputs: PaperInputs) -> OutcomeFigures:
         **o12_spans,
     }
     return OutcomeFigures(entries, o11_contrasts + o12_contrasts)
+
+
+def _unit_entry(value: float) -> dict:
+    """A contrast size as a figure, printed with as many places as it has."""
+    digits = 0 if float(value).is_integer() else len(f"{value}".split(".")[1])
+    return {"kind": "number", "value": value, "digits": digits}
+
+
+def birth_death_figures(inputs: PaperInputs) -> OutcomeFigures:
+    """O13: the total-private slope and variance split, and the supersector proxy fits.
+
+    The total-private slope is near 1 by accounting, so it is an entry and no contrast.
+    The one contrast is the proxy's primary fit (with year effects), whose denominator is
+    the mean absolute revision over every row of the proxy sample.
+    """
+    in_force = bd.forecasts_in_force(inputs.birth_death)
+    total = bd.total_private_sample(inputs.birth_death, inputs.benchmarks, in_force)
+    proxy = bd.proxy_sample(in_force, inputs.benchmarks)
+    private = bd.fit_total_private(total)
+    decomposition = bd.variance_decomposition(total)
+    entries: dict[str, dict] = {
+        "o13-total-private-slope": {
+            "kind": "number",
+            "value": private.slope,
+            "digits": 2,
+        },
+        "o13-total-private-interval": _interval(private.low, private.high, 2),
+        "o13-total-private-n": {"kind": "count", "value": private.n},
+        "o13-total-private-r-squared": {
+            "kind": "number",
+            "value": private.r_squared,
+            "digits": 2,
+        },
+        "o13-forecast-unit": _unit_entry(bd.FORECAST_UNIT),
+    }
+    names = ("revision", "error", "remainder", "covariance")
+    for name, row in zip(names, decomposition.iter_rows(named=True), strict=True):
+        entries[f"o13-variance-{name}"] = {
+            "kind": "number",
+            "value": row["value"],
+            "digits": 0,
+        }
+        entries[f"o13-variance-{name}-share"] = {
+            "kind": "number",
+            "value": row["share"],
+            "digits": 2,
+        }
+    fits = {
+        label: bd.fit_proxy(proxy, year_effects=year_effects)
+        for label, year_effects in (("primary", True), ("secondary", False))
+    }
+    for label, fit in fits.items():
+        prefix = f"o13-proxy-{label}"
+        entries |= {
+            f"{prefix}-theta": {"kind": "number", "value": fit.slope, "digits": 2},
+            f"{prefix}-interval": _interval(fit.low, fit.high, 2),
+            f"{prefix}-n": {"kind": "count", "value": fit.n},
+            f"{prefix}-clusters": {"kind": "count", "value": fit.clusters},
+        }
+    primary = fits["primary"]
+    years = proxy["benchmark_year"]
+    contrast = Contrast(
+        outcome="O13",
+        driver="Birth–death forecast size",
+        contrast=f"{bd.FORECAST_UNIT:g} thousand more forecast",
+        series="Supersectors",
+        sample=f"{years.min()}–{years.max()}",
+        low=primary.low,
+        high=primary.high,
+        unit="thousands",
+        mean_abs=proxy["revision"].abs().mean(),
+        mean_n=proxy.height,
+        fit_n=primary.n,
+        mean_clusters=years.n_unique(),
+        fit_clusters=primary.clusters,
+    )
+    return OutcomeFigures(entries, [contrast])
+
+
+def _coverage_fits_table(fits: pl.DataFrame, reading: str) -> dict:
+    """The 24 fits of one reading, each in the stage's own direction and unit."""
+    rows = []
+    for fit in fits.filter(pl.col("reading") == reading).iter_rows(named=True):
+        covariate = fit["covariate"]
+        unit = f"{sc.CONTRAST_UNIT[covariate]:g} points more"
+        rows.append(
+            [
+                _label(fit["seasonal_status"], fit["transition"]),
+                f"{O14_DRIVERS[covariate]} (per {unit})",
+                fit["form"],
+                {"kind": "count", "value": fit["n"]},
+                {"kind": "count", "value": fit["clusters"]},
+                {"kind": "number", "value": fit["contrast"], "digits": O14_DIGITS},
+                _interval(fit["low"], fit["high"], O14_DIGITS),
+            ]
+        )
+    return {
+        "kind": "table",
+        "header": [
+            "Series",
+            "Covariate",
+            "Form",
+            "n",
+            "Clusters",
+            "Contrast",
+            "95% interval",
+        ],
+        "align": "lllrrrr",
+        "rows": rows,
+    }
+
+
+def sample_coverage_figures(inputs: PaperInputs) -> OutcomeFigures:
+    """O14: the within-sector spans as contrasts, and both readings' fits as tables.
+
+    Coverage is written for less coverage, so its span is turned. The across-sector
+    fits are secondary and enter the appendix tables only.
+    """
+    panel = inputs.panel.filter(
+        pl.col("source") == "cesvinall",
+        pl.col("measure") == "level",
+        pl.col("release_stage") == "F",
+    )
+    sample = sc.revision_sample(inputs.stage_changes, panel, inputs.collection_days)
+    covariates = sc.covariates(inputs.sample_panel)
+    fits = sc.association_fits(sample, covariates)
+    spans = sc.ruled_out(fits)
+    entries: dict[str, dict] = {
+        "o14-within-fit-count": {
+            "kind": "count",
+            "value": fits.filter(pl.col("reading") == "within").height,
+        },
+        "o14-across-fit-count": {
+            "kind": "count",
+            "value": fits.filter(pl.col("reading") == "across").height,
+        },
+        "o14-within-fits": _coverage_fits_table(fits, "within"),
+        "o14-across-fits": _coverage_fits_table(fits, "across"),
+    }
+    contrasts = []
+    for covariate in sc.COVARIATES:
+        unit = sc.CONTRAST_UNIT[covariate]
+        slug = covariate.replace("_", "-")
+        entries[f"o14-{slug}-unit"] = _unit_entry(unit)
+        frame = sc.fit_frame(sample, covariates, covariate)
+        regime = {
+            "coverage": "",
+            "rse_level": " (level)",
+            "rse_change": " (one-month change)",
+        }[covariate]
+        text = (
+            f"{unit:g} points less coverage"
+            if covariate == "coverage"
+            else f"{unit:g} points more RSE{regime}"
+        )
+        for span in spans.filter(pl.col("covariate") == covariate).iter_rows(
+            named=True
+        ):
+            status, stage = span["seasonal_status"], span["transition"]
+            rows = frame.filter(
+                (pl.col("seasonal_status") == status) & (pl.col("transition") == stage)
+            )
+            keys = {
+                "seasonal_status": status,
+                "transition": stage,
+                "covariate": covariate,
+                "reading": "within",
+            }
+            fit_n, fit_clusters = _fit_sample(fits, keys)
+            low, high = span["low"], span["high"]
+            if covariate == "coverage":
+                low, high = -high, -low
+            entries[f"o14-{slug}-{_slug(status, stage)}-span"] = _interval(
+                low, high, O14_DIGITS
+            )
+            years = rows["benchmark_year"]
+            contrasts.append(
+                Contrast(
+                    outcome="O14",
+                    driver=O14_DRIVERS[covariate],
+                    contrast=text,
+                    series=_label(status, stage),
+                    sample=f"benchmark years {years.min()}–{years.max()}, main sample",
+                    low=low,
+                    high=high,
+                    unit="percentage points",
+                    mean_abs=rows["revision"].mean(),
+                    mean_n=rows.height,
+                    fit_n=fit_n,
+                    mean_clusters=years.n_unique(),
+                    fit_clusters=fit_clusters,
+                )
+            )
+    return OutcomeFigures(entries, contrasts)
