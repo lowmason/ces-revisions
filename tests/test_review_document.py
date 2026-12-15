@@ -29,7 +29,9 @@ from review_document import (
     LEDGER_OUTCOMES,
     REVIEW_PATH,
     bibliography_entries,
+    blocks,
     github_anchor,
+    grey_links,
     headings,
     is_primary,
     links,
@@ -51,7 +53,25 @@ SECTIONS = [
     "Draft disagreements resolved",
     "Annotated bibliography",
 ]
-STAGE_23_STUBS = ["Literature by driver", "Gap table"]
+STAGE_23_STUBS = ["Gap table"]
+LITERATURE_SUBSECTIONS = [
+    "Revision stages and sources",
+    "Seasonality",
+    "Collection interval",
+    "BLS funding",
+    "Sample design",
+    "Staffing",
+    "Birth–death model",
+    "The general data-revision literature",
+]
+DRIVERS = LITERATURE_SUBSECTIONS[1:-1]
+STAGE_TERMS = [
+    "first to second print",
+    "second to third print",
+    "third print to benchmark",
+    "wedge-back",
+]
+DRIVER_LEADS = ["Known.", "By revision stage.", "Open."]
 
 # Every series Req 3 names, grouped as Req 3 groups them. Calendar-predicted and residual C1 are
 # derived in roadmap Stage 12 from rows here, so they are not series of their own.
@@ -426,3 +446,48 @@ def test_only_grey_literature_links_outside_the_primary_hosts():
     for group in ["Peer-reviewed", "Agency documentation"]:
         urls = [url for entry in bibliography_entries()[group] for url in links(entry)]
         assert [url for url in urls if not is_primary(url)] == [], group
+
+
+_LABEL = re.compile(r"\*(documented|supported|asserted|contested|not found)\*")
+
+
+def literature() -> str:
+    return section(read_review(), "Literature by driver", level=2)
+
+
+def test_literature_has_its_subsections():
+    assert headings(literature(), level=3) == LITERATURE_SUBSECTIONS
+
+
+@pytest.mark.parametrize("title", LITERATURE_SUBSECTIONS)
+def test_every_literature_block_is_labeled_and_cited(title):
+    body = section(literature(), title, level=3)
+    if body.strip().startswith("**Status:** stub"):
+        return  # Task 8's test_no_stub_survives rejects any stub left at the end
+    for block in blocks(body):
+        assert _LABEL.search(block), (title, block[:80])
+        assert links(block) or "*unverified*" in block, (title, block[:80])
+        if set(links(block)) & grey_links():
+            assert "*asserted*" in block, (title, block[:80])
+
+
+@pytest.mark.parametrize("title", DRIVERS)
+def test_every_driver_has_its_three_leads(title):
+    body = section(literature(), title, level=3)
+    if body.strip().startswith("**Status:** stub"):
+        return
+    leads = [b.split("**")[1] for b in body.split("\n\n") if b.strip().startswith("**")]
+    assert leads == DRIVER_LEADS, (title, leads)
+    by_stage = next(
+        b for b in body.split("\n\n") if b.startswith("**By revision stage.**")
+    )
+    assert any(term in by_stage for term in STAGE_TERMS), title
+    assert "](#gap-table)" in next(
+        b for b in body.split("\n\n") if b.startswith("**Open.**")
+    )
+
+
+def test_literature_links_are_primary_or_grey():
+    urls = links(literature())
+    assert [u for u in urls if not is_primary(u) and u not in grey_links()] == []
+    assert not re.search(r"\]\(\.\./specs/findings/", literature())

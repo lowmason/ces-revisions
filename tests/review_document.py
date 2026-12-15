@@ -140,6 +140,35 @@ def _cells(line: str) -> list[str]:
     return [cell.strip() for cell in _UNESCAPED_PIPE.split(line.strip().strip("|"))]
 
 
+def blocks(text: str) -> list[str]:
+    """The paragraphs and bullets of a section, without headings and stub lines.
+
+    A blank line ends a block, and a line that starts a bullet starts a new one.
+    """
+    found: list[str] = []
+    current: list[str] = []
+
+    def close() -> None:
+        if current:
+            found.append(" ".join(current))
+            current.clear()
+
+    for line in outside_fences(text).splitlines():
+        stripped = line.strip()
+        if (
+            not stripped
+            or _HEADING.match(stripped)
+            or stripped.startswith("**Status:** stub")
+        ):
+            close()
+            continue
+        if stripped.startswith(("- ", "* ")) or re.match(r"\d+\. ", stripped):
+            close()
+        current.append(stripped)
+    close()
+    return found
+
+
 def links(text: str) -> list[str]:
     return _LINK.findall(text)
 

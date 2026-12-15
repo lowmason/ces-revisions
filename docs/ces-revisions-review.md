@@ -28,7 +28,62 @@ The three research drafts in `specs/completed/` are inputs to this document, nev
 
 ## Literature by driver
 
-**Status:** stub — roadmap Stage 23 writes this section: the literature on the magnitude of CES revisions, organized by the five candidate drivers (seasonality, collection interval, BLS funding, sample, and staffing), with the decomposition of revision sources running through it.
+This section reviews the published work on the size of CES revisions, not on their mean. The first subsection defines the four revision stages and the sources of a revision. Each driver subsection then states what is known, how the driver reaches each stage, and what is open. The last subsection places CES in the general data-revision literature. Each paragraph and bullet carries one label from [Evidence labels and citations](#evidence-labels-and-citations), and a citation or the *unverified* flag.
+
+### Revision stages and sources
+
+BLS publishes three sample-based estimates of each month. The second preliminary estimate comes one month after the first, and the final sample-based estimate comes two months after the first ([BLS, CES Presentation](https://www.bls.gov/opub/hom/ces/presentation.htm)). This review calls those two revisions first to second print and second to third print. The annual benchmark then re-anchors the March level to a near-complete count based mainly on unemployment-insurance tax records. That revision is third print to benchmark. BLS spreads the March difference over the 11 months before it in a linear wedge-back: February gets 11/12 of it, and the previous April gets 1/12 ([BLS, CES Calculation](https://www.bls.gov/opub/hom/ces/calculation.htm)). A not seasonally adjusted estimate becomes final nearly 2 years after its first release ([BLS, CES FAQ](https://www.bls.gov/web/empsit/cesfaq.htm)). *documented*.
+
+BLS's documentation gives four sources of a revision, and each driver subsection refers to them by these names ([BLS, CES Presentation](https://www.bls.gov/opub/hom/ces/presentation.htm)). *documented*.
+
+- **Sample.** The second and third prints add late respondents and corrected reports ([BLS, CES Presentation](https://www.bls.gov/opub/hom/ces/presentation.htm)). BLS research measures the revisions that late reports cause, and their relation to firm size, against QCEW counts ([Dixon and Tucker 2016](https://www.bls.gov/osmr/research-papers/2016/st160080.htm)). *documented*.
+- **Seasonal.** CES adjusts concurrently, so each new month's factors also revise the adjusted estimates of earlier months at the second and third prints. At each benchmark BLS reviews the models and re-adjusts the 5 most recent years ([BLS, CES seasonal adjustment technical notes](https://www.bls.gov/web/empsit/cesseasadjtn.htm)). *documented*.
+- **Benchmark.** The benchmark replaces the sample-based March level with the QCEW-based count. Its revision includes the error of the net birth–death forecast that the estimator adds each month ([BLS, CES Calculation](https://www.bls.gov/opub/hom/ces/calculation.htm); [BLS, CES birth–death FAQ](https://www.bls.gov/web/empsit/cesbdqa.htm)). *documented*.
+- **Reconstruction.** A reconstruction revises history for a change of definition or method, such as the 2003 conversion to NAICS. BLS usually brings it in with the next benchmark ([BLS, CES Presentation](https://www.bls.gov/opub/hom/ces/presentation.htm); [BLS, CES History](https://www.bls.gov/opub/hom/ces/history.htm)). *documented*.
+
+BLS's revision table gives the mean absolute revision of the seasonally adjusted over-the-month change in total nonfarm. For 2003 to the present it is 33,000 from first to second print, 34,000 from second to third print, and 51,000 from first to third. For 1979 to 2003 the same three figures are 48,000, 29,000 and 61,000 ([BLS, revisions between over-the-month estimates](https://www.bls.gov/web/empsit/cesnaicsrev.htm)). The table stops at the third print, so it has no benchmark or wedge-back figure. *documented*.
+
+The benchmark revision is larger. The March 2025 benchmark revised total nonfarm by −861,000 ([BLS, CES birth–death FAQ](https://www.bls.gov/web/empsit/cesbdqa.htm)), and this review's [benchmark ruling](#the-2024-and-2025-preliminary-and-final-benchmark-revisions) gives the 2024 and 2025 revisions in full. *documented*.
+
+### Seasonality
+
+**Status:** stub — Task 4 of plan 21 writes this subsection.
+
+### Collection interval
+
+**Status:** stub — Task 4 of plan 21 writes this subsection.
+
+### BLS funding
+
+**Status:** stub — Task 5 of plan 21 writes this subsection.
+
+### Sample design
+
+**Status:** stub — Task 5 of plan 21 writes this subsection.
+
+### Staffing
+
+**Status:** stub — Task 5 of plan 21 writes this subsection.
+
+### Birth–death model
+
+**Status:** stub — Task 5 of plan 21 writes this subsection.
+
+### The general data-revision literature
+
+The general literature asks whether a revision is news or noise. A news revision adds information that the first release could not have had, so the first release cannot forecast it. A noise revision removes measurement error, so the first release forecasts it. Mankiw and Shapiro set out this test and found that GNP revisions were large but not forecastable ([Mankiw and Shapiro 1986](https://doi.org/10.3386/w1939)). *asserted*.
+
+Later tests disagree. Faust, Rogers and Wright found little predictability in U.S. GDP revisions, but high predictability in several other G-7 countries ([Faust, Rogers and Wright 2005](https://doi.org/10.1353/mcb.2005.0029)). Aruoba found that revisions to major U.S. series have a nonzero mean, are large and are predictable, so first announcements are not rational forecasts ([Aruoba 2008](https://doi.org/10.1111/j.1538-4616.2008.00115.x)). *supported*.
+
+For payrolls, Neumark and Wascher found that preliminary CES growth estimates are not efficient forecasts. Their improved estimates cut the unanticipated part of the benchmark revision by more than 22 percent ([Neumark and Wascher 1991](https://doi.org/10.1080/07350015.1991.10509845)). Dorfman, Li and Zhang forecast the level and sign of Employment Situation revisions with a Bayesian hierarchical model ([Dorfman, Li and Zhang 2025](https://doi.org/10.1515/bejm-2024-0145)). *supported*.
+
+State-space models treat each release as a latent true value plus news and noise. Jacobs and van Norden set out this form ([Jacobs and van Norden 2011](https://doi.org/10.1016/j.jeconom.2010.04.010), *unverified*). Jacobs, Sarferaz, Sturm and van Norden show that several releases of one figure separate news from noise ([Jacobs et al. 2022](https://doi.org/10.1080/07350015.2020.1831928)). Goto, Jacobs, Sinclair and van Norden estimate latent U.S. employment from the payroll and household surveys with the payroll revision process in the model. In real time their model puts a weight near zero on the household survey ([Goto et al. 2023](https://doi.org/10.1002/jae.2995)). *supported*.
+
+Clements and Galvão estimate a vector autoregression with stochastic volatility jointly with a data-revision model, and find better density forecasts, most of all for the U.S. ([Clements and Galvão 2023](https://doi.org/10.1002/jae.2944)). It is the nearest precedent for a revision model whose scale changes over time. *supported*.
+
+These tests rest on real-time data sets that keep every vintage. Croushore and Stark describe the Philadelphia Fed's data set ([Croushore and Stark 2001](https://doi.org/10.1016/S0304-4076%2801%2900072-0), *unverified*), and its EMPLOY file holds the monthly vintages of total nonfarm payrolls ([Federal Reserve Bank of Philadelphia, EMPLOY](https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/employ)). *documented*.
+
+The work above studies the mean and the predictability of revisions. Among the references that the three research drafts cite, no published study models the variance of CES revisions with covariates. That is where this project sits. *not found*, *unverified*.
 
 ## Gap table
 
