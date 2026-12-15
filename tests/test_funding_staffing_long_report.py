@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import shutil
 from datetime import date
 from functools import cache
 
@@ -10,7 +9,7 @@ import funding_staffing_long as report_script
 import polars as pl
 import pytest
 import vintage_data
-from archive_inventory import generated_block
+from archive_inventory import generated_block, replace_generated
 
 from ces_revisions import funding_staffing_long as fsl
 from ces_revisions.annual.funding_tables import read_funding_table, read_gdpdef
@@ -31,11 +30,38 @@ BLOCKS = (
 )
 
 
+def _skeleton() -> str:
+    """The live findings file with every block emptied and its prose replaced.
+
+    The headings and the markers keep the real file's order. Each `##` section but Results
+    holds `TODO`, and a fixed line follows each block, so the prose never drifts with the
+    hand-written findings.
+    """
+    out: list[str] = []
+    for line in SKELETON.read_text(encoding="utf-8").splitlines():
+        if line.startswith(("## ", "### ")):
+            out += [line, ""]
+            if line.startswith("## ") and line != "## Results":
+                out += ["TODO", ""]
+        elif line.startswith("<!-- BEGIN GENERATED "):
+            out.append(line)
+        elif line.startswith("<!-- END GENERATED "):
+            name = line.split()[3]
+            out += [line, "", f"Prose after {name}.", ""]
+    return "# Findings\n\n" + "\n".join(out) + "\n"
+
+
 def _findings(tmp_path) -> str:
-    """A copy of the committed skeleton, which the report may rewrite."""
-    copy = tmp_path / "findings.md"
-    shutil.copy(SKELETON, copy)
-    return copy.read_text(encoding="utf-8")
+    """A fixed skeleton in a file that the report may rewrite."""
+    text = _skeleton()
+    (tmp_path / "findings.md").write_text(text, encoding="utf-8")
+    return text
+
+
+def _blanked(document: str) -> str:
+    for name in BLOCKS:
+        document = replace_generated(document, name, "")
+    return document
 
 
 @pytest.fixture(scope="session")
@@ -85,7 +111,7 @@ def test_main_fits_have_46_years():
 
 
 def test_report_fills_every_block(tmp_path, monkeypatch, built_panel, capsys):
-    _findings(tmp_path)
+    skeleton = _findings(tmp_path)
     _patch(monkeypatch, tmp_path, built_panel)
     assert report_script.main(["report"]) == 0
     document = (tmp_path / "findings.md").read_text(encoding="utf-8")
@@ -102,6 +128,7 @@ def test_report_fills_every_block(tmp_path, monkeypatch, built_panel, capsys):
         f"\n{report_script.render_by_year(fsl.fiscal_year_table(sample, covs))}\n\n"
     )
     assert "\nTODO\n" in document
+    assert _blanked(document) == _blanked(skeleton)
     out = capsys.readouterr().out
     dropped = fsl.dropped_without_level(
         absolute_revisions(vintage_data.long_panel(), vintage_data.collection_days()),
@@ -598,6 +625,12 @@ def test_the_skeleton_has_every_block_in_order_and_todo_prose():
     ):
         assert heading in text
     assert "stage11" not in text and "stage_11" not in text
+    derived = _skeleton()
+    derived_positions = [
+        derived.index(f"<!-- BEGIN GENERATED {name} -->") for name in BLOCKS
+    ]
+    assert derived_positions == sorted(derived_positions)
+    assert derived.count("\nTODO\n") == 5
 
 
 def test_main_requires_the_report_command():
