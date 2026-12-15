@@ -919,6 +919,8 @@ def test_contrast_in_thousands_uses_the_fy2025_mean_level():
         {
             "seasonal_status": ["NSA", "SA", "SA"],
             "contrast": [2.0, -0.5, 1.0],
+            "contrast_low": [1.0, -1.5, 0.5],
+            "contrast_high": [3.0, 0.5, 2.0],
             "n": [1, 2, 3],
         }
     )
@@ -929,9 +931,53 @@ def test_contrast_in_thousands_uses_the_fy2025_mean_level():
     assert got["n"].to_list() == [1, 2, 3]
 
 
+def test_contrast_interval_in_thousands_uses_the_fy2025_mean_level():
+    levels = _fy_levels(
+        [
+            (date(2024, 9, 1), "NSA", 900_000),
+            (date(2024, 10, 1), "NSA", 100_000),
+            (date(2025, 9, 1), "NSA", 200_000),
+            (date(2025, 10, 1), "NSA", 900_000),
+            (date(2024, 12, 1), "SA", 300_000),
+            (date(2025, 6, 1), "SA", 500_000),
+        ]
+    )
+    fits = pl.DataFrame(
+        {
+            "seasonal_status": ["NSA", "SA", "SA"],
+            "contrast": [2.0, -0.5, 1.0],
+            "contrast_low": [1.0, -1.5, 0.5],
+            "contrast_high": [3.0, 0.25, 2.0],
+        }
+    )
+    got = fsl.with_thousands(fits, levels)
+    assert got["contrast_low_thousands"].to_list() == pytest.approx(
+        [1500.0, -6000.0, 2000.0]
+    )
+    assert got["contrast_high_thousands"].to_list() == pytest.approx(
+        [4500.0, 1000.0, 8000.0]
+    )
+    assert got.columns == [
+        "seasonal_status",
+        "contrast",
+        "contrast_low",
+        "contrast_high",
+        "contrast_thousands",
+        "contrast_low_thousands",
+        "contrast_high_thousands",
+    ]
+
+
 def test_contrast_in_thousands_needs_a_fy2025_level_for_each_status():
     levels = _fy_levels([(date(2025, 6, 1), "NSA", 200_000)])
-    fits = pl.DataFrame({"seasonal_status": ["SA"], "contrast": [1.0]})
+    fits = pl.DataFrame(
+        {
+            "seasonal_status": ["SA"],
+            "contrast": [1.0],
+            "contrast_low": [0.5],
+            "contrast_high": [1.5],
+        }
+    )
     with pytest.raises(ValueError, match="SA"):
         fsl.with_thousands(fits, levels)
 

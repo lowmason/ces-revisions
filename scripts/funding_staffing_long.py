@@ -197,7 +197,7 @@ def _fit_cells(row: dict) -> list[str]:
 
 
 def render_fits(table: pl.DataFrame) -> str:
-    """One row per fit, with the contrast in percentage points and in thousands of jobs."""
+    """One row per fit, with the contrast and its interval in points and in thousands of jobs."""
     header = [
         "Status",
         "Transition",
@@ -209,6 +209,7 @@ def render_fits(table: pl.DataFrame) -> str:
         "SE",
         "95% CI",
         "Contrast, 10% less (thousands of jobs, FY2025 level)",
+        "95% CI, 10% less (thousands of jobs, FY2025 level)",
     ]
     rows = [
         [
@@ -217,10 +218,11 @@ def render_fits(table: pl.DataFrame) -> str:
             _three(row["contrast_se"]),
             _interval(row["contrast_low"], row["contrast_high"]),
             _one(row["contrast_thousands"]),
+            _interval(row["contrast_low_thousands"], row["contrast_high_thousands"], 1),
         ]
         for row in table.sort(FIT_KEYS).iter_rows(named=True)
     ]
-    return _table(header, rows, "llllrr" + "rrrr")
+    return _table(header, rows, "llllrr" + "rrrrr")
 
 
 def render_bridge(table: pl.DataFrame) -> str:

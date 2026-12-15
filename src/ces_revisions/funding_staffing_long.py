@@ -540,7 +540,11 @@ def fits(
 
 
 def with_thousands(fits: pl.DataFrame, levels: pl.DataFrame) -> pl.DataFrame:
-    """Adds `contrast_thousands`: the contrast at the status' mean FY2025 level, in thousands."""
+    """Adds the contrast and its interval at the status' mean FY2025 level, in thousands.
+
+    The new columns are `contrast_thousands`, `contrast_low_thousands` and
+    `contrast_high_thousands`.
+    """
     means = (
         levels.filter(fiscal_year("reference_month") == BASE_YEAR)
         .group_by("seasonal_status")
@@ -552,7 +556,11 @@ def with_thousands(fits: pl.DataFrame, levels: pl.DataFrame) -> pl.DataFrame:
     return (
         fits.join(means, on="seasonal_status", how="left", maintain_order="left")
         .with_columns(
-            contrast_thousands=pl.col("contrast") * pl.col("mean_level") / 100
+            contrast_thousands=pl.col("contrast") * pl.col("mean_level") / 100,
+            contrast_low_thousands=pl.col("contrast_low") * pl.col("mean_level") / 100,
+            contrast_high_thousands=pl.col("contrast_high")
+            * pl.col("mean_level")
+            / 100,
         )
         .drop("mean_level")
     )

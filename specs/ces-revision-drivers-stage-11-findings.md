@@ -317,40 +317,40 @@ The positive association rests on the years before FY2009. In those years revisi
 
 <!-- BEGIN GENERATED o12-fits -->
 
-| Status | Transition | Covariate | Form | n | G | Contrast, 10% less (points) | SE | 95% CI | Contrast, 10% less (thousands of jobs, FY2025 level) |
-|---|---|---|---|---:|---:|---:|---:|---:|---:|
-| NSA | F→S | Real budget | No trend | 534 | 46 | 0.005 | 0.001 | 0.003 to 0.006 | 7.6 |
-| NSA | F→S | Real budget | Trend | 534 | 46 | 0.005 | 0.001 | 0.003 to 0.007 | 8.1 |
-| NSA | F→S | Raw FTE | No trend | 534 | 46 | 0.011 | 0.003 | 0.004 to 0.018 | 16.8 |
-| NSA | F→S | Raw FTE | Trend | 534 | 46 | 0.009 | 0.002 | 0.005 to 0.014 | 14.9 |
-| NSA | F→S | Adjusted FTE | No trend | 534 | 46 | 0.004 | 0.001 | 0.003 to 0.006 | 6.8 |
-| NSA | F→S | Adjusted FTE | Trend | 534 | 46 | 0.007 | 0.002 | 0.003 to 0.011 | 10.5 |
-| NSA | F→S | Real general fund | No trend | 534 | 46 | 0.005 | 0.001 | 0.003 to 0.007 | 7.7 |
-| NSA | F→S | Real general fund | Trend | 534 | 46 | 0.006 | 0.001 | 0.003 to 0.008 | 8.8 |
-| NSA | F→T | Real budget | No trend | 533 | 46 | 0.009 | 0.001 | 0.007 to 0.011 | 14.3 |
-| NSA | F→T | Real budget | Trend | 533 | 46 | 0.005 | 0.002 | 0.001 to 0.008 | 7.8 |
-| NSA | F→T | Raw FTE | No trend | 533 | 46 | 0.012 | 0.006 | -0.000 to 0.025 | 19.7 |
-| NSA | F→T | Raw FTE | Trend | 533 | 46 | 0.009 | 0.003 | 0.003 to 0.016 | 15.0 |
-| NSA | F→T | Adjusted FTE | No trend | 533 | 46 | 0.010 | 0.001 | 0.008 to 0.012 | 15.4 |
-| NSA | F→T | Adjusted FTE | Trend | 533 | 46 | 0.009 | 0.002 | 0.004 to 0.014 | 14.4 |
-| NSA | F→T | Real general fund | No trend | 533 | 46 | 0.010 | 0.001 | 0.008 to 0.012 | 15.9 |
-| NSA | F→T | Real general fund | Trend | 533 | 46 | 0.006 | 0.002 | 0.003 to 0.010 | 10.2 |
-| SA | F→S | Real budget | No trend | 534 | 46 | 0.007 | 0.001 | 0.005 to 0.008 | 10.4 |
-| SA | F→S | Real budget | Trend | 534 | 46 | 0.005 | 0.001 | 0.003 to 0.008 | 8.3 |
-| SA | F→S | Raw FTE | No trend | 534 | 46 | 0.011 | 0.005 | 0.002 to 0.020 | 18.0 |
-| SA | F→S | Raw FTE | Trend | 534 | 46 | 0.009 | 0.003 | 0.004 to 0.015 | 15.0 |
-| SA | F→S | Adjusted FTE | No trend | 534 | 46 | 0.006 | 0.001 | 0.005 to 0.008 | 10.1 |
-| SA | F→S | Adjusted FTE | Trend | 534 | 46 | 0.007 | 0.002 | 0.003 to 0.012 | 11.6 |
-| SA | F→S | Real general fund | No trend | 534 | 46 | 0.007 | 0.001 | 0.005 to 0.009 | 10.9 |
-| SA | F→S | Real general fund | Trend | 534 | 46 | 0.006 | 0.001 | 0.003 to 0.008 | 9.1 |
-| SA | F→T | Real budget | No trend | 533 | 46 | 0.008 | 0.001 | 0.006 to 0.010 | 13.0 |
-| SA | F→T | Real budget | Trend | 533 | 46 | 0.007 | 0.001 | 0.005 to 0.010 | 11.4 |
-| SA | F→T | Raw FTE | No trend | 533 | 46 | 0.014 | 0.005 | 0.003 to 0.024 | 21.5 |
-| SA | F→T | Raw FTE | Trend | 533 | 46 | 0.011 | 0.002 | 0.006 to 0.016 | 17.9 |
-| SA | F→T | Adjusted FTE | No trend | 533 | 46 | 0.008 | 0.001 | 0.005 to 0.010 | 12.2 |
-| SA | F→T | Adjusted FTE | Trend | 533 | 46 | 0.008 | 0.002 | 0.004 to 0.012 | 12.8 |
-| SA | F→T | Real general fund | No trend | 533 | 46 | 0.008 | 0.001 | 0.006 to 0.011 | 13.4 |
-| SA | F→T | Real general fund | Trend | 533 | 46 | 0.007 | 0.001 | 0.004 to 0.010 | 11.6 |
+| Status | Transition | Covariate | Form | n | G | Contrast, 10% less (points) | SE | 95% CI | Contrast, 10% less (thousands of jobs, FY2025 level) | 95% CI, 10% less (thousands of jobs, FY2025 level) |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| NSA | F→S | Real budget | No trend | 534 | 46 | 0.005 | 0.001 | 0.003 to 0.006 | 7.6 | 5.0 to 10.1 |
+| NSA | F→S | Real budget | Trend | 534 | 46 | 0.005 | 0.001 | 0.003 to 0.007 | 8.1 | 4.6 to 11.5 |
+| NSA | F→S | Raw FTE | No trend | 534 | 46 | 0.011 | 0.003 | 0.004 to 0.018 | 16.8 | 5.9 to 27.7 |
+| NSA | F→S | Raw FTE | Trend | 534 | 46 | 0.009 | 0.002 | 0.005 to 0.014 | 14.9 | 7.9 to 22.0 |
+| NSA | F→S | Adjusted FTE | No trend | 534 | 46 | 0.004 | 0.001 | 0.003 to 0.006 | 6.8 | 4.0 to 9.6 |
+| NSA | F→S | Adjusted FTE | Trend | 534 | 46 | 0.007 | 0.002 | 0.003 to 0.011 | 10.5 | 4.1 to 16.9 |
+| NSA | F→S | Real general fund | No trend | 534 | 46 | 0.005 | 0.001 | 0.003 to 0.007 | 7.7 | 4.9 to 10.6 |
+| NSA | F→S | Real general fund | Trend | 534 | 46 | 0.006 | 0.001 | 0.003 to 0.008 | 8.8 | 4.9 to 12.7 |
+| NSA | F→T | Real budget | No trend | 533 | 46 | 0.009 | 0.001 | 0.007 to 0.011 | 14.3 | 10.5 to 18.2 |
+| NSA | F→T | Real budget | Trend | 533 | 46 | 0.005 | 0.002 | 0.001 to 0.008 | 7.8 | 2.3 to 13.2 |
+| NSA | F→T | Raw FTE | No trend | 533 | 46 | 0.012 | 0.006 | -0.000 to 0.025 | 19.7 | -0.6 to 40.0 |
+| NSA | F→T | Raw FTE | Trend | 533 | 46 | 0.009 | 0.003 | 0.003 to 0.016 | 15.0 | 5.1 to 24.9 |
+| NSA | F→T | Adjusted FTE | No trend | 533 | 46 | 0.010 | 0.001 | 0.008 to 0.012 | 15.4 | 12.2 to 18.5 |
+| NSA | F→T | Adjusted FTE | Trend | 533 | 46 | 0.009 | 0.002 | 0.004 to 0.014 | 14.4 | 6.7 to 22.1 |
+| NSA | F→T | Real general fund | No trend | 533 | 46 | 0.010 | 0.001 | 0.008 to 0.012 | 15.9 | 12.3 to 19.4 |
+| NSA | F→T | Real general fund | Trend | 533 | 46 | 0.006 | 0.002 | 0.003 to 0.010 | 10.2 | 4.8 to 15.5 |
+| SA | F→S | Real budget | No trend | 534 | 46 | 0.007 | 0.001 | 0.005 to 0.008 | 10.4 | 7.5 to 13.2 |
+| SA | F→S | Real budget | Trend | 534 | 46 | 0.005 | 0.001 | 0.003 to 0.008 | 8.3 | 4.6 to 12.1 |
+| SA | F→S | Raw FTE | No trend | 534 | 46 | 0.011 | 0.005 | 0.002 to 0.020 | 18.0 | 3.5 to 32.4 |
+| SA | F→S | Raw FTE | Trend | 534 | 46 | 0.009 | 0.003 | 0.004 to 0.015 | 15.0 | 7.0 to 23.0 |
+| SA | F→S | Adjusted FTE | No trend | 534 | 46 | 0.006 | 0.001 | 0.005 to 0.008 | 10.1 | 7.1 to 13.1 |
+| SA | F→S | Adjusted FTE | Trend | 534 | 46 | 0.007 | 0.002 | 0.003 to 0.012 | 11.6 | 4.6 to 18.7 |
+| SA | F→S | Real general fund | No trend | 534 | 46 | 0.007 | 0.001 | 0.005 to 0.009 | 10.9 | 7.8 to 14.0 |
+| SA | F→S | Real general fund | Trend | 534 | 46 | 0.006 | 0.001 | 0.003 to 0.008 | 9.1 | 4.9 to 13.4 |
+| SA | F→T | Real budget | No trend | 533 | 46 | 0.008 | 0.001 | 0.006 to 0.010 | 13.0 | 9.7 to 16.4 |
+| SA | F→T | Real budget | Trend | 533 | 46 | 0.007 | 0.001 | 0.005 to 0.010 | 11.4 | 7.5 to 15.3 |
+| SA | F→T | Raw FTE | No trend | 533 | 46 | 0.014 | 0.005 | 0.003 to 0.024 | 21.5 | 5.5 to 37.5 |
+| SA | F→T | Raw FTE | Trend | 533 | 46 | 0.011 | 0.002 | 0.006 to 0.016 | 17.9 | 10.1 to 25.7 |
+| SA | F→T | Adjusted FTE | No trend | 533 | 46 | 0.008 | 0.001 | 0.005 to 0.010 | 12.2 | 8.2 to 16.1 |
+| SA | F→T | Adjusted FTE | Trend | 533 | 46 | 0.008 | 0.002 | 0.004 to 0.012 | 12.8 | 6.2 to 19.3 |
+| SA | F→T | Real general fund | No trend | 533 | 46 | 0.008 | 0.001 | 0.006 to 0.011 | 13.4 | 9.3 to 17.4 |
+| SA | F→T | Real general fund | Trend | 533 | 46 | 0.007 | 0.001 | 0.004 to 0.010 | 11.6 | 6.9 to 16.3 |
 
 <!-- END GENERATED o12-fits -->
 

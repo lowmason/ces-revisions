@@ -482,6 +482,8 @@ def _fit_row(**override) -> dict:
         "contrast_low": -0.0341,
         "contrast_high": 0.0099,
         "contrast_thousands": -19.54,
+        "contrast_low_thousands": -54.04,
+        "contrast_high_thousands": 15.66,
     }
     return row | override
 
@@ -502,11 +504,11 @@ def test_fits_render_one_row_per_fit_with_each_figure():
     lines = report_script.render_fits(fits).splitlines()
     assert lines[2] == (
         "| NSA | F→S | Real budget | No trend | 534 | 46 | -0.012 | 0.001 "
-        "| -0.034 to 0.010 | -19.5 |"
+        "| -0.034 to 0.010 | -19.5 | -54.0 to 15.7 |"
     )
     assert lines[3] == (
         "| SA | F→T | Adjusted FTE | Trend | 533 | 46 | -0.012 | 0.001 "
-        "| -0.034 to 0.010 | -19.5 |"
+        "| -0.034 to 0.010 | -19.5 | -54.0 to 15.7 |"
     )
 
 
@@ -651,4 +653,5 @@ def test_the_o12_contrast_headers_name_the_shift():
     ).splitlines()[0]
     assert "Contrast, 10% less (points)" in fits_header
     assert "Contrast, 10% less (thousands of jobs, FY2025 level)" in fits_header
+    assert "95% CI, 10% less (thousands of jobs, FY2025 level)" in fits_header
     assert "Contrast, 10% less (points)" in bridge_header
