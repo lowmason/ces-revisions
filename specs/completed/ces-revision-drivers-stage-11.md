@@ -2,7 +2,7 @@
 
 > For agentic workers: REQUIRED NEXT SKILL: writing-plans. This spec is one plan.
 
-Status: approved design, 2026-12-14.\\
+Status: COMPLETE (2026-12-14), implemented by plan 20 (`specs/plans/completed/20-ces-revision-drivers-stage-11.md`). Approved design, 2026-12-14.\
 Source: Stage 11 of `specs/ces-revision-drivers-roadmap.md` (outcome O12), brainstormed on 2026-12-14.\
 Owner decisions: the ones in [Decisions](#decisions), all of 2026-12-14. Every other choice is marked "my call".
 
@@ -68,7 +68,7 @@ Stage 4's `fte_actual` is the Total FTE of the CBJ summary table. The FY2011 CBJ
 - **Network gate.** Every network run needs the owner's explicit yes, each time. The hosts are fraser.stlouisfed.org (Budget Appendix scans, Goldberg and Moye), www.govinfo.gov (statutes, later Appendix editions), www.dol.gov (CBJs not on disk), github.com (OMB's Public Budget Database, FY2017 edition), and api.stlouisfed.org (ALFRED).
 - **Contact address.** Only bls.gov hosts and, by the owner's ruling of 2026-12-13, dol.gov hosts get `BLS_CONTACT_EMAIL`, through `archive_inventory.open_url` and `archive_inventory.is_dol_host`. Every other host gets the generic `User-Agent`. Never print or commit the address. `fetch-alfred` keeps `FRED_API_KEY` out of every output.
 - **Rules for `data/annual/raw/` (CLAUDE.md).** Validate every payload. Stage in a gitignored cache and promote whole groups with an offline command. Give each new file a catalog row and a manifest row. `manifest` keeps the `fetched_at` of each file whose SHA-256 is unchanged. Every existing table in `data/annual/panel/` must rebuild unchanged.
-- **Page extracts (D4).** For a large PDF, commit only the pages that hold the keyed values, as a PDF, with their `pdftotext -layout` text beside them. The manifest row records the full document's URL, its SHA-256, its size and the page numbers taken. For an HTML chapter or a small PDF, commit the file whole. "Small" is the builder's threshold, stated in the plan.
+- **Page extracts (D4).** For a large PDF, commit only the pages that hold the keyed values, as a PDF, with their `pdftotext -layout` text beside them. A row of the register `data/annual/raw/extracts.csv` records the full document's URL, its SHA-256, its size and the pages or rows taken, beside the extract's own manifest row (owner, plan 20, 2026-12-14). For an HTML chapter or a small PDF, commit the file whole. "Small" is the builder's threshold, stated in the plan.
 - **Untrusted downloads.** Parse fetched files with plain parsing code. Run any one-off reading of a download with `python -I`.
 - **No interpolation.** Each month takes its fiscal year's value as a step.
 - **No model run.** OLS only, so nothing goes to Lambda.
@@ -115,7 +115,7 @@ Each group is one fetch run, one staging folder under the gitignored `data/annua
 
 ### Keyed table
 
-`data/annual/raw/manual/bls-funding-staffing-1979.csv`, in Stage 4's columns: `fiscal_year, series, value, unit, concept, reference_date, source_file, source_locator, note, owner_ruling`. The locator names the table, column and row, as Stage 4's does, and the manifest row of the extract holds the page numbers.
+`data/annual/raw/manual/bls-funding-staffing-1979.csv`, in Stage 4's columns: `fiscal_year, series, value, unit, concept, reference_date, source_file, source_locator, note, owner_ruling`. The locator names the table, column and row, as Stage 4's does, and the extracts register holds the page numbers (owner, plan 20, 2026-12-14).
 
 | Series | Fiscal years | Source | Concept |
 |---|---|---|---|
@@ -125,7 +125,7 @@ Each group is one fetch run, one staging folder under the gitignored `data/annua
 | `fte_direct_actual` | FY1980–FY2016 | Personnel Summary of the Appendix two editions later | actual direct FTE |
 | `fte_reimbursable_actual` | FY1980–FY2016 | the same table | actual reimbursable FTE |
 | `workyears_direct_total`, `workyears_overtime_holiday` | FY1979 | Personnel Summary of APP1981 | direct total compensable workyears, and the overtime and holiday hours within them (D9) |
-| `budget_authority_total_enacted`, `budget_authority_reductions` | FY1998–FY2008 | Appropriation History of the same CBJs | check-only, nominal \$ thousands |
+| `budget_authority_reductions` | FY1998–FY2008 | footnotes of the Appropriation History of the same CBJs | check-only, the sum of the footnoted reductions and rescissions, nominal \$ thousands (owner, plan 20, 2026-12-14) |
 
 - **`budget_k` (derived, not keyed).** FY1979–FY1983: the OMB general fund. FY1984–FY1997: the OMB general fund plus `budget_authority_trust_funds_enacted`. FY1998–FY2008: `budget_authority_total_final`. FY2009 on: Stage 4's `budget_authority_total`. A test checks the derived series against the workbook's `budget_k` in every year.
 - **Notes and rulings.** Each break of [Definition breaks](#definition-breaks) that touches a value is keyed as a note. FY1989's probable 556 overstatement and FY1994's unexplained 9,083 are notes. FY1979's direct FTE is derived as `workyears_direct_total` − `workyears_overtime_holiday` (D9), and a test checks the result against the workbook's 1,928.
@@ -136,7 +136,7 @@ Each check is a test on the committed files. A failure stops the work, and the s
 
 - **Ties to the source text.** Each keyed value appears in the text of its extract, in its locator's row. Scanned pages before about 1995 have OCR text. Where the OCR text lacks the value, the row is keyed from the page image with `owner_ruling` set, and the test accepts it only then. The plan lists every such row for one owner ruling.
 - **Workbook agreement.** Every keyed value equals the workbook's value in the same year. A difference stops the work.
-- **Identities (my call).** FY1998–FY2008: the Appropriation History's enacted total less its rescissions and reductions equals the final total. The enacted totals and the reductions are keyed as check-only series (`budget_authority_total_enacted`, `budget_authority_reductions`) from the same tables. No FY1987 financing identity is tested: the FY1987 values are tied to their text like every other value, and the workbook's check stays as background.
+- **Identities (my call).** FY1998–FY2008: the final total plus its footnoted reductions and rescissions equals the workbook's `total_enacted_k`. The Appropriation History prints no enacted total, so only the reductions are keyed, as a check-only series (`budget_authority_reductions`) from the footnotes of the same tables. For a year whose footnote states a cut with no dollar amount, the general-fund and trust-fund amounts in brackets in the Appendix edition that the workbook's `src_enacted` names are keyed instead, as check-only series (`appendix_general_funds_enacted`, `appendix_trust_funds_enacted`), and their sum equals the workbook's `total_enacted_k` (owner, plan 20, 2026-12-14). No FY1987 financing identity is tested: the FY1987 values are tied to their text like every other value, and the workbook's check stays as background.
 - **Overlap of the FTE sources (D1).** For FY2009–FY2016, `fte_direct_actual` from the Appendix is compared with Stage 4's `fte_actual`. A difference above 50 FTE in any year stops the work (my call: about 2% of the level, and eight times the 6-FTE gap between the FY2016 CBJ and the transition brief). The table of differences goes in the findings either way.
 - **Reimbursable shift (my call).** No stop rule. The identity that the workbook's note gives (a sum of 2,642 and 2,643) holds for the FY1993 Budget's estimates, not for the actuals: direct plus reimbursable actual FTE goes from 2,552 in FY1992 to 2,639 in FY1993. The breaks table gives the four actual values.
 - **Productivity span.** The `OPHNFB` vintage has every quarter from 1978 Q4 to 2025 Q3.

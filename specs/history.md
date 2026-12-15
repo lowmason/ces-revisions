@@ -157,3 +157,19 @@ Differences from the design:
 - Deviation (Task 4): 16 report tests, not 5. The mutant step added 11 tests that check each table cell against the library frame. Source: plan, Task 4.
 - Deviation (Task 5): the Limits list holds nine bullets, not the spec's eight. The extra one covers few clusters (G 7). A review finding changed the Answer's first sentence to "No detectable link within a sector". Source: plan, Task 5.
 - Deferred: 1 item. Source: specs/deferred_items.md, § 19-ces-revision-drivers-stage-6.
+
+## 20-ces-revision-drivers-stage-11 — 2026-12-14
+Plan: specs/plans/completed/20-ces-revision-drivers-stage-11.md · Spec: specs/completed/ces-revision-drivers-stage-11.md (retired) · Roadmap: specs/ces-revision-drivers-roadmap.md, Stage 11
+
+Differences from the design:
+- Ruling (Task 2): the vouching check also accepts the BLS Salaries and Expenses account code 16-0200-0-1-505, compared with every non-digit removed — the spec's rule is that a text vouches for the document, and the account code is as specific as the agency name — a page naming another account with the same digits would pass if wrong.
+- Ruling (Task 2): the APP1984 extract takes pages 576 and 577 — the keyed values are on 577 and the page that names BLS is 576 — one extra page in the extract if wrong.
+- Ruling (Task 5): the 12 FTE rows on HTML-derived texts tie by a one-line row window, because an HTML row spans lines and spec line 137 says "in its locator's row" — a value near its label in another row could tie falsely if wrong.
+- Ruling (Task 5): an FTE or workyears row ties as the first number printed after its row label, within BLS's account block — spec line 137 binds, and the looser rule passed estimate-column and other-account values — a few rows would need image-keyed rulings if wrong.
+- Ruling, owner (Task 5): two values are keyed from the page image: the FY1984 trust-fund supplement of 20,400 (GM85) and the FY1979 overtime and holiday workyears of 31 (APP1981), as `image_keyed` rulings (owner, 2026-12-14).
+- Ruling (Task 7): the FY1984 breaks row's treatment is "kept, no break term" — spec line 177 says no fit gains a break term, and the row's series is `budget_k` — one literal in the generated table if wrong. The plan wording gave it a general-fund treatment.
+- Ruling, contradicts spec (final review): the owner-approved copy patch's phrase "one row of OMB's Public Budget Database" in CLAUDE.md now reads "`budauth` file, committed whole", because the committed file is whole — the owner asleep, decisions delegated to the controller — the owner may restore the patch's words.
+- Deviation (Task 2): the recon's wall time was not recorded in the ledger. The findings' Measured cost says so. Source: plan, Task 2.
+- Deviation (Task 8): the `o12-fits` table also carries each interval in thousands of jobs (final review finding), and the contrast headers name the 10% shift. The report tests build their skeleton from the live file with prose reset to TODO. Source: plan, Task 8.
+- Deviation (Task 9): Sessions are recorded as one session with at least one context compaction. The recon and the CBJ read were not timed. Source: plan, Task 9.
+- Deferred: 2 items. Source: specs/deferred_items.md, § 20-ces-revision-drivers-stage-11.

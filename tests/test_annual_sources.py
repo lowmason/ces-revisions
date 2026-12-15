@@ -2,7 +2,8 @@
 
 import csv
 import os
-from datetime import UTC, datetime
+import re
+from datetime import UTC, date, datetime
 from pathlib import Path
 
 import annual_sources
@@ -222,6 +223,35 @@ def test_fetch_skips_the_o11_sources(monkeypatch, tmp_path: Path):
     assert requested == ["https://www.bls.gov/one.htm"]
 
 
+def test_fetch_skips_the_o12_sources(monkeypatch, tmp_path: Path):
+    raw_dir = tmp_path / "raw"
+    raw_dir.mkdir()
+    catalog = pl.DataFrame(
+        {
+            "role": ["statute", "technical_notes"],
+            "status": ["available", "available"],
+            "url": ["https://www.govinfo.gov/one.pdf", "https://www.bls.gov/two.htm"],
+            "file": ["govinfo/one.pdf", "bls/two.htm"],
+        }
+    )
+    requested = []
+
+    def download(url, contact, hosts):
+        requested.append(url)
+        return b"<html>new source</html>", ""
+
+    monkeypatch.setattr(raw, "RAW_DIR", raw_dir)
+    monkeypatch.setattr(raw, "read_source_catalog", lambda: catalog)
+    monkeypatch.setattr(annual_sources.shutil, "which", lambda command: "/pdftotext")
+    monkeypatch.setattr(annual_sources, "download", download)
+    monkeypatch.setattr(annual_sources, "refresh_manifest", lambda now: 0)
+    monkeypatch.setenv("BLS_CONTACT_EMAIL", "someone@example.org")
+    annual_sources.fetch_sources(
+        datetime(2026, 12, 14, tzinfo=UTC), env_file=tmp_path / "missing.env"
+    )
+    assert requested == ["https://www.bls.gov/two.htm"]
+
+
 def test_every_keyed_source_is_kept_from_the_refresh():
     catalog = raw.read_source_catalog()
     o11 = set(catalog.filter(pl.col("role").is_in(sorted(SOURCE_ROLES)))["file"])
@@ -312,8 +342,13 @@ def test_live_qcew_header_has_not_changed(monkeypatch):
 
 def test_o11_sources_are_catalogued_and_archived():
     import funding_sources
+    import funding_sources_long as long_sources
 
     from ces_revisions.annual.funding_tables import FUNDING_TABLE
+    from ces_revisions.annual.funding_tables_long import (
+        HISTORY_SOURCE_ROLES,
+        LONG_TABLE,
+    )
 
     catalog = pl.read_csv(raw.RAW_DIR / raw.SOURCE_CATALOG, infer_schema_length=0)
     by_role = {
@@ -347,8 +382,95 @@ def test_o11_sources_are_catalogued_and_archived():
         for item in row
         for path in (item["file"], funding_sources.derived(item["file"]))
     }
+    o12 = catalog.filter(pl.col("role").is_in(sorted(HISTORY_SOURCE_ROLES)))["file"]
+    o12_files = {
+        path
+        for file in o12
+        for path in (file, long_sources.derived(file), "extracts.csv")
+        if path is not None
+    } | {"alfred/ophnfb-2026-12-14.csv"}
     kept = manifest.filter(
-        ~pl.col("file").is_in([*new, raw.SOURCE_CATALOG, FUNDING_TABLE])
+        ~pl.col("file").is_in(
+            [*new, *o12_files, raw.SOURCE_CATALOG, FUNDING_TABLE, LONG_TABLE]
+        )
     )["fetched_at"]
     assert kept.len() > 0
     assert set(kept) == {"2026-09-16T14:54:07Z"}
+
+
+def test_o12_sources_are_catalogued_and_archived():
+    import funding_sources_long as long_sources
+
+    from ces_revisions.annual.funding_tables_long import (
+        HISTORY_SOURCE_ROLES,
+        LONG_TABLE,
+        read_ophnfb,
+    )
+
+    catalog = pl.read_csv(raw.RAW_DIR / raw.SOURCE_CATALOG, infer_schema_length=0)
+    rows = catalog.filter(pl.col("role").is_in(sorted(HISTORY_SOURCE_ROLES)))
+    counts = dict(rows.group_by("role").len().iter_rows())
+    assert counts == {
+        "budget_database": 1,
+        "statute": 13,
+        "budget_appendix": 39,
+        "bureau_history": 1,
+        "budget_justification_history": 2,
+        "productivity_index": 1,
+    }
+    documents = {
+        document.file: document
+        for group in long_sources.GROUPS
+        for document in long_sources.documents(group)
+    }
+    new_files = set()
+    for row in rows.rows(named=True):
+        file = row["file"]
+        new_files.add(file)
+        assert row["status"] == "available"
+        assert (raw.RAW_DIR / file).is_file()
+        if row["role"] == "productivity_index":
+            assert file not in documents
+            assert long_sources.derived(file) is None
+            continue
+        document = documents[file]
+        assert document.source_id == row["source_id"]
+        assert document.role == row["role"]
+        text_file = long_sources.derived(file)
+        if text_file is None:
+            continue
+        new_files.add(text_file)
+        text = (raw.RAW_DIR / text_file).read_text(encoding="utf-8")
+        long_sources.check_text(document, text)
+    assert {file for file in documents} == {
+        row["file"] for row in rows.rows(named=True) if row["file"] in documents
+    }
+    with (raw.RAW_DIR / long_sources.EXTRACTS).open(
+        newline="", encoding="utf-8"
+    ) as handle:
+        register = list(csv.DictReader(handle))
+    assert register
+    assert len({row["file"] for row in register}) == len(register)
+    for entry in register:
+        assert entry["file"] in set(rows["file"])
+        assert re.fullmatch(r"[0-9a-f]{64}", entry["source_sha256"])
+        assert int(entry["source_bytes"]) > long_sources.WHOLE_LIMIT_BYTES
+        assert entry["taken"] != "whole"
+    vintage, ophnfb = read_ophnfb()
+    assert f"alfred/ophnfb-{vintage.isoformat()}.json" in set(rows["file"])
+    assert ophnfb["quarter_start"].is_unique().all()
+    quarters = ophnfb.filter(
+        pl.col("quarter_start").is_between(date(1978, 10, 1), date(2025, 7, 1))
+    )["quarter_start"]
+    expected = pl.date_range(date(1978, 10, 1), date(2025, 7, 1), "3mo", eager=True)
+    assert quarters.to_list() == expected.to_list()
+    manifest = annual_sources.read_manifest(raw.RAW_DIR / raw.MANIFEST)
+    new_files.add(long_sources.EXTRACTS)
+    new_files.add(str(Path("alfred") / f"ophnfb-{vintage.isoformat()}.csv"))
+    new_stamps = manifest.filter(pl.col("file").is_in(sorted(new_files)))["fetched_at"]
+    kept = manifest.filter(
+        ~pl.col("file").is_in([*new_files, raw.SOURCE_CATALOG, LONG_TABLE])
+    )["fetched_at"]
+    assert new_stamps.len() == len(new_files)
+    assert kept.len() > 0
+    assert kept.max() < new_stamps.min()

@@ -572,3 +572,87 @@ def test_download_sends_the_contact_by_its_host_rule(monkeypatch):
         (dol, f"ces-revisions/0.1.0 ({CONTACT})"),
         (dol, "ces-revisions/0.1.0"),
     ]
+
+
+OPHNFB_VINTAGE = date(2026, 12, 14)
+
+
+def _ophnfb_body(last: date = date(2025, 7, 1)) -> bytes:
+    day = OPHNFB_VINTAGE.isoformat()
+    observations = [
+        {
+            "realtime_start": day,
+            "realtime_end": day,
+            "date": q.isoformat(),
+            "value": "55.5",
+        }
+        for q in _quarters(date(1947, 1, 1), last)
+    ]
+    return json.dumps(
+        {
+            "realtime_start": day,
+            "realtime_end": day,
+            "units": "lin",
+            "count": len(observations),
+            "observations": observations,
+        }
+    ).encode()
+
+
+def test_alfred_url_names_the_series():
+    url = funding_sources.alfred_url(OPHNFB_VINTAGE, "OPHNFB")
+    assert "series_id=OPHNFB" in url
+    assert "realtime_start=2026-12-14" in url
+    assert "realtime_end=2026-12-14" in url
+    assert funding_sources.alfred_url(date(2026, 11, 25)) == (
+        "https://api.stlouisfed.org/fred/series/observations?series_id=GDPDEF"
+        "&realtime_start=2026-11-25&realtime_end=2026-11-25&file_type=json"
+    )
+
+
+def test_alfred_csv_reads_ophnfb_through_2025_q3():
+    text = funding_sources.alfred_csv(_ophnfb_body(), OPHNFB_VINTAGE, "OPHNFB")
+    lines = text.splitlines()
+    assert lines[0] == "observation_date,OPHNFB_20261214"
+    assert lines[1] == "1947-01-01,55.5"
+    assert lines[-1].startswith("2025-07-01,")
+
+
+def test_alfred_csv_refuses_ophnfb_ending_in_2025_q2():
+    body = _ophnfb_body(last=date(2025, 4, 1))
+    with pytest.raises(ValueError, match="2025-07-01"):
+        funding_sources.alfred_csv(body, OPHNFB_VINTAGE, "OPHNFB")
+
+
+def test_fetch_alfred_stages_ophnfb_with_its_own_role(monkeypatch, tmp_path: Path):
+    fred = FakeFred(monkeypatch, _ophnfb_body())
+    assert (
+        funding_sources.fetch_alfred(OPHNFB_VINTAGE, NOW, tmp_path, series="OPHNFB")
+        == 0
+    )
+    [(url, contact)] = fred.requests
+    assert "series_id=OPHNFB" in url
+    assert contact == ""
+    [row] = funding_sources.staged_rows(tmp_path)
+    assert row["source_id"] == "ophnfb-2026-12-14"
+    assert row["role"] == "productivity_index"
+    assert row["file"] == "alfred/ophnfb-2026-12-14.json"
+    assert row["source_locator"] == "OPHNFB, ALFRED vintage 2026-12-14"
+    assert (tmp_path / "raw" / "alfred" / "ophnfb-2026-12-14.csv").exists()
+
+
+def test_fetch_alfred_series_argument_reaches_the_command(monkeypatch):
+    calls = []
+    monkeypatch.setattr(
+        funding_sources,
+        "fetch_alfred",
+        lambda vintage, now, **kwargs: calls.append(kwargs) or 0,
+    )
+    assert funding_sources.main(["fetch-alfred", "--vintage", "2026-12-14"]) == 0
+    assert (
+        funding_sources.main(
+            ["fetch-alfred", "--vintage", "2026-12-14", "--series", "OPHNFB"]
+        )
+        == 0
+    )
+    assert calls == [{}, {"series": "OPHNFB"}]

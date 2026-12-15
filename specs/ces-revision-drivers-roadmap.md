@@ -188,7 +188,7 @@ The order follows the owner's track ranking. Each core stage is a cheap answer o
 
 > Stage 10: PARKED (2026-12-13) — the owner parked it at the resume, with O6, in `specs/deferred_items.md`, § ces-revision-drivers-roadmap — 2026-12-13. Do not route it until the owner unparks it.
 
-- [ ] Stage 11: Revision size and BLS funding and staffing, FY1979–2025\
+- [x] Stage 11: Revision size and BLS funding and staffing, FY1979–2025\
       Objective: Extend the Stage 4 association back to FY1979, with the definition breaks of the longer series handled.\
       Outcomes: O12\
       Track: D\
@@ -197,6 +197,9 @@ The order follows the owner's track ranking. Each core stage is a cheap answer o
       Exit: the findings file reports the O11 association over FY1979–FY2025 with its uncertainty, beside the Stage 4 answer, with each definition break marked and the years without a staffing value stated (O12). It records the sessions used and the documents keyed.\
       Leaves out: traceability to the page of each value: O18, parked in `specs/deferred_items.md`. Point-in-time awareness: O8 in the Track B Ranked list.\
       ROUTING: brainstorming
+
+> Stage 11: COMPLETE (2026-12-14) — implemented by plan 20 (specs/plans/completed/20-ces-revision-drivers-stage-11.md). Its Handoff section names what Stage 8 consumes.
+> Next: resume the roadmap.
 
 ## Ranked list — Track A
 

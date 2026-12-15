@@ -18,6 +18,7 @@ from dotenv import dotenv_values
 
 from ces_revisions.annual import raw
 from ces_revisions.annual.funding_tables import KEYED_EARLIER_SOURCES, SOURCE_ROLES
+from ces_revisions.annual.funding_tables_long import HISTORY_SOURCE_ROLES
 
 QCEW_REVISIONS_URL = "https://www.bls.gov/cew/revisions/qcew-revisions.csv"
 PROJECT_ENV = raw.ROOT / ".project.env"
@@ -124,7 +125,7 @@ def fetch_sources(now: datetime, env_file: Path = PROJECT_ENV) -> int:
         staging = Path(directory)
         wanted = (
             (pl.col("status") == "available")
-            & ~pl.col("role").is_in(sorted(SOURCE_ROLES))
+            & ~pl.col("role").is_in(sorted(SOURCE_ROLES | HISTORY_SOURCE_ROLES))
             & ~pl.col("file").is_in(sorted(KEYED_EARLIER_SOURCES))
         )
         for row in catalog.filter(wanted).iter_rows(named=True):
