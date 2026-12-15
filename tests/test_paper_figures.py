@@ -9,6 +9,10 @@ import polars as pl
 import pytest
 from paper_data import paper_inputs
 
+from ces_revisions import funding_staffing as stage4
+from ces_revisions import funding_staffing_long as stage11
+from ces_revisions.annual.funding_tables import read_funding_table, read_gdpdef
+from ces_revisions.annual.funding_tables_long import read_long_table, read_ophnfb
 from ces_revisions.collection_window import (
     CONFIDENCE,
     CONTRAST_DAYS,
@@ -28,6 +32,7 @@ from ces_revisions.first_closing import (
 from ces_revisions.paper.figures import (
     PaperInputs,
     collection_chain_figures,
+    funding_figures,
     input_paths,
     load_inputs,
     news_share_figures,
@@ -35,6 +40,7 @@ from ces_revisions.paper.figures import (
     scale_model_figures,
     seasonal_share_figures,
 )
+from ces_revisions.paper.render import render_entry
 from ces_revisions.seasonal_share import seasonal_shares
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -485,3 +491,254 @@ def test_seasonal_share_counts_treat_exactly_0_and_1_as_inside():
     assert entries["o9-share-nsa-above-1"]["value"] == 0
     assert entries["o9-rows"]["value"] == 3
     assert entries["o9-share-adjustment-median-f-s-2003-2019"]["value"] == 0.0
+
+
+ANNUAL_RAW = ROOT / "data" / "annual" / "raw"
+FUNDING_FILES = (
+    "manual/bls-funding-staffing.csv",
+    "manual/bls-funding-staffing-1979.csv",
+)
+
+
+def test_input_paths_lists_the_funding_files():
+    listed = {
+        p.relative_to(ANNUAL_RAW).as_posix()
+        for p in input_paths(ROOT)
+        if ANNUAL_RAW in p.parents
+    }
+    assert listed == {
+        *FUNDING_FILES,
+        "alfred/gdpdef-2026-11-25.csv",
+        "alfred/ophnfb-2026-12-14.csv",
+    }
+    assert all(p.is_file() for p in input_paths(ROOT))
+
+
+@pytest.mark.parametrize(
+    "missing",
+    [
+        *(f"data/annual/raw/{name}" for name in FUNDING_FILES),
+        "data/annual/raw/alfred/gdpdef-2026-11-25.csv",
+        "data/annual/raw/alfred/ophnfb-2026-12-14.csv",
+    ],
+)
+def test_load_inputs_names_a_missing_funding_file(tmp_path, missing):
+    write_tree(tmp_path)
+    (tmp_path / missing).unlink()
+    with pytest.raises(FileNotFoundError) as error:
+        load_inputs(tmp_path)
+    assert Path(missing).name.split(".")[0].split("-2026")[0] in str(error.value)
+
+
+def recomputed_funding():
+    """Both stages' samples and fits, called in the order of their `report` commands."""
+    inputs = paper_inputs()
+    days = inputs.collection_days
+    revisions = absolute_revisions(inputs.panel, days)
+    keyed = read_funding_table(ANNUAL_RAW)
+    long = read_long_table(ANNUAL_RAW)
+    _, gdpdef = read_gdpdef(ANNUAL_RAW)
+    _, ophnfb = read_ophnfb(ANNUAL_RAW)
+    o11_sample = stage4.revision_sample(revisions, days)
+    o11_fits = stage4.funding_fits(
+        o11_sample, stage4.covariates(keyed, stage4.fiscal_year_deflator(gdpdef))
+    )
+    levels = stage11.latest_levels(inputs.panel)
+    o12_sample = stage11.revision_sample(revisions, days, levels)
+    covs = stage11.covariates(long, keyed, gdpdef, ophnfb)
+    o12_fits = stage11.fits(o12_sample, covs)
+    bridge = stage11.bridge(o12_sample, covs, o11_fits)
+    return o11_sample, o11_fits, o12_sample, o12_fits, bridge
+
+
+@pytest.mark.slow
+def test_funding_figures_match_both_stages():
+    figures = funding_figures(paper_inputs())
+    o11 = [c for c in figures.contrasts if c.outcome == "O11"]
+    o12 = [c for c in figures.contrasts if c.outcome == "O12"]
+    assert len(o11) == 8 and len(o12) == 16
+    _, o11_fits, _, o12_fits, _ = recomputed_funding()
+    for contrasts, fits, rule in (
+        (o11, o11_fits, stage4.ruled_out),
+        (o12, o12_fits, stage11.ruled_out),
+    ):
+        for row in rule(fits).iter_rows(named=True):
+            driver = next(
+                c
+                for c in contrasts
+                if c.series
+                == f"{row['seasonal_status']} {row['transition'].replace('_', '→')}"
+                and (c.low, c.high) == (row["low"], row["high"])
+            )
+            assert driver
+    for c in o11 + o12:
+        assert c.mean_n == c.fit_n and c.mean_clusters == c.fit_clusters
+    expected_excluding_zero = o12_fits.filter(
+        (pl.col("contrast_low") > 0) | (pl.col("contrast_high") < 0)
+    ).height
+    assert (
+        figures.entries["o12-excluding-zero-count"]["value"] == expected_excluding_zero
+    )
+
+
+SERIES = [(s, t) for s in ("NSA", "SA") for t in ("F_S", "F_T")]
+
+
+def series_rows(sample, status, stage):
+    return sample.filter(
+        (pl.col("seasonal_status") == status) & (pl.col("transition") == stage)
+    )
+
+
+@pytest.mark.slow
+def test_funding_contrasts_use_each_fits_own_sample_and_unit():
+    figures = funding_figures(paper_inputs())
+    o11_sample, o11_fits, o12_sample, o12_fits, _ = recomputed_funding()
+    o11 = [c for c in figures.contrasts if c.outcome == "O11"]
+    o12 = [c for c in figures.contrasts if c.outcome == "O12"]
+    assert [(c.series, c.driver) for c in o11] == [
+        (f"{s} {t.replace('_', '→')}", d)
+        for s, t in SERIES
+        for d in ("Real budget authority", "Actual FTE")
+    ]
+    assert {c.unit for c in o11} == {"thousands"}
+    assert {c.unit for c in o12} == {"percentage points"}
+    assert {c.sample for c in o11} == {"FY2009–FY2025, main sample"}
+    assert {c.sample for c in o12} == {"FY1979–FY2025, main sample"}
+    for c in o11:
+        status, stage = c.series.split(" ")[0], c.series.split(" ")[1].replace("→", "_")
+        rows = series_rows(o11_sample, status, stage).filter(
+            (pl.col("sample") == "main") & pl.col("fiscal_year").is_between(2009, 2025)
+        )
+        assert c.mean_abs == rows["absolute_revision"].mean()
+        assert c.mean_n == rows.height
+        assert c.mean_clusters == rows["fiscal_year"].n_unique()
+        fit = series_rows(o11_fits, status, stage)
+        assert set(fit["n"]) == {rows.height}
+    for c in o12:
+        status, stage = c.series.split(" ")[0], c.series.split(" ")[1].replace("→", "_")
+        rows = series_rows(o12_sample, status, stage).filter(
+            (pl.col("sample") == "main") & pl.col("fiscal_year").is_between(1979, 2025)
+        )
+        assert c.mean_abs == rows["revision_percent"].mean()
+        assert c.mean_n == rows.height
+        assert c.mean_clusters == rows["fiscal_year"].n_unique()
+        fit = series_rows(o12_fits, status, stage)
+        assert set(fit["n"]) == {rows.height}
+    assert {c.driver for c in o12} == {
+        "Real budget authority",
+        "Real general-fund budget authority",
+        "Actual direct FTE",
+        "Productivity-adjusted FTE",
+    }
+
+
+@pytest.mark.slow
+def test_funding_contrast_sizes_are_the_stage_factors():
+    figures = funding_figures(paper_inputs())
+    _, o11_fits, _, o12_fits, _ = recomputed_funding()
+    assert render_entry(figures.entries["o11-budget-contrast-percent"]) == "10%"
+    assert render_entry(figures.entries["o12-contrast-percent"]) == "10%"
+    assert render_entry(figures.entries["o11-fte-contrast-count"]) == "100"
+    texts = {
+        (c.outcome, c.driver): c.contrast
+        for c in figures.contrasts
+        if c.series == "NSA F→S"
+    }
+    assert texts == {
+        ("O11", "Real budget authority"): "10% less real budget authority",
+        ("O11", "Actual FTE"): "100 fewer actual FTE",
+        ("O12", "Real budget authority"): "10% less real budget authority",
+        (
+            "O12",
+            "Real general-fund budget authority",
+        ): "10% less real general-fund budget authority",
+        ("O12", "Actual direct FTE"): "10% less actual direct FTE",
+        ("O12", "Productivity-adjusted FTE"): "10% less productivity-adjusted FTE",
+    }
+    # The factors behind the sizes: log(0.9) on budget, 100 FTE per unit of Stage 4's FTE.
+    for row in o11_fits.iter_rows(named=True):
+        factor = math.log(0.9) if row["covariate"] == "budget" else -1.0
+        assert row["contrast"] == pytest.approx(factor * row["coefficient"])
+    for row in o12_fits.iter_rows(named=True):
+        assert row["contrast"] == pytest.approx(math.log(0.9) * row["coefficient"])
+
+
+@pytest.mark.slow
+def test_funding_entries_match_the_recomputed_fits():
+    figures = funding_figures(paper_inputs())
+    _, o11_fits, _, o12_fits, bridge = recomputed_funding()
+    entries = figures.entries
+    assert entries["o11-fit-count"]["value"] == o11_fits.height == 16
+    assert entries["o12-fit-count"]["value"] == o12_fits.height == 32
+    assert entries["o12-bridge-count"]["value"] == bridge.height == 16
+    assert render_entry(entries["o12-first-year"]) == "FY1979"
+    assert render_entry(entries["o12-last-year"]) == "FY2025"
+    assert render_entry(entries["o12-bridge-first-year"]) == "FY2009"
+    spans = {name: entry for name, entry in entries.items() if name.endswith("-span")}
+    assert len(spans) == 8 + 16
+    for outcome, fits, rule in (
+        ("o11", o11_fits, stage4.ruled_out),
+        ("o12", o12_fits, stage11.ruled_out),
+    ):
+        for row in rule(fits).iter_rows(named=True):
+            series = f"{row['seasonal_status']}-{row['transition']}".lower()
+            covariate = row["covariate"].replace("_", "-")
+            entry = spans[f"{outcome}-{covariate}-{series.replace('_', '-')}-span"]
+            assert entry == {
+                "kind": "interval",
+                "low": row["low"],
+                "high": row["high"],
+                "digits": 1 if outcome == "o11" else 3,
+                "level": CONFIDENCE,
+            }
+    for name, fits in (("o11-fits", o11_fits), ("o12-fits", o12_fits)):
+        table = entries[name]
+        assert table["kind"] == "table" and len(table["rows"]) == fits.height
+        for cells, row in zip(table["rows"], fits.iter_rows(named=True), strict=True):
+            assert (
+                cells[0]
+                == f"{row['seasonal_status']} {row['transition'].replace('_', '→')}"
+            )
+            assert cells[2] == row["form"].replace("_", " ")
+            assert cells[3]["value"] == row["n"]
+            assert cells[4]["value"] == row["clusters"]
+            assert cells[5]["value"] == row["contrast"]
+            digits = 1 if name == "o11-fits" else 3
+            assert cells[5]["digits"] == cells[6]["digits"] == digits
+            assert (cells[6]["low"], cells[6]["high"]) == (
+                row["contrast_low"],
+                row["contrast_high"],
+            )
+    drivers = [r[1] for r in entries["o11-fits"]["rows"]]
+    assert set(drivers) == {"Real budget authority", "Actual FTE"}
+    assert len(entries["o12-bridge"]["rows"]) == bridge.height
+    for cells, row in zip(
+        entries["o12-bridge"]["rows"], bridge.iter_rows(named=True), strict=True
+    ):
+        assert (cells[3]["low"], cells[3]["high"]) == (
+            row["contrast_low"],
+            row["contrast_high"],
+        )
+        assert cells[3]["digits"] == 3 and cells[5]["digits"] == 1
+        assert cells[1] == row["covariate"]
+        assert cells[4] == row["o11_label"]
+        assert (cells[5]["low"], cells[5]["high"]) == (
+            row["o11_contrast_low"],
+            row["o11_contrast_high"],
+        )
+
+
+@pytest.mark.slow
+def test_funding_excluding_zero_count_is_over_all_32_fits():
+    figures = funding_figures(paper_inputs())
+    _, _, _, o12_fits, _ = recomputed_funding()
+    count = sum(
+        1
+        for row in o12_fits.iter_rows(named=True)
+        if row["contrast_low"] > 0 or row["contrast_high"] < 0
+    )
+    assert figures.entries["o12-excluding-zero-count"] == {
+        "kind": "count",
+        "value": count,
+    }

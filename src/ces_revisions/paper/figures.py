@@ -7,6 +7,18 @@ from pathlib import Path
 
 import polars as pl
 
+from ces_revisions import funding_staffing as stage4
+from ces_revisions import funding_staffing_long as stage11
+from ces_revisions.annual.funding_tables import (
+    FUNDING_TABLE,
+    read_funding_table,
+    read_gdpdef,
+)
+from ces_revisions.annual.funding_tables_long import (
+    LONG_TABLE,
+    read_long_table,
+    read_ophnfb,
+)
 from ces_revisions.collection_window import (
     CONFIDENCE,
     CONTRAST_DAYS,
@@ -61,6 +73,19 @@ SHARE_COLUMNS = {
     "share_nsa": "nsa",
 }
 TOTAL_NONFARM_SECTOR = "00"
+# The vintage files that the funding readers open, found by glob under data/annual/raw.
+ALFRED_VINTAGES = ("alfred/gdpdef-*.csv", "alfred/ophnfb-*.csv")
+# Stage 4 states its FTE covariate in hundreds, so one unit of its contrast is 100 FTE.
+FTE_CONTRAST = 100
+# O12 contrasts are hundredths of a percentage point, so they print to three places.
+O12_DIGITS = 3
+O11_DRIVERS = {"budget": "Real budget authority", "fte": "Actual FTE"}
+O12_DRIVERS = {
+    "budget": "Real budget authority",
+    "general_fund": "Real general-fund budget authority",
+    "fte": "Actual direct FTE",
+    "fte_adjusted": "Productivity-adjusted FTE",
+}
 
 
 @dataclass(frozen=True)
@@ -119,9 +144,20 @@ def _scale_files(root: Path) -> list[Path]:
     ]
 
 
+def _funding_files(root: Path) -> list[Path]:
+    """The keyed funding tables and ALFRED vintages that `funding_figures` reads."""
+    base = root / ANNUAL_RAW
+    return [
+        base / FUNDING_TABLE,
+        base / LONG_TABLE,
+        *(path for pattern in ALFRED_VINTAGES for path in sorted(base.glob(pattern))),
+    ]
+
+
 def input_paths(root: Path) -> list[Path]:
     """Every file `load_inputs` reads."""
     return [
+        *_funding_files(root),
         *(_vintage_path(root, name) for name in VINTAGE_FILES),
         *(_annual_path(root, name) for name in ANNUAL_FILES),
         root / NEWS_SHARES,
@@ -148,6 +184,11 @@ def load_inputs(root: Path) -> PaperInputs:
         for name in ANNUAL_FILES
     }
     for path in (*_scale_files(root), root / NEWS_SHARES, root / REVIEW):
+        _require(path, root, None)
+    for pattern in ALFRED_VINTAGES:
+        if not list((root / ANNUAL_RAW).glob(pattern)):
+            raise FileNotFoundError(f"{ANNUAL_RAW}/{pattern} matches no file")
+    for path in _funding_files(root):
         _require(path, root, None)
     return PaperInputs(
         **vintage,
@@ -422,3 +463,204 @@ def seasonal_share_figures(inputs: PaperInputs) -> OutcomeFigures:
             "value": int((values > 1).sum()),
         }
     return OutcomeFigures(entries, [])
+
+
+def _fit_sample(fits: pl.DataFrame, keys: dict) -> tuple[int, int]:
+    """The n and clusters that every fit of `keys` shares, or an error when they differ."""
+    own = fits.filter(*(pl.col(key) == value for key, value in keys.items()))
+    sizes = own.select("n", "clusters").unique()
+    if sizes.height != 1:
+        raise ValueError(f"the fits of {keys} do not share one sample")
+    return sizes["n"][0], sizes["clusters"][0]
+
+
+def _span_contrasts(
+    outcome: str,
+    drivers: dict[str, str],
+    contrast_text: dict[str, str],
+    unit: str,
+    main: pl.DataFrame,
+    fits: pl.DataFrame,
+    spans: pl.DataFrame,
+    column: str,
+    digits: int,
+) -> tuple[list[Contrast], dict[str, dict]]:
+    """One contrast and one entry for each span of the no-trend and trend intervals."""
+    contrasts, entries = [], {}
+    for span in spans.iter_rows(named=True):
+        status, stage = span["seasonal_status"], span["transition"]
+        covariate = span["covariate"]
+        rows = main.filter(
+            (pl.col("seasonal_status") == status) & (pl.col("transition") == stage)
+        )
+        fit_n, fit_clusters = _fit_sample(
+            fits,
+            {
+                "seasonal_status": status,
+                "transition": stage,
+                "covariate": covariate,
+            },
+        )
+        years = rows["fiscal_year"]
+        entries[
+            f"{outcome.lower()}-{covariate.replace('_', '-')}-{_slug(status, stage)}-span"
+        ] = _interval(span["low"], span["high"], digits)
+        contrasts.append(
+            Contrast(
+                outcome=outcome,
+                driver=drivers[covariate],
+                contrast=contrast_text[covariate],
+                series=_label(status, stage),
+                sample=f"FY{years.min()}–FY{years.max()}, main sample",
+                low=span["low"],
+                high=span["high"],
+                unit=unit,
+                mean_abs=rows[column].mean(),
+                mean_n=rows.height,
+                fit_n=fit_n,
+                mean_clusters=years.n_unique(),
+                fit_clusters=fit_clusters,
+            )
+        )
+    return contrasts, entries
+
+
+def _fits_table(fits: pl.DataFrame, drivers: dict[str, str], digits: int) -> dict:
+    """A fits table: each row's contrast and interval, with its n and clusters."""
+    rows = [
+        [
+            _label(row["seasonal_status"], row["transition"]),
+            drivers[row["covariate"]],
+            row["form"].replace("_", " "),
+            {"kind": "count", "value": row["n"]},
+            {"kind": "count", "value": row["clusters"]},
+            {"kind": "number", "value": row["contrast"], "digits": digits},
+            _interval(row["contrast_low"], row["contrast_high"], digits),
+        ]
+        for row in fits.iter_rows(named=True)
+    ]
+    return {
+        "kind": "table",
+        "header": [
+            "Series",
+            "Driver",
+            "Form",
+            "n",
+            "Clusters",
+            "Contrast",
+            "95% interval",
+        ],
+        "align": "lllrrrr",
+        "rows": rows,
+    }
+
+
+def _bridge_table(bridge: pl.DataFrame) -> dict:
+    rows = [
+        [
+            _label(row["seasonal_status"], row["transition"]),
+            row["covariate"],
+            row["form"].replace("_", " "),
+            _interval(row["contrast_low"], row["contrast_high"], O12_DIGITS),
+            row["o11_label"],
+            _interval(row["o11_contrast_low"], row["o11_contrast_high"], 1),
+        ]
+        for row in bridge.iter_rows(named=True)
+    ]
+    return {
+        "kind": "table",
+        "header": [
+            "Series",
+            "Covariate",
+            "Form",
+            "O12 interval (percentage points)",
+            "O11 contrast",
+            "O11 interval (thousands)",
+        ],
+        "align": "lllrlr",
+        "rows": rows,
+    }
+
+
+def funding_figures(inputs: PaperInputs) -> OutcomeFigures:
+    """The O11 and O12 fits, spans and contrasts, called as the stages' `report` commands do."""
+    raw = inputs.annual_raw_dir
+    days = inputs.collection_days
+    revisions = absolute_revisions(inputs.panel, days)
+    keyed = read_funding_table(raw)
+    long = read_long_table(raw)
+    _, gdpdef = read_gdpdef(raw)
+    _, ophnfb = read_ophnfb(raw)
+
+    o11_sample = stage4.revision_sample(revisions, days)
+    o11_covs = stage4.covariates(keyed, stage4.fiscal_year_deflator(gdpdef))
+    o11_fits = stage4.funding_fits(o11_sample, o11_covs)
+    o11_main = o11_sample.filter(pl.col("sample") == MAIN)
+
+    levels = stage11.latest_levels(inputs.panel)
+    o12_sample = stage11.revision_sample(revisions, days, levels)
+    o12_covs = stage11.covariates(long, keyed, gdpdef, ophnfb)
+    o12_fits = stage11.fits(o12_sample, o12_covs)
+    o12_bridge = stage11.bridge(o12_sample, o12_covs, o11_fits)
+    o12_main = o12_sample.filter(
+        (pl.col("sample") == MAIN)
+        & pl.col("fiscal_year").is_between(stage11.FIRST_YEAR, stage11.LAST_FIT_YEAR)
+    )
+
+    shrink = 1 - math.exp(stage11.CONTRAST_FACTOR)
+    percent = {"kind": "percent", "value": shrink, "digits": 0, "scale": 100}
+    budget_text = f"{round(shrink * 100)}% less"
+    o11_text = {
+        "budget": f"{budget_text} real budget authority",
+        "fte": f"{FTE_CONTRAST} fewer actual FTE",
+    }
+    o12_text = {
+        covariate: f"{budget_text} {name[0].lower()}{name[1:]}"
+        for covariate, name in O12_DRIVERS.items()
+    }
+    o11_contrasts, o11_spans = _span_contrasts(
+        "O11",
+        O11_DRIVERS,
+        o11_text,
+        "thousands",
+        o11_main,
+        o11_fits,
+        stage4.ruled_out(o11_fits),
+        "absolute_revision",
+        1,
+    )
+    o12_contrasts, o12_spans = _span_contrasts(
+        "O12",
+        O12_DRIVERS,
+        o12_text,
+        "percentage points",
+        o12_main,
+        o12_fits,
+        stage11.ruled_out(o12_fits),
+        "revision_percent",
+        O12_DIGITS,
+    )
+    excluding_zero = o12_fits.filter(
+        (pl.col("contrast_low") > 0) | (pl.col("contrast_high") < 0)
+    ).height
+    entries: dict[str, dict] = {
+        "o11-budget-contrast-percent": percent,
+        "o11-fte-contrast-count": {"kind": "count", "value": FTE_CONTRAST},
+        "o11-fit-count": {"kind": "count", "value": o11_fits.height},
+        "o11-fits": _fits_table(o11_fits, O11_DRIVERS, 1),
+        "o12-contrast-percent": percent,
+        "o12-first-year": {"kind": "text", "value": f"FY{stage11.FIRST_YEAR}"},
+        "o12-last-year": {"kind": "text", "value": f"FY{stage11.LAST_FIT_YEAR}"},
+        "o12-bridge-first-year": {
+            "kind": "text",
+            "value": f"FY{stage11.BRIDGE_FIRST_YEAR}",
+        },
+        "o12-fit-count": {"kind": "count", "value": o12_fits.height},
+        "o12-bridge-count": {"kind": "count", "value": o12_bridge.height},
+        "o12-excluding-zero-count": {"kind": "count", "value": excluding_zero},
+        "o12-fits": _fits_table(o12_fits, O12_DRIVERS, O12_DIGITS),
+        "o12-bridge": _bridge_table(o12_bridge),
+        **o11_spans,
+        **o12_spans,
+    }
+    return OutcomeFigures(entries, o11_contrasts + o12_contrasts)
