@@ -1307,7 +1307,7 @@ def test_compute_figures_has_the_fifty_three_headline_rows():
     leaks = [
         name
         for name, entry in result["figures"].items()
-        if not name.startswith(("headline-", "tier-", "o1-tiers"))
+        if not name.startswith(("headline-", "tier-"))
         and not name.endswith("-tiers")
         and any(word in json.dumps(entry) for word in tier_words)
     ]
