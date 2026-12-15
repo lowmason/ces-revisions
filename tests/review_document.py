@@ -14,6 +14,7 @@ FINDINGS_PATH = (
 
 EVIDENCE_LABELS = ("documented", "supported", "asserted", "contested", "not found")
 LEDGER_OUTCOMES = ("read", "metadata only", "refused", "not found")
+BIBLIOGRAPHY_GROUPS = ["Peer-reviewed", "Agency documentation", "Grey literature"]
 
 # Req 20's primary sources are BLS, CRS, GAO, DOL/OMB, and the journal. The inventory also cites
 # the custodians of other primary records: Congress and the Government Publishing Office, the
@@ -66,6 +67,27 @@ def read_findings() -> str:
 def read_ledger() -> list[dict[str, str]]:
     """The sources-checked table of the Stage 7 findings, one row per candidate reference."""
     return tables(section(read_findings(), "Sources checked", level=2))[0]
+
+
+def bibliography_entries() -> dict[str, list[str]]:
+    """Each bibliography group's bullet lines, keyed by the group's h3 heading."""
+    body = section(read_review(), "Annotated bibliography", level=2)
+    return {
+        group: [
+            line
+            for line in section(body, group, level=3).splitlines()
+            if line.startswith("- ")
+        ]
+        for group in BIBLIOGRAPHY_GROUPS
+    }
+
+
+def grey_links() -> set[str]:
+    return {
+        url
+        for entry in bibliography_entries()["Grey literature"]
+        for url in links(entry)
+    }
 
 
 def outside_fences(text: str) -> str:

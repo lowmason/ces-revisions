@@ -24,9 +24,11 @@ from archive_inventory import (
     vintages_from_rows,
 )
 from review_document import (
+    BIBLIOGRAPHY_GROUPS,
     EVIDENCE_LABELS,
     LEDGER_OUTCOMES,
     REVIEW_PATH,
+    bibliography_entries,
     github_anchor,
     headings,
     is_primary,
@@ -49,7 +51,7 @@ SECTIONS = [
     "Draft disagreements resolved",
     "Annotated bibliography",
 ]
-STAGE_23_STUBS = ["Literature by driver", "Gap table", "Annotated bibliography"]
+STAGE_23_STUBS = ["Literature by driver", "Gap table"]
 
 # Every series Req 3 names, grouped as Req 3 groups them. Calendar-predicted and residual C1 are
 # derived in roadmap Stage 12 from rows here, so they are not series of their own.
@@ -402,3 +404,25 @@ def test_every_ledger_outcome_is_known():
         assert re.fullmatch(r"20\d\d-\d\d-\d\d", row["Accessed"]), row["Source"]
         if row["Outcome"] in {"read", "metadata only"}:
             assert len(links(row["Link"])) == 1, row["Source"]
+
+
+def test_bibliography_has_its_three_groups():
+    body = section(read_review(), "Annotated bibliography", level=2)
+    assert headings(body, level=3) == BIBLIOGRAPHY_GROUPS
+
+
+def test_every_bibliography_entry_is_complete():
+    for group, entries in bibliography_entries().items():
+        assert entries, group
+        for entry in entries:
+            cited = links(entry)
+            assert cited or "*unverified*" in entry, entry[:80]
+            assert len(cited) <= 1, entry[:80]
+            if cited:
+                assert re.search(r"accessed 20\d\d-\d\d-\d\d", entry), entry[:80]
+
+
+def test_only_grey_literature_links_outside_the_primary_hosts():
+    for group in ["Peer-reviewed", "Agency documentation"]:
+        urls = [url for entry in bibliography_entries()[group] for url in links(entry)]
+        assert [url for url in urls if not is_primary(url)] == [], group
