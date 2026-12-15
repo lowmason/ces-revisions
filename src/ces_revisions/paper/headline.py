@@ -1,5 +1,6 @@
 """The headline rows: each driver bound in percent of its own mean revision, and its tier."""
 
+import math
 from dataclasses import dataclass
 
 from ces_revisions.paper.figures import Contrast
@@ -79,6 +80,10 @@ def grade(low_percent: float, high_percent: float) -> str:
 
     A bound exactly at a cut counts as inside it.
     """
+    if not (math.isfinite(low_percent) and math.isfinite(high_percent)):
+        raise ValueError(
+            f"cannot grade the bounds {low_percent} and {high_percent}: not finite"
+        )
     reach = max(abs(low_percent), abs(high_percent))
     if reach <= TIGHT_PERCENT:
         return "tight"
@@ -92,6 +97,8 @@ def _check_denominator(contrast: Contrast) -> None:
     name = f"{contrast.outcome} {contrast.driver} {contrast.series}"
     if contrast.mean_abs is None or contrast.mean_abs <= 0:
         raise ValueError(f"{name} has no positive mean absolute revision")
+    if not math.isfinite(contrast.mean_abs):
+        raise ValueError(f"{name} has a mean absolute revision that is not finite")
     if contrast.mean_n != contrast.fit_n:
         raise ValueError(
             f"{name} takes its mean over {contrast.mean_n} rows "
@@ -108,6 +115,11 @@ def headline_rows(contrasts: list[Contrast]) -> list[HeadlineRow]:
     """Grade each contrast; refuse a row whose mean is not over its fit's own sample."""
     rows = []
     for contrast in contrasts:
+        if not (math.isfinite(contrast.low) and math.isfinite(contrast.high)):
+            raise ValueError(
+                f"{contrast.outcome} {contrast.driver} {contrast.series} "
+                "has an interval bound that is not finite"
+            )
         if contrast.unit != "ratio":
             _check_denominator(contrast)
         low, high = relative_interval(contrast)

@@ -513,3 +513,40 @@ def test_compute_figures_runs_each_outcome_function_on_the_inputs(monkeypatch):
     monkeypatch.setattr(figures, "OUTCOME_FUNCTIONS", (spy, spy))
     compute_figures("inputs")
     assert seen == ["inputs", "inputs"]
+
+
+# --- non-finite inputs refuse -----------------------------------------------------
+
+NAN = float("nan")
+INF = float("inf")
+
+
+@pytest.mark.parametrize(
+    "low, high", [(NAN, 10.0), (10.0, NAN), (-INF, 1.0), (1.0, INF)]
+)
+def test_grade_refuses_a_bound_that_is_not_finite(low, high):
+    with pytest.raises(ValueError, match="finite"):
+        headline.grade(low, high)
+
+
+@pytest.mark.parametrize(
+    "low, high", [(NAN, 1.0), (-1.0, NAN), (-INF, 1.0), (-1.0, INF)]
+)
+def test_a_row_with_a_bound_that_is_not_finite_refuses_and_names_the_row(low, high):
+    with pytest.raises(ValueError, match=r"O1 Window NSA F→S.*finite"):
+        headline_rows([contrast(low, high)])
+
+
+@pytest.mark.parametrize("low, high", [(NAN, 1.0), (0.5, NAN)])
+def test_a_ratio_row_with_a_bound_that_is_not_finite_refuses(low, high):
+    row = contrast(
+        low, high, mean=None, unit="ratio", n=(None, None), clusters=(None, None)
+    )
+    with pytest.raises(ValueError, match=r"O1 Window NSA F→S.*finite"):
+        headline_rows([row])
+
+
+@pytest.mark.parametrize("mean", [NAN, INF])
+def test_a_native_row_with_a_mean_that_is_not_finite_refuses(mean):
+    with pytest.raises(ValueError, match=r"O1 Window NSA F→S.*finite"):
+        headline_rows([contrast(-1.0, 1.0, mean=mean)])
