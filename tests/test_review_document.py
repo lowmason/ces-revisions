@@ -24,13 +24,20 @@ from archive_inventory import (
     vintages_from_rows,
 )
 from review_document import (
+    BIBLIOGRAPHY_GROUPS,
     EVIDENCE_LABELS,
+    LEDGER_OUTCOMES,
     REVIEW_PATH,
+    bibliography_entries,
+    blocks,
     github_anchor,
+    grey_links,
     headings,
     is_primary,
     links,
     outside_fences,
+    read_findings,
+    read_ledger,
     read_review,
     section,
     tables,
@@ -46,7 +53,31 @@ SECTIONS = [
     "Draft disagreements resolved",
     "Annotated bibliography",
 ]
-STAGE_23_STUBS = ["Literature by driver", "Gap table", "Annotated bibliography"]
+GAP_COLUMNS = [
+    "Question",
+    "Closest existing work",
+    "Why it falls short",
+    "Data needed",
+    "Feasibility from public sources",
+]
+LITERATURE_SUBSECTIONS = [
+    "Revision stages and sources",
+    "Seasonality",
+    "Collection interval",
+    "BLS funding",
+    "Sample design",
+    "Staffing",
+    "Birth–death model",
+    "The general data-revision literature",
+]
+DRIVERS = LITERATURE_SUBSECTIONS[1:-1]
+STAGE_TERMS = [
+    "first to second print",
+    "second to third print",
+    "third print to benchmark",
+    "wedge-back",
+]
+DRIVER_LEADS = ["Known.", "By revision stage.", "Open."]
 
 # Every series Req 3 names, grouped as Req 3 groups them. Calendar-predicted and residual C1 are
 # derived in roadmap Stage 12 from rows here, so they are not series of their own.
@@ -153,13 +184,6 @@ CONVENTION_BREAKS = {
 
 def test_top_level_sections_appear_in_order():
     assert headings(read_review(), level=2) == SECTIONS
-
-
-@pytest.mark.parametrize("title", STAGE_23_STUBS)
-def test_literature_sections_are_stubs_that_stage_23_writes(title):
-    body = section(read_review(), title, level=2)
-    assert "**Status:** stub" in body
-    assert "Stage 23" in body
 
 
 def test_inventory_groups_are_the_req_3_groups():
@@ -378,3 +402,199 @@ def test_no_parameterized_marker_survives(marker):
         text[max(0, m.start() - 40) : m.end() + 40] for m in re.finditer(marker, text)
     ]
     assert not found, found[:3]
+
+
+def test_findings_file_has_its_sections():
+    assert headings(read_findings(), level=2) == [
+        "Question",
+        "Answer",
+        "Sources checked",
+        "Limits",
+        "Measured cost",
+    ]
+
+
+def test_every_ledger_outcome_is_known():
+    rows = read_ledger()
+    assert rows
+    assert list(rows[0]) == ["Source", "Link", "Accessed", "Outcome", "Used in"]
+    for row in rows:
+        assert row["Outcome"] in LEDGER_OUTCOMES, row["Source"]
+        assert re.fullmatch(r"20\d\d-\d\d-\d\d", row["Accessed"]), row["Source"]
+        if row["Outcome"] in {"read", "metadata only"}:
+            assert len(links(row["Link"])) == 1, row["Source"]
+
+
+def test_bibliography_has_its_three_groups():
+    body = section(read_review(), "Annotated bibliography", level=2)
+    assert headings(body, level=3) == BIBLIOGRAPHY_GROUPS
+
+
+def test_every_bibliography_entry_is_complete():
+    for group, entries in bibliography_entries().items():
+        assert entries, group
+        for entry in entries:
+            cited = links(entry)
+            assert cited or "*unverified*" in entry, entry[:80]
+            assert len(cited) <= 1, entry[:80]
+            if cited:
+                assert re.search(r"accessed 20\d\d-\d\d-\d\d", entry), entry[:80]
+
+
+def test_only_grey_literature_links_outside_the_primary_hosts():
+    for group in ["Peer-reviewed", "Agency documentation"]:
+        urls = [url for entry in bibliography_entries()[group] for url in links(entry)]
+        assert [url for url in urls if not is_primary(url)] == [], group
+
+
+_LABEL = re.compile(r"\*(documented|supported|asserted|contested|not found)\*")
+
+
+def literature() -> str:
+    return section(read_review(), "Literature by driver", level=2)
+
+
+def test_literature_has_its_subsections():
+    assert headings(literature(), level=3) == LITERATURE_SUBSECTIONS
+
+
+@pytest.mark.parametrize("title", LITERATURE_SUBSECTIONS)
+def test_every_literature_block_is_labeled_and_cited(title):
+    body = section(literature(), title, level=3)
+    if body.strip().startswith("**Status:** stub"):
+        return  # Task 8's test_no_stub_survives rejects any stub left at the end
+    for block in blocks(body):
+        assert _LABEL.search(block), (title, block[:80])
+        assert links(block) or "*unverified*" in block, (title, block[:80])
+        if set(links(block)) & grey_links():
+            assert "*asserted*" in block, (title, block[:80])
+
+
+@pytest.mark.parametrize("title", DRIVERS)
+def test_every_driver_has_its_three_leads(title):
+    body = section(literature(), title, level=3)
+    if body.strip().startswith("**Status:** stub"):
+        return
+    leads = [b.split("**")[1] for b in body.split("\n\n") if b.strip().startswith("**")]
+    assert leads == DRIVER_LEADS, (title, leads)
+    by_stage = next(
+        b for b in body.split("\n\n") if b.startswith("**By revision stage.**")
+    )
+    assert any(term in by_stage for term in STAGE_TERMS), title
+    assert "](#gap-table)" in next(
+        b for b in body.split("\n\n") if b.startswith("**Open.**")
+    )
+
+
+def test_literature_links_are_primary_or_grey():
+    urls = links(literature())
+    assert [u for u in urls if not is_primary(u) and u not in grey_links()] == []
+    assert not re.search(r"\]\(\.\./specs/findings/", literature())
+
+
+def test_first_closing_rule_is_cited_only_as_the_owners():
+    body = section(literature(), "Collection interval", level=3)
+    mentions = [b for b in blocks(body) if "first closing" in b and "week before" in b]
+    assert mentions
+    for block in mentions:
+        assert "(owner, 2026-11-17)" in block, block[:80]
+
+
+def gap_rows() -> list[dict[str, str]]:
+    found = tables(section(read_review(), "Gap table", level=2))
+    assert len(found) == 1
+    return found[0]
+
+
+def test_gap_table_has_its_columns_and_no_placeholder():
+    rows = gap_rows()
+    assert len(rows) >= 12
+    assert list(rows[0]) == GAP_COLUMNS
+    for row in rows:
+        assert not [
+            c for c, v in row.items() if v.strip("*_ ").lower() in PLACEHOLDER_CELLS
+        ]
+        assert re.match(r"(High|Medium|Low)\b", row["Feasibility from public sources"])
+        closest = row["Closest existing work"]
+        assert (
+            links(closest)
+            or re.search(r"\]\(\.\./specs/findings/", closest)
+            or "*not found*" in closest
+        )
+
+
+def test_project_findings_are_labeled_and_only_in_the_gap_table():
+    for row in gap_rows():
+        for cell in row.values():
+            if "../specs/findings/" in cell:
+                assert "this project's unpublished result" in cell, cell[:80]
+    text = read_review()
+    outside = text.replace(section(text, "Gap table", level=2), "")
+    assert "../specs/findings/" not in outside
+
+
+def test_gap_links_are_primary_or_grey():
+    urls = links(section(read_review(), "Gap table", level=2))
+    assert [u for u in urls if not is_primary(u) and u not in grey_links()] == []
+    for row in gap_rows():
+        for cell in row.values():
+            if set(links(cell)) & grey_links():
+                assert "*asserted*" in cell, cell[:80]
+
+
+def test_2011_birth_death_row_states_both_figures():
+    inventory = section(read_review(), "Data-availability inventory", level=2)
+    (table,) = tables(section(inventory, "Net birth–death", level=3))
+    row = next(r for r in table if r["Series"] == "`birth_death_forecast_vs_realized`")
+    cell = row["Hand-build constraint"]
+    for text in ["12,000 below", "437", "427", "*contested*", "O13"]:
+        assert text in cell, text
+    assert row["Evidence"] == "*documented*"
+
+
+def test_no_stub_survives():
+    assert "**Status:** stub" not in read_review()
+
+
+def test_bibliography_is_exactly_the_cited_set():
+    cited = set(links(literature())) | set(
+        links(section(read_review(), "Gap table", level=2))
+    )
+    listed = {
+        url
+        for entries in bibliography_entries().values()
+        for e in entries
+        for url in links(e)
+    }
+    assert cited - listed == set()
+    assert listed - cited == set()
+
+
+def test_every_bibliography_link_is_in_the_ledger():
+    ledger = {
+        url
+        for row in read_ledger()
+        if row["Outcome"] in {"read", "metadata only"}
+        for url in links(row["Link"])
+    }
+    listed = {
+        url
+        for entries in bibliography_entries().values()
+        for e in entries
+        for url in links(e)
+    }
+    assert listed - ledger == set()
+    assert all(row["Used in"] != "pending" for row in read_ledger())
+
+
+def test_metadata_only_sources_back_only_unverified_claims():
+    thin = {
+        url
+        for row in read_ledger()
+        if row["Outcome"] == "metadata only"
+        for url in links(row["Link"])
+    }
+    prose = blocks(literature()) + [r["Closest existing work"] for r in gap_rows()]
+    for block in prose:
+        if thin & set(links(block)):
+            assert "*unverified*" in block, block[:80]
