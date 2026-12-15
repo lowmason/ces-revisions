@@ -10,30 +10,37 @@ Over FY1979–FY2025, were BLS's leaner fiscal years also its years of larger to
 
 Yes over FY1979–FY2025, as an association. Within FY2009–FY2025 alone, no: the bridge fits agree with Stage 4's answer of no association. Over 46 fiscal years, leaner years went with larger revisions, for all four covariates and all four series. All 32 point contrasts are positive. Of the 32 intervals, 31 exclude zero, and one includes it (lower bound −0.000). This is a result about association in OLS fits with errors clustered by fiscal year. It is not a causal result (Limits).
 
-A contrast is the change in the mean absolute revision, in percentage points of the level, for 10% less of the covariate. A positive value means that leaner years had larger revisions. The span is the range from the lowest bound to the highest bound of the 95% intervals without and with a linear trend in the fiscal year (spec § Fit). The data rule out values outside the span. The O12 spans come from the fits table. The Stage 4 spans are copied from its findings, in thousands of jobs, for 10% less real budget authority and for 100 fewer FTE.
+A contrast is the change in the mean absolute revision, in percentage points of the level, for 10% less of the covariate. A positive value means that leaner years had larger revisions. The span is the range from the lowest bound to the highest bound of the 95% intervals without and with a linear trend in the fiscal year (spec § Fit). The data rule out values outside the span. The O12 spans come from the fits table: the first table takes the points interval, and the second takes the interval in thousands of jobs at the FY2025 mean level. The Stage 4 spans are copied from its findings, in thousands of jobs, for 10% less real budget authority and for 100 fewer FTE.
 
-| Series | Real budget (points) | Real general fund (points) | Raw FTE (points) | Adjusted FTE (points) | Stage 4: real budget −10% (thousands) | Stage 4: 100 fewer FTE (thousands) |
+| Series | Real budget (points) | Real general fund (points) | Raw FTE (points) | Adjusted FTE (points) |
+|---|---:|---:|---:|---:|
+| NSA F→S | 0.003 to 0.007 | 0.003 to 0.008 | 0.004 to 0.018 | 0.003 to 0.011 |
+| NSA F→T | 0.001 to 0.011 | 0.003 to 0.012 | −0.000 to 0.025 | 0.004 to 0.014 |
+| SA F→S | 0.003 to 0.008 | 0.003 to 0.009 | 0.002 to 0.020 | 0.003 to 0.012 |
+| SA F→T | 0.005 to 0.010 | 0.004 to 0.011 | 0.003 to 0.024 | 0.004 to 0.012 |
+
+| Series | Real budget −10% (thousands) | Real general fund −10% (thousands) | Raw FTE −10% (thousands) | Adjusted FTE −10% (thousands) | Stage 4: real budget −10% (thousands) | Stage 4: 100 fewer FTE (thousands) |
 |---|---:|---:|---:|---:|---:|---:|
-| NSA F→S | 0.003 to 0.007 | 0.003 to 0.008 | 0.004 to 0.018 | 0.003 to 0.011 | −40.9 to 40.2 | −8.5 to 2.6 |
-| NSA F→T | 0.001 to 0.011 | 0.003 to 0.012 | −0.000 to 0.025 | 0.004 to 0.014 | −31.8 to 38.5 | −5.9 to 4.5 |
-| SA F→S | 0.003 to 0.008 | 0.003 to 0.009 | 0.002 to 0.020 | 0.003 to 0.012 | −32.9 to 15.6 | −7.7 to 1.3 |
-| SA F→T | 0.005 to 0.010 | 0.004 to 0.011 | 0.003 to 0.024 | 0.004 to 0.012 | −21.3 to 29.7 | −12.2 to 6.6 |
+| NSA F→S | 4.6 to 11.5 | 4.9 to 12.7 | 5.9 to 27.7 | 4.0 to 16.9 | −40.9 to 40.2 | −8.5 to 2.6 |
+| NSA F→T | 2.3 to 18.2 | 4.8 to 19.4 | −0.6 to 40.0 | 6.7 to 22.1 | −31.8 to 38.5 | −5.9 to 4.5 |
+| SA F→S | 4.6 to 13.2 | 4.9 to 14.0 | 3.5 to 32.4 | 4.6 to 18.7 | −32.9 to 15.6 | −7.7 to 1.3 |
+| SA F→T | 7.5 to 16.4 | 6.9 to 17.4 | 5.5 to 37.5 | 6.2 to 19.3 | −21.3 to 29.7 | −12.2 to 6.6 |
 
-- **Size.** The point contrasts run from 0.004 to 0.014 percentage points for each 10% less. At the FY2025 level that is 6.8 to 21.5 thousand jobs (fits table). The generated tables give the intervals in points only, so the spans above are in points.
-- **What is ruled out.** The data rule out no association, and they rule out an inverse one, for every fit except NSA F→T raw FTE without a trend. That interval runs from −0.000 to 0.025. The data also rule out large associations: no span goes above 0.025 points for 10% less.
+- **Size.** The point contrasts run from 0.004 to 0.014 percentage points for each 10% less. At the FY2025 level that is 6.8 to 21.5 thousand jobs (fits table). The fits table gives each interval in points and in thousands of jobs, and the two span tables above take one unit each.
+- **What is ruled out.** The data rule out no association, and they rule out an inverse one, for every fit except NSA F→T raw FTE without a trend. That interval runs from −0.000 to 0.025 points, or −0.6 to 40.0 thousand jobs. In thousands of jobs, the upper bounds are not small. The highest, 40.0 thousand jobs for 10% less raw FTE (NSA F→T), is about Stage 4's own upper bound of 40.2 thousand, which Stage 4's findings say rules out little. For the two budget series the upper bounds are lower, 11.5 to 19.4 thousand.
 - **Covariates.** Real budget and real general fund usually give the narrowest spans. Raw FTE gives the widest. The general-fund series leaves out the trust-fund amount that enters `budget_k` in FY1984 (D5). Its contrasts are within 0.001 points of the real-budget contrasts in all eight pairs. So the FY1984 accounting change does not drive the budget result. Adjusting FTE for productivity narrows the FTE spans, and its point contrasts are smaller without a trend.
 - **Trend.** The trend form keeps every point contrast positive. It widens the budget intervals much less than in Stage 4. Over 46 years real budget authority does not move like a straight line. It rose from 320,156 thousand FY2025 dollars in FY1982, its lowest, to 876,374 in FY2010, its highest, and then fell.
 - **Leave one year out.** No refit changes the sign. The refit contrasts run from 0.004 to 0.015. FY1982 is the year whose removal moves the contrast most in 24 of the 32 fits, FY1980 in 7, and FY1981 in 1. FY1984 is never the year that moves a fit most. FY1982 had the lowest real budget and the largest NSA F→T mean revision (0.148).
-- **Beside Stage 4.** The units differ. Stage 4 gives thousands of jobs, and its FTE contrast is 100 fewer FTE, not 10% fewer. So only the bridge fits compare like with like.
+- **Beside Stage 4.** The units differ for FTE: Stage 4's FTE contrast is 100 fewer FTE, not 10% fewer. For real budget, both stages give thousands of jobs for 10% less. The 46-year budget spans (2.3 to 18.2 thousand at their widest) are much narrower than Stage 4's (−40.9 to 40.2 at their widest), and they exclude zero. But in each series their upper bounds (11.5 to 18.2) are above the upper bounds of Stage 4's intervals without a trend (6.7 to 12.2). So the 46-year fits do not lower the largest budget association that the data allow. The narrowing comes from the years before FY2009. It does not narrow what the data say about FY2009–FY2025: there the bridge fits still include zero. So only the bridge fits compare like with like.
 - **Bridge fits.** Over FY2009–FY2025 only, in O12's unit and log form, all 16 intervals include zero. Fourteen of the 16 point contrasts are negative. That agrees with Stage 4's answer of no association. So the change from Stage 4's answer comes from the longer span, not from the new unit or the log form. The bridge budget intervals with a trend are again much wider than without one, as in Stage 4.
 
 The positive association rests on the years before FY2009. In those years revision size fell as funding and staffing grew. The NSA F→T mean ran from 0.070 to 0.148 percent in FY1979–FY1991, and from 0.021 to 0.048 percent in FY2004–FY2025 (by-year table). Many other things changed over the same years (Limits). A linear trend takes out only a straight-line part of that change.
 
 ## Data and sources
 
-- **Revisions.** Stage 1's `absolute_revisions`: total nonfarm, NSA and SA, F→S and F→T, from the built `data/panel/`. Each is divided by the same month's level in the `cesvinall` vintage `cesvinall:2026-01`, NSA for NSA and SA for SA, and multiplied by 100 (D7). The report counts 2,246 revision rows, of which 22 have no level and are dropped.
+- **Revisions.** Stage 1's `absolute_revisions`: total nonfarm, NSA and SA, F→S and F→T, from the built `data/panel/`. Each is divided by the same month's level in the `cesvinall` vintage `cesvinall:2026-01`, NSA for NSA and SA for SA, and multiplied by 100 (D7). The FY1979–FY2026 span holds 2,268 revision rows. The report drops the 22 that have no level, reference months 2026-02 on, and keeps 2,246: 2,134 in the main sample, 88 in March 2020 to December 2021, 20 lapse-delayed and 4 in FY2026.
 - **Fiscal year.** A reference month from October on belongs to the next fiscal year, as in Stage 4.
-- **Main sample.** Reference months 1979-01 to 2025-09 in Stage 1's period `main`, less the lapse-delayed months 1995-12, 2013-09 and 2013-10. That gives 534 F→S months and 533 F→T months for each status, in 46 fiscal years. FY1979 has 9 months. FY2021 has none, because March 2020 to December 2021 is reported apart. FY2026 is in the tables only, with 1 month, because the latest `cesvinall` vintage ends at reference month 2026-01.
+- **Main sample.** Reference months 1979-01 to 2025-09 in Stage 1's period `main`, less the lapse-delayed months 1995-12, 2013-09 and 2013-10. That leaves 536 months. Three more are out of the fits: 2025-09, which Stage 1 drops (`DROPPED_MONTHS`) and which is also lapse-delayed, 2003-04, which has no second or third print in `cesnaicsrev`, and 2003-03 for F→T only, which has no third print. That gives 534 F→S months and 533 F→T months for each status, in 46 fiscal years. FY1979 has 9 months. FY2021 has none, because March 2020 to December 2021 is reported apart. FY2026 is in the tables only, with 1 month, because the latest `cesvinall` vintage ends at reference month 2026-01.
 - **Budget authority (`budget_k`).** FY1979–FY1983: OMB's actual general fund. FY1984–FY1997: that general fund plus the trust-fund amount in the appropriation act (FY1984 from GM85, FY1987 actual collections from APP1989, FY1997 from APP1998). FY1998–FY2008: the final appropriation from the Appropriation History of the DOL Congressional Budget Justifications (CBJs). FY2009 on: Stage 4's keyed Total. A test checks the derived series against the owner's workbook in all 48 years. Real budget authority subtracts Stage 4's one-time lines (FY2020–FY2022) and is deflated to FY2025 dollars.
 - **General fund.** OMB's actual general-fund budget authority, FY1979–FY2015, from the FY2017 edition of OMB's Public Budget Database. Stage 4's keyed general funds follow from FY2016. The same one-time lines are subtracted.
 - **Actual FTE.** FY1979 is 1,959 direct total compensable workyears less 31 overtime and holiday workyears, which gives 1,928 (D9). FY1980–FY2008 is actual direct FTE from the Personnel Summary of the Budget Appendix two editions later. FY1999–FY2008 fill Stage 4's gap and are marked "(Appendix)" in the by-year table (D1). FY2009 on is Stage 4's `fte_actual`. Reimbursable FTE is shown for FY1980–FY2016 and is not fitted.
@@ -434,6 +441,8 @@ The positive association rests on the years before FY2009. In those years revisi
 
 ### Lapse-delayed months
 
+The table shows 5 of the 6 lapse-delayed months that the spec names. Stage 1 drops 2025-09 (`DROPPED_MONTHS`), so it has no revision row.
+
 <!-- BEGIN GENERATED o12-lapse -->
 
 | Reference month | Fiscal year | Release date | NSA F→S (%) | NSA F→T (%) | SA F→S (%) | SA F→T (%) |
@@ -485,6 +494,6 @@ The positive association rests on the years before FY2009. In those years revisi
   - Later-Appendix fetch: 3.5 s.
   - CBJ fetch: about 3 s.
   - `OPHNFB` fetch: 0.5 s.
-  - The recon and the one-time read of the two CBJ PDFs: not recorded.
+  - The recon and the one-time read of the two CBJ PDFs: not timed. Task 2 Step 2 required a recorded wall time, and the step was missed.
 - **Keying.** 3 min 40 s to type the 149 rows. The time to read the sources before keying was not recorded.
-- **Sessions.** Not recorded.
+- **Sessions.** One session, with at least one context compaction (the ledger records none beyond that).
