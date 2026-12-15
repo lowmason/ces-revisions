@@ -815,6 +815,7 @@ def test_there_are_32_fits():
     fits = fsl.fits(_fit_sample(), _fit_covs())
     assert fits.height == 4 * 4 * 2
     assert fits.select(fsl.FIT_KEYS).is_duplicated().sum() == 0
+    assert fits.equals(fits.sort(fsl.FIT_KEYS))
     assert set(fits["covariate"]) == set(fsl.COVARIATES)
     assert set(fits["form"]) == {"no_trend", "trend"}
     sizes = fits.group_by("seasonal_status", "transition").agg(
