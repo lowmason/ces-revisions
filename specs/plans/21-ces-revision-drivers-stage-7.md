@@ -75,7 +75,7 @@
 
 ## Decisions
 
-None.
+- **D1** (owner, plan review, 2026-12-15): approve open items 1–11 as written ("Approve all"), the brief's four flagged defaults included. Applied in: Tasks 1–8.
 
 ---
 
