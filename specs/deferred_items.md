@@ -560,6 +560,7 @@ The roadmap stays live.
       `specs/ces-revision-drivers-roadmap.md` owns the review. Size: plan.
       Done when: the review row states both figures and which one the data
       use, or the owner drops the item.
+      → planned 2026-12-15: specs/plans/21-ces-revision-drivers-stage-7.md
 
 ## 19-ces-revision-drivers-stage-6 — 2026-12-14
 
