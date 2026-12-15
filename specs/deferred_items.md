@@ -590,3 +590,15 @@ The roadmap stays live.
       not fail a test. Size: quick. Done when: a test in
       `tests/test_funding_tables_long.py` checks the rule, or the owner drops
       the item.
+
+## exploratory-interactions — 2026-12-15
+
+- [ ] The mediation check behind `specs/findings/exploratory-interactions.md`:
+      does real budget authority or actual FTE predict CES sample quality
+      (coverage, C1 or RSE) by fiscal year? Under the owner's rule, coverage,
+      C1 and RSE are partly under BLS's control, so they are candidate
+      mediators between funding and revision size, not moderators. Fit each
+      by fiscal year with a trend, and keep the two RSE regimes apart. The
+      check cannot rescue an interaction, and coverage and RSE overlap
+      FY2009–FY2025 only. Size: quick. Done when: the fits are reported in
+      the note, or the owner drops the item.
