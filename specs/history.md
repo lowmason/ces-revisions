@@ -173,3 +173,19 @@ Differences from the design:
 - Deviation (Task 8): the `o12-fits` table also carries each interval in thousands of jobs (final review finding), and the contrast headers name the 10% shift. The report tests build their skeleton from the live file with prose reset to TODO. Source: plan, Task 8.
 - Deviation (Task 9): Sessions are recorded as one session with at least one context compaction. The recon and the CBJ read were not timed. Source: plan, Task 9.
 - Deferred: 2 items. Source: specs/deferred_items.md, § 20-ces-revision-drivers-stage-11.
+
+## 21-ces-revision-drivers-stage-7 — 2026-12-15
+Plan: specs/plans/completed/21-ces-revision-drivers-stage-7.md · Spec: none · Roadmap: specs/ces-revision-drivers-roadmap.md, Stage 7
+
+Differences from the design:
+- Ruling (Task 1): fcsm.gov is not added to PRIMARY_HOSTS — the draft's fcsm.gov PDF now redirects to the statspolicy.gov home page, so the Copeland 2003 FCSM row is `not found` and no ledger row is on fcsm.gov — cost if wrong: the paper sits uncited.
+- Ruling (Task 1): fraser.stlouisfed.org (Haltom et al. 2005), apps.bea.gov (Fixler and Grimm) and obamawhitehouse.archives.gov (OMB 2014) are already primary by suffix, so they need no addition — cost if wrong: none, the suffix rule is the existing test helper's.
+- Ruling (Task 1): canonical link per source is the doi.org form where a DOI exists, else the publisher page; parentheses in DOIs percent-encoded — cost if wrong: a later exact-string test mismatch, caught by Task 8's tests.
+- Ruling (final review): the Task 1 ruling's Copeland 2003 FCSM row is superseded — the chatgpt draft's BLS copy (st030360) exists, so the row is now `metadata only` with the BLS link — cost if wrong: none, the row is not cited.
+- Deviation (Task 2): author first names, issue months and a blog name that no read source confirmed were cut from the entries. The final review added three entries (Clayton 1997, Copeland 2003 and the June 2003 *Economics Daily* article), so the bibliography lists 50. Source: plan, Task 2.
+- Deviation (Task 5): Staffing cites the ASA 2025 report, a metadata-only grey source, as *asserted* and *unverified*, and the report joined the bibliography's grey group, because no read grey source makes a staffing claim. Source: plan, Task 5.
+- Deviation (Task 8): each `Used in` cell names every review section that cites the source, the inventory and rulings included, so 8 metadata-only rows read as cited by those earlier sections. The final review added the TED 2003 and NAICS rows and found the Copeland 2003 companion paper at BLS, so the ledger holds 111 rows. Source: plan, Task 8.
+- Deferred: nothing. The gate's two owner answers kept the bibliography metadata and the feasibility ratings as written.
+
+Closed earlier deferred items:
+- "The `birth_death_forecast_vs_realized` row quotes the 2011 article's \"approximately 12,000 below\" against Exhibit 6's +10" (deferred by 18-ces-revision-drivers-stage-5).
