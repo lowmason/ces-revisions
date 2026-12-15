@@ -47,11 +47,41 @@ The benchmark revision is larger. The March 2025 benchmark revised total nonfarm
 
 ### Seasonality
 
-**Status:** stub — Task 4 of plan 21 writes this subsection.
+**Known.** CES has adjusted concurrently since the 2003 redesign: each month it computes new factors from the data through that month ([BLS, CES History](https://www.bls.gov/opub/hom/ces/history.htm); [BLS, CES seasonal adjustment technical notes](https://www.bls.gov/web/empsit/cesseasadjtn.htm)). BLS research compared concurrent and projected factors before that change ([Kropf et al. 2002](https://www.bls.gov/osmr/research-papers/2002/st020110.htm)). The models carry calendar regressors for the timing of Easter and Labor Day, for 4 or 5 weeks between reference periods, and for the working days in the pay period ([BLS, CES seasonal adjustment technical notes](https://www.bls.gov/web/empsit/cesseasadjtn.htm)). BLS moved from X-12 to X-13ARIMA-SEATS in 2015 ([BLS, CES History](https://www.bls.gov/opub/hom/ces/history.htm)). *documented*.
+
+The 4- or 5-week regressor dates from May 1996 data, with history revised back to January 1986 ([BLS, CES FAQ](https://www.bls.gov/web/empsit/cesfaq.htm)). BLS estimated that interval effect with X-12 regression before it adopted the adjustment ([Cano et al. 1996](https://www.bls.gov/osmr/research-papers/1996/st960190.htm)). *documented*.
+
+The pandemic changed the outlier treatment. From January 2022 the models allow level-shift and temporary-change outliers, where before they allowed only additive outliers ([BLS, CES seasonal adjustment technical notes](https://www.bls.gov/web/empsit/cesseasadjtn.htm)). BLS also split the adjustment into pre-pandemic and post-pandemic runs and chose outlier types by AIC ([Hudson, Mercurio and Kropf 2022](https://doi.org/10.21916/mlr.2022.14)). BLS explained the larger-than-normal adjusted revisions of February 2022 by the pandemic ([BLS Commissioner's Corner 2022](https://www.bls.gov/blog/2022/what-s-going-on-with-the-large-revisions-in-seasonally-adjusted-employment-estimates.htm)). *documented*.
+
+Outside CES, Abeln and Jacobs compare outlier treatments for COVID-19 and find that X-13 and STL adjustments are subject to revision ([Abeln and Jacobs 2022](https://doi.org/10.1007/s41549-022-00071-z)). *supported*.
+
+Wright estimates that the Great Recession distorted payroll seasonal factors. It pushed adjusted payrolls up in the first half of the year and down in the second, by slightly more than 100,000 at first, and the effect then declined. He also finds some predictability in the revisions of the factors ([Wright 2013](https://doi.org/10.1353/eca.2013.0017)). *asserted*.
+
+**By revision stage.** A revision of an adjusted estimate has two parts: the revision of the not seasonally adjusted estimate and the revision of its factor. Concurrent adjustment gives each month new factors, so both parts reach the first to second print and second to third print revisions ([BLS, CES seasonal adjustment technical notes](https://www.bls.gov/web/empsit/cesseasadjtn.htm)). At each benchmark BLS re-adjusts the 5 most recent years. So a third print to benchmark revision of an adjusted series carries new factors as well as the new level, and the factors are fixed only after 5 years ([BLS, CES seasonal adjustment technical notes](https://www.bls.gov/web/empsit/cesseasadjtn.htm)). *documented*.
+
+**Open.** No published study found here splits CES revisions into the unadjusted and factor parts at each stage, or measures how the factor part changed after 2003 and after 2022. The [gap table](#gap-table) lists that question. *not found*, *unverified*.
 
 ### Collection interval
 
-**Status:** stub — Task 4 of plan 21 writes this subsection.
+**Known.** CES publishes a first estimate about 3 weeks after the reference period, and revises it twice in the next 2 months as more sample reports arrive ([BLS, CES FAQ](https://www.bls.gov/web/empsit/cesfaq.htm)). Each estimate has its own closing, and BLS publishes a collection rate for each of the three closings. A collection rate divides the responding locations by the sample, less locations out of business, prior refusals, and locations that have not reported for more than 6 months ([BLS, CES FAQ](https://www.bls.gov/web/empsit/cesfaq.htm)). *documented*.
+
+BLS added the three collection rates for total nonfarm, and a third-release response rate for total private, to its database with the November 2024 data ([BLS, collection-rate notice 2024](https://www.bls.gov/ces/notices/2024/ces-collection-rates-have-been-added-to-the-online-public-database.htm)). The two rates measure different things, as this review's [ruling on collection and response rates](#collection-rate-versus-response-rate) sets out. *documented*.
+
+The share of reports in hand at the first closing has changed with the collection mode. In the mail era BLS had 40 to 50 percent of the expected reports for the first preliminary estimate, and response approached 90 percent by the final one. Electronic data interchange began in 1995, and web reporting went into production in 1998 ([Johnson 2016](https://doi.org/10.21916/mlr.2016.2)). *documented*.
+
+BLS research studies the revisions that late reports cause. Robertson profiles the timing of response and the size of monthly revisions at the national, state and metropolitan levels ([Robertson 2013](https://www.bls.gov/osmr/research-papers/2013/ec130070.htm)). Dixon and Tucker relate the bias of late responders and nonresponders to firm size ([Dixon and Tucker 2016](https://www.bls.gov/osmr/research-papers/2016/st160080.htm)). Huff and Gershunskaya separate sampling, nonresponse, reporting and birth error with QCEW counts ([Huff and Gershunskaya 2009](https://www.bls.gov/osmr/research-papers/2009/st090050.htm)). Li and Lahiri model the change from preliminary to final estimates to improve the first one ([Li and Lahiri 2006](https://www.bls.gov/osmr/research-papers/2006/st060120.htm)). *supported*.
+
+Copeland and Valliant impute for the reports that arrive after a closing ([Copeland and Valliant 2007](https://www.scb.se/contentassets/ca21efb41fee47d293bbee5bf7be7fb3/imputing-for-late-reporting-in-the-u.s.-current-employment-statistics-survey.pdf), *unverified*). *supported*.
+
+Response has fallen, but revisions have not grown with it. The San Francisco Fed finds that payroll revisions from first to second release in the last 2 to 3 years were about as large as before the pandemic ([Leduc, Oliveira and Paulson 2025](https://www.frbsf.org/research-and-insights/publications/economic-letter/2025/03/do-low-survey-response-rates-threaten-data-dependence/)). GAO reports that BLS met its revision-size goals for FY2020 to FY2025, though it relaxed one goal during the pandemic, and that lower response rates are a risk to data quality ([GAO-26-107538](https://www.gao.gov/products/gao-26-107538)). *supported*.
+
+No published source states when first closing falls, so this project uses the owner's rule: "first closing, when BLS stops collecting survey responses for the first estimate, falls one week before the release" (owner, 2026-11-17). The `collection_business_days` row in the [collection-window inventory](#collection-window) records the same gap. *not found*, *unverified*.
+
+The window to first closing therefore moves with the release date. A lapse in appropriations moves the release: the September 2025 Employment Situation moved from October 3 to November 20, 2025 ([BLS, revised release dates](https://www.bls.gov/bls/2025-lapse-revised-release-dates.htm)). The January 2019 release came out on February 1 ([BLS 2019 lapse note](https://www.bls.gov/bls/what-impact-did-the-lapse-of-appropriation-for-some-federal-agencies-have-on-january-employment-data.htm)). *documented*.
+
+**By revision stage.** Late reports enter at the second and third prints, so the collection interval acts on the first to second print and second to third print revisions ([BLS, CES Presentation](https://www.bls.gov/opub/hom/ces/presentation.htm)). The benchmark level comes from QCEW counts, not from the sample. So collection timing reaches the third print to benchmark revision only through the sample-based level that the benchmark replaces ([BLS, CES Presentation](https://www.bls.gov/opub/hom/ces/presentation.htm)). *documented*.
+
+**Open.** No published study found here relates the length of the window to first closing, or the first-closing collection rate, to the size of CES revisions. The [gap table](#gap-table) lists both questions. *not found*, *unverified*.
 
 ### BLS funding
 

@@ -491,3 +491,11 @@ def test_literature_links_are_primary_or_grey():
     urls = links(literature())
     assert [u for u in urls if not is_primary(u) and u not in grey_links()] == []
     assert not re.search(r"\]\(\.\./specs/findings/", literature())
+
+
+def test_first_closing_rule_is_cited_only_as_the_owners():
+    body = section(literature(), "Collection interval", level=3)
+    mentions = [b for b in blocks(body) if "first closing" in b and "week before" in b]
+    assert mentions
+    for block in mentions:
+        assert "(owner, 2026-11-17)" in block, block[:80]
