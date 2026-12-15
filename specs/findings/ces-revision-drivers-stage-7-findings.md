@@ -6,13 +6,13 @@ O15 of the [ces-revision-drivers roadmap](../ces-revision-drivers-roadmap.md) as
 
 ## Answer
 
-The published work documents how CES revises, but it does not measure what drives the size of the revisions. Every driver subsection of the review ends in an open question that no published study answers. For each driver:
+The published work documents how CES revises and measures parts of it, such as the birth–death share of a benchmark revision. No published study found here relates the measured level of any of the six drivers to revision size, and every driver subsection of the review ends in that open question. For each driver:
 
 - **Seasonality.** BLS documents concurrent adjustment since 2003, its calendar regressors and the outlier types allowed from January 2022. The one estimate of a seasonal distortion in payrolls found here is Wright's, which is grey literature. No study splits CES revisions into the unadjusted and factor parts at each stage.
 - **Collection interval.** BLS documents the three closings and publishes a collection rate for each, and its research studies late reports. The San Francisco Fed finds recent first-to-second revisions no larger than before the pandemic, though response fell. No study relates the window to first closing, or the first-closing rate, to revision size.
 - **BLS funding.** BLS notices from 2008 and 2013 tie budget shortfalls to response and output, and only grey commentary ties the budget to accuracy. No study relates funding to revision size.
 - **Sample design.** BLS documents the probability-sample phase-in from 2000 to 2003 and the bundle of changes in 2003, which a break at 2003 cannot separate. No study relates coverage or RSE to revision size.
-- **Staffing.** Staff counts come in three concepts, and the only staffing-loss figure found is ASA's, which this review could not read and cites as *unverified*. No study relates staffing to revision size.
+- **Staffing.** Staff counts come in three concepts, and the only published staffing-loss figure found is ASA's, which this review could not read and cites as *unverified*. No study relates staffing to revision size.
 - **Birth–death model.** BLS documents the model, its quarterly forecasts from 2011 and its changes in 2024 and 2026, and its forecasts are large beside the benchmark revision. No study relates the forecast error to the benchmark revision by industry.
 - **General literature.** The news-and-noise literature tests the mean and the predictability of revisions. No published model of CES revision variance with covariates was found among the drafts' references.
 
@@ -20,7 +20,7 @@ The [gap table](../../docs/ces-revisions-review.md#gap-table) lists 17 open ques
 
 ## Sources checked
 
-The table lists every work that the three research drafts in `specs/completed/` cite in their bibliographies, their literature sections and their gap tables, except the Bayesian-methods references, which the closed bibliography leaves out. Each row has one outcome. A source is `read` when its text, or its abstract for a claim that the abstract states, was opened. It is `metadata only` when only its DOI record, catalog entry or page title was confirmed. A source is `not found` when no copy was located at the cited host or from the draft's description. Of 109 rows, 41 are `read`, 63 are `metadata only`, 0 are `refused` and 5 are `not found`. The Used in column names each part of the review that cites the source, the earlier sections included, or the reason it is not cited.
+The table lists every work that the three research drafts in `specs/completed/` cite in their bibliographies, their literature sections and their gap tables, except the Bayesian-methods references, which the closed bibliography leaves out. Each row has one outcome. A source is `read` when its text, or its abstract for a claim that the abstract states, was opened. It is `metadata only` when only its DOI record, catalog entry or page title was confirmed, or an abstract that states no finding was read. A source is `not found` when no copy was located at the cited host or from the draft's description. Of 111 rows, 42 are `read`, 65 are `metadata only`, 0 are `refused` and 4 are `not found`. The Used in column names each part of the review that cites the source, the earlier sections included, or the reason it is not cited.
 
 | Source | Link | Accessed | Outcome | Used in |
 | --- | --- | --- | --- | --- |
@@ -55,10 +55,12 @@ The table lists every work that the three research drafts in `specs/completed/` 
 | Mullins (2016), One hundred years of CES: an overview of survey advancements, *Monthly Labor Review* | [link](https://doi.org/10.21916/mlr.2016.39) | 2026-12-15 | metadata only | not cited: only its metadata was confirmed, and no claim needs it |
 | Johnson (2016), One hundred years of CES data collection, *Monthly Labor Review* | [link](https://doi.org/10.21916/mlr.2016.2) | 2026-12-15 | read | Literature (Collection interval), Gap table, Bibliography |
 | Kelter (2016), One hundred years of CES: the history of CES sample design, *Monthly Labor Review* | [link](https://doi.org/10.21916/mlr.2016.35) | 2026-12-15 | read | Literature (Sample design), Gap table, Bibliography |
-| Clayton (1997), Implementation of the CES redesign: data collection, BLS research paper | [link](https://www.bls.gov/osmr/research-papers/1997/st970030.htm) | 2026-12-15 | metadata only | not cited: only its metadata was confirmed, and no claim needs it |
+| Clayton (1997), Implementation of the CES redesign: data collection, BLS research paper | [link](https://www.bls.gov/osmr/research-papers/1997/st970030.htm) | 2026-12-15 | metadata only | Gap table, Bibliography |
 | Rosen, Manning, Harrell and Skuta (1999), Data collection issues related to implementing the redesigned CES survey, BLS research paper | [link](https://www.bls.gov/osmr/research-papers/1999/st990030.htm) | 2026-12-15 | metadata only | not cited: only its metadata was confirmed, and no claim needs it |
-| Copeland (2003), Reporting patterns in the CES survey, BLS research paper | [link](https://www.bls.gov/osmr/research-papers/2003/pdf/st030370.pdf) | 2026-12-15 | metadata only | not cited: only its metadata was confirmed, and no claim needs it |
-| Copeland (2003), Nonresponse adjustment in the CES survey, FCSM research conference (the draft's fcsm.gov link now lands on the statspolicy.gov home page) | none | 2026-12-15 | not found | not cited: not found |
+| Copeland (2003), Reporting patterns in the CES survey, BLS research paper | [link](https://www.bls.gov/osmr/research-papers/2003/pdf/st030370.pdf) | 2026-12-15 | metadata only | Gap table, Bibliography |
+| Copeland (2003), Nonresponse adjustment in the CES survey, BLS research paper (the chatgpt draft's companion paper, and a draft's fcsm.gov copy now lands on the statspolicy.gov home page) | [link](https://www.bls.gov/osmr/research-papers/2003/st030360.htm) | 2026-12-15 | metadata only | not cited: only its metadata was confirmed, and no claim needs it |
+| BLS (2003), More changes to Current Employment Statistics, *The Economics Daily*, June 11 | [link](https://www.bls.gov/opub/ted/2003/jun/wk2/art03.htm) | 2026-12-15 | read | Literature (Sample design), Bibliography |
+| BLS, CES industry classification overview (the chatgpt draft's NAICS page) | [link](https://www.bls.gov/ces/naics/home.htm) | 2026-12-15 | metadata only | not cited: only its metadata was confirmed, and no claim needs it |
 | Copeland and Valliant (2007), Imputing for late reporting in the U.S. CES survey, *Journal of Official Statistics* 23(1): 69–90 | [link](https://www.scb.se/contentassets/ca21efb41fee47d293bbee5bf7be7fb3/imputing-for-late-reporting-in-the-u.s.-current-employment-statistics-survey.pdf) | 2026-12-15 | metadata only | Literature (Collection interval), Gap table, Bibliography |
 | Li and Lahiri (2006), Improved preliminary estimation of total employment change for the U.S. CES survey, BLS research paper (the claude draft's title is wrong) | [link](https://www.bls.gov/osmr/research-papers/2006/st060120.htm) | 2026-12-15 | read | Literature (Collection interval), Gap table, Bibliography |
 | Robertson (2013), A working paper presenting a profile of revisions in the CES program, BLS working paper | [link](https://www.bls.gov/osmr/research-papers/2013/ec130070.htm) | 2026-12-15 | read | Literature (Collection interval), Gap table, Bibliography |
@@ -137,7 +139,7 @@ The table lists every work that the three research drafts in `specs/completed/` 
 ## Limits
 
 - **The test bar.** The tests check each literature paragraph, bullet and gap cell for an evidence label and a citation or the *unverified* flag. They cannot check that each figure in a paragraph matches its source. Each figure was checked by hand against the page read, and the final review checks them again.
-- **Metadata-only sources.** 63 sources were confirmed only by their DOI record, catalog entry or page title. The review cites 6 of them, each beside the *unverified* flag.
+- **Metadata-only sources.** 65 sources were confirmed in this stage only by their DOI record, catalog entry, abstract or page title. The literature by driver and the gap table cite 8 of them, each beside the *unverified* flag. The inventory and rulings cite 8 more, each with the access date of the section that cites it.
 - **Blocked fetches.** bls.gov, dol.gov, gao.gov and doi.org refused scripted requests with HTTP 403, so every page was read in a browser. PDF text could not be extracted there, so a source that exists only as a PDF is `metadata only` unless an HTML abstract was read. No source was refused outright.
 - **The closed bibliography.** The bibliography lists exactly the works that the literature by driver and the gap table cite. It leaves out the Bayesian-methods references, every uncited row of the table below, and any work that the three drafts do not cite.
 - **The first-closing rule.** The window to first closing rests on the owner's rule, cited as such. No published source for the date of first closing was found.
@@ -146,4 +148,4 @@ The table lists every work that the three research drafts in `specs/completed/` 
 
 Two sessions: the planning session that wrote plan 21, and one execution session, which ran Tasks 1 to 8 inline and continued across one compaction of its context.
 
-Sources checked, 109 in all: 41 `read`, 63 `metadata only`, 0 `refused` and 5 `not found`. The review cites 47 of them: 41 `read` and 6 `metadata only`.
+Sources checked, 111 in all: 42 `read`, 65 `metadata only`, 0 `refused` and 4 `not found`. The review cites 58 of them, 42 `read` and 16 `metadata only`, and the bibliography lists 50.
