@@ -70,7 +70,7 @@
 
 ## Decisions
 
-None.
+- **D1** (owner, plan review, 2026-12-15): approved the plan and every open-item default as written ("Approve all"). Applied in: Tasks 2-11.
 
 ---
 
