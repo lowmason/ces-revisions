@@ -44,6 +44,7 @@ from ces_revisions.paper.figures import (
     load_inputs,
     news_share_figures,
     o1_figures,
+    review_figures,
     sample_coverage_figures,
     scale_model_figures,
     seasonal_share_figures,
@@ -1156,3 +1157,125 @@ def test_coverage_entries_match_the_recomputed_fits():
             for status, stage in SERIES
         ),
     }
+
+
+def test_review_counts_agree_with_the_review_tests():
+    from review_document import bibliography_entries  # tests/ helper
+    from test_review_document import gap_rows
+
+    figures = review_figures(committed_inputs_without_panels())
+    assert figures.entries["o15-gap-rows"]["value"] == len(gap_rows())
+    assert figures.entries["o15-gap-rows-with-findings"]["value"] == sum(
+        "../specs/findings/" in " ".join(r.values()) for r in gap_rows()
+    )
+    assert figures.entries["o15-bibliography-entries"]["value"] == sum(
+        map(len, bibliography_entries().values())
+    )
+
+
+def test_review_counts_on_the_committed_review():
+    figures = review_figures(committed_inputs_without_panels())
+    assert figures.contrasts == []
+    assert figures.entries == {
+        "o15-gap-rows": {"kind": "count", "value": 17},
+        "o15-gap-rows-with-findings": {"kind": "count", "value": 8},
+        "o15-bibliography-entries": {"kind": "count", "value": 50},
+    }
+
+
+FENCE = "`" * 3
+TOY_REVIEW = f"""# Review
+
+## Summary
+
+| A | B |
+|---|---|
+| not | gap ../specs/findings/summary.md |
+
+## Gap table
+
+| Gap | Closest existing work |
+|---|---|
+| one | [x](https://example.org) |
+| two | [r](../specs/findings/a.md) this project's unpublished result |
+| three | the findings folder is named here, with no link |
+| four | [r](../specs/findings/b.md) and [s](../specs/findings/c.md) |
+
+{FENCE}
+| Gap | Closest existing work |
+|---|---|
+| fenced | ../specs/findings/fenced.md |
+{FENCE}
+
+## Annotated bibliography
+
+- intro bullet, outside every group
+* star bullet, outside every group
+
+### Peer-reviewed
+
+- first
+- second
+-- not a bullet
+---
+  - indented, not a bullet
+* star, not a bullet
+{FENCE}
+- fenced bullet
+{FENCE}
+
+### Agency documentation
+
+- third
+
+### Notes
+
+- not in any group
+
+### Grey literature
+
+- fourth
+- fifth
+
+## Appendix
+
+- later list
+"""
+
+
+def toy_counts(text):
+    entries = review_figures(
+        replace(committed_inputs_without_panels(), review_text=text)
+    ).entries
+    return (
+        entries["o15-gap-rows"]["value"],
+        entries["o15-gap-rows-with-findings"]["value"],
+        entries["o15-bibliography-entries"]["value"],
+    )
+
+
+def test_review_parser_counts_only_the_gap_table_the_bibliography_groups_and_no_fence():
+    # four rows in the one table, two with a findings link, five entries in the three groups
+    assert toy_counts(TOY_REVIEW) == (4, 2, 5)
+
+
+def test_review_parser_ignores_a_fence_that_holds_a_whole_section():
+    text = (
+        f"{FENCE}\n## Gap table\n\n| G |\n|---|\n| a |\n{FENCE}\n"
+        "## Gap table\n\n| G |\n|---|\n| b |\n"
+        "## Annotated bibliography\n\n### Peer-reviewed\n\n- x\n"
+        "### Agency documentation\n\n### Grey literature\n"
+    )
+    assert toy_counts(text) == (1, 0, 1)
+
+
+def test_review_parser_refuses_a_missing_section_and_a_second_gap_table():
+    with pytest.raises(ValueError, match="Gap table"):
+        toy_counts("# R\n\n## Annotated bibliography\n")
+    two = TOY_REVIEW.replace(
+        "\n## Annotated bibliography",
+        "\n| X |\n|---|\n| y |\n\n## Annotated bibliography",
+        1,
+    )
+    with pytest.raises(ValueError, match="one table"):
+        toy_counts(two)

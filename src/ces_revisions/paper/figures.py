@@ -2,6 +2,7 @@
 
 import json
 import math
+import re
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -874,3 +875,78 @@ def sample_coverage_figures(inputs: PaperInputs) -> OutcomeFigures:
                 )
             )
     return OutcomeFigures(entries, contrasts)
+
+
+REVIEW_FINDINGS_LINK = "../specs/findings/"
+REVIEW_BIBLIOGRAPHY_GROUPS = (
+    "Peer-reviewed",
+    "Agency documentation",
+    "Grey literature",
+)
+_REVIEW_FENCE = re.compile(r"(?ms)^```.*?^```[ \t]*$")
+_REVIEW_HEADING = re.compile(r"^(#{1,6}) (.+?)\s*$")
+
+
+def _review_section(lines: list[str], title: str, level: int) -> list[str]:
+    """The lines under heading `title` at `level`, up to the next heading at that level or above."""
+    marker = f"{'#' * level} {title}"
+    if marker not in lines:
+        raise ValueError(f"the review has no heading {marker!r}")
+    start = lines.index(marker) + 1
+    end = next(
+        (
+            index
+            for index in range(start, len(lines))
+            if (match := _REVIEW_HEADING.match(lines[index]))
+            and len(match.group(1)) <= level
+        ),
+        len(lines),
+    )
+    return lines[start:end]
+
+
+def _review_table_rows(lines: list[str]) -> list[str]:
+    """The body rows of the one pipe table in `lines`, after its header and separator."""
+    tables, block = [], []
+    for line in [*lines, ""]:
+        if line.lstrip().startswith("|"):
+            block.append(line)
+            continue
+        if len(block) >= 2:
+            tables.append(block[2:])
+        block = []
+    if len(tables) != 1:
+        raise ValueError(
+            f"the gap table section holds {len(tables)} tables, not one table"
+        )
+    return tables[0]
+
+
+def review_figures(inputs: PaperInputs) -> OutcomeFigures:
+    """O15: the review's gap-table rows, the rows with project findings, and the bibliography entries.
+
+    Fenced blocks are blanked line for line first, so nothing inside one counts.
+    """
+    text = _REVIEW_FENCE.sub(
+        lambda match: "\n" * match.group(0).count("\n"), inputs.review_text
+    )
+    lines = text.splitlines()
+    rows = _review_table_rows(_review_section(lines, "Gap table", 2))
+    bibliography = _review_section(lines, "Annotated bibliography", 2)
+    entries = [
+        line
+        for group in REVIEW_BIBLIOGRAPHY_GROUPS
+        for line in _review_section(bibliography, group, 3)
+        if line.startswith("- ")
+    ]
+    return OutcomeFigures(
+        {
+            "o15-gap-rows": {"kind": "count", "value": len(rows)},
+            "o15-gap-rows-with-findings": {
+                "kind": "count",
+                "value": sum(REVIEW_FINDINGS_LINK in row for row in rows),
+            },
+            "o15-bibliography-entries": {"kind": "count", "value": len(entries)},
+        },
+        [],
+    )
