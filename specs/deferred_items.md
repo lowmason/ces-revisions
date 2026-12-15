@@ -448,12 +448,16 @@ plan 11.
       (recommendation open question 1). It changes the conditioning set, so
       it is the owner's decision. Size: design. Revisit if: the owner wants
       β read as the window's full effect on F→S.
-- [ ] Where the scale model's result lands (recommendation open question 2):
+- [x] Where the scale model's result lands (recommendation open question 2):
       replace the OLS tables in
       `specs/findings/ces-revision-drivers-stage-1-findings.md` or sit beside them,
       and whether the OLS moves to 2003+. The roadmap's exit test names the
       1979–2026 OLS, so this is the owner's decision. Size: design. Done
       when: the owner rules and the findings file follows.
+      → ruled 2026-12-15 (owner): the scale model sits beside the OLS as a
+      robustness check, and the OLS stays 1979–2026. The findings file stays
+      unchanged. The Stage 8 paper carries both
+      (`specs/ces-revision-drivers-stage-8.md`, Decision 4).
 - [ ] C1, the first-closing collection rate, as a covariate on the log scale
       of the Stage 1 scale model (Approach C of
       `specs/completed/ces-revision-drivers-stage-9.md`, deferred by its
@@ -461,8 +465,8 @@ plan 11.
       `specs/completed/stage-1-scale-model/recommendation.md` built the model so that C1
       can enter its log scale, and `data/panel/collection_rates.parquet` now
       supplies C1 from 1981. The fit needs a prior predictive check, SBC and
-      four NUTS fits. It also meets the open decision above on where the scale
-      model's result lands. Size: plan. Done when: the scale model's report
+      four NUTS fits. It also meets the decision above on where the scale
+      model's result lands, ruled on 2026-12-15: beside the OLS. Size: plan. Done when: the scale model's report
       gives C1's scale coefficient with its interval, or the owner drops the
       item.
 
