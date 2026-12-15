@@ -92,6 +92,62 @@ Fiscal-year fixed effects would absorb the budget, so this fit uses a linear tre
 - **Without the early 1980s.** Without both early-1980s recessions, or from FY1984 on, three of four intervals contain zero and the signs are mixed. Only NSA F→T stays positive.
 - **Reading.** The first column says that the early-1980s recessions had larger revisions than later ones, beyond the trend. The CES sample changed from a quota-based design to a probability sample after them, and BLS controlled that change. The linear trend does not absorb it.
 
+## Mediation check: does funding predict sample quality?
+
+Added 2026-12-15. Coverage, C1 and RSE fail the rule, so they are candidate mediators between funding and revision size, not moderators. A path through one of them needs two links: funding → sample quality, and sample quality → revisions. This check fits only the first link. Stage 6 measured the second for coverage and RSE, and Stage 9 for C1.
+
+### Answer
+
+No sample-quality measure shows a robust link to funding. Each measure fails a different check:
+
+- **C1** goes with budget and FTE in levels over FY1982–FY2025. The difference fits do not agree, and the FTE difference has the opposite sign. So the levels fits follow two slow trends, not a link.
+- **Coverage** goes with budget in the difference fit. Dropping any one year keeps it, but the levels fit does not agree. It is 1 of 20 fits, and the coverage figures are whole percents that move by 0 to 3 points a year.
+- **RSE** has too few years and too coarse a value to say anything.
+
+The second link is also not there. Stage 6 found no detectable link between coverage and revisions within a supersector, and Stage 9 found none between C1 and revisions. So the data cannot show a path from funding to revisions through sample quality.
+
+### Data and fits
+
+- **Unit.** One row per fiscal year, total nonfarm.
+- **Funding.** O12's log real budget authority and log actual direct FTE (`covariates` in `ces_revisions.funding_staffing_long`). A contrast is for 10% less.
+- **C1.** LABSTAT's first-closing collection rate (`CEU00000000C1`), averaged over each complete fiscal year. Fiscal years come from `fiscal_year` in `ces_revisions.funding_staffing`. LABSTAT's C1 starts in January 1981, so the first complete year is FY1982.
+- **Coverage and RSE.** Total nonfarm, from `sample_panel.parquet` in the built `data/annual/panel/`. Benchmark year b's table refers to March of b, which is in FY b. The 2012 table is missing. RSE is published only as 0.1 or 0.2, and its two regimes (level, 2002–2009, and one-month change, 2016–2025) are kept apart.
+- **Span.** The deferred item said that coverage and RSE overlap funding over FY2009–FY2025 only. That was O11's span. With O12's covariates, coverage overlaps FY2002–FY2025.
+- **Forms.**
+  - Levels: the measure on funding and a linear fiscal-year trend.
+  - Differences: the change in the measure on the change in funding, over consecutive years only. A difference across the missing 2012 table is dropped.
+- **Errors.** One row per year leaves the residuals correlated across years, so the errors are Newey–West (Bartlett, 2 lags in levels, 1 lag in differences), with t on n − k degrees of freedom.
+- **Spans, declared before any fit.**
+  - C1: FY1982–FY2025, and FY2004 on. The second span starts after the probability sample was phased in from 2000 to 2003, and it mirrors the FY1984-on check above.
+  - Coverage: FY2002–FY2025.
+  - RSE: FY2002–FY2009 (level) and FY2016–FY2025 (change).
+
+The script is `scripts/exploratory_funding_sample_quality.py`. It reads the built `data/panel/` and `data/annual/panel/` and the committed sources in `data/annual/raw/`. It has no tests.
+
+### Results
+
+Each cell gives the point contrast for 10% less budget or FTE and its 95% interval, in percentage points of the measure. A negative value means that less funding goes with lower C1 or coverage, or with lower RSE.
+
+| Measure | Span | Years | Mean | Budget, levels | Budget, differences | FTE, levels | FTE, differences |
+|---|---|---:|---:|---:|---:|---:|---:|
+| C1 | FY1982–FY2025 | 44 | 62.6 | −2.09 (−3.45 to −0.73) | −1.39 (−3.25 to 0.48) | −2.98 (−5.02 to −0.95) | 0.86 (−1.82 to 3.54) |
+| C1 | FY2004–FY2025 | 22 | 70.6 | −7.61 (−16.08 to 0.86) | −4.09 (−10.14 to 1.97) | 4.37 (−2.21 to 10.95) | 3.30 (−1.24 to 7.83) |
+| Coverage | FY2002–FY2025 | 23 | 30.0 | −1.92 (−4.82 to 0.98) | −2.75 (−4.54 to −0.95) | 1.71 (−0.72 to 4.15) | 0.05 (−2.01 to 2.11) |
+| Level RSE | FY2002–FY2009 | 8 | 0.137 | 0.001 (−0.111 to 0.112) | 0.014 (−0.121 to 0.150) | 0.111 (−0.026 to 0.247) | 0.121 (−0.179 to 0.421) |
+| Change RSE | FY2016–FY2025 | 10 | 0.170 | −0.205 (−0.506 to 0.095) | −0.175 (−0.540 to 0.190) | 0.003 (−0.082 to 0.087) | −0.021 (−0.116 to 0.074) |
+
+- **C1, full span.** Both levels intervals exclude zero. Neither difference interval does, and the FTE difference has the other sign. C1 rose from 43 in FY1982 to 79 in FY2015 and then fell, and real budget has its own slow path. A linear trend does not remove two such paths, so the levels fits can show a link that the year-to-year changes do not.
+- **C1, FY2004 on.** Every interval contains zero, and budget and FTE point in opposite directions.
+- **Coverage.** Only the budget difference excludes zero. Dropping any one difference keeps it below zero, with point values from −4.15 (without the FY2009 change) to −2.31 (without FY2003). The FY2009 change is the largest rise in budget, +8.3%, and coverage rose 1 point that year. The levels fit has the same sign, but its interval contains zero. FTE shows nothing.
+- **RSE.** With 8 and 10 years, two parameters and values of 0.1 or 0.2 only, these fits cannot detect a link. Do not read their intervals.
+
+### Limits
+
+- **Multiplicity.** This check fits 20 contrasts. One interval of 20 that excludes zero is what chance gives, and the coverage difference is that one. Of the three levels intervals that exclude zero, all are C1 over the full span, and the difference fits do not support them.
+- **Timing.** The fits pair coverage in March of FY b with FY b's funding. FY b's funds often arrive late through continuing resolutions, and a sample responds slowly, so a lag may fit better. No lag was declared, so none was fitted.
+- **Annual data.** Only 8 to 44 years enter, so only large links could be seen.
+- **No causal reading.** These are OLS associations over years. BLS chose the sample design, its collection methods and the probability-sample phase-in, and these changes move with time as funding does.
+
 ## Limits
 
 - **Multiplicity.** This work estimated about 40 interaction coefficients across spans, specifications and series, and none was pre-registered. A few intervals that exclude zero is the count that chance gives.
@@ -104,4 +160,4 @@ Fiscal-year fixed effects would absorb the budget, so this fit uses a linear tre
 - No confirmatory interaction stage. The same data cannot answer it better.
 - O16 can cite the FY2009–FY2025 point as a limit of O11.
 - If O6 and O7 resume, the calendar terms (the 5-week interval and a holiday in the final week) are the cleanest exogenous scale covariates for the joint variance model. The Stage 1 scale model covers 2003 on only, so it cannot carry the long-span budget term.
-- The mediation check (does funding predict coverage, C1 or RSE?) is in `specs/deferred_items.md`.
+- The mediation check (does funding predict coverage, C1 or RSE?) is above. It finds no robust first link, and Stages 6 and 9 found no second link, so O16 should not claim a path from funding to revisions through sample quality.
