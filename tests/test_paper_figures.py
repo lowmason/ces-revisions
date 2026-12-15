@@ -313,6 +313,10 @@ def test_collection_chain_shape_denominators_and_entries():
     main = months.filter(pl.col("period") == MAIN)
     rate = rate_regression(months).row(0, named=True)
     assert figures.entries["o3a-c1-mean"]["value"] == main["c1"].mean()
+    assert figures.entries["o3a-base-days"]["value"] == 8
+    assert figures.entries["o3a-top-days"]["value"] == 15
+    assert figures.entries["o3a-n"]["value"] == rate["n"]
+    assert figures.entries["o3a-clusters"]["value"] == rate["clusters"]
     assert figures.entries["o3a-slope"]["value"] == rate["coefficient"]
     assert figures.entries["o3a-slope-se"]["value"] == rate["se"]
     fits = window_regressions(revisions)
