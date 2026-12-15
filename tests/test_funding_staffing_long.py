@@ -7,6 +7,7 @@ from datetime import date
 
 import polars as pl
 import pytest
+from scipy import stats
 
 from ces_revisions import funding_staffing_long as fsl
 from ces_revisions.annual.funding_tables import FUNDING_SCHEMA
@@ -867,6 +868,10 @@ def test_a_fiscal_year_without_main_months_is_not_a_cluster():
     assert set(full["clusters"]) == {6}
     assert set(gap["clusters"]) == {5}
     assert set(gap["n"]) == {15}
+    for row in gap.iter_rows(named=True):
+        half = stats.t.ppf(0.975, 4) * row["contrast_se"]
+        assert row["contrast_low"] == pytest.approx(row["contrast"] - half)
+        assert row["contrast_high"] == pytest.approx(row["contrast"] + half)
 
 
 def test_the_span_runs_from_the_first_year_to_fy2025():
@@ -1083,17 +1088,46 @@ def test_breaks_table_has_twelve_rows_and_the_fy1993_values():
     assert table.filter(pl.col("fiscal_years") != "FY1993")["detail"].null_count() == 11
 
 
+# Spec lines 181-192: fiscal years, series (backticks dropped) and break text.
+_SPEC_BREAKS = [
+    (
+        "FY1984",
+        "budget_k",
+        "trust-fund amount enters; absent from the general-fund series",
+    ),
+    ("FY1987", "budget_k", "actual collections, not the enacted amount"),
+    ("FY1989", "budget_k", "probably 556 high"),
+    (
+        "FY1993",
+        "general fund, FTE",
+        "OSHA activities and about 150 FTE move from reimbursable to direct",
+    ),
+    ("FY1994", "general fund", "OMB actual 9,083 above the act, cause unknown"),
+    ("FY1998", "budget_k", "construction changes to the final appropriation"),
+    ("FY2001", "budget_k", "trust-fund amount rises 11.6 million (ETA transfer)"),
+    ("FY2003–FY2004", "budget_k", "OES financing moves to a fiscal-year basis"),
+    ("FY2009", "budget_k, FTE", "source changes to Stage 4's CBJ summary table"),
+    (
+        "FY2011",
+        "general fund",
+        "10.8 million moves from trust funds to the general fund",
+    ),
+    (
+        "FY2016",
+        "general fund",
+        "source changes from OMB to Stage 4's CBJ summary table",
+    ),
+    ("FY2019", "FTE", "Shared Services Realignment (Stage 4 Limits)"),
+]
+
+
 def test_every_break_is_kept_without_a_break_term():
-    treatments = dict(
-        zip(
-            (row[0] for row in fsl.DEFINITION_BREAKS),
-            (row[3] for row in fsl.DEFINITION_BREAKS),
-            strict=True,
-        )
-    )
-    assert len(treatments) == 12
-    assert treatments.pop("FY1984") == "absent from the general-fund series"
-    assert set(treatments.values()) == {"kept, no break term"}
+    assert len(fsl.DEFINITION_BREAKS) == 12
+    assert {row[3] for row in fsl.DEFINITION_BREAKS} == {"kept, no break term"}
+
+
+def test_the_breaks_match_the_specs_table_row_for_row():
+    assert [row[:3] for row in fsl.DEFINITION_BREAKS] == _SPEC_BREAKS
 
 
 def test_breaks_table_needs_the_fy1992_and_fy1993_fte():

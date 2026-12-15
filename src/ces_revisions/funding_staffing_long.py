@@ -626,7 +626,7 @@ DEFINITION_BREAKS = [
         "FY1984",
         "budget_k",
         "trust-fund amount enters; absent from the general-fund series",
-        "absent from the general-fund series",
+        _KEPT,
     ),
     ("FY1987", "budget_k", "actual collections, not the enacted amount", _KEPT),
     ("FY1989", "budget_k", "probably 556 high", _KEPT),
