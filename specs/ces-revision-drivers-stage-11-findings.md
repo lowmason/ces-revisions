@@ -8,11 +8,11 @@ Over FY1979–FY2025, were BLS's leaner fiscal years also its years of larger to
 
 ## Answer
 
-Yes, as an association. Over 46 fiscal years, leaner years went with larger revisions, for all four covariates and all four series. All 32 point contrasts are positive. Of the 32 intervals, 31 exclude zero, and one touches it. This is a result about association in OLS fits with errors clustered by fiscal year. It is not a causal result (Limits).
+Yes over FY1979–FY2025, as an association. Within FY2009–FY2025 alone, no: the bridge fits agree with Stage 4's answer of no association. Over 46 fiscal years, leaner years went with larger revisions, for all four covariates and all four series. All 32 point contrasts are positive. Of the 32 intervals, 31 exclude zero, and one includes it (lower bound −0.000). This is a result about association in OLS fits with errors clustered by fiscal year. It is not a causal result (Limits).
 
 A contrast is the change in the mean absolute revision, in percentage points of the level, for 10% less of the covariate. A positive value means that leaner years had larger revisions. The span is the range from the lowest bound to the highest bound of the 95% intervals without and with a linear trend in the fiscal year (spec § Fit). The data rule out values outside the span. The O12 spans come from the fits table. The Stage 4 spans are copied from its findings, in thousands of jobs, for 10% less real budget authority and for 100 fewer FTE.
 
-| Series | Real budget | Real general fund | Raw FTE | Adjusted FTE | Stage 4: real budget −10% (thousands) | Stage 4: 100 fewer FTE (thousands) |
+| Series | Real budget (points) | Real general fund (points) | Raw FTE (points) | Adjusted FTE (points) | Stage 4: real budget −10% (thousands) | Stage 4: 100 fewer FTE (thousands) |
 |---|---:|---:|---:|---:|---:|---:|
 | NSA F→S | 0.003 to 0.007 | 0.003 to 0.008 | 0.004 to 0.018 | 0.003 to 0.011 | −40.9 to 40.2 | −8.5 to 2.6 |
 | NSA F→T | 0.001 to 0.011 | 0.003 to 0.012 | −0.000 to 0.025 | 0.004 to 0.014 | −31.8 to 38.5 | −5.9 to 4.5 |
@@ -21,11 +21,11 @@ A contrast is the change in the mean absolute revision, in percentage points of 
 
 - **Size.** The point contrasts run from 0.004 to 0.014 percentage points for each 10% less. At the FY2025 level that is 6.8 to 21.5 thousand jobs (fits table). The generated tables give the intervals in points only, so the spans above are in points.
 - **What is ruled out.** The data rule out no association, and they rule out an inverse one, for every fit except NSA F→T raw FTE without a trend. That interval runs from −0.000 to 0.025. The data also rule out large associations: no span goes above 0.025 points for 10% less.
-- **Covariates.** Real budget and real general fund usually give the narrowest spans. Raw FTE gives the widest. Adjusting FTE for productivity narrows the FTE spans, and its point contrasts are smaller without a trend.
+- **Covariates.** Real budget and real general fund usually give the narrowest spans. Raw FTE gives the widest. The general-fund series leaves out the trust-fund amount that enters `budget_k` in FY1984 (D5). Its contrasts are within 0.001 points of the real-budget contrasts in all eight pairs. So the FY1984 accounting change does not drive the budget result. Adjusting FTE for productivity narrows the FTE spans, and its point contrasts are smaller without a trend.
 - **Trend.** The trend form keeps every point contrast positive. It widens the budget intervals much less than in Stage 4. Over 46 years real budget authority does not move like a straight line. It rose from 320,156 thousand FY2025 dollars in FY1982, its lowest, to 876,374 in FY2010, its highest, and then fell.
-- **Leave one year out.** No refit changes the sign. The refit contrasts run from 0.004 to 0.015. FY1982 is the year whose removal moves the contrast most in 24 of the 32 fits, FY1980 in 7, and FY1981 in 1. FY1982 had the lowest real budget and some of the largest revisions (NSA F→T 0.148). The early 1980s carry much of the result.
+- **Leave one year out.** No refit changes the sign. The refit contrasts run from 0.004 to 0.015. FY1982 is the year whose removal moves the contrast most in 24 of the 32 fits, FY1980 in 7, and FY1981 in 1. FY1984 is never the year that moves a fit most. FY1982 had the lowest real budget and the largest NSA F→T mean revision (0.148).
 - **Beside Stage 4.** The units differ. Stage 4 gives thousands of jobs, and its FTE contrast is 100 fewer FTE, not 10% fewer. So only the bridge fits compare like with like.
-- **Bridge fits.** Over FY2009–FY2025 only, in O12's unit and log form, all 16 intervals include or touch zero. Fourteen of the 16 point contrasts are negative. That agrees with Stage 4's answer of no association. So the change from Stage 4's answer comes from the longer span, not from the new unit or the log form. The bridge budget intervals with a trend are again much wider than without one, as in Stage 4.
+- **Bridge fits.** Over FY2009–FY2025 only, in O12's unit and log form, all 16 intervals include zero. Fourteen of the 16 point contrasts are negative. That agrees with Stage 4's answer of no association. So the change from Stage 4's answer comes from the longer span, not from the new unit or the log form. The bridge budget intervals with a trend are again much wider than without one, as in Stage 4.
 
 The positive association rests on the years before FY2009. In those years revision size fell as funding and staffing grew. The NSA F→T mean ran from 0.070 to 0.148 percent in FY1979–FY1991, and from 0.021 to 0.048 percent in FY2004–FY2025 (by-year table). Many other things changed over the same years (Limits). A linear trend takes out only a straight-line part of that change.
 
