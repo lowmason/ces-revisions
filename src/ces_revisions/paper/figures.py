@@ -24,6 +24,7 @@ from ces_revisions.first_closing import (
     window_regressions,
 )
 from ces_revisions.scale_model.model import DEFAULT_PRIORS
+from ces_revisions.seasonal_share import seasonal_shares
 
 VINTAGE_BUILD = "scripts/vintage_sources.py build"
 ANNUAL_BUILD = "scripts/annual_sources.py build"
@@ -53,6 +54,13 @@ BASE_DAYS = 12
 FIRST_CLOSING_BASE_DAYS = 8
 KEPT_PRIOR = f"{DEFAULT_PRIORS.beta_sd}"
 LEVEL = int(CONFIDENCE * 100)
+# The O9 share columns and their names in entries.
+SHARE_COLUMNS = {
+    "share_ratio": "ratio",
+    "share_adjustment": "adjustment",
+    "share_nsa": "nsa",
+}
+TOTAL_NONFARM_SECTOR = "00"
 
 
 @dataclass(frozen=True)
@@ -358,3 +366,59 @@ def collection_chain_figures(inputs: PaperInputs) -> OutcomeFigures:
                 fit["contrast_low"], fit["contrast_high"], 1
             )
     return OutcomeFigures(entries, contrasts + windows)
+
+
+def news_share_figures(inputs: PaperInputs) -> OutcomeFigures:
+    """The O5 news shares of the first print: median and interval, at the stage's own level."""
+    level = inputs.news_shares["interval_prob"]
+    entries: dict[str, dict] = {
+        "o5-level": {"kind": "percent", "value": level, "digits": 0, "scale": 100}
+    }
+    for column in ("share_s", "share_t"):
+        share = inputs.news_shares[column]
+        slug = f"o5-{column.replace('_', '-')}"
+        entries[f"{slug}-median"] = {
+            "kind": "number",
+            "value": share["median"],
+            "digits": 3,
+        }
+        entries[f"{slug}-interval"] = {
+            "kind": "interval",
+            "low": share["lower"],
+            "high": share["upper"],
+            "digits": 3,
+            "level": level,
+        }
+    return OutcomeFigures(entries, [])
+
+
+def seasonal_share_figures(inputs: PaperInputs) -> OutcomeFigures:
+    """The O9 medians of the supersector adjustment shares, and the counts outside [0, 1].
+
+    The medians cover supersector rows (sector other than total nonfarm), one for each
+    transition and regime that has such rows. The counts cover every row, as the stage's
+    bounds table does. No share is clipped.
+    """
+    shares = seasonal_shares(inputs.accounting_decomposition)
+    supersectors = shares.filter(pl.col("sector") != TOTAL_NONFARM_SECTOR)
+    entries: dict[str, dict] = {"o9-rows": {"kind": "count", "value": shares.height}}
+    for (transition, regime), group in supersectors.group_by(
+        ["transition", "regime"], maintain_order=True
+    ):
+        name = f"{transition}-{regime}".lower().replace("_", "-")
+        entries[f"o9-share-adjustment-median-{name}"] = {
+            "kind": "number",
+            "value": group["share_adjustment"].median(),
+            "digits": 2,
+        }
+    for column, label in SHARE_COLUMNS.items():
+        values = shares[column]
+        entries[f"o9-share-{label}-below-0"] = {
+            "kind": "count",
+            "value": int((values < 0).sum()),
+        }
+        entries[f"o9-share-{label}-above-1"] = {
+            "kind": "count",
+            "value": int((values > 1).sum()),
+        }
+    return OutcomeFigures(entries, [])

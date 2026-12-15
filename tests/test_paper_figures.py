@@ -1,6 +1,7 @@
 import json
 import math
 import shutil
+import statistics
 from dataclasses import replace
 from pathlib import Path
 
@@ -29,9 +30,12 @@ from ces_revisions.paper.figures import (
     collection_chain_figures,
     input_paths,
     load_inputs,
+    news_share_figures,
     o1_figures,
     scale_model_figures,
+    seasonal_share_figures,
 )
+from ces_revisions.seasonal_share import seasonal_shares
 
 ROOT = Path(__file__).resolve().parents[1]
 SCALE_DIR = ROOT / "docs" / "runs" / "stage-1-scale-model"
@@ -328,3 +332,128 @@ def test_collection_chain_shape_denominators_and_entries():
             row["contrast_low"],
             row["contrast_high"],
         )
+
+
+def test_news_shares_are_90_percent_intervals():
+    figures = news_share_figures(committed_inputs_without_panels())
+    share_s = figures.entries["o5-share-s-interval"]
+    assert share_s["level"] == 0.9
+    assert (share_s["low"], share_s["high"]) == (0.553243842310219, 0.852585811794601)
+    assert figures.entries["o5-share-s-median"]["value"] == 0.7231535087430649
+    assert figures.contrasts == []
+
+
+def test_news_share_entries_are_the_stage_numbers_and_level():
+    inputs = committed_inputs_without_panels()
+    figures = news_share_figures(inputs)
+    assert set(figures.entries) == {
+        "o5-level",
+        "o5-share-s-median",
+        "o5-share-s-interval",
+        "o5-share-t-median",
+        "o5-share-t-interval",
+    }
+    assert figures.entries["o5-level"] == {
+        "kind": "percent",
+        "value": 0.9,
+        "digits": 0,
+        "scale": 100,
+    }
+    assert figures.entries["o5-share-t-median"] == {
+        "kind": "number",
+        "value": 0.651994724542622,
+        "digits": 3,
+    }
+    assert figures.entries["o5-share-t-interval"] == {
+        "kind": "interval",
+        "low": 0.30023056866686354,
+        "high": 0.8466309962253954,
+        "digits": 3,
+        "level": 0.9,
+    }
+    assert figures.entries["o5-share-s-median"]["digits"] == 3
+    assert figures.entries["o5-share-s-interval"]["digits"] == 3
+
+
+def test_news_share_level_follows_the_file():
+    inputs = committed_inputs_without_panels()
+    changed = replace(inputs, news_shares={**inputs.news_shares, "interval_prob": 0.8})
+    figures = news_share_figures(changed)
+    assert figures.entries["o5-level"]["value"] == 0.8
+    assert figures.entries["o5-share-s-interval"]["level"] == 0.8
+    assert figures.entries["o5-share-t-interval"]["level"] == 0.8
+
+
+@pytest.mark.slow
+def test_seasonal_shares_match_the_stage_and_are_not_clipped():
+    inputs = paper_inputs()
+    shares = seasonal_shares(inputs.accounting_decomposition)
+    figures = seasonal_share_figures(inputs)
+    below = sum(
+        e["value"]
+        for n, e in figures.entries.items()
+        if n.startswith("o9-share-adjustment-below-0")
+    )
+    assert below == (shares["share_adjustment"] < 0).sum()
+    assert figures.entries["o9-rows"]["value"] == shares.height
+    assert figures.contrasts == []
+
+
+@pytest.mark.slow
+def test_seasonal_share_entries_match_hand_computed_values():
+    inputs = paper_inputs()
+    figures = seasonal_share_figures(inputs)
+    rows = [
+        {
+            **row,
+            "ratio": row["var_adjustment_change"] / row["var_revision_sa"],
+            "adjustment": (
+                row["var_adjustment_change"] - row["cov_revision_nsa_adjustment_change"]
+            )
+            / row["var_revision_sa"],
+            "nsa": (row["var_revision_nsa"] - row["cov_revision_nsa_adjustment_change"])
+            / row["var_revision_sa"],
+        }
+        for row in inputs.accounting_decomposition.iter_rows(named=True)
+    ]
+    expected = {"o9-rows": {"kind": "count", "value": len(rows)}}
+    for label in ("ratio", "adjustment", "nsa"):
+        values = [row[label] for row in rows]
+        expected[f"o9-share-{label}-below-0"] = {
+            "kind": "count",
+            "value": sum(v < 0 for v in values),
+        }
+        expected[f"o9-share-{label}-above-1"] = {
+            "kind": "count",
+            "value": sum(v > 1 for v in values),
+        }
+    cells = {
+        (row["transition"], row["regime"]) for row in rows if row["sector"] != "00"
+    }
+    assert len(cells) == 9
+    for transition, regime in cells:
+        values = [
+            row["adjustment"]
+            for row in rows
+            if row["sector"] != "00"
+            and (row["transition"], row["regime"]) == (transition, regime)
+        ]
+        assert len(values) == 11
+        name = f"{transition}-{regime}".lower().replace("_", "-")
+        expected[f"o9-share-adjustment-median-{name}"] = {
+            "kind": "number",
+            "value": statistics.median(values),
+            "digits": 2,
+        }
+    assert set(figures.entries) == set(expected)
+    for name, entry in expected.items():
+        got = figures.entries[name]
+        assert got["kind"] == entry["kind"], name
+        assert got.get("digits") == entry.get("digits"), name
+        assert got["value"] == pytest.approx(entry["value"], rel=1e-12, abs=1e-12), name
+    # The counts are those of the stage's bounds table: sector 00 rows count, and none is clipped.
+    assert figures.entries["o9-share-adjustment-below-0"]["value"] == 27
+    assert figures.entries["o9-share-adjustment-above-1"]["value"] == 2
+    assert figures.entries["o9-rows"]["value"] == 110
+    # The pre-2003 regime has only the total-nonfarm rows, so it has no median.
+    assert not [n for n in figures.entries if "pre-2003" in n]
