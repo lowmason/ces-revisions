@@ -171,9 +171,8 @@ def test_report_refuses_without_the_builds(tmp_path, monkeypatch, capsys):
     _patch(monkeypatch, tmp_path, tmp_path)
     assert report_script.main(["report"]) == 1
     err = capsys.readouterr().err
+    assert err.startswith("missing panel.parquet, collection_days.parquet in ")
     assert "scripts/vintage_sources.py build" in err
-    assert "panel.parquet" in err
-    assert "collection_days.parquet" in err
     assert (tmp_path / "findings.md").read_text(encoding="utf-8") == before
 
 
@@ -185,6 +184,16 @@ def test_report_refuses_with_one_build_missing(tmp_path, monkeypatch, capsys):
     err = capsys.readouterr().err
     assert "collection_days.parquet" in err
     assert "missing panel.parquet" not in err
+    assert (tmp_path / "findings.md").read_text(encoding="utf-8") == before
+
+
+def test_report_refuses_with_the_panel_missing(tmp_path, monkeypatch, capsys):
+    before = _findings(tmp_path)
+    (tmp_path / "collection_days.parquet").write_bytes(b"")
+    _patch(monkeypatch, tmp_path, tmp_path)
+    assert report_script.main(["report"]) == 1
+    err = capsys.readouterr().err
+    assert err.startswith("missing panel.parquet in ")
     assert (tmp_path / "findings.md").read_text(encoding="utf-8") == before
 
 
