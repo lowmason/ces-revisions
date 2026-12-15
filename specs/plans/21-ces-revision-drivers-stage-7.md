@@ -76,6 +76,7 @@
 ## Decisions
 
 - **D1** (owner, plan review, 2026-12-15): approve open items 1–11 as written ("Approve all"), the brief's four flagged defaults included. Applied in: Tasks 1–8.
+- **D2** (owner, 2026-12-15): "Inline", answering whether to execute plan 21 inline or subagent-driven. The plan runs with executing-plans in one session, as its header allows when the owner chooses inline execution. Applied in: Tasks 1–8.
 
 ---
 
