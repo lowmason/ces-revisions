@@ -549,7 +549,7 @@ The roadmap stays live.
 
 ## 18-ces-revision-drivers-stage-5 — 2026-12-13
 
-- [ ] The `birth_death_forecast_vs_realized` row of
+- [x] The `birth_death_forecast_vs_realized` row of
       `docs/ces-revisions-review.md` quotes the 2011 benchmark article's
       prose: actual net birth–death was "approximately 12,000 below" the
       forecast. The article's Exhibit 6 and the keyed cells in
@@ -561,6 +561,7 @@ The roadmap stays live.
       Done when: the review row states both figures and which one the data
       use, or the owner drops the item.
       → planned 2026-12-15: specs/plans/21-ces-revision-drivers-stage-7.md
+      → done 2026-12-15 (plan 21)
 
 ## 19-ces-revision-drivers-stage-6 — 2026-12-14
 

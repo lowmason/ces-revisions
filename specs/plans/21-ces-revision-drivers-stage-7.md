@@ -1,5 +1,7 @@
 # Stage 7 — Verified Literature Review Implementation Plan
 
+**Status: COMPLETE (2026-12-15)** — executed via executing-plans; nothing deferred
+
 > **For agentic workers:** REQUIRED SUB-SKILL: implement this plan task-by-task via subagent-driven-development (the default) — or executing-plans when your human partner chose inline execution at the handoff. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 > Roadmap: specs/ces-revision-drivers-roadmap.md, Stage 7 — on plan completion, tick the stage and re-validate later stages against what shipped.
@@ -90,7 +92,7 @@
 **Interfaces:**
 - Produces: `FINDINGS_PATH: Path`, `read_findings() -> str` and `read_ledger() -> list[dict[str, str]]` in `tests/review_document.py`, the one table under `## Sources checked` in the findings file, with columns `Source`, `Link`, `Accessed`, `Outcome`, `Used in`. `LEDGER_OUTCOMES = ("read", "metadata only", "refused", "not found")`.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```python
 def test_findings_file_has_its_sections():
@@ -114,33 +116,33 @@ def test_every_ledger_outcome_is_known():
             assert len(links(row["Link"])) == 1, row["Source"]
 ```
 
-- [ ] **Step 2: Run them to verify they fail**
+- [x] **Step 2: Run them to verify they fail**
 
 Run: `uv run pytest tests/test_review_document.py -k "findings_file or ledger" -v`
 Expected: FAIL with an import error for `read_ledger`.
 
-- [ ] **Step 3: Add `FINDINGS_PATH`, `read_findings() -> str`, `read_ledger() -> list[dict[str, str]]` and `LEDGER_OUTCOMES` to `tests/review_document.py`**
+- [x] **Step 3: Add `FINDINGS_PATH`, `read_findings() -> str`, `read_ledger() -> list[dict[str, str]]` and `LEDGER_OUTCOMES` to `tests/review_document.py`**
 
 `read_ledger` returns `tables(section(read_findings(), "Sources checked", level=2))[0]`.
 
-- [ ] **Step 4: Build the candidate list and resolve it**
+- [x] **Step 4: Build the candidate list and resolve it**
 
 Candidates: every work in the chatgpt draft's §5.1–5.6, the claude draft's §5, the gemini draft's §5, and every work named in the drafts' gap tables and literature-by-driver sections, deduplicated. Leave out the chatgpt draft's §5.7 and the other drafts' Bayesian-methods entries (Bitto and Frühwirth-Schnatter, Piironen and Vehtari), per open item 5. For each candidate: resolve journal metadata with OpenAlex `resolve_references` (batch) and open the doi.org record or the agency page. Record `read` only where the text or abstract was opened, else `metadata only`, by open item 8. Task 1 does not read every candidate in full: Tasks 3–6 upgrade a row to `read` when a paragraph cites one of its findings, and Task 8's metadata-only test enforces the rule. Treat every 2026-dated item as unresolved until its record opens. Fill `Used in` with `pending`. Task 8 fills it.
 
-- [ ] **Step 5: Write the findings skeleton**
+- [x] **Step 5: Write the findings skeleton**
 
 Title `# Stage 7 findings: verified literature review`. `## Question` states O15 in one paragraph. `## Answer`, `## Limits` and `## Measured cost` hold `Written in Task 8.` `## Sources checked` holds one line on the outcomes, then the ledger table.
 
-- [ ] **Step 6: Settle the hosts — checkpoint**
+- [x] **Step 6: Settle the hosts — checkpoint**
 
 From the ledger, list each `read` or `metadata only` source whose link is not primary and whose publisher is on open item 3's list. Add only those hosts to `PRIMARY_HOSTS`, each named in the comment above the tuple. Stop and report the additions and the count of each outcome to the owner before Task 2.
 
-- [ ] **Step 7: Run the tests and the format check**
+- [x] **Step 7: Run the tests and the format check**
 
 Run: `uv run pytest tests/test_review_document.py -v && uv run ruff format --check`
 Expected: all pass.
 
-- [ ] **Step 8: Commit**
+- [x] **Step 8: Commit**
 
 ```bash
 git add specs/findings/ces-revision-drivers-stage-7-findings.md tests/review_document.py tests/test_review_document.py
@@ -157,7 +159,7 @@ git commit -m "Resolve the research drafts' references into the Stage 7 ledger"
 - Consumes: `read_ledger()` (Task 1).
 - Produces: `BIBLIOGRAPHY_GROUPS = ["Peer-reviewed", "Agency documentation", "Grey literature"]` and `bibliography_entries() -> dict[str, list[str]]` (group to bullet lines) in `tests/review_document.py`. `grey_links() -> set[str]`, the links of the grey-literature entries.
 
-- [ ] **Step 1: Write the failing tests, and drop `"Annotated bibliography"` from `STAGE_23_STUBS`**
+- [x] **Step 1: Write the failing tests, and drop `"Annotated bibliography"` from `STAGE_23_STUBS`**
 
 ```python
 def test_bibliography_has_its_three_groups():
@@ -182,21 +184,23 @@ def test_only_grey_literature_links_outside_the_primary_hosts():
         assert [url for url in urls if not is_primary(url)] == [], group
 ```
 
-- [ ] **Step 2: Run them to verify they fail**
+- [x] **Step 2: Run them to verify they fail**
 
 Run: `uv run pytest tests/test_review_document.py -k bibliography -v`
 Expected: FAIL: the section is a stub with no h3 headings.
 
-- [ ] **Step 3: Add the helpers, then write the section**
+- [x] **Step 3: Add the helpers, then write the section**
+
+> Deviation: author first names, issue months and a blog name that no read source confirmed were cut from the entries. The final review added three entries (Clayton 1997, Copeland 2003 and the June 2003 *Economics Daily* article), so the bibliography lists 50.
 
 Each entry is one bullet with one link, the same URL that the prose cites: full citation (authors, year, title, venue with volume, issue and pages where they exist), the link, `accessed <date>` from the ledger, then one sentence on its relevance to revision magnitude. Take entries only from ledger rows whose outcome is `read` or `metadata only`, grouped by open item 7. A short lead paragraph under the h2 states the three labels and the grey-literature rule of open item 6.
 
-- [ ] **Step 4: Run the review tests and the format check**
+- [x] **Step 4: Run the review tests and the format check**
 
 Run: `uv run pytest tests/test_review_document.py -v && uv run ruff format --check`
 Expected: all pass.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add docs/ces-revisions-review.md tests/review_document.py tests/test_review_document.py
@@ -213,7 +217,7 @@ git commit -m "Write the review's annotated bibliography from the verified sourc
 - Consumes: `grey_links()` (Task 2).
 - Produces: `LITERATURE_SUBSECTIONS`, `DRIVERS` (the middle six), `STAGE_TERMS`, `DRIVER_LEADS = ["Known.", "By revision stage.", "Open."]` in `tests/test_review_document.py`, and the helper `blocks(text: str) -> list[str]` (paragraphs and bullets, blank-line or bullet separated, stub lines excluded) in `tests/review_document.py`.
 
-- [ ] **Step 1: Write the failing tests, and drop `"Literature by driver"` from `STAGE_23_STUBS`**
+- [x] **Step 1: Write the failing tests, and drop `"Literature by driver"` from `STAGE_23_STUBS`**
 
 ```python
 _LABEL = re.compile(r"\*(documented|supported|asserted|contested|not found)\*")
@@ -261,21 +265,21 @@ def test_literature_links_are_primary_or_grey():
     assert not re.search(r"\]\(\.\./specs/findings/", literature())
 ```
 
-- [ ] **Step 2: Run them to verify they fail**
+- [x] **Step 2: Run them to verify they fail**
 
 Run: `uv run pytest tests/test_review_document.py -k literature -v`
 Expected: FAIL: no h3 headings under the section.
 
-- [ ] **Step 3: Write the scaffold and the two framing subsections**
+- [x] **Step 3: Write the scaffold and the two framing subsections**
 
 Replace the stub with a lead paragraph and the eight h3 headings. Under each of the six drivers put `**Status:** stub — Task <n> of plan 21 writes this subsection.` with n = 4 for Seasonality and Collection interval, 5 for BLS funding, Staffing, Sample design and Birth–death model. Write `Revision stages and sources`: define the four stages with the exact `STAGE_TERMS`, and the decomposition of a revision into sample (late reports, sample changes), seasonal (re-estimated factors), benchmark (QCEW level, birth–death) and reconstruction sources, which each driver subsection then refers to. Write `The general data-revision literature`: news and noise, rationality and real-time data sets, and where CES sits in that literature. Cite only bibliography entries.
 
-- [ ] **Step 4: Run the review tests and the format check**
+- [x] **Step 4: Run the review tests and the format check**
 
 Run: `uv run pytest tests/test_review_document.py -v && uv run ruff format --check`
 Expected: all pass.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add docs/ces-revisions-review.md tests/review_document.py tests/test_review_document.py
@@ -291,7 +295,7 @@ git commit -m "Scaffold the literature by driver with its two framing subsection
 **Interfaces:**
 - Consumes: `LITERATURE_SUBSECTIONS`, `blocks()` (Task 3).
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 ```python
 def test_first_closing_rule_is_cited_only_as_the_owners():
@@ -302,21 +306,21 @@ def test_first_closing_rule_is_cited_only_as_the_owners():
         assert "(owner, 2026-11-17)" in block, block[:80]
 ```
 
-- [ ] **Step 2: Run it to verify it fails**
+- [x] **Step 2: Run it to verify it fails**
 
 Run: `uv run pytest tests/test_review_document.py -k first_closing_rule -v`
 Expected: FAIL: the subsection is a stub, so `mentions` is empty.
 
-- [ ] **Step 3: Write `Seasonality` and `Collection interval`**
+- [x] **Step 3: Write `Seasonality` and `Collection interval`**
 
 Each has its three lead paragraphs. Seasonality covers concurrent adjustment from 2003, the calendar regressors, the COVID-era treatment and the NSA/factor split of a seasonally adjusted revision. Collection interval covers the three closings, late reporting, collection versus response rates (pointing to the existing ruling by its anchor) and the window length. The owner's first-closing rule appears once, quoted as CLAUDE.md has it, with "(owner, 2026-11-17)" and labeled *not found* as a published source, consistent with the `collection_business_days` row. Add any newly cited source to the ledger and the bibliography first.
 
-- [ ] **Step 4: Run the review tests and the format check**
+- [x] **Step 4: Run the review tests and the format check**
 
 Run: `uv run pytest tests/test_review_document.py -v && uv run ruff format --check`
 Expected: all pass.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add docs/ces-revisions-review.md tests/test_review_document.py specs/findings/ces-revision-drivers-stage-7-findings.md
@@ -331,16 +335,18 @@ git commit -m "Write the seasonality and collection-interval literature"
 **Interfaces:**
 - Consumes: Task 3's tests, which now apply to these four subsections.
 
-- [ ] **Step 1: Write the four subsections**
+- [x] **Step 1: Write the four subsections**
+
+> Deviation: Staffing cites the ASA 2025 report, a metadata-only grey source, as *asserted* and *unverified*, and the report joined the bibliography's grey group, because no read grey source makes a staffing claim.
 
 Each has its three lead paragraphs. Link the inventory groups as `#sample` and `#net-birthdeath`, which stay the inventory's anchors. BLS funding: appropriations, sequestration, lapses (pointing to the 2018–19 and 2025 rulings), and the absence of any published study of funding and revision size, labeled *not found*. Staffing: the FTE concepts (pointing to the FTE ruling), grey-literature staffing claims as *asserted*. Sample design: the probability-sample redesign, coverage and RSE, the 2003 bundled break. Birth–death model: the model, its forecast error and the benchmark, quarterly forecasts from 2011, the 2024 and 2026 changes. Add any newly cited source to the ledger and the bibliography first.
 
-- [ ] **Step 2: Run the review tests and the format check**
+- [x] **Step 2: Run the review tests and the format check**
 
 Run: `uv run pytest tests/test_review_document.py -v && uv run ruff format --check`
 Expected: all pass, with the per-block and lead tests now checking the four subsections.
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add docs/ces-revisions-review.md specs/findings/ces-revision-drivers-stage-7-findings.md
@@ -357,7 +363,7 @@ git commit -m "Write the funding, staffing, sample and birth-death literature"
 - Consumes: `grey_links()` (Task 2), `PLACEHOLDER_CELLS`.
 - Produces: `GAP_COLUMNS` in `tests/test_review_document.py`. `STAGE_23_STUBS` and its test are deleted here, the last section's task.
 
-- [ ] **Step 1: Write the failing tests, and delete `STAGE_23_STUBS` and `test_literature_sections_are_stubs_that_stage_23_writes`**
+- [x] **Step 1: Write the failing tests, and delete `STAGE_23_STUBS` and `test_literature_sections_are_stubs_that_stage_23_writes`**
 
 ```python
 def gap_rows() -> list[dict[str, str]]:
@@ -402,21 +408,21 @@ def test_gap_links_are_primary_or_grey():
                 assert "*asserted*" in cell, cell[:80]
 ```
 
-- [ ] **Step 2: Run them to verify they fail**
+- [x] **Step 2: Run them to verify they fail**
 
 Run: `uv run pytest tests/test_review_document.py -k gap -v`
 Expected: FAIL: the section holds no table.
 
-- [ ] **Step 3: Write the table**
+- [x] **Step 3: Write the table**
 
 One lead paragraph on where the rows come from (open item 9). One row per merged open question. The closest-work cell cites bibliography entries, adds a labeled findings link where this project has measured the question (Stages 1–6, 9, 11 and `specs/findings/exploratory-interactions.md`), or says *not found*. Feasibility opens with High, Medium or Low, then one clause on why.
 
-- [ ] **Step 4: Run the review tests and the format check**
+- [x] **Step 4: Run the review tests and the format check**
 
 Run: `uv run pytest tests/test_review_document.py -v && uv run ruff format --check`
 Expected: all pass.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add docs/ces-revisions-review.md tests/test_review_document.py specs/findings/ces-revision-drivers-stage-7-findings.md
@@ -432,7 +438,7 @@ git commit -m "Write the review's gap table and retire the Stage 23 stub test"
 **Interfaces:**
 - Consumes: `section`, `tables` (existing).
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 ```python
 def test_2011_birth_death_row_states_both_figures():
@@ -445,21 +451,21 @@ def test_2011_birth_death_row_states_both_figures():
     assert row["Evidence"] == "*documented*"
 ```
 
-- [ ] **Step 2: Run it to verify it fails**
+- [x] **Step 2: Run it to verify it fails**
 
 Run: `uv run pytest tests/test_review_document.py -k 2011_birth_death -v`
 Expected: FAIL on `437`.
 
-- [ ] **Step 3: Edit the cell**
+- [x] **Step 3: Edit the cell**
 
 After "12,000 below for 2011", add that the same article's Exhibit 6 gives actual 437 against forecast 427, 10,000 above, so the 2011 figure is *contested*, and that O13's data (`data/annual/raw/manual/birth-death-annual-cells.csv`) fit Exhibit 6's +10. Keep the cell free of unescaped `|`. In the evidence-labels paragraph, after "is marked *not found* where it appears", add that a value two parts of one primary source state differently is marked *contested* where it appears. Leave the "Unverified rows" summary bullet unchanged: it counts *not found* values only.
 
-- [ ] **Step 4: Run the review tests and the format check**
+- [x] **Step 4: Run the review tests and the format check**
 
 Run: `uv run pytest tests/test_review_document.py -v && uv run ruff format --check`
 Expected: all pass, `test_birth_death_sample_and_macro_inventory` included.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add docs/ces-revisions-review.md tests/test_review_document.py
@@ -476,7 +482,7 @@ git commit -m "State both 2011 birth-death figures in the review row"
 **Interfaces:**
 - Consumes: `bibliography_entries()`, `read_ledger()`, `literature()`, `gap_rows()`.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```python
 def test_no_stub_survives():
@@ -527,27 +533,38 @@ def test_metadata_only_sources_back_only_unverified_claims():
             assert "*unverified*" in block, block[:80]
 ```
 
-- [ ] **Step 2: Run them to verify they fail**
+- [x] **Step 2: Run them to verify they fail**
 
 Run: `uv run pytest tests/test_review_document.py -k "stub_survives or cited_set or ledger or metadata_only" -v`
 Expected: FAIL wherever the earlier tasks left an uncited entry or a `pending` cell. If all pass already, note that in the commit.
 
-- [ ] **Step 3: Close the review**
+- [x] **Step 3: Close the review**
+
+> Deviation: each `Used in` cell names every review section that cites the source, the inventory and rulings included, so 8 metadata-only rows read as cited by those earlier sections. The final review added the TED 2003 and NAICS rows and found the Copeland 2003 companion paper at BLS, so the ledger holds 111 rows.
 
 Drop uncited bibliography entries. Fill each ledger row's `Used in` with the sections that cite it, or `not cited` with the reason. Rename the title to cover the literature review, change the opening paragraph's "completes" to say Stage 7 completed the three sections, and add two summary bullets, each linking its section (`#literature-by-driver`, `#gap-table`).
 
-- [ ] **Step 4: Write the findings prose**
+- [x] **Step 4: Write the findings prose**
 
 `## Answer`: what the literature establishes per driver in one line each, and which gaps no published work answers. `## Limits`: the per-paragraph test bar, the metadata-only sources, refused hosts, and the closed bibliography's exclusions. `## Measured cost`: sessions used (this plan's execution session and the planning session) and the count of sources by outcome.
 
-- [ ] **Step 5: Run the full review tests and the format check**
+- [x] **Step 5: Run the full review tests and the format check**
 
 Run: `uv run pytest tests/test_review_document.py -v && uv run ruff format --check && uv run pytest -m "not slow and not network"`
 Expected: all pass.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add docs/ces-revisions-review.md tests/test_review_document.py specs/findings/ces-revision-drivers-stage-7-findings.md
 git commit -m "Close the literature review and record the Stage 7 findings"
 ```
+
+## Handoff to later stages
+
+- **Stage 8 (Report)** consumes the finished `docs/ces-revisions-review.md`: the literature by driver (eight h3 subsections), the gap table (17 rows), and the annotated bibliography (50 entries in three groups), beside `specs/findings/ces-revision-drivers-stage-7-findings.md` (Answer, the 111-row sources-checked ledger, Limits, Measured cost). It is shipped as the roadmap's Produces states. Traps:
+  - The ledger table is hand-maintained from here on. The script that generated it lived in the git-ignored plan workspace, which is deleted at completion. `tests/test_review_document.py` holds the review to it: the bibliography must equal the links that the literature and gap table cite, every bibliography link must be a `read` or `metadata only` ledger row, and no `Used in` cell may read `pending`. A new citation therefore needs a bibliography entry, a ledger row and a `Used in` update together.
+  - The gap table links this project's findings files only beside the label "this project's unpublished result", and the literature section may link none (`test_project_findings_are_labeled_and_only_in_the_gap_table`). If the report publishes those results, that label and test are the report's to change.
+  - The summary bullets' counts (17 gap rows, 8 with project findings) and every figure in the literature prose are hand-written. No generator or test checks them, so recheck them by hand after any edit.
+  - The window to first closing is cited only as the owner's rule (owner, 2026-11-17), and no source is named for it (`test_first_closing_rule_is_cited_only_as_the_owners`).
+

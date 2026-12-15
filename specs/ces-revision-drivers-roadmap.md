@@ -143,7 +143,7 @@ The order follows the owner's track ranking. Each core stage is a cheap answer o
 > Stage 6: COMPLETE (2026-12-14) — implemented by plan 19 (specs/plans/completed/19-ces-revision-drivers-stage-6.md). Its Handoff section names what Stage 8 consumes.
 > Next: resume the roadmap.
 
-- [ ] Stage 7: Verified literature review\
+- [x] Stage 7: Verified literature review\
       Objective: Complete the literature by driver, the gap table and the annotated bibliography in `docs/ces-revisions-review.md`, each claim checked against primary sources.\
       Outcomes: O15\
       Track: G\
@@ -152,6 +152,9 @@ The order follows the owner's track ranking. Each core stage is a cheap answer o
       Exit: the literature-by-driver, gap-table and bibliography sections exist, every numeric claim, date and citation carries a primary-source citation or an unverified flag, and `uv run pytest tests/test_review_document.py` and `uv run ruff format --check` pass (O15). The findings file records the sessions used and the sources checked.\
       Leaves out: nothing.\
       ROUTING: writing-plans
+
+> Stage 7: COMPLETE (2026-12-15) — implemented by plan 21 (specs/plans/completed/21-ces-revision-drivers-stage-7.md). Its Handoff section names what Stage 8 consumes.
+> Next: resume the roadmap.
 
 - [ ] Stage 8: Report\
       Objective: Write the report of the answers that the ticked stages found, with intervals and stated limits.\
