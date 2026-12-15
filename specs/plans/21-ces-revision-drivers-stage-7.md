@@ -37,10 +37,10 @@
 
 ## Open for plan review
 
-1. **Which subsections.** Eight: a framing subsection on the four revision stages and the sources of revision, the five drivers the stub names (seasonality, collection interval, BLS funding, sample, staffing), net birth–death as a sixth driver because Stage 5 measured it and the inventory has its group, and a closing subsection on the general data-revision literature. Other choice: the stub's five drivers only, with birth–death folded into Sample. Tasks 3–5.
+1. **Which subsections.** Eight, two of them renamed to keep their anchors apart from the inventory's `Sample` and `Net birth–death` groups: a framing subsection on the four revision stages and the sources of revision, the five drivers the stub names (seasonality, collection interval, BLS funding, sample design, staffing), the birth–death model as a sixth driver because Stage 5 measured it and the inventory has its group, and a closing subsection on the general data-revision literature. Other choice: the stub's five drivers only, with birth–death folded into sample design. Tasks 3–5.
 2. **This project's findings in the gap table.** A row's closest-work cell may link a `specs/findings/` file, labeled "this project's unpublished result", never as literature. The literature section cites no findings file. Stage 8 still owns the results. Other choice: no findings link anywhere, so the table lists answered questions as open. Task 6.
 3. **Primary hosts.** A journal article is cited by its doi.org link. Task 1 may add a host to the primary list only from this list of agency and central-bank publishers: frbsf.org, frbatlanta.org, clevelandfed.org, richmondfed.org, fcsm.gov, and scb.se (Statistics Sweden, the publisher of the *Journal of Official Statistics*, for articles with no DOI). Each addition is named at the Task 1 checkpoint. Any other host needs your ruling. Other choice: no additions, so those sources sit in grey literature. Task 1.
-4. **The 2011 row.** Fix it: the row states the article's "approximately 12,000 below" and Exhibit 6's actual 437 against forecast 427, a difference of +10 thousand, marks the 2011 figure *contested* inline (the row keeps its one label, *documented*), and says O13 fits the +10. Other choice: you drop the deferred item. Task 7.
+4. **The 2011 row.** Fix it: the row states the article's "approximately 12,000 below" and Exhibit 6's actual 437 against forecast 427, a difference of +10 thousand, marks the 2011 figure *contested* inline (the row keeps its one label, *documented*, and the evidence-labels paragraph gains one clause allowing an inline *contested*), and says O13 fits the +10. Other choice: you drop the deferred item. Task 7.
 5. **The bibliography is closed.** It holds exactly the works that the literature and gap sections cite, and every entry is cited. So the drafts' Bayesian-methods references (shrinkage, LOO, SBC and prior papers) and any uncited draft entry drop out. Other choice: keep a methods group, which no section would cite. Tasks 2 and 8.
 6. **Grey literature.** A link outside the primary hosts is allowed only on a bibliography entry in the grey-literature group, and every claim that rests on it is labeled *asserted*, as the FTE ruling treats the ASA figure. Task 2.
 7. **Labels by venue.** Peer-reviewed: refereed journals. Agency documentation: BLS, DOL, GAO, CRS, OMB, BEA, Census and Federal Reserve publications, the *Monthly Labor Review* and BLS research papers included. Grey literature: working papers outside those agencies (NBER included), conference volumes such as the *Brookings Papers*, professional associations, think tanks and commentary. Task 2.
@@ -52,7 +52,7 @@
 ## Global Constraints
 
 - **Paths.** Review: `docs/ces-revisions-review.md`. Findings: `specs/findings/ces-revision-drivers-stage-7-findings.md`. Tests: `tests/test_review_document.py`, helpers in `tests/review_document.py`.
-- **Literature subsection headings (h3, in this order):** `Revision stages and sources`, `Seasonality`, `Collection interval`, `BLS funding`, `Sample`, `Staffing`, `Net birth–death`, `The general data-revision literature`. The six driver subsections are the middle six.
+- **Literature subsection headings (h3, in this order):** `Revision stages and sources`, `Seasonality`, `Collection interval`, `BLS funding`, `Sample design`, `Staffing`, `Birth–death model`, `The general data-revision literature`. The six driver subsections are the middle six. `Sample design` and `Birth–death model` are not `Sample` and `Net birth–death`: the inventory already has those h3 headings, and GitHub would give the later copy a `-1` anchor, so `#sample` and `#net-birthdeath` keep pointing at the inventory groups.
 - **Revision-stage terms**, used verbatim: `first to second print`, `second to third print`, `third print to benchmark`, `wedge-back`.
 - **Bibliography group headings (h3, in this order):** `Peer-reviewed`, `Agency documentation`, `Grey literature`. Never a bold-only line: the convention test rejects it.
 - **Gap-table columns, in this order:** `Question`, `Closest existing work`, `Why it falls short`, `Data needed`, `Feasibility from public sources`.
@@ -69,7 +69,7 @@
 
 1. **A citation the drafts invented.** A plausible author, title or DOI that does not resolve, most likely among the 2026-dated items (Decker's NBER w34924, Pinheiro and Quinlan, Lubik and Titcomb, the ASA mid-year update) and the claude draft's volume and issue for Goto et al. Expected: the ledger records `not found` and no section cites it. Test: Task 1's `test_every_ledger_outcome_is_known` and Task 8's `test_every_bibliography_link_is_in_the_ledger`.
 2. **A finding claimed from metadata alone.** A paywalled article whose DOI resolves, cited for what it finds. Expected: the claim carries *unverified*. Test: Task 8's `test_metadata_only_sources_back_only_unverified_claims`.
-3. **Grey literature passing as primary.** A think-tank or commentary link inside a driver paragraph. Expected: it resolves to a grey-literature entry, and its claim is *asserted*. Test: Task 2's `test_only_grey_literature_links_outside_the_primary_hosts` and Task 3's `test_literature_links_are_primary_or_grey`.
+3. **Grey literature passing as primary.** A think-tank or commentary link inside a driver paragraph. Expected: it resolves to a grey-literature entry, and its claim is *asserted*. Test: Task 2's `test_only_grey_literature_links_outside_the_primary_hosts`, Task 3's `test_every_literature_block_is_labeled_and_cited` and Task 6's `test_gap_links_are_primary_or_grey`.
 4. **This project's result read as literature.** A findings link with no label, or in the literature section. Expected: only in the gap table, always labeled. Test: Task 6's `test_project_findings_are_labeled_and_only_in_the_gap_table`.
 5. **A source hinted for the first-closing rule.** Expected: the rule appears only as the owner's, dated 2026-11-17. Test: Task 4's `test_first_closing_rule_is_cited_only_as_the_owners`.
 
@@ -124,7 +124,7 @@ Expected: FAIL with an import error for `read_ledger`.
 
 - [ ] **Step 4: Build the candidate list and resolve it**
 
-Candidates: every work in the chatgpt draft's §5.1–5.6, the claude draft's §5, the gemini draft's §5, and every work named in the drafts' gap tables and literature-by-driver sections, deduplicated. Leave out the chatgpt draft's §5.7 and the other drafts' Bayesian-methods entries (Bitto and Frühwirth-Schnatter, Piironen and Vehtari), per open item 5. For each candidate: resolve journal metadata with OpenAlex `resolve_references` (batch), open the doi.org record or the agency page, and read the text or the abstract where a section will cite a finding. Record the outcome by open item 8. Treat every 2026-dated item as unresolved until its record opens. Fill `Used in` with `pending`. Task 8 fills it.
+Candidates: every work in the chatgpt draft's §5.1–5.6, the claude draft's §5, the gemini draft's §5, and every work named in the drafts' gap tables and literature-by-driver sections, deduplicated. Leave out the chatgpt draft's §5.7 and the other drafts' Bayesian-methods entries (Bitto and Frühwirth-Schnatter, Piironen and Vehtari), per open item 5. For each candidate: resolve journal metadata with OpenAlex `resolve_references` (batch) and open the doi.org record or the agency page. Record `read` only where the text or abstract was opened, else `metadata only`, by open item 8. Task 1 does not read every candidate in full: Tasks 3–6 upgrade a row to `read` when a paragraph cites one of its findings, and Task 8's metadata-only test enforces the rule. Treat every 2026-dated item as unresolved until its record opens. Fill `Used in` with `pending`. Task 8 fills it.
 
 - [ ] **Step 5: Write the findings skeleton**
 
@@ -170,6 +170,7 @@ def test_every_bibliography_entry_is_complete():
         for entry in entries:
             cited = links(entry)
             assert cited or "*unverified*" in entry, entry[:80]
+            assert len(cited) <= 1, entry[:80]
             if cited:
                 assert re.search(r"accessed 20\d\d-\d\d-\d\d", entry), entry[:80]
 
@@ -187,7 +188,7 @@ Expected: FAIL: the section is a stub with no h3 headings.
 
 - [ ] **Step 3: Add the helpers, then write the section**
 
-Each entry is one bullet: full citation (authors, year, title, venue with volume, issue and pages where they exist), the link, `accessed <date>` from the ledger, then one sentence on its relevance to revision magnitude. Take entries only from ledger rows whose outcome is `read` or `metadata only`, grouped by open item 7. A short lead paragraph under the h2 states the three labels and the grey-literature rule of open item 6.
+Each entry is one bullet with one link, the same URL that the prose cites: full citation (authors, year, title, venue with volume, issue and pages where they exist), the link, `accessed <date>` from the ledger, then one sentence on its relevance to revision magnitude. Take entries only from ledger rows whose outcome is `read` or `metadata only`, grouped by open item 7. A short lead paragraph under the h2 states the three labels and the grey-literature rule of open item 6.
 
 - [ ] **Step 4: Run the review tests and the format check**
 
@@ -233,6 +234,8 @@ def test_every_literature_block_is_labeled_and_cited(title):
     for block in blocks(body):
         assert _LABEL.search(block), (title, block[:80])
         assert links(block) or "*unverified*" in block, (title, block[:80])
+        if set(links(block)) & grey_links():
+            assert "*asserted*" in block, (title, block[:80])
 
 
 @pytest.mark.parametrize("title", DRIVERS)
@@ -264,7 +267,7 @@ Expected: FAIL: no h3 headings under the section.
 
 - [ ] **Step 3: Write the scaffold and the two framing subsections**
 
-Replace the stub with a lead paragraph and the eight h3 headings. Under each of the six drivers put `**Status:** stub — Task <n> of plan 21 writes this subsection.` with n = 4 for Seasonality and Collection interval, 5 for BLS funding, Staffing, Sample and Net birth–death. Write `Revision stages and sources`: define the four stages with the exact `STAGE_TERMS`, and the decomposition of a revision into sample (late reports, sample changes), seasonal (re-estimated factors), benchmark (QCEW level, birth–death) and reconstruction sources, which each driver subsection then refers to. Write `The general data-revision literature`: news and noise, rationality and real-time data sets, and where CES sits in that literature. Cite only bibliography entries.
+Replace the stub with a lead paragraph and the eight h3 headings. Under each of the six drivers put `**Status:** stub — Task <n> of plan 21 writes this subsection.` with n = 4 for Seasonality and Collection interval, 5 for BLS funding, Staffing, Sample design and Birth–death model. Write `Revision stages and sources`: define the four stages with the exact `STAGE_TERMS`, and the decomposition of a revision into sample (late reports, sample changes), seasonal (re-estimated factors), benchmark (QCEW level, birth–death) and reconstruction sources, which each driver subsection then refers to. Write `The general data-revision literature`: news and noise, rationality and real-time data sets, and where CES sits in that literature. Cite only bibliography entries.
 
 - [ ] **Step 4: Run the review tests and the format check**
 
@@ -329,7 +332,7 @@ git commit -m "Write the seasonality and collection-interval literature"
 
 - [ ] **Step 1: Write the four subsections**
 
-Each has its three lead paragraphs. BLS funding: appropriations, sequestration, lapses (pointing to the 2018–19 and 2025 rulings), and the absence of any published study of funding and revision size, labeled *not found*. Staffing: the FTE concepts (pointing to the FTE ruling), grey-literature staffing claims as *asserted*. Sample: the probability-sample redesign, coverage and RSE, the 2003 bundled break. Net birth–death: the model, its forecast error and the benchmark, quarterly forecasts from 2011, the 2024 and 2026 changes. Add any newly cited source to the ledger and the bibliography first.
+Each has its three lead paragraphs. Link the inventory groups as `#sample` and `#net-birthdeath`, which stay the inventory's anchors. BLS funding: appropriations, sequestration, lapses (pointing to the 2018–19 and 2025 rulings), and the absence of any published study of funding and revision size, labeled *not found*. Staffing: the FTE concepts (pointing to the FTE ruling), grey-literature staffing claims as *asserted*. Sample design: the probability-sample redesign, coverage and RSE, the 2003 bundled break. Birth–death model: the model, its forecast error and the benchmark, quarterly forecasts from 2011, the 2024 and 2026 changes. Add any newly cited source to the ledger and the bibliography first.
 
 - [ ] **Step 2: Run the review tests and the format check**
 
@@ -392,6 +395,10 @@ def test_project_findings_are_labeled_and_only_in_the_gap_table():
 def test_gap_links_are_primary_or_grey():
     urls = links(section(read_review(), "Gap table", level=2))
     assert [u for u in urls if not is_primary(u) and u not in grey_links()] == []
+    for row in gap_rows():
+        for cell in row.values():
+            if set(links(cell)) & grey_links():
+                assert "*asserted*" in cell, cell[:80]
 ```
 
 - [ ] **Step 2: Run them to verify they fail**
@@ -418,7 +425,7 @@ git commit -m "Write the review's gap table and retire the Stage 23 stub test"
 ### Task 7: The 2011 birth–death row
 
 **Files:**
-- Modify: `docs/ces-revisions-review.md:77` (the `birth_death_forecast_vs_realized` row's Hand-build constraint cell only)
+- Modify: `docs/ces-revisions-review.md:7` (one clause in the evidence-labels paragraph), `:77` (the `birth_death_forecast_vs_realized` row's Hand-build constraint cell only)
 - Test: `tests/test_review_document.py`
 
 **Interfaces:**
@@ -444,7 +451,7 @@ Expected: FAIL on `437`.
 
 - [ ] **Step 3: Edit the cell**
 
-After "12,000 below for 2011", add that the same article's Exhibit 6 gives actual 437 against forecast 427, 10,000 above, so the 2011 figure is *contested*, and that O13's data (`data/annual/raw/manual/birth-death-annual-cells.csv`) fit Exhibit 6's +10. Keep the cell free of unescaped `|`.
+After "12,000 below for 2011", add that the same article's Exhibit 6 gives actual 437 against forecast 427, 10,000 above, so the 2011 figure is *contested*, and that O13's data (`data/annual/raw/manual/birth-death-annual-cells.csv`) fit Exhibit 6's +10. Keep the cell free of unescaped `|`. In the evidence-labels paragraph, after "is marked *not found* where it appears", add that a value two parts of one primary source state differently is marked *contested* where it appears. Leave the "Unverified rows" summary bullet unchanged: it counts *not found* values only.
 
 - [ ] **Step 4: Run the review tests and the format check**
 
@@ -490,7 +497,12 @@ def test_bibliography_is_exactly_the_cited_set():
 
 
 def test_every_bibliography_link_is_in_the_ledger():
-    ledger = {url for row in read_ledger() for url in links(row["Link"])}
+    ledger = {
+        url
+        for row in read_ledger()
+        if row["Outcome"] in {"read", "metadata only"}
+        for url in links(row["Link"])
+    }
     listed = {
         url
         for entries in bibliography_entries().values()
