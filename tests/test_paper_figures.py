@@ -1279,3 +1279,42 @@ def test_review_parser_refuses_a_missing_section_and_a_second_gap_table():
     )
     with pytest.raises(ValueError, match="one table"):
         toy_counts(two)
+
+
+@pytest.mark.slow
+def test_compute_figures_has_the_fifty_three_headline_rows():
+    from collections import Counter
+
+    from ces_revisions.paper.figures import compute_figures
+    from ces_revisions.paper.headline import TIERS
+
+    result = compute_figures(paper_inputs())
+    rows = result["headline"]
+    assert Counter(row["outcome"] for row in rows) == {
+        "O1": 4,
+        "O1 scale model": 4,
+        "O3b": 4,
+        "O4": 4,
+        "O11": 8,
+        "O12": 16,
+        "O13": 1,
+        "O14": 12,
+    }
+    assert len(rows) == 53
+    assert all(row["tier"] in TIERS for row in rows)
+    assert result["figures"]["headline-row-count"]["value"] == 53
+    tier_words = ("tight", "bounded", "uninformative")
+    leaks = [
+        name
+        for name, entry in result["figures"].items()
+        if not name.startswith(("headline-", "tier-", "o1-tiers"))
+        and not name.endswith("-tiers")
+        and any(word in json.dumps(entry) for word in tier_words)
+    ]
+    assert leaks == []
+    print(
+        {
+            o: result["figures"][f"{o.lower().replace(' ', '-')}-tiers"]["value"]
+            for o in Counter(r["outcome"] for r in rows)
+        }
+    )

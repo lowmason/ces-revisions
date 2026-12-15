@@ -3,7 +3,7 @@
 import json
 import math
 import re
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 from pathlib import Path
 
 import polars as pl
@@ -950,3 +950,38 @@ def review_figures(inputs: PaperInputs) -> OutcomeFigures:
         },
         [],
     )
+
+
+OUTCOME_FUNCTIONS = (
+    o1_figures,
+    scale_model_figures,
+    collection_chain_figures,
+    news_share_figures,
+    seasonal_share_figures,
+    funding_figures,
+    birth_death_figures,
+    sample_coverage_figures,
+    review_figures,
+)
+
+
+def _merge(figures: dict[str, dict], entries: dict[str, dict]) -> None:
+    for name, entry in entries.items():
+        if name in figures:
+            raise ValueError(f"figure entry {name!r} is made twice")
+        figures[name] = entry
+
+
+def compute_figures(inputs: PaperInputs) -> dict:
+    """Every outcome's entries and the headline entries, with the headline rows."""
+    from ces_revisions.paper.headline import headline_entries, headline_rows
+
+    figures: dict[str, dict] = {}
+    contrasts: list[Contrast] = []
+    for outcome in OUTCOME_FUNCTIONS:
+        result = outcome(inputs)
+        _merge(figures, result.entries)
+        contrasts += result.contrasts
+    rows = headline_rows(contrasts)
+    _merge(figures, headline_entries(rows))
+    return {"figures": figures, "headline": [asdict(row) for row in rows]}
