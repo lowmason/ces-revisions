@@ -457,3 +457,31 @@ def test_seasonal_share_entries_match_hand_computed_values():
     assert figures.entries["o9-rows"]["value"] == 110
     # The pre-2003 regime has only the total-nonfarm rows, so it has no median.
     assert not [n for n in figures.entries if "pre-2003" in n]
+
+
+def test_seasonal_share_counts_treat_exactly_0_and_1_as_inside():
+    table = pl.DataFrame(
+        {
+            "source": ["cesvinall"] * 3,
+            "sector": ["05", "10", "15"],
+            "transition": ["F_S"] * 3,
+            "regime": ["2003_2019"] * 3,
+            "months": [10] * 3,
+            "var_revision_sa": [4.0, 4.0, 4.0],
+            "var_revision_nsa": [0.0, 4.0, 4.0],
+            "var_adjustment_change": [4.0, 0.0, 0.0],
+            "cov_revision_nsa_adjustment_change": [0.0, 0.0, 2.0],
+            "variance_identity_gap": [0.0, 0.0, 0.0],
+        }
+    )
+    inputs = replace(committed_inputs_without_panels(), accounting_decomposition=table)
+    entries = seasonal_share_figures(inputs).entries
+    # Adjustment shares are 1, 0 and -0.5; ratio shares 1, 0, 0; NSA shares 0, 1, 0.5.
+    assert entries["o9-share-adjustment-below-0"]["value"] == 1
+    assert entries["o9-share-adjustment-above-1"]["value"] == 0
+    assert entries["o9-share-ratio-below-0"]["value"] == 0
+    assert entries["o9-share-ratio-above-1"]["value"] == 0
+    assert entries["o9-share-nsa-below-0"]["value"] == 0
+    assert entries["o9-share-nsa-above-1"]["value"] == 0
+    assert entries["o9-rows"]["value"] == 3
+    assert entries["o9-share-adjustment-median-f-s-2003-2019"]["value"] == 0.0
