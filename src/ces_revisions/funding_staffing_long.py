@@ -9,10 +9,17 @@ an owner ruling.
 
 from __future__ import annotations
 
-import polars as pl
+import math
+from collections.abc import Iterator
 
+import numpy as np
+import polars as pl
+from scipy import stats
+
+from ces_revisions.collection_window import CONFIDENCE, ols_clustered
 from ces_revisions.first_closing import LAPSE, MAIN, PANDEMIC
 from ces_revisions.funding_staffing import (
+    FORMS,
     REVISION_COLUMNS,
     fiscal_year,
     fiscal_year_deflator,
@@ -31,6 +38,11 @@ LATEST_VINTAGE = "cesvinall:2026-01"
 TOTAL_NONFARM = "00"
 COVARIATES = ("budget", "general_fund", "fte", "fte_adjusted")
 FY2026 = "fy2026"
+FIT_KEYS = ["seasonal_status", "transition", "covariate", "form"]
+CONTRAST_FACTOR = math.log(0.9)
+BRIDGE_COVARIATES = ("budget", "fte")
+BRIDGE_FIRST_YEAR = 2009
+O11_CONTRAST_LABELS = {"budget": "Real budget −10%", "fte": "100 fewer FTE"}
 
 _TRUST_FIRST_YEAR = 1984
 _TRUST_LAST_YEAR = 1997
@@ -435,4 +447,264 @@ def fiscal_year_table(sample: pl.DataFrame, covs: pl.DataFrame) -> pl.DataFrame:
         )
         .join(covs, on="fiscal_year", how="left")
         .sort("fiscal_year")
+    )
+
+
+def _main_fit_rows(
+    sample: pl.DataFrame,
+    covs: pl.DataFrame,
+    first_year: int,
+    covariates: tuple[str, ...],
+) -> pl.DataFrame:
+    """The main sample's months of `first_year` to FY2025 with their log covariates."""
+    columns = [f"log_{covariate}" for covariate in covariates]
+    rows = sample.filter(
+        pl.col("sample") == MAIN,
+        pl.col("fiscal_year").is_between(first_year, LAST_FIT_YEAR),
+    ).join(covs.select("fiscal_year", *columns), on="fiscal_year", how="left")
+    for column in columns:
+        missing = rows.filter(pl.col(column).is_null())
+        if missing.height:
+            years = ", ".join(f"FY{y}" for y in sorted(set(missing["fiscal_year"])))
+            raise ValueError(f"{column} is null in the main sample for {years}")
+    return rows
+
+
+def _ols_slope(group: pl.DataFrame, column: str, form: str) -> tuple[float, float]:
+    """The coefficient of `column` and its CR1 standard error, clustered by fiscal year."""
+    month = group["reference_month"].dt.month().to_numpy()
+    year = group["fiscal_year"].to_numpy()
+    columns = [
+        np.ones(group.height),
+        group[column].to_numpy(),
+        group["five_week"].to_numpy(),
+        *(month == later for later in sorted(set(month))[1:]),
+    ]
+    if form == "trend":
+        columns.append(year)
+    x = np.column_stack(columns).astype(float)
+    beta, se = ols_clustered(group["revision_percent"].to_numpy(), x, year)
+    return float(beta[1]), float(se[1])
+
+
+def _fit_groups(
+    rows: pl.DataFrame, covariates: tuple[str, ...]
+) -> Iterator[tuple[tuple[str, str, str, str], pl.DataFrame]]:
+    for (status, transition), group in rows.sort("reference_month").group_by(
+        "seasonal_status", "transition", maintain_order=True
+    ):
+        for covariate in covariates:
+            for form in FORMS:
+                yield (status, transition, covariate, form), group
+
+
+def fits(
+    sample: pl.DataFrame,
+    covs: pl.DataFrame,
+    first_year: int = FIRST_YEAR,
+    covariates: tuple[str, ...] = COVARIATES,
+) -> pl.DataFrame:
+    """The fits of the main sample: one row per status, transition, covariate and form.
+
+    Each regresses the revision in percent of the level on one log covariate, the 5-week
+    dummy and the calendar months present, with the fiscal year in the trend form.
+    `contrast` is 10% less of the covariate, in percentage points, with a t interval on
+    G - 1 degrees of freedom.
+    """
+    rows = []
+    for key, group in _fit_groups(
+        _main_fit_rows(sample, covs, first_year, covariates), covariates
+    ):
+        status, transition, covariate, form = key
+        coefficient, se = _ols_slope(group, f"log_{covariate}", form)
+        clusters = group["fiscal_year"].n_unique()
+        contrast, contrast_se = CONTRAST_FACTOR * coefficient, abs(CONTRAST_FACTOR) * se
+        half = stats.t.ppf((1 + CONFIDENCE) / 2, clusters - 1) * contrast_se
+        rows.append(
+            {
+                "seasonal_status": status,
+                "transition": transition,
+                "covariate": covariate,
+                "form": form,
+                "n": group.height,
+                "clusters": clusters,
+                "coefficient": coefficient,
+                "se": se,
+                "contrast": contrast,
+                "contrast_se": contrast_se,
+                "contrast_low": contrast - half,
+                "contrast_high": contrast + half,
+            }
+        )
+    return pl.DataFrame(rows).sort(FIT_KEYS)
+
+
+def with_thousands(fits: pl.DataFrame, levels: pl.DataFrame) -> pl.DataFrame:
+    """Adds `contrast_thousands`: the contrast at the status' mean FY2025 level, in thousands."""
+    means = (
+        levels.filter(fiscal_year("reference_month") == BASE_YEAR)
+        .group_by("seasonal_status")
+        .agg(pl.col("level").mean().alias("mean_level"))
+    )
+    missing = set(fits["seasonal_status"]) - set(means["seasonal_status"])
+    if missing:
+        raise ValueError(f"no FY{BASE_YEAR} level for {', '.join(sorted(missing))}")
+    return (
+        fits.join(means, on="seasonal_status", how="left", maintain_order="left")
+        .with_columns(
+            contrast_thousands=pl.col("contrast") * pl.col("mean_level") / 100
+        )
+        .drop("mean_level")
+    )
+
+
+def bridge(
+    sample: pl.DataFrame, covs: pl.DataFrame, o11_fits: pl.DataFrame
+) -> pl.DataFrame:
+    """The 16 fits of real budget and raw FTE over FY2009 to FY2025, beside Stage 4's."""
+    own = fits(sample, covs, BRIDGE_FIRST_YEAR, BRIDGE_COVARIATES)
+    o11 = o11_fits.select(
+        *FIT_KEYS,
+        pl.col("contrast").alias("o11_contrast"),
+        pl.col("contrast_low").alias("o11_contrast_low"),
+        pl.col("contrast_high").alias("o11_contrast_high"),
+    ).with_columns(
+        pl.col("covariate").replace_strict(O11_CONTRAST_LABELS).alias("o11_label")
+    )
+    joined = own.join(o11, on=FIT_KEYS, how="left", maintain_order="left")
+    unpaired = joined.filter(pl.col("o11_contrast").is_null())
+    if unpaired.height:
+        keys = "; ".join(" ".join(row) for row in unpaired.select(FIT_KEYS).rows())
+        raise ValueError(f"no Stage 4 fit for {keys}")
+    return joined
+
+
+def leave_one_year_out(sample: pl.DataFrame, covs: pl.DataFrame) -> pl.DataFrame:
+    """For each fit, its contrast over refits that each drop one fiscal year."""
+    rows = []
+    for key, group in _fit_groups(
+        _main_fit_rows(sample, covs, FIRST_YEAR, COVARIATES), COVARIATES
+    ):
+        status, transition, covariate, form = key
+        column = f"log_{covariate}"
+        full = CONTRAST_FACTOR * _ols_slope(group, column, form)[0]
+        refits = {
+            year: CONTRAST_FACTOR
+            * _ols_slope(group.filter(pl.col("fiscal_year") != year), column, form)[0]
+            for year in sorted(set(group["fiscal_year"]))
+        }
+        influential = max(refits, key=lambda y: abs(refits[y] - full))
+        rows.append(
+            {
+                "seasonal_status": status,
+                "transition": transition,
+                "covariate": covariate,
+                "form": form,
+                "contrast": full,
+                "min_contrast": min(refits.values()),
+                "max_contrast": max(refits.values()),
+                "influential_year": influential,
+                "influential_contrast": refits[influential],
+                "refit_clusters": group["fiscal_year"].n_unique() - 1,
+            }
+        )
+    return pl.DataFrame(rows).sort(FIT_KEYS)
+
+
+def ruled_out(fits: pl.DataFrame) -> pl.DataFrame:
+    """The span of the two forms' intervals for each fit of a covariate."""
+    return (
+        fits.group_by("seasonal_status", "transition", "covariate")
+        .agg(low=pl.col("contrast_low").min(), high=pl.col("contrast_high").max())
+        .sort("seasonal_status", "transition", "covariate")
+    )
+
+
+_KEPT = "kept, no break term"
+DEFINITION_BREAKS = [
+    (
+        "FY1984",
+        "budget_k",
+        "trust-fund amount enters; absent from the general-fund series",
+        "absent from the general-fund series",
+    ),
+    ("FY1987", "budget_k", "actual collections, not the enacted amount", _KEPT),
+    ("FY1989", "budget_k", "probably 556 high", _KEPT),
+    (
+        "FY1993",
+        "general fund, FTE",
+        "OSHA activities and about 150 FTE move from reimbursable to direct",
+        _KEPT,
+    ),
+    (
+        "FY1994",
+        "general fund",
+        "OMB actual 9,083 above the act, cause unknown",
+        _KEPT,
+    ),
+    (
+        "FY1998",
+        "budget_k",
+        "construction changes to the final appropriation",
+        _KEPT,
+    ),
+    (
+        "FY2001",
+        "budget_k",
+        "trust-fund amount rises 11.6 million (ETA transfer)",
+        _KEPT,
+    ),
+    (
+        "FY2003–FY2004",
+        "budget_k",
+        "OES financing moves to a fiscal-year basis",
+        _KEPT,
+    ),
+    (
+        "FY2009",
+        "budget_k, FTE",
+        "source changes to Stage 4's CBJ summary table",
+        _KEPT,
+    ),
+    (
+        "FY2011",
+        "general fund",
+        "10.8 million moves from trust funds to the general fund",
+        _KEPT,
+    ),
+    (
+        "FY2016",
+        "general fund",
+        "source changes from OMB to Stage 4's CBJ summary table",
+        _KEPT,
+    ),
+    ("FY2019", "FTE", "Shared Services Realignment (Stage 4 Limits)", _KEPT),
+]
+_OSHA_YEARS = (1992, 1993)
+
+
+def breaks_table(long: pl.DataFrame) -> pl.DataFrame:
+    """The definition breaks, with the FY1992 and FY1993 actual FTE on the FY1993 row."""
+    values = {
+        series: _values(long, series, range(_OSHA_YEARS[0], _OSHA_YEARS[1] + 1))
+        for series in ("fte_direct_actual", "fte_reimbursable_actual")
+    }
+    for series, by_year in values.items():
+        if set(by_year) != set(_OSHA_YEARS):
+            raise ValueError(f"{series} lacks FY1992 or FY1993")
+    detail = "actual FTE, direct and reimbursable: " + "; ".join(
+        f"FY{year} {values['fte_direct_actual'][year]:,} and "
+        f"{values['fte_reimbursable_actual'][year]:,}"
+        for year in _OSHA_YEARS
+    )
+    return pl.DataFrame(
+        [(*row, detail if row[0] == "FY1993" else None) for row in DEFINITION_BREAKS],
+        schema={
+            "fiscal_years": pl.String,
+            "series": pl.String,
+            "change": pl.String,
+            "treatment": pl.String,
+            "detail": pl.String,
+        },
+        orient="row",
     )
