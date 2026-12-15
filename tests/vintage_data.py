@@ -82,6 +82,11 @@ def identity_terms() -> pl.DataFrame:
 
 
 @cache
+def accounting_decomposition() -> pl.DataFrame:
+    return accounting.decomposition(identity_terms())
+
+
+@cache
 def collection_days() -> pl.DataFrame:
     return build_collection_days(index())
 

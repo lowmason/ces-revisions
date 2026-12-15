@@ -1,0 +1,225 @@
+import json
+import math
+import shutil
+from dataclasses import replace
+from pathlib import Path
+
+import polars as pl
+import pytest
+from paper_data import paper_inputs
+
+from ces_revisions.collection_window import (
+    CONFIDENCE,
+    CONTRAST_DAYS,
+    absolute_revisions,
+    days_regression,
+)
+from ces_revisions.paper.figures import (
+    PaperInputs,
+    input_paths,
+    load_inputs,
+    o1_figures,
+    scale_model_figures,
+)
+
+ROOT = Path(__file__).resolve().parents[1]
+SCALE_DIR = ROOT / "docs" / "runs" / "stage-1-scale-model"
+
+
+def committed_inputs_without_panels() -> PaperInputs:
+    empty = pl.DataFrame()
+    return PaperInputs(
+        panel=empty,
+        collection_days=empty,
+        collection_rates=empty,
+        stage_changes=empty,
+        accounting_decomposition=empty,
+        birth_death=empty,
+        benchmarks=empty,
+        sample_panel=empty,
+        annual_raw_dir=ROOT / "data" / "annual" / "raw",
+        news_shares=json.loads(
+            (ROOT / "docs" / "runs" / "stage-6" / "news-shares.json").read_text()
+        ),
+        scale_model_dir=SCALE_DIR,
+        review_text=(ROOT / "docs" / "ces-revisions-review.md").read_text(),
+    )
+
+
+def matching(contrasts, status, transition):
+    return next(
+        c for c in contrasts if c.series == f"{status} {transition.replace('_', '→')}"
+    )
+
+
+def test_scale_model_matches_the_committed_report():
+    figures = scale_model_figures(committed_inputs_without_panels())
+    nsa_fs = next(c for c in figures.contrasts if c.series == "NSA F→S")
+    assert nsa_fs.unit == "ratio" and nsa_fs.mean_abs is None
+    assert nsa_fs.low == pytest.approx(math.exp(7 * -0.10671667407961806))  # ≈ 0.47
+    assert nsa_fs.high == pytest.approx(math.exp(7 * 0.04616405663154868))  # ≈ 1.38
+    point = next(
+        e for n, e in figures.entries.items() if n.startswith("o1-scale-nsa-f-s-point")
+    )
+    assert point["value"] == pytest.approx(0.8363266069674269)
+
+
+def test_scale_model_refuses_a_failed_sensitivity(tmp_path):
+    shutil.copytree(SCALE_DIR, tmp_path, dirs_exist_ok=True)
+    sensitivity = json.loads((tmp_path / "sensitivity.json").read_text())
+    sensitivity["SA:F_T"]["passed"] = False
+    (tmp_path / "sensitivity.json").write_text(json.dumps(sensitivity))
+    with pytest.raises(ValueError, match="SA"):
+        scale_model_figures(
+            replace(committed_inputs_without_panels(), scale_model_dir=tmp_path)
+        )
+
+
+@pytest.mark.slow
+def test_o1_matches_days_regression():
+    inputs = paper_inputs()
+    revisions = absolute_revisions(inputs.panel, inputs.collection_days)
+    fits = days_regression(revisions, interval_control=True)
+    figures = o1_figures(inputs)
+    for row in fits.iter_rows(named=True):
+        contrast = matching(
+            figures.contrasts, row["seasonal_status"], row["transition"]
+        )
+        assert (contrast.low, contrast.high) == (
+            row["contrast_low"],
+            row["contrast_high"],
+        )
+        assert contrast.mean_n == contrast.fit_n == row["n"]
+        assert contrast.mean_clusters == contrast.fit_clusters == row["clusters"]
+
+
+def test_scale_model_has_four_rows_and_the_kept_prior_figures():
+    figures = scale_model_figures(committed_inputs_without_panels())
+    assert [c.series for c in figures.contrasts] == [
+        "NSA F→S",
+        "NSA F→T",
+        "SA F→S",
+        "SA F→T",
+    ]
+    assert {c.outcome for c in figures.contrasts} == {"O1 scale model"}
+    assert {c.sample for c in figures.contrasts} == {"2003 on"}
+    entry = figures.entries["o1-scale-nsa-f-s-interval"]
+    assert entry["kind"] == "interval"
+    assert entry["level"] == 0.95
+    assert entry["low"] == pytest.approx(math.exp(7 * -0.10671667407961806))
+    assert entry["high"] == pytest.approx(math.exp(7 * 0.04616405663154868))
+
+
+def test_scale_model_uses_the_series_own_interval():
+    # SA F→T differs from NSA F→S: each series reads its own fit and summary.
+    figures = scale_model_figures(committed_inputs_without_panels())
+    fit = json.loads((SCALE_DIR / "sa-f_t" / "fit-beta0.1.json").read_text())
+    low, high = fit["estimates"]["beta"]["eti95"]
+    sa_ft = next(c for c in figures.contrasts if c.series == "SA F→T")
+    assert (sa_ft.low, sa_ft.high) == pytest.approx(
+        (math.exp(7 * low), math.exp(7 * high))
+    )
+    summary = pl.read_csv(SCALE_DIR / "sa-f_t" / "summary.csv")
+    mean = summary.filter(pl.col("") == "scale_ratio")["mean"][0]
+    assert figures.entries["o1-scale-sa-f-t-point"]["value"] == pytest.approx(mean)
+
+
+def write_tree(root: Path) -> None:
+    """A toy root that holds every file `load_inputs` reads."""
+    for relative in input_paths(ROOT):
+        target = root / relative.relative_to(ROOT)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        if relative.suffix == ".parquet":
+            pl.DataFrame({"a": [1]}).write_parquet(target)
+        else:
+            shutil.copy(relative, target)
+
+
+def test_load_inputs_reads_every_listed_file(tmp_path):
+    write_tree(tmp_path)
+    inputs = load_inputs(tmp_path)
+    assert inputs.panel.columns == ["a"]
+    assert inputs.news_shares["interval_prob"] == 0.9
+    assert inputs.scale_model_dir == tmp_path / "docs" / "runs" / "stage-1-scale-model"
+    assert inputs.annual_raw_dir == tmp_path / "data" / "annual" / "raw"
+    assert inputs.review_text.startswith("#")
+
+
+def test_input_paths_lists_the_scale_model_files():
+    names = {
+        p.relative_to(SCALE_DIR).as_posix()
+        for p in input_paths(ROOT)
+        if SCALE_DIR in p.parents
+    }
+    assert "sensitivity.json" in names
+    for series in ("nsa-f_s", "nsa-f_t", "sa-f_s", "sa-f_t"):
+        assert f"{series}/summary.csv" in names
+        assert f"{series}/fit-beta0.1.json" in names
+    assert all(p.is_absolute() for p in input_paths(ROOT))
+
+
+@pytest.mark.parametrize(
+    ("missing", "command"),
+    [
+        ("data/panel/panel.parquet", "scripts/vintage_sources.py build"),
+        ("data/annual/panel/sample_panel.parquet", "scripts/annual_sources.py build"),
+    ],
+)
+def test_load_inputs_names_the_missing_file_and_build(tmp_path, missing, command):
+    write_tree(tmp_path)
+    (tmp_path / missing).unlink()
+    with pytest.raises(FileNotFoundError) as error:
+        load_inputs(tmp_path)
+    assert missing in str(error.value)
+    assert command in str(error.value)
+
+
+@pytest.mark.slow
+def test_o1_entries_carry_the_contrast_and_level():
+    figures = o1_figures(paper_inputs())
+    assert figures.entries["o1-contrast-days"] == {
+        "kind": "count",
+        "value": CONTRAST_DAYS,
+    }
+    assert figures.entries["o1-confidence"]["value"] == CONFIDENCE
+    assert figures.entries["o1-confidence"]["kind"] == "percent"
+    assert figures.entries["o1-confidence"]["scale"] == 100
+
+
+@pytest.mark.slow
+def test_o1_rows_use_main_period_means_and_both_intervals():
+    inputs = paper_inputs()
+    revisions = absolute_revisions(inputs.panel, inputs.collection_days)
+    plain = days_regression(revisions)
+    figures = o1_figures(inputs)
+    assert [c.series for c in figures.contrasts] == [
+        "NSA F→S",
+        "NSA F→T",
+        "SA F→S",
+        "SA F→T",
+    ]
+    for row in plain.iter_rows(named=True):
+        slug = f"{row['seasonal_status']}-{row['transition']}".lower().replace("_", "-")
+        no_control = figures.entries[f"o1-{slug}-interval-no-control"]
+        assert no_control["kind"] == "interval"
+        assert no_control["level"] == CONFIDENCE
+        assert (no_control["low"], no_control["high"]) == (
+            row["contrast_low"],
+            row["contrast_high"],
+        )
+        main = revisions.filter(
+            (pl.col("period") == "main")
+            & (pl.col("seasonal_status") == row["seasonal_status"])
+            & (pl.col("transition") == row["transition"])
+        )
+        contrast = matching(
+            figures.contrasts, row["seasonal_status"], row["transition"]
+        )
+        assert contrast.outcome == "O1" and contrast.unit == "thousands"
+        assert contrast.mean_abs == pytest.approx(main["absolute_revision"].mean())
+        assert contrast.mean_n == main.height
+        assert figures.entries[f"o1-{slug}-mean"]["value"] == pytest.approx(
+            main["absolute_revision"].mean()
+        )
+        assert figures.entries[f"o1-{slug}-n"]["value"] == row["n"]
+        assert figures.entries[f"o1-{slug}-clusters"]["value"] == row["clusters"]
