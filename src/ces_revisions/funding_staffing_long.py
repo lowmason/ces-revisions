@@ -1,6 +1,6 @@
 """O12's derived funding and staffing series, FY1979 to FY2026, and their stop checks.
 
-O12 (`specs/ces-revision-drivers-stage-11.md`) joins the long keyed table of
+O12 (`specs/completed/ces-revision-drivers-stage-11.md`) joins the long keyed table of
 `ces_revisions.annual.funding_tables_long` to Stage 4's keyed table, which this module
 reads and never changes. It derives budget authority, the general fund and raw FTE, and
 it compares the sources where they overlap. A difference past a tolerance is a stop for

@@ -1,7 +1,7 @@
 """Readers of the O12 long-history funding and staffing sources.
 
 O12 extends O11's funding and staffing question back to fiscal 1979
-(`specs/ces-revision-drivers-stage-11.md`). This module holds the catalog roles of its
+(`specs/completed/ces-revision-drivers-stage-11.md`). This module holds the catalog roles of its
 sources and the reader of its productivity series.
 """
 

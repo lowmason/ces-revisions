@@ -1,6 +1,6 @@
 """Stage and promote the O12 long-history funding and staffing sources of BLS.
 
-O12 (`specs/ces-revision-drivers-stage-11.md`) keys BLS's funding and staffing back to
+O12 (`specs/completed/ces-revision-drivers-stage-11.md`) keys BLS's funding and staffing back to
 fiscal 1979 from five groups of documents: OMB's Public Budget Database, the
 appropriations acts, the early and the later Budget Appendix editions with Goldberg and
 Moye's history, and two DOL budget justifications. `fetch GROUP` (network) stages one

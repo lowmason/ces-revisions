@@ -572,3 +572,21 @@ The roadmap stays live.
       to rerun the report and check the findings' hand-written figures by
       hand. Size: quick. Done when: the report runs on a build that holds
       April 2026 months, or the owner drops the item.
+
+## 20-ces-revision-drivers-stage-11 — 2026-12-14
+
+- [ ] `scripts/funding_sources.py promote alfred` refuses when the committed
+      O11 cache (`data/annual/cache/o11/`) still holds the promoted `GDPDEF`
+      row, so a second ALFRED series cannot be promoted without moving that
+      cache aside. O12's `OPHNFB` fetch did that by hand with the owner's
+      yes. Stage 4's `promote` is a fixed point, so plan 20 left it alone.
+      The fix is to make `promote` skip a row that is already catalogued.
+      Size: quick. Done when: a second series promotes with the O11 cache in
+      place, or the owner drops the item.
+- [ ] No test pins that every FTE row of
+      `data/annual/raw/manual/bls-funding-staffing-1979.csv` cites Budget
+      Appendix edition f + 2 with locator year f. The final review checked
+      all 74 committed rows by hand and they comply. Rekeying a row would
+      not fail a test. Size: quick. Done when: a test in
+      `tests/test_funding_tables_long.py` checks the rule, or the owner drops
+      the item.
