@@ -540,3 +540,13 @@ def test_gap_links_are_primary_or_grey():
         for cell in row.values():
             if set(links(cell)) & grey_links():
                 assert "*asserted*" in cell, cell[:80]
+
+
+def test_2011_birth_death_row_states_both_figures():
+    inventory = section(read_review(), "Data-availability inventory", level=2)
+    (table,) = tables(section(inventory, "Net birth–death", level=3))
+    row = next(r for r in table if r["Series"] == "`birth_death_forecast_vs_realized`")
+    cell = row["Hand-build constraint"]
+    for text in ["12,000 below", "437", "427", "*contested*", "O13"]:
+        assert text in cell, text
+    assert row["Evidence"] == "*documented*"
