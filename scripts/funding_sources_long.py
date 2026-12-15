@@ -68,7 +68,7 @@ POPPLER_TOOLS = ("pdftotext", "pdfseparate", "pdfunite")
 BUREAU = "labor statistics"
 # BLS Salaries and Expenses, matched on its digits alone: FRASER's OCR garbles the
 # bureau's name on some scans and spaces the code out, as "1 6 -0 2 0 0 -0 -1 -5 0 5"
-# (owner's ruling, 2026-12-14).
+# (controller's ruling, 2026-12-14).
 ACCOUNT_DIGITS = re.sub(r"\D", "", "16-0200-0-1-505")
 HISTORY_HEADING = "APPROPRIATION HISTORY"
 # BLS Salaries and Expenses in OMB's budauth.csv, codes as printed (zero-padded).
@@ -129,7 +129,7 @@ EARLY_EDITIONS = (
             (1982, (666,)),
             (1983, (609,)),
             # Page 577 holds the Personnel Summary; the heading and the account
-            # code are on page 576 (owner's ruling, 2026-12-14).
+            # code are on page 576 (controller's ruling, 2026-12-14).
             (1984, (576, 577)),
             (1985, (550,)),
             (1986, (577,)),
