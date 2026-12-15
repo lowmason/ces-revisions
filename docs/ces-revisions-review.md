@@ -1,6 +1,6 @@
-# CES payroll revisions: data inventory, archive inventory, and draft rulings
+# CES payroll revisions: literature review, data inventory, archive inventory, and draft rulings
 
-This document is the written finding that Req 20 of [`specs/completed/ces-revisions.md`](../specs/completed/ces-revisions.md) requires. Stage 2 of the parked roadmap wrote its inventory half: the data-availability inventory, the seasonal-adjustment archive inventory, and rulings on the five disagreements among the research drafts that Req 20 names. Stage 7 of the [ces-revision-drivers roadmap](../specs/ces-revision-drivers-roadmap.md) completes the literature by driver, the gap table, and the annotated bibliography.
+This document is the written finding that Req 20 of [`specs/completed/ces-revisions.md`](../specs/completed/ces-revisions.md) requires. Stage 2 of the parked roadmap wrote its inventory half: the data-availability inventory, the seasonal-adjustment archive inventory, and rulings on the five disagreements among the research drafts that Req 20 names. Stage 7 of the [ces-revision-drivers roadmap](../specs/ces-revision-drivers-roadmap.md) completed the other half: the literature by driver, the gap table, and the annotated bibliography.
 
 ## Evidence labels and citations
 
@@ -25,6 +25,8 @@ The three research drafts in `specs/completed/` are inputs to this document, nev
 - **FTE concepts.** Actual FTE, the Circular A-11 measure of hours worked in a fiscal year, appears only in the first column of each CBJ's FTE summary, while the appropriation history's FTE equals authorized FTE in three of the four years checked, and OPM counts on-board headcount. FY2024's 2,058 is authorized FTE (actual FTE was 2,062), FY2026's 1,773 is a plan, and OPM's files confirm BLS headcounts of 2,330, 2,321, and 2,165 on September 30 of 2023, 2024, and 2025 ([ruling](#fte-concepts-authorized-versus-actual-and-fte-versus-headcount)).
 - **2024 and 2025 benchmarks.** The March 2024 total nonfarm revision was −818,000 preliminary and −598,000 final, and the March 2025 revision −911,000 preliminary, −861,000 final in Table 5 and the article's summary, and −898,000 seasonally adjusted. The article's −862,000 is the difference between its Table 3 levels, and no source explains the difference of 1,000 ([ruling](#the-2024-and-2025-preliminary-and-final-benchmark-revisions)).
 - **Unverified rows.** One of the 35 inventory rows is labeled *not found* and none is cited *unverified*: `collection_business_days`, because no BLS page states when first closing falls. Inside the `shutdown_*` rows, six lapse values are *not found*: whether BLS closed in the January 2018 and 2026 lapses, whether collection stopped in 2026, and whether the collection window was extended in 2013, 2018, and 2026 ([data inventory](#data-availability-inventory)).
+- **Literature by driver.** The published work documents how CES revises, but no published study found here measures how any of the six drivers moves revision size. Each driver subsection ends in that open question ([literature by driver](#literature-by-driver)).
+- **Gap table.** The three drafts' gap tables merge into 17 open questions. No published work answers any of them in full, and this project's own findings bear on 8 ([gap table](#gap-table)).
 
 ## Literature by driver
 

@@ -550,3 +550,51 @@ def test_2011_birth_death_row_states_both_figures():
     for text in ["12,000 below", "437", "427", "*contested*", "O13"]:
         assert text in cell, text
     assert row["Evidence"] == "*documented*"
+
+
+def test_no_stub_survives():
+    assert "**Status:** stub" not in read_review()
+
+
+def test_bibliography_is_exactly_the_cited_set():
+    cited = set(links(literature())) | set(
+        links(section(read_review(), "Gap table", level=2))
+    )
+    listed = {
+        url
+        for entries in bibliography_entries().values()
+        for e in entries
+        for url in links(e)
+    }
+    assert cited - listed == set()
+    assert listed - cited == set()
+
+
+def test_every_bibliography_link_is_in_the_ledger():
+    ledger = {
+        url
+        for row in read_ledger()
+        if row["Outcome"] in {"read", "metadata only"}
+        for url in links(row["Link"])
+    }
+    listed = {
+        url
+        for entries in bibliography_entries().values()
+        for e in entries
+        for url in links(e)
+    }
+    assert listed - ledger == set()
+    assert all(row["Used in"] != "pending" for row in read_ledger())
+
+
+def test_metadata_only_sources_back_only_unverified_claims():
+    thin = {
+        url
+        for row in read_ledger()
+        if row["Outcome"] == "metadata only"
+        for url in links(row["Link"])
+    }
+    prose = blocks(literature()) + [r["Closest existing work"] for r in gap_rows()]
+    for block in prose:
+        if thin & set(links(block)):
+            assert "*unverified*" in block, block[:80]
