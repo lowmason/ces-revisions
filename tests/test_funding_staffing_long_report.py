@@ -103,8 +103,13 @@ def test_report_fills_every_block(tmp_path, monkeypatch, built_panel, capsys):
     )
     assert "\nTODO\n" in document
     out = capsys.readouterr().out
-    assert out.startswith(f"report: {sample.height} revisions, ")
-    assert " dropped without a level, " in out
+    dropped = fsl.dropped_without_level(
+        absolute_revisions(vintage_data.long_panel(), vintage_data.collection_days()),
+        levels,
+    )
+    assert out.startswith(
+        f"report: {sample.height} revisions, {dropped} dropped without a level, "
+    )
     assert out.rstrip().endswith(" s")
 
 
@@ -125,6 +130,40 @@ def test_report_has_the_expected_table_sizes(
     assert rows["o12-fits"] == 32
     assert rows["o12-bridge"] == 16
     assert rows["o12-leave-one-out"] == 32
+
+
+def test_report_gives_pandemic_and_lapse_months_in_percent(
+    tmp_path, monkeypatch, built_panel
+):
+    _findings(tmp_path)
+    _patch(monkeypatch, tmp_path, built_panel)
+    assert report_script.main(["report"]) == 0
+    document = (tmp_path / "findings.md").read_text(encoding="utf-8")
+    sample, _, _, _ = _real_frames()
+
+    def mean(**filters) -> str:
+        rows = sample.filter(
+            pl.col("seasonal_status") == "NSA", pl.col("transition") == "F_S"
+        ).filter(**filters)
+        return f"{rows['revision_percent'].mean():.3f}"
+
+    pandemic = generated_block(document, "o12-pandemic")
+    row = next(x for x in pandemic.splitlines() if x.startswith("| 2020 |"))
+    assert row.split("|")[3].strip() == mean(sample="pandemic", fiscal_year=2020)
+    lapse = generated_block(document, "o12-lapse")
+    row = next(x for x in lapse.splitlines() if x.startswith("| 2013-09 |"))
+    assert row.split("|")[4].strip() == mean(reference_month=date(2013, 9, 1))
+
+
+def test_bridge_fits_run_over_fy2009_to_fy2025(tmp_path, monkeypatch, built_panel):
+    _findings(tmp_path)
+    _patch(monkeypatch, tmp_path, built_panel)
+    assert report_script.main(["report"]) == 0
+    document = (tmp_path / "findings.md").read_text(encoding="utf-8")
+    rows = generated_block(document, "o12-bridge").strip().splitlines()[2:]
+    cells = [[c.strip() for c in row.strip("|").split("|")] for row in rows]
+    assert {(c[4], c[5]) for c in cells} == {("179", "16")}
+    assert {c[2] for c in cells} == {"Real budget", "Raw FTE"}
 
 
 def test_report_refuses_without_the_builds(tmp_path, monkeypatch, capsys):
@@ -306,6 +345,13 @@ def test_by_year_marks_each_missing_value_with_a_dash():
     assert cells[3] == "–"
     assert cells[8:] == ["–"] * 8
     assert cells[7] == "1,234,567"
+
+
+def test_by_year_shows_a_zero_as_zero_not_as_missing():
+    row = _year(2012, fte_reimbursable=0, general_fund=0)
+    cells = _cells(report_script.render_by_year(_by_year_frame([row])), 2012)
+    assert cells[9] == "0"
+    assert cells[15] == "0"
 
 
 def test_by_year_sorts_by_fiscal_year():
