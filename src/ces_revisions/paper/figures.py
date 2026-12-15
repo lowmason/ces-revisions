@@ -13,6 +13,16 @@ from ces_revisions.collection_window import (
     absolute_revisions,
     days_regression,
 )
+from ces_revisions.first_closing import (
+    MAIN,
+    RATE_CONTRAST_POINTS,
+    WINDOW_CONTRAST_DAYS,
+    month_sample,
+    rate_regression,
+    revision_regression,
+    revision_sample,
+    window_regressions,
+)
 from ces_revisions.scale_model.model import DEFAULT_PRIORS
 
 VINTAGE_BUILD = "scripts/vintage_sources.py build"
@@ -39,6 +49,8 @@ SCALE_SERIES = {
 }
 # The scale model's beta is per business day, and a contrast covers CONTRAST_DAYS of them.
 BASE_DAYS = 12
+# The first-closing contrast of O3a starts at 8 business days (spec, O3a).
+FIRST_CLOSING_BASE_DAYS = 8
 KEPT_PRIOR = f"{DEFAULT_PRIORS.beta_sd}"
 LEVEL = int(CONFIDENCE * 100)
 
@@ -251,3 +263,98 @@ def scale_model_figures(inputs: PaperInputs) -> OutcomeFigures:
             )
         )
     return OutcomeFigures(entries, contrasts)
+
+
+def _revision_contrast(
+    outcome: str,
+    driver: str,
+    contrast: str,
+    rows: pl.DataFrame,
+    fit: dict,
+) -> Contrast:
+    """One row of the headline table: the fit's interval beside its own sample's mean."""
+    status, stage = fit["seasonal_status"], fit["transition"]
+    years = rows["reference_month"].dt.year()
+    return Contrast(
+        outcome=outcome,
+        driver=driver,
+        contrast=contrast,
+        series=_label(status, stage),
+        sample=f"{years.min()}–{years.max()}, main period",
+        low=fit["contrast_low"],
+        high=fit["contrast_high"],
+        unit="thousands",
+        mean_abs=rows["absolute_revision"].mean(),
+        mean_n=rows.height,
+        fit_n=fit["n"],
+        mean_clusters=years.n_unique(),
+        fit_clusters=fit["clusters"],
+    )
+
+
+def collection_chain_figures(inputs: PaperInputs) -> OutcomeFigures:
+    """O3a, O3b and O4: C1 on the window, the revision on C1, and the revision on the window."""
+    months = month_sample(inputs.collection_days, inputs.collection_rates)
+    revisions = revision_sample(
+        absolute_revisions(inputs.panel, inputs.collection_days), months
+    )
+    main_months = months.filter(pl.col("period") == MAIN)
+    main = revisions.filter(pl.col("period") == MAIN)
+    rate = rate_regression(months).row(0, named=True)
+    entries: dict[str, dict] = {
+        "o3a-contrast-days": {"kind": "count", "value": WINDOW_CONTRAST_DAYS},
+        "o3a-base-days": {"kind": "count", "value": FIRST_CLOSING_BASE_DAYS},
+        "o3a-top-days": {
+            "kind": "count",
+            "value": FIRST_CLOSING_BASE_DAYS + WINDOW_CONTRAST_DAYS,
+        },
+        "o3a-slope": {"kind": "number", "value": rate["coefficient"], "digits": 2},
+        "o3a-slope-se": {"kind": "number", "value": rate["se"], "digits": 2},
+        "o3a-c1-interval": _interval(rate["contrast_low"], rate["contrast_high"], 1),
+        "o3a-c1-mean": {
+            "kind": "number",
+            "value": main_months["c1"].mean(),
+            "digits": 1,
+        },
+        "o3a-n": {"kind": "count", "value": rate["n"]},
+        "o3a-clusters": {"kind": "count", "value": rate["clusters"]},
+        "o3b-contrast-points": {"kind": "count", "value": RATE_CONTRAST_POINTS},
+        "o4-contrast-days": {"kind": "count", "value": WINDOW_CONTRAST_DAYS},
+    }
+    rate_contrast = f"{RATE_CONTRAST_POINTS} more points of C1"
+    window_contrast = f"{WINDOW_CONTRAST_DAYS} more days to first closing"
+
+    def rows_of(fit: dict) -> pl.DataFrame:
+        return main.filter(
+            (pl.col("seasonal_status") == fit["seasonal_status"])
+            & (pl.col("transition") == fit["transition"])
+        )
+
+    contrasts = []
+    for fit in revision_regression(revisions).iter_rows(named=True):
+        slug = _slug(fit["seasonal_status"], fit["transition"])
+        entries[f"o3b-{slug}-interval"] = _interval(
+            fit["contrast_low"], fit["contrast_high"], 1
+        )
+        contrasts.append(
+            _revision_contrast(
+                "O3b", "First-closing collection rate", rate_contrast, rows_of(fit), fit
+            )
+        )
+    windows = []
+    for fit in window_regressions(revisions).iter_rows(named=True):
+        slug = _slug(fit["seasonal_status"], fit["transition"])
+        if fit["window"] == "first_closing_days":
+            entries[f"o4-{slug}-w-interval"] = _interval(
+                fit["contrast_low"], fit["contrast_high"], 1
+            )
+            windows.append(
+                _revision_contrast(
+                    "O4", "Window to first closing", window_contrast, rows_of(fit), fit
+                )
+            )
+        else:
+            entries[f"o4-{slug}-d-interval"] = _interval(
+                fit["contrast_low"], fit["contrast_high"], 1
+            )
+    return OutcomeFigures(entries, contrasts + windows)

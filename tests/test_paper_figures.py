@@ -14,8 +14,19 @@ from ces_revisions.collection_window import (
     absolute_revisions,
     days_regression,
 )
+from ces_revisions.first_closing import (
+    MAIN,
+    RATE_CONTRAST_POINTS,
+    WINDOW_CONTRAST_DAYS,
+    month_sample,
+    rate_regression,
+    revision_regression,
+    revision_sample,
+    window_regressions,
+)
 from ces_revisions.paper.figures import (
     PaperInputs,
+    collection_chain_figures,
     input_paths,
     load_inputs,
     o1_figures,
@@ -50,6 +61,17 @@ def matching(contrasts, status, transition):
     return next(
         c for c in contrasts if c.series == f"{status} {transition.replace('_', '→')}"
     )
+
+
+def entry_interval(figures, prefix):
+    names = [
+        n
+        for n, e in figures.entries.items()
+        if n.startswith(prefix) and n.endswith("-interval") and e["kind"] == "interval"
+    ]
+    assert len(names) == 1, names
+    entry = figures.entries[names[0]]
+    return entry["low"], entry["high"]
 
 
 def test_scale_model_matches_the_committed_report():
@@ -223,3 +245,82 @@ def test_o1_rows_use_main_period_means_and_both_intervals():
         )
         assert figures.entries[f"o1-{slug}-n"]["value"] == row["n"]
         assert figures.entries[f"o1-{slug}-clusters"]["value"] == row["clusters"]
+
+
+@pytest.mark.slow
+def test_collection_chain_matches_first_closing():
+    inputs = paper_inputs()
+    months = month_sample(inputs.collection_days, inputs.collection_rates)
+    revisions = revision_sample(
+        absolute_revisions(inputs.panel, inputs.collection_days), months
+    )
+    figures = collection_chain_figures(inputs)
+    rate = rate_regression(months).row(0, named=True)
+    assert entry_interval(figures, "o3a") == (
+        rate["contrast_low"],
+        rate["contrast_high"],
+    )
+    for outcome, fits in (
+        ("O3b", revision_regression(revisions)),
+        (
+            "O4",
+            window_regressions(revisions).filter(
+                pl.col("window") == "first_closing_days"
+            ),
+        ),
+    ):
+        for row in fits.iter_rows(named=True):
+            c = matching(
+                [c for c in figures.contrasts if c.outcome == outcome],
+                row["seasonal_status"],
+                row["transition"],
+            )
+            assert (c.low, c.high) == (row["contrast_low"], row["contrast_high"])
+            assert c.mean_n == c.fit_n == row["n"]
+            assert c.mean_clusters == c.fit_clusters == row["clusters"]
+
+
+@pytest.mark.slow
+def test_collection_chain_shape_denominators_and_entries():
+    inputs = paper_inputs()
+    months = month_sample(inputs.collection_days, inputs.collection_rates)
+    revisions = revision_sample(
+        absolute_revisions(inputs.panel, inputs.collection_days), months
+    )
+    figures = collection_chain_figures(inputs)
+    assert [c.outcome for c in figures.contrasts] == ["O3b"] * 4 + ["O4"] * 4
+    assert {c.unit for c in figures.contrasts} == {"thousands"}
+    assert {c.driver for c in figures.contrasts} == {
+        "First-closing collection rate",
+        "Window to first closing",
+    }
+    assert figures.entries["o3b-contrast-points"]["value"] == RATE_CONTRAST_POINTS
+    assert figures.entries["o4-contrast-days"]["value"] == WINDOW_CONTRAST_DAYS
+    assert figures.entries["o3a-contrast-days"]["value"] == WINDOW_CONTRAST_DAYS
+    for c in figures.contrasts:
+        status, stage = c.series.split(" ")[0], c.series.split(" ")[1].replace("→", "_")
+        rows = revisions.filter(
+            (pl.col("period") == MAIN)
+            & (pl.col("seasonal_status") == status)
+            & (pl.col("transition") == stage)
+        )
+        assert c.mean_abs == rows["absolute_revision"].mean()
+        assert c.mean_n == rows.height
+        assert (
+            str(RATE_CONTRAST_POINTS if c.outcome == "O3b" else WINDOW_CONTRAST_DAYS)
+            in c.contrast
+        )
+    main = months.filter(pl.col("period") == MAIN)
+    rate = rate_regression(months).row(0, named=True)
+    assert figures.entries["o3a-c1-mean"]["value"] == main["c1"].mean()
+    assert figures.entries["o3a-slope"]["value"] == rate["coefficient"]
+    assert figures.entries["o3a-slope-se"]["value"] == rate["se"]
+    fits = window_regressions(revisions)
+    for row in fits.iter_rows(named=True):
+        slug = f"{row['seasonal_status']}-{row['transition']}".lower().replace("_", "-")
+        key = "w" if row["window"] == "first_closing_days" else "d"
+        entry = figures.entries[f"o4-{slug}-{key}-interval"]
+        assert (entry["low"], entry["high"]) == (
+            row["contrast_low"],
+            row["contrast_high"],
+        )
