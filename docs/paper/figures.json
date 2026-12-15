@@ -1,0 +1,6182 @@
+{
+  "figures": {
+    "headline-bounded-count": {
+      "kind": "count",
+      "value": 50
+    },
+    "headline-bounded-cut": {
+      "digits": 0,
+      "kind": "percent",
+      "scale": 100,
+      "value": 1.0
+    },
+    "headline-excluding-zero-count": {
+      "kind": "count",
+      "value": 19
+    },
+    "headline-excluding-zero-rows": {
+      "kind": "text",
+      "value": "O12 Real budget authority (NSA F\u2192S), O12 Actual direct FTE (NSA F\u2192S), O12 Productivity-adjusted FTE (NSA F\u2192S), O12 Real general-fund budget authority (NSA F\u2192S), O12 Real budget authority (NSA F\u2192T), O12 Productivity-adjusted FTE (NSA F\u2192T), O12 Real general-fund budget authority (NSA F\u2192T), O12 Real budget authority (SA F\u2192S), O12 Actual direct FTE (SA F\u2192S), O12 Productivity-adjusted FTE (SA F\u2192S), O12 Real general-fund budget authority (SA F\u2192S), O12 Real budget authority (SA F\u2192T), O12 Actual direct FTE (SA F\u2192T), O12 Productivity-adjusted FTE (SA F\u2192T), O12 Real general-fund budget authority (SA F\u2192T), O14 RSE, level (2003\u20132009) (NSA F\u2192S), O14 RSE, level (2003\u20132009) (SA F\u2192S), O14 RSE, level (2003\u20132009) (SA F\u2192T) and O14 RSE, one-month change (2018\u20132025) (SA F\u2192T)"
+    },
+    "headline-row-count": {
+      "kind": "count",
+      "value": 53
+    },
+    "headline-table": {
+      "align": "llllllrrrll",
+      "header": [
+        "Outcome",
+        "Driver",
+        "Contrast",
+        "Series",
+        "Sample",
+        "Unit",
+        "95% interval",
+        "Mean absolute revision",
+        "Interval in % of mean",
+        "Excludes zero",
+        "Tier"
+      ],
+      "kind": "table",
+      "rows": [
+        [
+          "O1",
+          "Collection window",
+          "12 \u2192 19 business days",
+          "NSA F\u2192S",
+          "1979\u20132026, main period",
+          "thousands",
+          {
+            "digits": 1,
+            "high": 18.859660207923078,
+            "kind": "interval",
+            "low": -22.79727397845248
+          },
+          {
+            "digits": 1,
+            "kind": "number",
+            "value": 44.46336996336996
+          },
+          {
+            "digits": 1,
+            "high": 42.416173635646906,
+            "kind": "interval",
+            "low": -51.27203358007601
+          },
+          "no",
+          "bounded"
+        ],
+        [
+          "O1",
+          "Collection window",
+          "12 \u2192 19 business days",
+          "NSA F\u2192T",
+          "1979\u20132026, main period",
+          "thousands",
+          {
+            "digits": 1,
+            "high": 57.24349400625973,
+            "kind": "interval",
+            "low": -70.94332644679844
+          },
+          {
+            "digits": 1,
+            "kind": "number",
+            "value": 66.44485294117646
+          },
+          {
+            "digits": 1,
+            "high": 86.1518860715025,
+            "kind": "interval",
+            "low": -106.77023622823647
+          },
+          "no",
+          "uninformative"
+        ],
+        [
+          "O1",
+          "Collection window",
+          "12 \u2192 19 business days",
+          "SA F\u2192S",
+          "1979\u20132026, main period",
+          "thousands",
+          {
+            "digits": 1,
+            "high": 20.059025144125165,
+            "kind": "interval",
+            "low": -17.987757131396208
+          },
+          {
+            "digits": 1,
+            "kind": "number",
+            "value": 38.523809523809526
+          },
+          {
+            "digits": 1,
+            "high": 52.06916292047323,
+            "kind": "interval",
+            "low": -46.69257104565146
+          },
+          "no",
+          "bounded"
+        ],
+        [
+          "O1",
+          "Collection window",
+          "12 \u2192 19 business days",
+          "SA F\u2192T",
+          "1979\u20132026, main period",
+          "thousands",
+          {
+            "digits": 1,
+            "high": 22.696390840968263,
+            "kind": "interval",
+            "low": -23.962283843610606
+          },
+          {
+            "digits": 1,
+            "kind": "number",
+            "value": 52.07904411764706
+          },
+          {
+            "digits": 1,
+            "high": 43.5806594101399,
+            "kind": "interval",
+            "low": -46.01137415172133
+          },
+          "no",
+          "tight"
+        ],
+        [
+          "O1 scale model",
+          "Collection window",
+          "12 \u2192 19 business days",
+          "NSA F\u2192S",
+          "2003 on",
+          "ratio",
+          {
+            "digits": 2,
+            "high": 1.381470340949454,
+            "kind": "interval",
+            "low": 0.473777859227457
+          },
+          "n/a",
+          {
+            "digits": 1,
+            "high": 38.1470340949454,
+            "kind": "interval",
+            "low": -52.62221407725429
+          },
+          "no",
+          "bounded"
+        ],
+        [
+          "O1 scale model",
+          "Collection window",
+          "12 \u2192 19 business days",
+          "NSA F\u2192T",
+          "2003 on",
+          "ratio",
+          {
+            "digits": 2,
+            "high": 1.4313616887054623,
+            "kind": "interval",
+            "low": 0.494253807230458
+          },
+          "n/a",
+          {
+            "digits": 1,
+            "high": 43.13616887054623,
+            "kind": "interval",
+            "low": -50.5746192769542
+          },
+          "no",
+          "bounded"
+        ],
+        [
+          "O1 scale model",
+          "Collection window",
+          "12 \u2192 19 business days",
+          "SA F\u2192S",
+          "2003 on",
+          "ratio",
+          {
+            "digits": 2,
+            "high": 1.5413627693282246,
+            "kind": "interval",
+            "low": 0.51164151343238
+          },
+          "n/a",
+          {
+            "digits": 1,
+            "high": 54.136276932822454,
+            "kind": "interval",
+            "low": -48.835848656762
+          },
+          "no",
+          "bounded"
+        ],
+        [
+          "O1 scale model",
+          "Collection window",
+          "12 \u2192 19 business days",
+          "SA F\u2192T",
+          "2003 on",
+          "ratio",
+          {
+            "digits": 2,
+            "high": 1.7683888778434311,
+            "kind": "interval",
+            "low": 0.6114454636024211
+          },
+          "n/a",
+          {
+            "digits": 1,
+            "high": 76.83888778434311,
+            "kind": "interval",
+            "low": -38.85545363975788
+          },
+          "no",
+          "bounded"
+        ],
+        [
+          "O3b",
+          "First-closing collection rate",
+          "10 more points of C1",
+          "NSA F\u2192S",
+          "2003\u20132026, main period",
+          "thousands",
+          {
+            "digits": 1,
+            "high": 3.1233478291557004,
+            "kind": "interval",
+            "low": -14.352263448603901
+          },
+          {
+            "digits": 1,
+            "kind": "number",
+            "value": 43.30708661417323
+          },
+          {
+            "digits": 1,
+            "high": 7.212094078232253,
+            "kind": "interval",
+            "low": -33.14068105404901
+          },
+          "no",
+          "tight"
+        ],
+        [
+          "O3b",
+          "First-closing collection rate",
+          "10 more points of C1",
+          "NSA F\u2192T",
+          "2003\u20132026, main period",
+          "thousands",
+          {
+            "digits": 1,
+            "high": 3.593270765593272,
+            "kind": "interval",
+            "low": -15.534167473072088
+          },
+          {
+            "digits": 1,
+            "kind": "number",
+            "value": 47.58730158730159
+          },
+          {
+            "digits": 1,
+            "high": 7.550902542774388,
+            "kind": "interval",
+            "low": -32.64351403614214
+          },
+          "no",
+          "tight"
+        ],
+        [
+          "O3b",
+          "First-closing collection rate",
+          "10 more points of C1",
+          "SA F\u2192S",
+          "2003\u20132026, main period",
+          "thousands",
+          {
+            "digits": 1,
+            "high": 5.1153200356726645,
+            "kind": "interval",
+            "low": -9.193479925828061
+          },
+          {
+            "digits": 1,
+            "kind": "number",
+            "value": 28.031496062992126
+          },
+          {
+            "digits": 1,
+            "high": 18.24847316096709,
+            "kind": "interval",
+            "low": -32.79696490393719
+          },
+          "no",
+          "tight"
+        ],
+        [
+          "O3b",
+          "First-closing collection rate",
+          "10 more points of C1",
+          "SA F\u2192T",
+          "2003\u20132026, main period",
+          "thousands",
+          {
+            "digits": 1,
+            "high": 16.821968025126562,
+            "kind": "interval",
+            "low": -7.682974515806727
+          },
+          {
+            "digits": 1,
+            "kind": "number",
+            "value": 41.845238095238095
+          },
+          {
+            "digits": 1,
+            "high": 40.20043567882308,
+            "kind": "interval",
+            "low": -18.36045118997909
+          },
+          "no",
+          "tight"
+        ],
+        [
+          "O4",
+          "Window to first closing",
+          "7 more days to first closing",
+          "NSA F\u2192S",
+          "2003\u20132026, main period",
+          "thousands",
+          {
+            "digits": 1,
+            "high": 28.115146003051002,
+            "kind": "interval",
+            "low": -36.49317641036666
+          },
+          {
+            "digits": 1,
+            "kind": "number",
+            "value": 43.30708661417323
+          },
+          {
+            "digits": 1,
+            "high": 64.92042804340868,
+            "kind": "interval",
+            "low": -84.26606189302846
+          },
+          "no",
+          "bounded"
+        ],
+        [
+          "O4",
+          "Window to first closing",
+          "7 more days to first closing",
+          "NSA F\u2192T",
+          "2003\u20132026, main period",
+          "thousands",
+          {
+            "digits": 1,
+            "high": 32.37275922251955,
+            "kind": "interval",
+            "low": -35.364596688204514
+          },
+          {
+            "digits": 1,
+            "kind": "number",
+            "value": 47.58730158730159
+          },
+          {
+            "digits": 1,
+            "high": 68.02814646493434,
+            "kind": "interval",
+            "low": -74.31519650956919
+          },
+          "no",
+          "bounded"
+        ],
+        [
+          "O4",
+          "Window to first closing",
+          "7 more days to first closing",
+          "SA F\u2192S",
+          "2003\u20132026, main period",
+          "thousands",
+          {
+            "digits": 1,
+            "high": 19.663259139331917,
+            "kind": "interval",
+            "low": -25.621400141665546
+          },
+          {
+            "digits": 1,
+            "kind": "number",
+            "value": 28.031496062992126
+          },
+          {
+            "digits": 1,
+            "high": 70.147019963347,
+            "kind": "interval",
+            "low": -91.40218589863832
+          },
+          "no",
+          "bounded"
+        ],
+        [
+          "O4",
+          "Window to first closing",
+          "7 more days to first closing",
+          "SA F\u2192T",
+          "2003\u20132026, main period",
+          "thousands",
+          {
+            "digits": 1,
+            "high": 26.032153677363002,
+            "kind": "interval",
+            "low": -24.690738499448077
+          },
+          {
+            "digits": 1,
+            "kind": "number",
+            "value": 41.845238095238095
+          },
+          {
+            "digits": 1,
+            "high": 62.21055217349907,
+            "kind": "interval",
+            "low": -59.00489428033111
+          },
+          "no",
+          "bounded"
+        ],
+        [
+          "O11",
+          "Real budget authority",
+          "10% less real budget authority",
+          "NSA F\u2192S",
+          "FY2009\u2013FY2025, main sample",
+          "thousands",
+          {
+            "digits": 1,
+            "high": 40.167911135527774,
+            "kind": "interval",
+            "low": -40.92210809477926
+          },
+          {
+            "digits": 1,
+            "kind": "number",
+            "value": 43.32960893854749
+          },
+          {
+            "digits": 1,
+            "high": 92.70314715393852,
+            "kind": "interval",
+            "low": -94.44375127598617
+          },
+          "no",
+          "bounded"
+        ],
+        [
+          "O11",
+          "Actual FTE",
+          "100 fewer actual FTE",
+          "NSA F\u2192S",
+          "FY2009\u2013FY2025, main sample",
+          "thousands",
+          {
+            "digits": 1,
+            "high": 2.6010349050095916,
+            "kind": "interval",
+            "low": -8.540636280018598
+          },
+          {
+            "digits": 1,
+            "kind": "number",
+            "value": 43.32960893854749
+          },
+          {
+            "digits": 1,
+            "high": 6.002904177368706,
+            "kind": "interval",
+            "low": -19.71085474630388
+          },
+          "no",
+          "tight"
+        ],
+        [
+          "O11",
+          "Real budget authority",
+          "10% less real budget authority",
+          "NSA F\u2192T",
+          "FY2009\u2013FY2025, main sample",
+          "thousands",
+          {
+            "digits": 1,
+            "high": 38.49122074403897,
+            "kind": "interval",
+            "low": -31.830875318161514
+          },
+          {
+            "digits": 1,
+            "kind": "number",
+            "value": 46.6927374301676
+          },
+          {
+            "digits": 1,
+            "high": 82.43513416107892,
+            "kind": "interval",
+            "low": -68.17093421812528
+          },
+          "no",
+          "bounded"
+        ],
+        [
+          "O11",
+          "Actual FTE",
+          "100 fewer actual FTE",
+          "NSA F\u2192T",
+          "FY2009\u2013FY2025, main sample",
+          "thousands",
+          {
+            "digits": 1,
+            "high": 4.481113391679221,
+            "kind": "interval",
+            "low": -5.859911264947203
+          },
+          {
+            "digits": 1,
+            "kind": "number",
+            "value": 46.6927374301676
+          },
+          {
+            "digits": 1,
+            "high": 9.597024373182347,
+            "kind": "interval",
+            "low": -12.549941570059216
+          },
+          "no",
+          "tight"
+        ],
+        [
+          "O11",
+          "Real budget authority",
+          "10% less real budget authority",
+          "SA F\u2192S",
+          "FY2009\u2013FY2025, main sample",
+          "thousands",
+          {
+            "digits": 1,
+            "high": 15.632842942469287,
+            "kind": "interval",
+            "low": -32.92844689029918
+          },
+          {
+            "digits": 1,
+            "kind": "number",
+            "value": 27.737430167597765
+          },
+          {
+            "digits": 1,
+            "high": 56.36009842300106,
+            "kind": "interval",
+            "low": -118.71484377368687
+          },
+          "no",
+          "uninformative"
+        ],
+        [
+          "O11",
+          "Actual FTE",
+          "100 fewer actual FTE",
+          "SA F\u2192S",
+          "FY2009\u2013FY2025, main sample",
+          "thousands",
+          {
+            "digits": 1,
+            "high": 1.2916660038392376,
+            "kind": "interval",
+            "low": -7.664793467163462
+          },
+          {
+            "digits": 1,
+            "kind": "number",
+            "value": 27.737430167597765
+          },
+          {
+            "digits": 1,
+            "high": 4.656761625120312,
+            "kind": "interval",
+            "low": -27.633394373056593
+          },
+          "no",
+          "tight"
+        ],
+        [
+          "O11",
+          "Real budget authority",
+          "10% less real budget authority",
+          "SA F\u2192T",
+          "FY2009\u2013FY2025, main sample",
+          "thousands",
+          {
+            "digits": 1,
+            "high": 29.676508943953518,
+            "kind": "interval",
+            "low": -21.293682523863975
+          },
+          {
+            "digits": 1,
+            "kind": "number",
+            "value": 41.00558659217877
+          },
+          {
+            "digits": 1,
+            "high": 72.37186786059509,
+            "kind": "interval",
+            "low": -51.928735310240484
+          },
+          "no",
+          "bounded"
+        ],
+        [
+          "O11",
+          "Actual FTE",
+          "100 fewer actual FTE",
+          "SA F\u2192T",
+          "FY2009\u2013FY2025, main sample",
+          "thousands",
+          {
+            "digits": 1,
+            "high": 6.642251128032266,
+            "kind": "interval",
+            "low": -12.170393749593847
+          },
+          {
+            "digits": 1,
+            "kind": "number",
+            "value": 41.00558659217877
+          },
+          {
+            "digits": 1,
+            "high": 16.19840533947923,
+            "kind": "interval",
+            "low": -29.67984306781061
+          },
+          "no",
+          "tight"
+        ],
+        [
+          "O12",
+          "Real budget authority",
+          "10% less real budget authority",
+          "NSA F\u2192S",
+          "FY1979\u2013FY2025, main sample",
+          "percentage points",
+          {
+            "digits": 3,
+            "high": 0.007247573795459013,
+            "kind": "interval",
+            "low": 0.0029353815590298735
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.03783051965718425
+          },
+          {
+            "digits": 1,
+            "high": 19.158007505938805,
+            "kind": "interval",
+            "low": 7.7592948382151725
+          },
+          "yes",
+          "tight"
+        ],
+        [
+          "O12",
+          "Actual direct FTE",
+          "10% less actual direct FTE",
+          "NSA F\u2192S",
+          "FY1979\u2013FY2025, main sample",
+          "percentage points",
+          {
+            "digits": 3,
+            "high": 0.017503637443017046,
+            "kind": "interval",
+            "low": 0.0037054827961562004
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.03783051965718425
+          },
+          {
+            "digits": 1,
+            "high": 46.26856200134961,
+            "kind": "interval",
+            "low": 9.794956108810696
+          },
+          "yes",
+          "tight"
+        ],
+        [
+          "O12",
+          "Productivity-adjusted FTE",
+          "10% less productivity-adjusted FTE",
+          "NSA F\u2192S",
+          "FY1979\u2013FY2025, main sample",
+          "percentage points",
+          {
+            "digits": 3,
+            "high": 0.010675102006759895,
+            "kind": "interval",
+            "low": 0.002531610231201159
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.03783051965718425
+          },
+          {
+            "digits": 1,
+            "high": 28.218227250105,
+            "kind": "interval",
+            "low": 6.691978471726837
+          },
+          "yes",
+          "tight"
+        ],
+        [
+          "O12",
+          "Real general-fund budget authority",
+          "10% less real general-fund budget authority",
+          "NSA F\u2192S",
+          "FY1979\u2013FY2025, main sample",
+          "percentage points",
+          {
+            "digits": 3,
+            "high": 0.008014951861853439,
+            "kind": "interval",
+            "low": 0.0030733995056636716
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.03783051965718425
+          },
+          {
+            "digits": 1,
+            "high": 21.186470433089465,
+            "kind": "interval",
+            "low": 8.124127116186768
+          },
+          "yes",
+          "tight"
+        ],
+        [
+          "O12",
+          "Real budget authority",
+          "10% less real budget authority",
+          "NSA F\u2192T",
+          "FY1979\u2013FY2025, main sample",
+          "percentage points",
+          {
+            "digits": 3,
+            "high": 0.011482723997678603,
+            "kind": "interval",
+            "low": 0.001451429745607922
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.05843605273182776
+          },
+          {
+            "digits": 1,
+            "high": 19.650067827775143,
+            "kind": "interval",
+            "low": 2.4837915597563742
+          },
+          "yes",
+          "tight"
+        ],
+        [
+          "O12",
+          "Actual direct FTE",
+          "10% less actual direct FTE",
+          "NSA F\u2192T",
+          "FY1979\u2013FY2025, main sample",
+          "percentage points",
+          {
+            "digits": 3,
+            "high": 0.025230056034314968,
+            "kind": "interval",
+            "low": -0.0003551933755565149
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.05843605273182776
+          },
+          {
+            "digits": 1,
+            "high": 43.17549672648094,
+            "kind": "interval",
+            "low": -0.6078325946938155
+          },
+          "no",
+          "tight"
+        ],
+        [
+          "O12",
+          "Productivity-adjusted FTE",
+          "10% less productivity-adjusted FTE",
+          "NSA F\u2192T",
+          "FY1979\u2013FY2025, main sample",
+          "percentage points",
+          {
+            "digits": 3,
+            "high": 0.013984152445792299,
+            "kind": "interval",
+            "low": 0.004220995229617307
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.05843605273182776
+          },
+          {
+            "digits": 1,
+            "high": 23.93069311161001,
+            "kind": "interval",
+            "low": 7.223272333242832
+          },
+          "yes",
+          "tight"
+        ],
+        [
+          "O12",
+          "Real general-fund budget authority",
+          "10% less real general-fund budget authority",
+          "NSA F\u2192T",
+          "FY1979\u2013FY2025, main sample",
+          "percentage points",
+          {
+            "digits": 3,
+            "high": 0.012263871167992189,
+            "kind": "interval",
+            "low": 0.0030562265532349214
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.05843605273182776
+          },
+          {
+            "digits": 1,
+            "high": 20.986823364461358,
+            "kind": "interval",
+            "low": 5.230035928779149
+          },
+          "yes",
+          "tight"
+        ],
+        [
+          "O12",
+          "Real budget authority",
+          "10% less real budget authority",
+          "SA F\u2192S",
+          "FY1979\u2013FY2025, main sample",
+          "percentage points",
+          {
+            "digits": 3,
+            "high": 0.008318503564743826,
+            "kind": "interval",
+            "low": 0.002876047574740757
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.03407853109682726
+          },
+          {
+            "digits": 1,
+            "high": 24.409806693570445,
+            "kind": "interval",
+            "low": 8.439470488235097
+          },
+          "yes",
+          "tight"
+        ],
+        [
+          "O12",
+          "Actual direct FTE",
+          "10% less actual direct FTE",
+          "SA F\u2192S",
+          "FY1979\u2013FY2025, main sample",
+          "percentage points",
+          {
+            "digits": 3,
+            "high": 0.02045437048344355,
+            "kind": "interval",
+            "low": 0.0022299270782838807
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.03407853109682726
+          },
+          {
+            "digits": 1,
+            "high": 60.021279747435685,
+            "kind": "interval",
+            "low": 6.543495293115756
+          },
+          "yes",
+          "bounded"
+        ],
+        [
+          "O12",
+          "Productivity-adjusted FTE",
+          "10% less productivity-adjusted FTE",
+          "SA F\u2192S",
+          "FY1979\u2013FY2025, main sample",
+          "percentage points",
+          {
+            "digits": 3,
+            "high": 0.0117792026571007,
+            "kind": "interval",
+            "low": 0.0029314391060316384
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.03407853109682726
+          },
+          {
+            "digits": 1,
+            "high": 34.564877880541495,
+            "kind": "interval",
+            "low": 8.602011329955939
+          },
+          "yes",
+          "tight"
+        ],
+        [
+          "O12",
+          "Real general-fund budget authority",
+          "10% less real general-fund budget authority",
+          "SA F\u2192S",
+          "FY1979\u2013FY2025, main sample",
+          "percentage points",
+          {
+            "digits": 3,
+            "high": 0.008824448336708833,
+            "kind": "interval",
+            "low": 0.003072007884004458
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.03407853109682726
+          },
+          {
+            "digits": 1,
+            "high": 25.894450414062586,
+            "kind": "interval",
+            "low": 9.014496180237254
+          },
+          "yes",
+          "tight"
+        ],
+        [
+          "O12",
+          "Real budget authority",
+          "10% less real budget authority",
+          "SA F\u2192T",
+          "FY1979\u2013FY2025, main sample",
+          "percentage points",
+          {
+            "digits": 3,
+            "high": 0.010332040851278458,
+            "kind": "interval",
+            "low": 0.004704713779028673
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.04560218003232209
+          },
+          {
+            "digits": 1,
+            "high": 22.65690114804879,
+            "kind": "interval",
+            "low": 10.316861552877622
+          },
+          "yes",
+          "tight"
+        ],
+        [
+          "O12",
+          "Actual direct FTE",
+          "10% less actual direct FTE",
+          "SA F\u2192T",
+          "FY1979\u2013FY2025, main sample",
+          "percentage points",
+          {
+            "digits": 3,
+            "high": 0.023710860560784766,
+            "kind": "interval",
+            "low": 0.0034716214071842354
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.04560218003232209
+          },
+          {
+            "digits": 1,
+            "high": 51.99501546631957,
+            "kind": "interval",
+            "low": 7.612840887702312
+          },
+          "yes",
+          "bounded"
+        ],
+        [
+          "O12",
+          "Productivity-adjusted FTE",
+          "10% less productivity-adjusted FTE",
+          "SA F\u2192T",
+          "FY1979\u2013FY2025, main sample",
+          "percentage points",
+          {
+            "digits": 3,
+            "high": 0.012217073776969954,
+            "kind": "interval",
+            "low": 0.0039325250577705115
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.04560218003232209
+          },
+          {
+            "digits": 1,
+            "high": 26.790547663095687,
+            "kind": "interval",
+            "low": 8.623546187886634
+          },
+          "yes",
+          "tight"
+        ],
+        [
+          "O12",
+          "Real general-fund budget authority",
+          "10% less real general-fund budget authority",
+          "SA F\u2192T",
+          "FY1979\u2013FY2025, main sample",
+          "percentage points",
+          {
+            "digits": 3,
+            "high": 0.0109662461774457,
+            "kind": "interval",
+            "low": 0.0043687548978912465
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.04560218003232209
+          },
+          {
+            "digits": 1,
+            "high": 24.047635814061962,
+            "kind": "interval",
+            "low": 9.580144841309655
+          },
+          "yes",
+          "tight"
+        ],
+        [
+          "O13",
+          "Birth\u2013death forecast size",
+          "100 thousand more forecast",
+          "Supersectors",
+          "2004\u20132025",
+          "thousands",
+          {
+            "digits": 1,
+            "high": 16.787142917665477,
+            "kind": "interval",
+            "low": -126.87400426006343
+          },
+          {
+            "digits": 1,
+            "kind": "number",
+            "value": 64.24545454545455
+          },
+          {
+            "digits": 1,
+            "high": 26.129697480447184,
+            "kind": "interval",
+            "low": -197.4832385539405
+          },
+          "no",
+          "uninformative"
+        ],
+        [
+          "O14",
+          "Sample coverage",
+          "10 points less coverage",
+          "NSA F\u2192S",
+          "benchmark years 2003\u20132025, main sample",
+          "percentage points",
+          {
+            "digits": 3,
+            "high": 0.03402808340320297,
+            "kind": "interval",
+            "low": -0.03191612415618591
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.0929470493550669
+          },
+          {
+            "digits": 1,
+            "high": 36.61018143051786,
+            "kind": "interval",
+            "low": -34.33796379513153
+          },
+          "no",
+          "tight"
+        ],
+        [
+          "O14",
+          "Sample coverage",
+          "10 points less coverage",
+          "NSA F\u2192T",
+          "benchmark years 2003\u20132025, main sample",
+          "percentage points",
+          {
+            "digits": 3,
+            "high": 0.0354945820170537,
+            "kind": "interval",
+            "low": -0.03404556118617803
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.10134068350452878
+          },
+          {
+            "digits": 1,
+            "high": 35.02500751878933,
+            "kind": "interval",
+            "low": -33.59515646512941
+          },
+          "no",
+          "tight"
+        ],
+        [
+          "O14",
+          "Sample coverage",
+          "10 points less coverage",
+          "SA F\u2192S",
+          "benchmark years 2003\u20132025, main sample",
+          "percentage points",
+          {
+            "digits": 3,
+            "high": 0.02615575436918373,
+            "kind": "interval",
+            "low": -0.01868287209059063
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.06780956434020852
+          },
+          {
+            "digits": 1,
+            "high": 38.57236751729778,
+            "kind": "interval",
+            "low": -27.551971867650522
+          },
+          "no",
+          "tight"
+        ],
+        [
+          "O14",
+          "Sample coverage",
+          "10 points less coverage",
+          "SA F\u2192T",
+          "benchmark years 2003\u20132025, main sample",
+          "percentage points",
+          {
+            "digits": 3,
+            "high": 0.05110125409759908,
+            "kind": "interval",
+            "low": -0.02221643115539449
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.08808820695049696
+          },
+          {
+            "digits": 1,
+            "high": 58.011459043906434,
+            "kind": "interval",
+            "low": -25.2206645185541
+          },
+          "no",
+          "bounded"
+        ],
+        [
+          "O14",
+          "RSE, level (2003\u20132009)",
+          "0.1 points more RSE (level)",
+          "NSA F\u2192S",
+          "benchmark years 2003\u20132009, main sample",
+          "percentage points",
+          {
+            "digits": 3,
+            "high": 0.012372413747338086,
+            "kind": "interval",
+            "low": 0.0015884089533954922
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.09040758795879465
+          },
+          {
+            "digits": 1,
+            "high": 13.68514969448925,
+            "kind": "interval",
+            "low": 1.756942076719762
+          },
+          "yes",
+          "tight"
+        ],
+        [
+          "O14",
+          "RSE, level (2003\u20132009)",
+          "0.1 points more RSE (level)",
+          "NSA F\u2192T",
+          "benchmark years 2003\u20132009, main sample",
+          "percentage points",
+          {
+            "digits": 3,
+            "high": 0.01348850274382055,
+            "kind": "interval",
+            "low": -0.002977440088930746
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.0994450907021324
+          },
+          {
+            "digits": 1,
+            "high": 13.563769361146871,
+            "kind": "interval",
+            "low": -2.9940543750410606
+          },
+          "no",
+          "tight"
+        ],
+        [
+          "O14",
+          "RSE, level (2003\u20132009)",
+          "0.1 points more RSE (level)",
+          "SA F\u2192S",
+          "benchmark years 2003\u20132009, main sample",
+          "percentage points",
+          {
+            "digits": 3,
+            "high": 0.009465128274800078,
+            "kind": "interval",
+            "low": 0.0016101832947856645
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.06772175228077111
+          },
+          {
+            "digits": 1,
+            "high": 13.976496407768826,
+            "kind": "interval",
+            "low": 2.3776456464237996
+          },
+          "yes",
+          "tight"
+        ],
+        [
+          "O14",
+          "RSE, level (2003\u20132009)",
+          "0.1 points more RSE (level)",
+          "SA F\u2192T",
+          "benchmark years 2003\u20132009, main sample",
+          "percentage points",
+          {
+            "digits": 3,
+            "high": 0.014910135042076035,
+            "kind": "interval",
+            "low": 0.006163841053436123
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.09604359152714935
+          },
+          {
+            "digits": 1,
+            "high": 15.524341400603783,
+            "kind": "interval",
+            "low": 6.417753600659284
+          },
+          "yes",
+          "tight"
+        ],
+        [
+          "O14",
+          "RSE, one-month change (2018\u20132025)",
+          "0.1 points more RSE (one-month change)",
+          "NSA F\u2192S",
+          "benchmark years 2018\u20132025, main sample",
+          "percentage points",
+          {
+            "digits": 3,
+            "high": 0.0169183858714618,
+            "kind": "interval",
+            "low": -0.00749728761236656
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.10134283328947351
+          },
+          {
+            "digits": 1,
+            "high": 16.694210456043283,
+            "kind": "interval",
+            "low": -7.397945536959154
+          },
+          "no",
+          "tight"
+        ],
+        [
+          "O14",
+          "RSE, one-month change (2018\u20132025)",
+          "0.1 points more RSE (one-month change)",
+          "NSA F\u2192T",
+          "benchmark years 2018\u20132025, main sample",
+          "percentage points",
+          {
+            "digits": 3,
+            "high": 0.018999046724220744,
+            "kind": "interval",
+            "low": -0.0064787419174595655
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.10831871327178873
+          },
+          {
+            "digits": 1,
+            "high": 17.53994868508929,
+            "kind": "interval",
+            "low": -5.981184341807477
+          },
+          "no",
+          "tight"
+        ],
+        [
+          "O14",
+          "RSE, one-month change (2018\u20132025)",
+          "0.1 points more RSE (one-month change)",
+          "SA F\u2192S",
+          "benchmark years 2018\u20132025, main sample",
+          "percentage points",
+          {
+            "digits": 3,
+            "high": 0.00860977788429984,
+            "kind": "interval",
+            "low": -0.002021166815792826
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.0725734579586716
+          },
+          {
+            "digits": 1,
+            "high": 11.863535411531377,
+            "kind": "interval",
+            "low": -2.7849945043872926
+          },
+          "no",
+          "tight"
+        ],
+        [
+          "O14",
+          "RSE, one-month change (2018\u20132025)",
+          "0.1 points more RSE (one-month change)",
+          "SA F\u2192T",
+          "benchmark years 2018\u20132025, main sample",
+          "percentage points",
+          {
+            "digits": 3,
+            "high": 0.01321273494243791,
+            "kind": "interval",
+            "low": 0.0013870904397628152
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.08831770075505366
+          },
+          {
+            "digits": 1,
+            "high": 14.96046073378089,
+            "kind": "interval",
+            "low": 1.5705690115392232
+          },
+          "yes",
+          "tight"
+        ]
+      ]
+    },
+    "headline-table-note": {
+      "kind": "text",
+      "value": "The table leaves out four results. O3a measures C1, not revision size. The O13 total-private slope is near 1 by accounting. O5 and O9 are decompositions."
+    },
+    "headline-tight-count": {
+      "kind": "count",
+      "value": 34
+    },
+    "headline-tight-cut": {
+      "digits": 0,
+      "kind": "percent",
+      "scale": 100,
+      "value": 0.5
+    },
+    "headline-uninformative-drivers": {
+      "kind": "text",
+      "value": "Collection window (O1), Real budget authority (O11) and Birth\u2013death forecast size (O13)"
+    },
+    "o1-confidence": {
+      "digits": 0,
+      "kind": "percent",
+      "scale": 100,
+      "value": 0.95
+    },
+    "o1-contrast-days": {
+      "kind": "count",
+      "value": 7
+    },
+    "o1-nsa-f-s-clusters": {
+      "kind": "count",
+      "value": 47
+    },
+    "o1-nsa-f-s-interval": {
+      "digits": 1,
+      "high": 18.859660207923078,
+      "kind": "interval",
+      "level": 0.95,
+      "low": -22.79727397845248
+    },
+    "o1-nsa-f-s-interval-no-control": {
+      "digits": 1,
+      "high": 8.508788449230945,
+      "kind": "interval",
+      "level": 0.95,
+      "low": -23.057065593572677
+    },
+    "o1-nsa-f-s-mean": {
+      "digits": 1,
+      "kind": "number",
+      "value": 44.46336996336996
+    },
+    "o1-nsa-f-s-n": {
+      "kind": "count",
+      "value": 546
+    },
+    "o1-nsa-f-t-clusters": {
+      "kind": "count",
+      "value": 47
+    },
+    "o1-nsa-f-t-interval": {
+      "digits": 1,
+      "high": 57.24349400625973,
+      "kind": "interval",
+      "level": 0.95,
+      "low": -70.94332644679844
+    },
+    "o1-nsa-f-t-interval-no-control": {
+      "digits": 1,
+      "high": 29.535024126447716,
+      "kind": "interval",
+      "level": 0.95,
+      "low": -33.309542147645644
+    },
+    "o1-nsa-f-t-mean": {
+      "digits": 1,
+      "kind": "number",
+      "value": 66.44485294117646
+    },
+    "o1-nsa-f-t-n": {
+      "kind": "count",
+      "value": 544
+    },
+    "o1-sa-f-s-clusters": {
+      "kind": "count",
+      "value": 47
+    },
+    "o1-sa-f-s-interval": {
+      "digits": 1,
+      "high": 20.059025144125165,
+      "kind": "interval",
+      "level": 0.95,
+      "low": -17.987757131396208
+    },
+    "o1-sa-f-s-interval-no-control": {
+      "digits": 1,
+      "high": 11.741167333636144,
+      "kind": "interval",
+      "level": 0.95,
+      "low": -17.98760049409227
+    },
+    "o1-sa-f-s-mean": {
+      "digits": 1,
+      "kind": "number",
+      "value": 38.523809523809526
+    },
+    "o1-sa-f-s-n": {
+      "kind": "count",
+      "value": 546
+    },
+    "o1-sa-f-t-clusters": {
+      "kind": "count",
+      "value": 47
+    },
+    "o1-sa-f-t-interval": {
+      "digits": 1,
+      "high": 22.696390840968263,
+      "kind": "interval",
+      "level": 0.95,
+      "low": -23.962283843610606
+    },
+    "o1-sa-f-t-interval-no-control": {
+      "digits": 1,
+      "high": 25.029670555380548,
+      "kind": "interval",
+      "level": 0.95,
+      "low": -9.685637085598929
+    },
+    "o1-sa-f-t-mean": {
+      "digits": 1,
+      "kind": "number",
+      "value": 52.07904411764706
+    },
+    "o1-sa-f-t-n": {
+      "kind": "count",
+      "value": 544
+    },
+    "o1-scale-model-tiers": {
+      "kind": "text",
+      "value": "four bounded rows"
+    },
+    "o1-scale-nsa-f-s-interval": {
+      "digits": 2,
+      "high": 1.381470340949454,
+      "kind": "interval",
+      "level": 0.95,
+      "low": 0.473777859227457
+    },
+    "o1-scale-nsa-f-s-point": {
+      "digits": 2,
+      "kind": "number",
+      "value": 0.8363266069674269
+    },
+    "o1-scale-nsa-f-t-interval": {
+      "digits": 2,
+      "high": 1.4313616887054623,
+      "kind": "interval",
+      "level": 0.95,
+      "low": 0.494253807230458
+    },
+    "o1-scale-nsa-f-t-point": {
+      "digits": 2,
+      "kind": "number",
+      "value": 0.8706195277224807
+    },
+    "o1-scale-sa-f-s-interval": {
+      "digits": 2,
+      "high": 1.5413627693282246,
+      "kind": "interval",
+      "level": 0.95,
+      "low": 0.51164151343238
+    },
+    "o1-scale-sa-f-s-point": {
+      "digits": 2,
+      "kind": "number",
+      "value": 0.9208058755882093
+    },
+    "o1-scale-sa-f-t-interval": {
+      "digits": 2,
+      "high": 1.7683888778434311,
+      "kind": "interval",
+      "level": 0.95,
+      "low": 0.6114454636024211
+    },
+    "o1-scale-sa-f-t-point": {
+      "digits": 2,
+      "kind": "number",
+      "value": 1.0827635962074724
+    },
+    "o1-tiers": {
+      "kind": "text",
+      "value": "one tight, two bounded and one uninformative rows"
+    },
+    "o11-budget-contrast-percent": {
+      "digits": 0,
+      "kind": "percent",
+      "scale": 100,
+      "value": 0.09999999999999998
+    },
+    "o11-budget-nsa-f-s-span": {
+      "digits": 1,
+      "high": 40.167911135527774,
+      "kind": "interval",
+      "level": 0.95,
+      "low": -40.92210809477926
+    },
+    "o11-budget-nsa-f-t-span": {
+      "digits": 1,
+      "high": 38.49122074403897,
+      "kind": "interval",
+      "level": 0.95,
+      "low": -31.830875318161514
+    },
+    "o11-budget-sa-f-s-span": {
+      "digits": 1,
+      "high": 15.632842942469287,
+      "kind": "interval",
+      "level": 0.95,
+      "low": -32.92844689029918
+    },
+    "o11-budget-sa-f-t-span": {
+      "digits": 1,
+      "high": 29.676508943953518,
+      "kind": "interval",
+      "level": 0.95,
+      "low": -21.293682523863975
+    },
+    "o11-fit-count": {
+      "kind": "count",
+      "value": 16
+    },
+    "o11-fits": {
+      "align": "lllrrrr",
+      "header": [
+        "Series",
+        "Driver",
+        "Form",
+        "n",
+        "Clusters",
+        "Contrast",
+        "95% interval"
+      ],
+      "kind": "table",
+      "rows": [
+        [
+          "NSA F\u2192S",
+          "Real budget authority",
+          "no trend",
+          {
+            "kind": "count",
+            "value": 179
+          },
+          {
+            "kind": "count",
+            "value": 16
+          },
+          {
+            "digits": 1,
+            "kind": "number",
+            "value": 1.1976492834411463
+          },
+          {
+            "digits": 1,
+            "high": 8.09822858978589,
+            "kind": "interval",
+            "level": 0.95,
+            "low": -5.7029300229035975
+          }
+        ],
+        [
+          "NSA F\u2192S",
+          "Real budget authority",
+          "trend",
+          {
+            "kind": "count",
+            "value": 179
+          },
+          {
+            "kind": "count",
+            "value": 16
+          },
+          {
+            "digits": 1,
+            "kind": "number",
+            "value": -0.37709847962574206
+          },
+          {
+            "digits": 1,
+            "high": 40.167911135527774,
+            "kind": "interval",
+            "level": 0.95,
+            "low": -40.92210809477926
+          }
+        ],
+        [
+          "NSA F\u2192S",
+          "Actual FTE",
+          "no trend",
+          {
+            "kind": "count",
+            "value": 179
+          },
+          {
+            "kind": "count",
+            "value": 16
+          },
+          {
+            "digits": 1,
+            "kind": "number",
+            "value": -0.6605082501301891
+          },
+          {
+            "digits": 1,
+            "high": 2.6010349050095916,
+            "kind": "interval",
+            "level": 0.95,
+            "low": -3.9220514052699698
+          }
+        ],
+        [
+          "NSA F\u2192S",
+          "Actual FTE",
+          "trend",
+          {
+            "kind": "count",
+            "value": 179
+          },
+          {
+            "kind": "count",
+            "value": 16
+          },
+          {
+            "digits": 1,
+            "kind": "number",
+            "value": -3.342035467114346
+          },
+          {
+            "digits": 1,
+            "high": 1.8565653457899054,
+            "kind": "interval",
+            "level": 0.95,
+            "low": -8.540636280018598
+          }
+        ],
+        [
+          "NSA F\u2192T",
+          "Real budget authority",
+          "no trend",
+          {
+            "kind": "count",
+            "value": 179
+          },
+          {
+            "kind": "count",
+            "value": 16
+          },
+          {
+            "digits": 1,
+            "kind": "number",
+            "value": 3.576242199674814
+          },
+          {
+            "digits": 1,
+            "high": 11.529530912442052,
+            "kind": "interval",
+            "level": 0.95,
+            "low": -4.3770465130924245
+          }
+        ],
+        [
+          "NSA F\u2192T",
+          "Real budget authority",
+          "trend",
+          {
+            "kind": "count",
+            "value": 179
+          },
+          {
+            "kind": "count",
+            "value": 16
+          },
+          {
+            "digits": 1,
+            "kind": "number",
+            "value": 3.330172712938729
+          },
+          {
+            "digits": 1,
+            "high": 38.49122074403897,
+            "kind": "interval",
+            "level": 0.95,
+            "low": -31.830875318161514
+          }
+        ],
+        [
+          "NSA F\u2192T",
+          "Actual FTE",
+          "no trend",
+          {
+            "kind": "count",
+            "value": 179
+          },
+          {
+            "kind": "count",
+            "value": 16
+          },
+          {
+            "digits": 1,
+            "kind": "number",
+            "value": 0.8457831506984148
+          },
+          {
+            "digits": 1,
+            "high": 4.481113391679221,
+            "kind": "interval",
+            "level": 0.95,
+            "low": -2.789547090282392
+          }
+        ],
+        [
+          "NSA F\u2192T",
+          "Actual FTE",
+          "trend",
+          {
+            "kind": "count",
+            "value": 179
+          },
+          {
+            "kind": "count",
+            "value": 16
+          },
+          {
+            "digits": 1,
+            "kind": "number",
+            "value": -1.3183540832548664
+          },
+          {
+            "digits": 1,
+            "high": 3.2232030984374704,
+            "kind": "interval",
+            "level": 0.95,
+            "low": -5.859911264947203
+          }
+        ],
+        [
+          "SA F\u2192S",
+          "Real budget authority",
+          "no trend",
+          {
+            "kind": "count",
+            "value": 179
+          },
+          {
+            "kind": "count",
+            "value": 16
+          },
+          {
+            "digits": 1,
+            "kind": "number",
+            "value": -0.9296207229925326
+          },
+          {
+            "digits": 1,
+            "high": 6.732738082197282,
+            "kind": "interval",
+            "level": 0.95,
+            "low": -8.591979528182348
+          }
+        ],
+        [
+          "SA F\u2192S",
+          "Real budget authority",
+          "trend",
+          {
+            "kind": "count",
+            "value": 179
+          },
+          {
+            "kind": "count",
+            "value": 16
+          },
+          {
+            "digits": 1,
+            "kind": "number",
+            "value": -8.647801973914946
+          },
+          {
+            "digits": 1,
+            "high": 15.632842942469287,
+            "kind": "interval",
+            "level": 0.95,
+            "low": -32.92844689029918
+          }
+        ],
+        [
+          "SA F\u2192S",
+          "Actual FTE",
+          "no trend",
+          {
+            "kind": "count",
+            "value": 179
+          },
+          {
+            "kind": "count",
+            "value": 16
+          },
+          {
+            "digits": 1,
+            "kind": "number",
+            "value": -1.2262172169391796
+          },
+          {
+            "digits": 1,
+            "high": 1.2916660038392376,
+            "kind": "interval",
+            "level": 0.95,
+            "low": -3.744100437717597
+          }
+        ],
+        [
+          "SA F\u2192S",
+          "Actual FTE",
+          "trend",
+          {
+            "kind": "count",
+            "value": 179
+          },
+          {
+            "kind": "count",
+            "value": 16
+          },
+          {
+            "digits": 1,
+            "kind": "number",
+            "value": -3.3191287326413237
+          },
+          {
+            "digits": 1,
+            "high": 1.0265360018808147,
+            "kind": "interval",
+            "level": 0.95,
+            "low": -7.664793467163462
+          }
+        ],
+        [
+          "SA F\u2192T",
+          "Real budget authority",
+          "no trend",
+          {
+            "kind": "count",
+            "value": 179
+          },
+          {
+            "kind": "count",
+            "value": 16
+          },
+          {
+            "digits": 1,
+            "kind": "number",
+            "value": -2.353473037393411
+          },
+          {
+            "digits": 1,
+            "high": 12.2456031034335,
+            "kind": "interval",
+            "level": 0.95,
+            "low": -16.952549178220323
+          }
+        ],
+        [
+          "SA F\u2192T",
+          "Real budget authority",
+          "trend",
+          {
+            "kind": "count",
+            "value": 179
+          },
+          {
+            "kind": "count",
+            "value": 16
+          },
+          {
+            "digits": 1,
+            "kind": "number",
+            "value": 4.191413210044771
+          },
+          {
+            "digits": 1,
+            "high": 29.676508943953518,
+            "kind": "interval",
+            "level": 0.95,
+            "low": -21.293682523863975
+          }
+        ],
+        [
+          "SA F\u2192T",
+          "Actual FTE",
+          "no trend",
+          {
+            "kind": "count",
+            "value": 179
+          },
+          {
+            "kind": "count",
+            "value": 16
+          },
+          {
+            "digits": 1,
+            "kind": "number",
+            "value": -1.9971892432737821
+          },
+          {
+            "digits": 1,
+            "high": 2.125339882721388,
+            "kind": "interval",
+            "level": 0.95,
+            "low": -6.119718369268952
+          }
+        ],
+        [
+          "SA F\u2192T",
+          "Actual FTE",
+          "trend",
+          {
+            "kind": "count",
+            "value": 179
+          },
+          {
+            "kind": "count",
+            "value": 16
+          },
+          {
+            "digits": 1,
+            "kind": "number",
+            "value": -2.7640713107807904
+          },
+          {
+            "digits": 1,
+            "high": 6.642251128032266,
+            "kind": "interval",
+            "level": 0.95,
+            "low": -12.170393749593847
+          }
+        ]
+      ]
+    },
+    "o11-fte-contrast-count": {
+      "kind": "count",
+      "value": 100
+    },
+    "o11-fte-nsa-f-s-span": {
+      "digits": 1,
+      "high": 2.6010349050095916,
+      "kind": "interval",
+      "level": 0.95,
+      "low": -8.540636280018598
+    },
+    "o11-fte-nsa-f-t-span": {
+      "digits": 1,
+      "high": 4.481113391679221,
+      "kind": "interval",
+      "level": 0.95,
+      "low": -5.859911264947203
+    },
+    "o11-fte-sa-f-s-span": {
+      "digits": 1,
+      "high": 1.2916660038392376,
+      "kind": "interval",
+      "level": 0.95,
+      "low": -7.664793467163462
+    },
+    "o11-fte-sa-f-t-span": {
+      "digits": 1,
+      "high": 6.642251128032266,
+      "kind": "interval",
+      "level": 0.95,
+      "low": -12.170393749593847
+    },
+    "o11-tiers": {
+      "kind": "text",
+      "value": "four tight, three bounded and one uninformative rows"
+    },
+    "o12-bridge": {
+      "align": "lllrlr",
+      "header": [
+        "Series",
+        "Covariate",
+        "Form",
+        "O12 interval (percentage points)",
+        "O11 contrast",
+        "O11 interval (thousands)"
+      ],
+      "kind": "table",
+      "rows": [
+        [
+          "NSA F\u2192S",
+          "budget",
+          "no trend",
+          {
+            "digits": 3,
+            "high": 0.002275443903461646,
+            "kind": "interval",
+            "level": 0.95,
+            "low": -0.00732794136898943
+          },
+          "Real budget \u221210%",
+          {
+            "digits": 1,
+            "high": 8.09822858978589,
+            "kind": "interval",
+            "level": 0.95,
+            "low": -5.7029300229035975
+          }
+        ],
+        [
+          "NSA F\u2192S",
+          "budget",
+          "trend",
+          {
+            "digits": 3,
+            "high": 0.02928672141227759,
+            "kind": "interval",
+            "level": 0.95,
+            "low": -0.030648462391541273
+          },
+          "Real budget \u221210%",
+          {
+            "digits": 1,
+            "high": 40.167911135527774,
+            "kind": "interval",
+            "level": 0.95,
+            "low": -40.92210809477926
+          }
+        ],
+        [
+          "NSA F\u2192S",
+          "fte",
+          "no trend",
+          {
+            "digits": 3,
+            "high": 0.0012577716763394154,
+            "kind": "interval",
+            "level": 0.95,
+            "low": -0.009346544842904456
+          },
+          "100 fewer FTE",
+          {
+            "digits": 1,
+            "high": 2.6010349050095916,
+            "kind": "interval",
+            "level": 0.95,
+            "low": -3.9220514052699698
+          }
+        ],
+        [
+          "NSA F\u2192S",
+          "fte",
+          "trend",
+          {
+            "digits": 3,
+            "high": 0.002527853766984972,
+            "kind": "interval",
+            "level": 0.95,
+            "low": -0.013328255063004415
+          },
+          "100 fewer FTE",
+          {
+            "digits": 1,
+            "high": 1.8565653457899054,
+            "kind": "interval",
+            "level": 0.95,
+            "low": -8.540636280018598
+          }
+        ],
+        [
+          "NSA F\u2192T",
+          "budget",
+          "no trend",
+          {
+            "digits": 3,
+            "high": 0.004654163600875172,
+            "kind": "interval",
+            "level": 0.95,
+            "low": -0.006712463136846302
+          },
+          "Real budget \u221210%",
+          {
+            "digits": 1,
+            "high": 11.529530912442052,
+            "kind": "interval",
+            "level": 0.95,
+            "low": -4.3770465130924245
+          }
+        ],
+        [
+          "NSA F\u2192T",
+          "budget",
+          "trend",
+          {
+            "digits": 3,
+            "high": 0.02824721575918237,
+            "kind": "interval",
+            "level": 0.95,
+            "low": -0.02396438151801527
+          },
+          "Real budget \u221210%",
+          {
+            "digits": 1,
+            "high": 38.49122074403897,
+            "kind": "interval",
+            "level": 0.95,
+            "low": -31.830875318161514
+          }
+        ],
+        [
+          "NSA F\u2192T",
+          "fte",
+          "no trend",
+          {
+            "digits": 3,
+            "high": 0.003939628699398085,
+            "kind": "interval",
+            "level": 0.95,
+            "low": -0.007671163283791858
+          },
+          "100 fewer FTE",
+          {
+            "digits": 1,
+            "high": 4.481113391679221,
+            "kind": "interval",
+            "level": 0.95,
+            "low": -2.789547090282392
+          }
+        ],
+        [
+          "NSA F\u2192T",
+          "fte",
+          "trend",
+          {
+            "digits": 3,
+            "high": 0.0046205988588688416,
+            "kind": "interval",
+            "level": 0.95,
+            "low": -0.009304142761835232
+          },
+          "100 fewer FTE",
+          {
+            "digits": 1,
+            "high": 3.2232030984374704,
+            "kind": "interval",
+            "level": 0.95,
+            "low": -5.859911264947203
+          }
+        ],
+        [
+          "SA F\u2192S",
+          "budget",
+          "no trend",
+          {
+            "digits": 3,
+            "high": 0.002446918992036157,
+            "kind": "interval",
+            "level": 0.95,
+            "low": -0.008261109482179733
+          },
+          "Real budget \u221210%",
+          {
+            "digits": 1,
+            "high": 6.732738082197282,
+            "kind": "interval",
+            "level": 0.95,
+            "low": -8.591979528182348
+          }
+        ],
+        [
+          "SA F\u2192S",
+          "budget",
+          "trend",
+          {
+            "digits": 3,
+            "high": 0.011474479384754346,
+            "kind": "interval",
+            "level": 0.95,
+            "low": -0.024686690628519126
+          },
+          "Real budget \u221210%",
+          {
+            "digits": 1,
+            "high": 15.632842942469287,
+            "kind": "interval",
+            "level": 0.95,
+            "low": -32.92844689029918
+          }
+        ],
+        [
+          "SA F\u2192S",
+          "fte",
+          "no trend",
+          {
+            "digits": 3,
+            "high": 0.00018746364223723878,
+            "kind": "interval",
+            "level": 0.95,
+            "low": -0.00792907363510319
+          },
+          "100 fewer FTE",
+          {
+            "digits": 1,
+            "high": 1.2916660038392376,
+            "kind": "interval",
+            "level": 0.95,
+            "low": -3.744100437717597
+          }
+        ],
+        [
+          "SA F\u2192S",
+          "fte",
+          "trend",
+          {
+            "digits": 3,
+            "high": 0.0012641951194916753,
+            "kind": "interval",
+            "level": 0.95,
+            "low": -0.011541191083999529
+          },
+          "100 fewer FTE",
+          {
+            "digits": 1,
+            "high": 1.0265360018808147,
+            "kind": "interval",
+            "level": 0.95,
+            "low": -7.664793467163462
+          }
+        ],
+        [
+          "SA F\u2192T",
+          "budget",
+          "no trend",
+          {
+            "digits": 3,
+            "high": 0.005168640177029934,
+            "kind": "interval",
+            "level": 0.95,
+            "low": -0.015221452715432078
+          },
+          "Real budget \u221210%",
+          {
+            "digits": 1,
+            "high": 12.2456031034335,
+            "kind": "interval",
+            "level": 0.95,
+            "low": -16.952549178220323
+          }
+        ],
+        [
+          "SA F\u2192T",
+          "budget",
+          "trend",
+          {
+            "digits": 3,
+            "high": 0.021609281855627244,
+            "kind": "interval",
+            "level": 0.95,
+            "low": -0.01606397593897617
+          },
+          "Real budget \u221210%",
+          {
+            "digits": 1,
+            "high": 29.676508943953518,
+            "kind": "interval",
+            "level": 0.95,
+            "low": -21.293682523863975
+          }
+        ],
+        [
+          "SA F\u2192T",
+          "fte",
+          "no trend",
+          {
+            "digits": 3,
+            "high": 0.0005072436298943122,
+            "kind": "interval",
+            "level": 0.95,
+            "low": -0.01261576739551103
+          },
+          "100 fewer FTE",
+          {
+            "digits": 1,
+            "high": 2.125339882721388,
+            "kind": "interval",
+            "level": 0.95,
+            "low": -6.119718369268952
+          }
+        ],
+        [
+          "SA F\u2192T",
+          "fte",
+          "trend",
+          {
+            "digits": 3,
+            "high": 0.009798955358335141,
+            "kind": "interval",
+            "level": 0.95,
+            "low": -0.018315768871224127
+          },
+          "100 fewer FTE",
+          {
+            "digits": 1,
+            "high": 6.642251128032266,
+            "kind": "interval",
+            "level": 0.95,
+            "low": -12.170393749593847
+          }
+        ]
+      ]
+    },
+    "o12-bridge-count": {
+      "kind": "count",
+      "value": 16
+    },
+    "o12-bridge-first-year": {
+      "kind": "text",
+      "value": "FY2009"
+    },
+    "o12-budget-nsa-f-s-span": {
+      "digits": 3,
+      "high": 0.007247573795459013,
+      "kind": "interval",
+      "level": 0.95,
+      "low": 0.0029353815590298735
+    },
+    "o12-budget-nsa-f-t-span": {
+      "digits": 3,
+      "high": 0.011482723997678603,
+      "kind": "interval",
+      "level": 0.95,
+      "low": 0.001451429745607922
+    },
+    "o12-budget-sa-f-s-span": {
+      "digits": 3,
+      "high": 0.008318503564743826,
+      "kind": "interval",
+      "level": 0.95,
+      "low": 0.002876047574740757
+    },
+    "o12-budget-sa-f-t-span": {
+      "digits": 3,
+      "high": 0.010332040851278458,
+      "kind": "interval",
+      "level": 0.95,
+      "low": 0.004704713779028673
+    },
+    "o12-contrast-percent": {
+      "digits": 0,
+      "kind": "percent",
+      "scale": 100,
+      "value": 0.09999999999999998
+    },
+    "o12-excluding-zero-count": {
+      "kind": "count",
+      "value": 31
+    },
+    "o12-first-year": {
+      "kind": "text",
+      "value": "FY1979"
+    },
+    "o12-fit-count": {
+      "kind": "count",
+      "value": 32
+    },
+    "o12-fits": {
+      "align": "lllrrrr",
+      "header": [
+        "Series",
+        "Driver",
+        "Form",
+        "n",
+        "Clusters",
+        "Contrast",
+        "95% interval"
+      ],
+      "kind": "table",
+      "rows": [
+        [
+          "NSA F\u2192S",
+          "Real budget authority",
+          "no trend",
+          {
+            "kind": "count",
+            "value": 534
+          },
+          {
+            "kind": "count",
+            "value": 46
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.004775259575242986
+          },
+          {
+            "digits": 3,
+            "high": 0.006401498742509809,
+            "kind": "interval",
+            "level": 0.95,
+            "low": 0.003149020407976162
+          }
+        ],
+        [
+          "NSA F\u2192S",
+          "Real budget authority",
+          "trend",
+          {
+            "kind": "count",
+            "value": 534
+          },
+          {
+            "kind": "count",
+            "value": 46
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.005091477677244443
+          },
+          {
+            "digits": 3,
+            "high": 0.007247573795459013,
+            "kind": "interval",
+            "level": 0.95,
+            "low": 0.0029353815590298735
+          }
+        ],
+        [
+          "NSA F\u2192S",
+          "Actual direct FTE",
+          "no trend",
+          {
+            "kind": "count",
+            "value": 534
+          },
+          {
+            "kind": "count",
+            "value": 46
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.010604560119586623
+          },
+          {
+            "digits": 3,
+            "high": 0.017503637443017046,
+            "kind": "interval",
+            "level": 0.95,
+            "low": 0.0037054827961562004
+          }
+        ],
+        [
+          "NSA F\u2192S",
+          "Actual direct FTE",
+          "trend",
+          {
+            "kind": "count",
+            "value": 534
+          },
+          {
+            "kind": "count",
+            "value": 46
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.009435056220480407
+          },
+          {
+            "digits": 3,
+            "high": 0.01387032582387195,
+            "kind": "interval",
+            "level": 0.95,
+            "low": 0.004999786617088866
+          }
+        ],
+        [
+          "NSA F\u2192S",
+          "Productivity-adjusted FTE",
+          "no trend",
+          {
+            "kind": "count",
+            "value": 534
+          },
+          {
+            "kind": "count",
+            "value": 46
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.00428101958194758
+          },
+          {
+            "digits": 3,
+            "high": 0.006030428932694001,
+            "kind": "interval",
+            "level": 0.95,
+            "low": 0.002531610231201159
+          }
+        ],
+        [
+          "NSA F\u2192S",
+          "Productivity-adjusted FTE",
+          "trend",
+          {
+            "kind": "count",
+            "value": 534
+          },
+          {
+            "kind": "count",
+            "value": 46
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.006627127092406978
+          },
+          {
+            "digits": 3,
+            "high": 0.010675102006759895,
+            "kind": "interval",
+            "level": 0.95,
+            "low": 0.0025791521780540606
+          }
+        ],
+        [
+          "NSA F\u2192S",
+          "Real general-fund budget authority",
+          "no trend",
+          {
+            "kind": "count",
+            "value": 534
+          },
+          {
+            "kind": "count",
+            "value": 46
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.004874736034647084
+          },
+          {
+            "digits": 3,
+            "high": 0.006676072563630496,
+            "kind": "interval",
+            "level": 0.95,
+            "low": 0.0030733995056636716
+          }
+        ],
+        [
+          "NSA F\u2192S",
+          "Real general-fund budget authority",
+          "trend",
+          {
+            "kind": "count",
+            "value": 534
+          },
+          {
+            "kind": "count",
+            "value": 46
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.005544253229161051
+          },
+          {
+            "digits": 3,
+            "high": 0.008014951861853439,
+            "kind": "interval",
+            "level": 0.95,
+            "low": 0.003073554596468664
+          }
+        ],
+        [
+          "NSA F\u2192T",
+          "Real budget authority",
+          "no trend",
+          {
+            "kind": "count",
+            "value": 533
+          },
+          {
+            "kind": "count",
+            "value": 46
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.009045455611348448
+          },
+          {
+            "digits": 3,
+            "high": 0.011482723997678603,
+            "kind": "interval",
+            "level": 0.95,
+            "low": 0.006608187225018294
+          }
+        ],
+        [
+          "NSA F\u2192T",
+          "Real budget authority",
+          "trend",
+          {
+            "kind": "count",
+            "value": 533
+          },
+          {
+            "kind": "count",
+            "value": 46
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.004907245463059641
+          },
+          {
+            "digits": 3,
+            "high": 0.00836306118051136,
+            "kind": "interval",
+            "level": 0.95,
+            "low": 0.001451429745607922
+          }
+        ],
+        [
+          "NSA F\u2192T",
+          "Actual direct FTE",
+          "no trend",
+          {
+            "kind": "count",
+            "value": 533
+          },
+          {
+            "kind": "count",
+            "value": 46
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.012437431329379228
+          },
+          {
+            "digits": 3,
+            "high": 0.025230056034314968,
+            "kind": "interval",
+            "level": 0.95,
+            "low": -0.0003551933755565149
+          }
+        ],
+        [
+          "NSA F\u2192T",
+          "Actual direct FTE",
+          "trend",
+          {
+            "kind": "count",
+            "value": 533
+          },
+          {
+            "kind": "count",
+            "value": 46
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.009464152868225969
+          },
+          {
+            "digits": 3,
+            "high": 0.015708098813771745,
+            "kind": "interval",
+            "level": 0.95,
+            "low": 0.0032202069226801924
+          }
+        ],
+        [
+          "NSA F\u2192T",
+          "Productivity-adjusted FTE",
+          "no trend",
+          {
+            "kind": "count",
+            "value": 533
+          },
+          {
+            "kind": "count",
+            "value": 46
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.009700859630061115
+          },
+          {
+            "digits": 3,
+            "high": 0.011674104988153258,
+            "kind": "interval",
+            "level": 0.95,
+            "low": 0.0077276142719689715
+          }
+        ],
+        [
+          "NSA F\u2192T",
+          "Productivity-adjusted FTE",
+          "trend",
+          {
+            "kind": "count",
+            "value": 533
+          },
+          {
+            "kind": "count",
+            "value": 46
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.009102573837704802
+          },
+          {
+            "digits": 3,
+            "high": 0.013984152445792299,
+            "kind": "interval",
+            "level": 0.95,
+            "low": 0.004220995229617307
+          }
+        ],
+        [
+          "NSA F\u2192T",
+          "Real general-fund budget authority",
+          "no trend",
+          {
+            "kind": "count",
+            "value": 533
+          },
+          {
+            "kind": "count",
+            "value": 46
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.01002416821885309
+          },
+          {
+            "digits": 3,
+            "high": 0.012263871167992189,
+            "kind": "interval",
+            "level": 0.95,
+            "low": 0.0077844652697139916
+          }
+        ],
+        [
+          "NSA F\u2192T",
+          "Real general-fund budget authority",
+          "trend",
+          {
+            "kind": "count",
+            "value": 533
+          },
+          {
+            "kind": "count",
+            "value": 46
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.006417435022126374
+          },
+          {
+            "digits": 3,
+            "high": 0.009778643491017825,
+            "kind": "interval",
+            "level": 0.95,
+            "low": 0.0030562265532349214
+          }
+        ],
+        [
+          "SA F\u2192S",
+          "Real budget authority",
+          "no trend",
+          {
+            "kind": "count",
+            "value": 534
+          },
+          {
+            "kind": "count",
+            "value": 46
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.006537441708707845
+          },
+          {
+            "digits": 3,
+            "high": 0.008318503564743826,
+            "kind": "interval",
+            "level": 0.95,
+            "low": 0.004756379852671863
+          }
+        ],
+        [
+          "SA F\u2192S",
+          "Real budget authority",
+          "trend",
+          {
+            "kind": "count",
+            "value": 534
+          },
+          {
+            "kind": "count",
+            "value": 46
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.005269765300607451
+          },
+          {
+            "digits": 3,
+            "high": 0.007663483026474146,
+            "kind": "interval",
+            "level": 0.95,
+            "low": 0.002876047574740757
+          }
+        ],
+        [
+          "SA F\u2192S",
+          "Actual direct FTE",
+          "no trend",
+          {
+            "kind": "count",
+            "value": 534
+          },
+          {
+            "kind": "count",
+            "value": 46
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.011342148780863714
+          },
+          {
+            "digits": 3,
+            "high": 0.02045437048344355,
+            "kind": "interval",
+            "level": 0.95,
+            "low": 0.0022299270782838807
+          }
+        ],
+        [
+          "SA F\u2192S",
+          "Actual direct FTE",
+          "trend",
+          {
+            "kind": "count",
+            "value": 534
+          },
+          {
+            "kind": "count",
+            "value": 46
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.009464399774318843
+          },
+          {
+            "digits": 3,
+            "high": 0.01450124255733505,
+            "kind": "interval",
+            "level": 0.95,
+            "low": 0.004427556991302637
+          }
+        ],
+        [
+          "SA F\u2192S",
+          "Productivity-adjusted FTE",
+          "no trend",
+          {
+            "kind": "count",
+            "value": 534
+          },
+          {
+            "kind": "count",
+            "value": 46
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.00638375685929627
+          },
+          {
+            "digits": 3,
+            "high": 0.008252955053094726,
+            "kind": "interval",
+            "level": 0.95,
+            "low": 0.004514558665497815
+          }
+        ],
+        [
+          "SA F\u2192S",
+          "Productivity-adjusted FTE",
+          "trend",
+          {
+            "kind": "count",
+            "value": 534
+          },
+          {
+            "kind": "count",
+            "value": 46
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.007355320881566168
+          },
+          {
+            "digits": 3,
+            "high": 0.0117792026571007,
+            "kind": "interval",
+            "level": 0.95,
+            "low": 0.0029314391060316384
+          }
+        ],
+        [
+          "SA F\u2192S",
+          "Real general-fund budget authority",
+          "no trend",
+          {
+            "kind": "count",
+            "value": 534
+          },
+          {
+            "kind": "count",
+            "value": 46
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.006860992443558919
+          },
+          {
+            "digits": 3,
+            "high": 0.008824448336708833,
+            "kind": "interval",
+            "level": 0.95,
+            "low": 0.004897536550409006
+          }
+        ],
+        [
+          "SA F\u2192S",
+          "Real general-fund budget authority",
+          "trend",
+          {
+            "kind": "count",
+            "value": 534
+          },
+          {
+            "kind": "count",
+            "value": 46
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.005755596500888962
+          },
+          {
+            "digits": 3,
+            "high": 0.008439185117773466,
+            "kind": "interval",
+            "level": 0.95,
+            "low": 0.003072007884004458
+          }
+        ],
+        [
+          "SA F\u2192T",
+          "Real budget authority",
+          "no trend",
+          {
+            "kind": "count",
+            "value": 533
+          },
+          {
+            "kind": "count",
+            "value": 46
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.00822456126853359
+          },
+          {
+            "digits": 3,
+            "high": 0.010332040851278458,
+            "kind": "interval",
+            "level": 0.95,
+            "low": 0.00611708168578872
+          }
+        ],
+        [
+          "SA F\u2192T",
+          "Real budget authority",
+          "trend",
+          {
+            "kind": "count",
+            "value": 533
+          },
+          {
+            "kind": "count",
+            "value": 46
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.007190894466295211
+          },
+          {
+            "digits": 3,
+            "high": 0.00967707515356175,
+            "kind": "interval",
+            "level": 0.95,
+            "low": 0.004704713779028673
+          }
+        ],
+        [
+          "SA F\u2192T",
+          "Actual direct FTE",
+          "no trend",
+          {
+            "kind": "count",
+            "value": 533
+          },
+          {
+            "kind": "count",
+            "value": 46
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.0135912409839845
+          },
+          {
+            "digits": 3,
+            "high": 0.023710860560784766,
+            "kind": "interval",
+            "level": 0.95,
+            "low": 0.0034716214071842354
+          }
+        ],
+        [
+          "SA F\u2192T",
+          "Actual direct FTE",
+          "trend",
+          {
+            "kind": "count",
+            "value": 533
+          },
+          {
+            "kind": "count",
+            "value": 46
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.011305165085444099
+          },
+          {
+            "digits": 3,
+            "high": 0.01624874798937468,
+            "kind": "interval",
+            "level": 0.95,
+            "low": 0.006361582181513516
+          }
+        ],
+        [
+          "SA F\u2192T",
+          "Productivity-adjusted FTE",
+          "no trend",
+          {
+            "kind": "count",
+            "value": 533
+          },
+          {
+            "kind": "count",
+            "value": 46
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.00767387065455643
+          },
+          {
+            "digits": 3,
+            "high": 0.010166385823333202,
+            "kind": "interval",
+            "level": 0.95,
+            "low": 0.005181355485779658
+          }
+        ],
+        [
+          "SA F\u2192T",
+          "Productivity-adjusted FTE",
+          "trend",
+          {
+            "kind": "count",
+            "value": 533
+          },
+          {
+            "kind": "count",
+            "value": 46
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.008074799417370233
+          },
+          {
+            "digits": 3,
+            "high": 0.012217073776969954,
+            "kind": "interval",
+            "level": 0.95,
+            "low": 0.0039325250577705115
+          }
+        ],
+        [
+          "SA F\u2192T",
+          "Real general-fund budget authority",
+          "no trend",
+          {
+            "kind": "count",
+            "value": 533
+          },
+          {
+            "kind": "count",
+            "value": 46
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.008433013760548756
+          },
+          {
+            "digits": 3,
+            "high": 0.0109662461774457,
+            "kind": "interval",
+            "level": 0.95,
+            "low": 0.005899781343651812
+          }
+        ],
+        [
+          "SA F\u2192T",
+          "Real general-fund budget authority",
+          "trend",
+          {
+            "kind": "count",
+            "value": 533
+          },
+          {
+            "kind": "count",
+            "value": 46
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.00732716836848988
+          },
+          {
+            "digits": 3,
+            "high": 0.010285581839088514,
+            "kind": "interval",
+            "level": 0.95,
+            "low": 0.0043687548978912465
+          }
+        ]
+      ]
+    },
+    "o12-fte-adjusted-nsa-f-s-span": {
+      "digits": 3,
+      "high": 0.010675102006759895,
+      "kind": "interval",
+      "level": 0.95,
+      "low": 0.002531610231201159
+    },
+    "o12-fte-adjusted-nsa-f-t-span": {
+      "digits": 3,
+      "high": 0.013984152445792299,
+      "kind": "interval",
+      "level": 0.95,
+      "low": 0.004220995229617307
+    },
+    "o12-fte-adjusted-sa-f-s-span": {
+      "digits": 3,
+      "high": 0.0117792026571007,
+      "kind": "interval",
+      "level": 0.95,
+      "low": 0.0029314391060316384
+    },
+    "o12-fte-adjusted-sa-f-t-span": {
+      "digits": 3,
+      "high": 0.012217073776969954,
+      "kind": "interval",
+      "level": 0.95,
+      "low": 0.0039325250577705115
+    },
+    "o12-fte-nsa-f-s-span": {
+      "digits": 3,
+      "high": 0.017503637443017046,
+      "kind": "interval",
+      "level": 0.95,
+      "low": 0.0037054827961562004
+    },
+    "o12-fte-nsa-f-t-span": {
+      "digits": 3,
+      "high": 0.025230056034314968,
+      "kind": "interval",
+      "level": 0.95,
+      "low": -0.0003551933755565149
+    },
+    "o12-fte-sa-f-s-span": {
+      "digits": 3,
+      "high": 0.02045437048344355,
+      "kind": "interval",
+      "level": 0.95,
+      "low": 0.0022299270782838807
+    },
+    "o12-fte-sa-f-t-span": {
+      "digits": 3,
+      "high": 0.023710860560784766,
+      "kind": "interval",
+      "level": 0.95,
+      "low": 0.0034716214071842354
+    },
+    "o12-general-fund-nsa-f-s-span": {
+      "digits": 3,
+      "high": 0.008014951861853439,
+      "kind": "interval",
+      "level": 0.95,
+      "low": 0.0030733995056636716
+    },
+    "o12-general-fund-nsa-f-t-span": {
+      "digits": 3,
+      "high": 0.012263871167992189,
+      "kind": "interval",
+      "level": 0.95,
+      "low": 0.0030562265532349214
+    },
+    "o12-general-fund-sa-f-s-span": {
+      "digits": 3,
+      "high": 0.008824448336708833,
+      "kind": "interval",
+      "level": 0.95,
+      "low": 0.003072007884004458
+    },
+    "o12-general-fund-sa-f-t-span": {
+      "digits": 3,
+      "high": 0.0109662461774457,
+      "kind": "interval",
+      "level": 0.95,
+      "low": 0.0043687548978912465
+    },
+    "o12-last-year": {
+      "kind": "text",
+      "value": "FY2025"
+    },
+    "o12-tiers": {
+      "kind": "text",
+      "value": "fourteen tight and two bounded rows"
+    },
+    "o13-forecast-unit": {
+      "digits": 0,
+      "kind": "number",
+      "value": 100.0
+    },
+    "o13-proxy-primary-clusters": {
+      "kind": "count",
+      "value": 22
+    },
+    "o13-proxy-primary-interval": {
+      "digits": 2,
+      "high": 16.787142917665477,
+      "kind": "interval",
+      "level": 0.95,
+      "low": -126.87400426006343
+    },
+    "o13-proxy-primary-n": {
+      "kind": "count",
+      "value": 220
+    },
+    "o13-proxy-primary-theta": {
+      "digits": 2,
+      "kind": "number",
+      "value": -55.043430671198976
+    },
+    "o13-proxy-secondary-clusters": {
+      "kind": "count",
+      "value": 22
+    },
+    "o13-proxy-secondary-interval": {
+      "digits": 2,
+      "high": 28.19818256474924,
+      "kind": "interval",
+      "level": 0.95,
+      "low": -100.82113131430793
+    },
+    "o13-proxy-secondary-n": {
+      "kind": "count",
+      "value": 220
+    },
+    "o13-proxy-secondary-theta": {
+      "digits": 2,
+      "kind": "number",
+      "value": -36.311474374779344
+    },
+    "o13-tiers": {
+      "kind": "text",
+      "value": "one uninformative row"
+    },
+    "o13-total-private-interval": {
+      "digits": 2,
+      "high": 1.5092222801725992,
+      "kind": "interval",
+      "level": 0.95,
+      "low": 0.7082811630569635
+    },
+    "o13-total-private-n": {
+      "kind": "count",
+      "value": 17
+    },
+    "o13-total-private-r-squared": {
+      "digits": 2,
+      "kind": "number",
+      "value": 0.6106275215010553
+    },
+    "o13-total-private-slope": {
+      "digits": 2,
+      "kind": "number",
+      "value": 1.1087517216147813
+    },
+    "o13-variance-covariance": {
+      "digits": 0,
+      "kind": "number",
+      "value": 18455.867647058825
+    },
+    "o13-variance-covariance-share": {
+      "digits": 2,
+      "kind": "number",
+      "value": 0.10803734341728587
+    },
+    "o13-variance-error": {
+      "digits": 0,
+      "kind": "number",
+      "value": 84853.2205882353
+    },
+    "o13-variance-error-share": {
+      "digits": 2,
+      "kind": "number",
+      "value": 0.49671555453611066
+    },
+    "o13-variance-remainder": {
+      "digits": 0,
+      "kind": "number",
+      "value": 67519.50735294117
+    },
+    "o13-variance-remainder-share": {
+      "digits": 2,
+      "kind": "number",
+      "value": 0.3952471020466033
+    },
+    "o13-variance-revision": {
+      "digits": 0,
+      "kind": "number",
+      "value": 170828.59558823533
+    },
+    "o13-variance-revision-share": {
+      "digits": 2,
+      "kind": "number",
+      "value": 1.0
+    },
+    "o14-across-fit-count": {
+      "kind": "count",
+      "value": 24
+    },
+    "o14-across-fits": {
+      "align": "lllrrrr",
+      "header": [
+        "Series",
+        "Covariate",
+        "Form",
+        "n",
+        "Clusters",
+        "Contrast",
+        "95% interval"
+      ],
+      "kind": "table",
+      "rows": [
+        [
+          "NSA F\u2192S",
+          "Sample coverage (per 10 points more)",
+          "trend",
+          {
+            "kind": "count",
+            "value": 2563
+          },
+          {
+            "kind": "count",
+            "value": 21
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.0037664002093111175
+          },
+          {
+            "digits": 3,
+            "high": 0.006022803092252001,
+            "kind": "interval",
+            "level": 0.95,
+            "low": 0.0015099973263702341
+          }
+        ],
+        [
+          "NSA F\u2192S",
+          "Sample coverage (per 10 points more)",
+          "year",
+          {
+            "kind": "count",
+            "value": 2563
+          },
+          {
+            "kind": "count",
+            "value": 21
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.00426919556134243
+          },
+          {
+            "digits": 3,
+            "high": 0.006470511282301104,
+            "kind": "interval",
+            "level": 0.95,
+            "low": 0.002067879840383756
+          }
+        ],
+        [
+          "NSA F\u2192T",
+          "Sample coverage (per 10 points more)",
+          "trend",
+          {
+            "kind": "count",
+            "value": 2552
+          },
+          {
+            "kind": "count",
+            "value": 21
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.0037901252863476948
+          },
+          {
+            "digits": 3,
+            "high": 0.006633914491051762,
+            "kind": "interval",
+            "level": 0.95,
+            "low": 0.0009463360816436275
+          }
+        ],
+        [
+          "NSA F\u2192T",
+          "Sample coverage (per 10 points more)",
+          "year",
+          {
+            "kind": "count",
+            "value": 2552
+          },
+          {
+            "kind": "count",
+            "value": 21
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.004360286602671845
+          },
+          {
+            "digits": 3,
+            "high": 0.007061980067836677,
+            "kind": "interval",
+            "level": 0.95,
+            "low": 0.0016585931375070135
+          }
+        ],
+        [
+          "SA F\u2192S",
+          "Sample coverage (per 10 points more)",
+          "trend",
+          {
+            "kind": "count",
+            "value": 2563
+          },
+          {
+            "kind": "count",
+            "value": 21
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": -0.001412824541367361
+          },
+          {
+            "digits": 3,
+            "high": -5.3256787363107445e-05,
+            "kind": "interval",
+            "level": 0.95,
+            "low": -0.0027723922953716146
+          }
+        ],
+        [
+          "SA F\u2192S",
+          "Sample coverage (per 10 points more)",
+          "year",
+          {
+            "kind": "count",
+            "value": 2563
+          },
+          {
+            "kind": "count",
+            "value": 21
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": -0.0011233356612945806
+          },
+          {
+            "digits": 3,
+            "high": 7.444152939247947e-05,
+            "kind": "interval",
+            "level": 0.95,
+            "low": -0.002321112851981641
+          }
+        ],
+        [
+          "SA F\u2192T",
+          "Sample coverage (per 10 points more)",
+          "trend",
+          {
+            "kind": "count",
+            "value": 2552
+          },
+          {
+            "kind": "count",
+            "value": 21
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": -0.002841780650390722
+          },
+          {
+            "digits": 3,
+            "high": -0.00020493355224195965,
+            "kind": "interval",
+            "level": 0.95,
+            "low": -0.0054786277485394845
+          }
+        ],
+        [
+          "SA F\u2192T",
+          "Sample coverage (per 10 points more)",
+          "year",
+          {
+            "kind": "count",
+            "value": 2552
+          },
+          {
+            "kind": "count",
+            "value": 21
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": -0.0022336932146759213
+          },
+          {
+            "digits": 3,
+            "high": 7.015901515915754e-05,
+            "kind": "interval",
+            "level": 0.95,
+            "low": -0.004537545444511
+          }
+        ],
+        [
+          "NSA F\u2192S",
+          "RSE, one-month change (2018\u20132025) (per 0.1 points more)",
+          "trend",
+          {
+            "kind": "count",
+            "value": 748
+          },
+          {
+            "kind": "count",
+            "value": 7
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.009013887635097374
+          },
+          {
+            "digits": 3,
+            "high": 0.013401077158092793,
+            "kind": "interval",
+            "level": 0.95,
+            "low": 0.004626698112101955
+          }
+        ],
+        [
+          "NSA F\u2192S",
+          "RSE, one-month change (2018\u20132025) (per 0.1 points more)",
+          "year",
+          {
+            "kind": "count",
+            "value": 748
+          },
+          {
+            "kind": "count",
+            "value": 7
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.009196659285441477
+          },
+          {
+            "digits": 3,
+            "high": 0.013488117461658079,
+            "kind": "interval",
+            "level": 0.95,
+            "low": 0.004905201109224875
+          }
+        ],
+        [
+          "NSA F\u2192T",
+          "RSE, one-month change (2018\u20132025) (per 0.1 points more)",
+          "trend",
+          {
+            "kind": "count",
+            "value": 737
+          },
+          {
+            "kind": "count",
+            "value": 7
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.009628489082051803
+          },
+          {
+            "digits": 3,
+            "high": 0.013962063678999066,
+            "kind": "interval",
+            "level": 0.95,
+            "low": 0.00529491448510454
+          }
+        ],
+        [
+          "NSA F\u2192T",
+          "RSE, one-month change (2018\u20132025) (per 0.1 points more)",
+          "year",
+          {
+            "kind": "count",
+            "value": 737
+          },
+          {
+            "kind": "count",
+            "value": 7
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.009795369460194407
+          },
+          {
+            "digits": 3,
+            "high": 0.01403458437519952,
+            "kind": "interval",
+            "level": 0.95,
+            "low": 0.0055561545451892945
+          }
+        ],
+        [
+          "SA F\u2192S",
+          "RSE, one-month change (2018\u20132025) (per 0.1 points more)",
+          "trend",
+          {
+            "kind": "count",
+            "value": 748
+          },
+          {
+            "kind": "count",
+            "value": 7
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.007653121080275028
+          },
+          {
+            "digits": 3,
+            "high": 0.00996291302176121,
+            "kind": "interval",
+            "level": 0.95,
+            "low": 0.005343329138788846
+          }
+        ],
+        [
+          "SA F\u2192S",
+          "RSE, one-month change (2018\u20132025) (per 0.1 points more)",
+          "year",
+          {
+            "kind": "count",
+            "value": 748
+          },
+          {
+            "kind": "count",
+            "value": 7
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.007866877404862093
+          },
+          {
+            "digits": 3,
+            "high": 0.010122679711007635,
+            "kind": "interval",
+            "level": 0.95,
+            "low": 0.005611075098716551
+          }
+        ],
+        [
+          "SA F\u2192T",
+          "RSE, one-month change (2018\u20132025) (per 0.1 points more)",
+          "trend",
+          {
+            "kind": "count",
+            "value": 737
+          },
+          {
+            "kind": "count",
+            "value": 7
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.008252357332563265
+          },
+          {
+            "digits": 3,
+            "high": 0.010134786564589125,
+            "kind": "interval",
+            "level": 0.95,
+            "low": 0.006369928100537404
+          }
+        ],
+        [
+          "SA F\u2192T",
+          "RSE, one-month change (2018\u20132025) (per 0.1 points more)",
+          "year",
+          {
+            "kind": "count",
+            "value": 737
+          },
+          {
+            "kind": "count",
+            "value": 7
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.008302925530895343
+          },
+          {
+            "digits": 3,
+            "high": 0.01001865867541581,
+            "kind": "interval",
+            "level": 0.95,
+            "low": 0.006587192386374875
+          }
+        ],
+        [
+          "NSA F\u2192S",
+          "RSE, level (2003\u20132009) (per 0.1 points more)",
+          "trend",
+          {
+            "kind": "count",
+            "value": 830
+          },
+          {
+            "kind": "count",
+            "value": 7
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.008235393949324977
+          },
+          {
+            "digits": 3,
+            "high": 0.011734184239572636,
+            "kind": "interval",
+            "level": 0.95,
+            "low": 0.004736603659077318
+          }
+        ],
+        [
+          "NSA F\u2192S",
+          "RSE, level (2003\u20132009) (per 0.1 points more)",
+          "year",
+          {
+            "kind": "count",
+            "value": 830
+          },
+          {
+            "kind": "count",
+            "value": 7
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.00818084336366641
+          },
+          {
+            "digits": 3,
+            "high": 0.011722206163314361,
+            "kind": "interval",
+            "level": 0.95,
+            "low": 0.004639480564018458
+          }
+        ],
+        [
+          "NSA F\u2192T",
+          "RSE, level (2003\u20132009) (per 0.1 points more)",
+          "trend",
+          {
+            "kind": "count",
+            "value": 830
+          },
+          {
+            "kind": "count",
+            "value": 7
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.008438761182221461
+          },
+          {
+            "digits": 3,
+            "high": 0.011655331097324874,
+            "kind": "interval",
+            "level": 0.95,
+            "low": 0.005222191267118049
+          }
+        ],
+        [
+          "NSA F\u2192T",
+          "RSE, level (2003\u20132009) (per 0.1 points more)",
+          "year",
+          {
+            "kind": "count",
+            "value": 830
+          },
+          {
+            "kind": "count",
+            "value": 7
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.008432756137774406
+          },
+          {
+            "digits": 3,
+            "high": 0.011657290971386184,
+            "kind": "interval",
+            "level": 0.95,
+            "low": 0.005208221304162628
+          }
+        ],
+        [
+          "SA F\u2192S",
+          "RSE, level (2003\u20132009) (per 0.1 points more)",
+          "trend",
+          {
+            "kind": "count",
+            "value": 830
+          },
+          {
+            "kind": "count",
+            "value": 7
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.0067553931628569945
+          },
+          {
+            "digits": 3,
+            "high": 0.009479748853509613,
+            "kind": "interval",
+            "level": 0.95,
+            "low": 0.004031037472204376
+          }
+        ],
+        [
+          "SA F\u2192S",
+          "RSE, level (2003\u20132009) (per 0.1 points more)",
+          "year",
+          {
+            "kind": "count",
+            "value": 830
+          },
+          {
+            "kind": "count",
+            "value": 7
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.0066619492251917675
+          },
+          {
+            "digits": 3,
+            "high": 0.009390743942890212,
+            "kind": "interval",
+            "level": 0.95,
+            "low": 0.003933154507493323
+          }
+        ],
+        [
+          "SA F\u2192T",
+          "RSE, level (2003\u20132009) (per 0.1 points more)",
+          "trend",
+          {
+            "kind": "count",
+            "value": 830
+          },
+          {
+            "kind": "count",
+            "value": 7
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.00933051647031186
+          },
+          {
+            "digits": 3,
+            "high": 0.013389480404754857,
+            "kind": "interval",
+            "level": 0.95,
+            "low": 0.005271552535868862
+          }
+        ],
+        [
+          "SA F\u2192T",
+          "RSE, level (2003\u20132009) (per 0.1 points more)",
+          "year",
+          {
+            "kind": "count",
+            "value": 830
+          },
+          {
+            "kind": "count",
+            "value": 7
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.009211159340919563
+          },
+          {
+            "digits": 3,
+            "high": 0.013311258650871953,
+            "kind": "interval",
+            "level": 0.95,
+            "low": 0.005111060030967173
+          }
+        ]
+      ]
+    },
+    "o14-coverage-nsa-f-s-span": {
+      "digits": 3,
+      "high": 0.03402808340320297,
+      "kind": "interval",
+      "level": 0.95,
+      "low": -0.03191612415618591
+    },
+    "o14-coverage-nsa-f-t-span": {
+      "digits": 3,
+      "high": 0.0354945820170537,
+      "kind": "interval",
+      "level": 0.95,
+      "low": -0.03404556118617803
+    },
+    "o14-coverage-sa-f-s-span": {
+      "digits": 3,
+      "high": 0.02615575436918373,
+      "kind": "interval",
+      "level": 0.95,
+      "low": -0.01868287209059063
+    },
+    "o14-coverage-sa-f-t-span": {
+      "digits": 3,
+      "high": 0.05110125409759908,
+      "kind": "interval",
+      "level": 0.95,
+      "low": -0.02221643115539449
+    },
+    "o14-coverage-unit": {
+      "digits": 0,
+      "kind": "number",
+      "value": 10.0
+    },
+    "o14-rse-change-nsa-f-s-span": {
+      "digits": 3,
+      "high": 0.0169183858714618,
+      "kind": "interval",
+      "level": 0.95,
+      "low": -0.00749728761236656
+    },
+    "o14-rse-change-nsa-f-t-span": {
+      "digits": 3,
+      "high": 0.018999046724220744,
+      "kind": "interval",
+      "level": 0.95,
+      "low": -0.0064787419174595655
+    },
+    "o14-rse-change-sa-f-s-span": {
+      "digits": 3,
+      "high": 0.00860977788429984,
+      "kind": "interval",
+      "level": 0.95,
+      "low": -0.002021166815792826
+    },
+    "o14-rse-change-sa-f-t-span": {
+      "digits": 3,
+      "high": 0.01321273494243791,
+      "kind": "interval",
+      "level": 0.95,
+      "low": 0.0013870904397628152
+    },
+    "o14-rse-change-unit": {
+      "digits": 1,
+      "kind": "number",
+      "value": 0.1
+    },
+    "o14-rse-level-nsa-f-s-span": {
+      "digits": 3,
+      "high": 0.012372413747338086,
+      "kind": "interval",
+      "level": 0.95,
+      "low": 0.0015884089533954922
+    },
+    "o14-rse-level-nsa-f-t-span": {
+      "digits": 3,
+      "high": 0.01348850274382055,
+      "kind": "interval",
+      "level": 0.95,
+      "low": -0.002977440088930746
+    },
+    "o14-rse-level-sa-f-s-span": {
+      "digits": 3,
+      "high": 0.009465128274800078,
+      "kind": "interval",
+      "level": 0.95,
+      "low": 0.0016101832947856645
+    },
+    "o14-rse-level-sa-f-t-span": {
+      "digits": 3,
+      "high": 0.014910135042076035,
+      "kind": "interval",
+      "level": 0.95,
+      "low": 0.006163841053436123
+    },
+    "o14-rse-level-unit": {
+      "digits": 1,
+      "kind": "number",
+      "value": 0.1
+    },
+    "o14-tiers": {
+      "kind": "text",
+      "value": "eleven tight and one bounded rows"
+    },
+    "o14-within-fit-count": {
+      "kind": "count",
+      "value": 24
+    },
+    "o14-within-fits": {
+      "align": "lllrrrr",
+      "header": [
+        "Series",
+        "Covariate",
+        "Form",
+        "n",
+        "Clusters",
+        "Contrast",
+        "95% interval"
+      ],
+      "kind": "table",
+      "rows": [
+        [
+          "NSA F\u2192S",
+          "Sample coverage (per 10 points more)",
+          "trend",
+          {
+            "kind": "count",
+            "value": 2563
+          },
+          {
+            "kind": "count",
+            "value": 21
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": -0.011067877839662978
+          },
+          {
+            "digits": 3,
+            "high": 0.011892327723877015,
+            "kind": "interval",
+            "level": 0.95,
+            "low": -0.03402808340320297
+          }
+        ],
+        [
+          "NSA F\u2192S",
+          "Sample coverage (per 10 points more)",
+          "year",
+          {
+            "kind": "count",
+            "value": 2563
+          },
+          {
+            "kind": "count",
+            "value": 21
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.010160081923087622
+          },
+          {
+            "digits": 3,
+            "high": 0.03191612415618591,
+            "kind": "interval",
+            "level": 0.95,
+            "low": -0.011595960310010665
+          }
+        ],
+        [
+          "NSA F\u2192T",
+          "Sample coverage (per 10 points more)",
+          "trend",
+          {
+            "kind": "count",
+            "value": 2552
+          },
+          {
+            "kind": "count",
+            "value": 21
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": -0.013549090017300414
+          },
+          {
+            "digits": 3,
+            "high": 0.008396401982452874,
+            "kind": "interval",
+            "level": 0.95,
+            "low": -0.0354945820170537
+          }
+        ],
+        [
+          "NSA F\u2192T",
+          "Sample coverage (per 10 points more)",
+          "year",
+          {
+            "kind": "count",
+            "value": 2552
+          },
+          {
+            "kind": "count",
+            "value": 21
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.010373821884849498
+          },
+          {
+            "digits": 3,
+            "high": 0.03404556118617803,
+            "kind": "interval",
+            "level": 0.95,
+            "low": -0.013297917416479035
+          }
+        ],
+        [
+          "SA F\u2192S",
+          "Sample coverage (per 10 points more)",
+          "trend",
+          {
+            "kind": "count",
+            "value": 2563
+          },
+          {
+            "kind": "count",
+            "value": 21
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": -0.008352772047114734
+          },
+          {
+            "digits": 3,
+            "high": 0.009450210274954261,
+            "kind": "interval",
+            "level": 0.95,
+            "low": -0.02615575436918373
+          }
+        ],
+        [
+          "SA F\u2192S",
+          "Sample coverage (per 10 points more)",
+          "year",
+          {
+            "kind": "count",
+            "value": 2563
+          },
+          {
+            "kind": "count",
+            "value": 21
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.005055619454862074
+          },
+          {
+            "digits": 3,
+            "high": 0.01868287209059063,
+            "kind": "interval",
+            "level": 0.95,
+            "low": -0.008571633180866482
+          }
+        ],
+        [
+          "SA F\u2192T",
+          "Sample coverage (per 10 points more)",
+          "trend",
+          {
+            "kind": "count",
+            "value": 2552
+          },
+          {
+            "kind": "count",
+            "value": 21
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": -0.023664833847353156
+          },
+          {
+            "digits": 3,
+            "high": 0.0037715864028927716,
+            "kind": "interval",
+            "level": 0.95,
+            "low": -0.05110125409759908
+          }
+        ],
+        [
+          "SA F\u2192T",
+          "Sample coverage (per 10 points more)",
+          "year",
+          {
+            "kind": "count",
+            "value": 2552
+          },
+          {
+            "kind": "count",
+            "value": 21
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.00011604334194781948
+          },
+          {
+            "digits": 3,
+            "high": 0.02221643115539449,
+            "kind": "interval",
+            "level": 0.95,
+            "low": -0.02198434447149885
+          }
+        ],
+        [
+          "NSA F\u2192S",
+          "RSE, one-month change (2018\u20132025) (per 0.1 points more)",
+          "trend",
+          {
+            "kind": "count",
+            "value": 748
+          },
+          {
+            "kind": "count",
+            "value": 7
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.004910915485797191
+          },
+          {
+            "digits": 3,
+            "high": 0.015138415638962384,
+            "kind": "interval",
+            "level": 0.95,
+            "low": -0.005316584667368002
+          }
+        ],
+        [
+          "NSA F\u2192S",
+          "RSE, one-month change (2018\u20132025) (per 0.1 points more)",
+          "year",
+          {
+            "kind": "count",
+            "value": 748
+          },
+          {
+            "kind": "count",
+            "value": 7
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.004710549129547619
+          },
+          {
+            "digits": 3,
+            "high": 0.0169183858714618,
+            "kind": "interval",
+            "level": 0.95,
+            "low": -0.00749728761236656
+          }
+        ],
+        [
+          "NSA F\u2192T",
+          "RSE, one-month change (2018\u20132025) (per 0.1 points more)",
+          "trend",
+          {
+            "kind": "count",
+            "value": 737
+          },
+          {
+            "kind": "count",
+            "value": 7
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.006165021305563753
+          },
+          {
+            "digits": 3,
+            "high": 0.016531288242122882,
+            "kind": "interval",
+            "level": 0.95,
+            "low": -0.004201245630995375
+          }
+        ],
+        [
+          "NSA F\u2192T",
+          "RSE, one-month change (2018\u20132025) (per 0.1 points more)",
+          "year",
+          {
+            "kind": "count",
+            "value": 737
+          },
+          {
+            "kind": "count",
+            "value": 7
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.00626015240338059
+          },
+          {
+            "digits": 3,
+            "high": 0.018999046724220744,
+            "kind": "interval",
+            "level": 0.95,
+            "low": -0.0064787419174595655
+          }
+        ],
+        [
+          "SA F\u2192S",
+          "RSE, one-month change (2018\u20132025) (per 0.1 points more)",
+          "trend",
+          {
+            "kind": "count",
+            "value": 748
+          },
+          {
+            "kind": "count",
+            "value": 7
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.003294305534253507
+          },
+          {
+            "digits": 3,
+            "high": 0.00860977788429984,
+            "kind": "interval",
+            "level": 0.95,
+            "low": -0.002021166815792826
+          }
+        ],
+        [
+          "SA F\u2192S",
+          "RSE, one-month change (2018\u20132025) (per 0.1 points more)",
+          "year",
+          {
+            "kind": "count",
+            "value": 748
+          },
+          {
+            "kind": "count",
+            "value": 7
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.0033419603379738505
+          },
+          {
+            "digits": 3,
+            "high": 0.008545506425303927,
+            "kind": "interval",
+            "level": 0.95,
+            "low": -0.0018615857493562266
+          }
+        ],
+        [
+          "SA F\u2192T",
+          "RSE, one-month change (2018\u20132025) (per 0.1 points more)",
+          "trend",
+          {
+            "kind": "count",
+            "value": 737
+          },
+          {
+            "kind": "count",
+            "value": 7
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.007299912691100362
+          },
+          {
+            "digits": 3,
+            "high": 0.01321273494243791,
+            "kind": "interval",
+            "level": 0.95,
+            "low": 0.0013870904397628152
+          }
+        ],
+        [
+          "SA F\u2192T",
+          "RSE, one-month change (2018\u20132025) (per 0.1 points more)",
+          "year",
+          {
+            "kind": "count",
+            "value": 737
+          },
+          {
+            "kind": "count",
+            "value": 7
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.007390436657726216
+          },
+          {
+            "digits": 3,
+            "high": 0.01279421672323521,
+            "kind": "interval",
+            "level": 0.95,
+            "low": 0.0019866565922172213
+          }
+        ],
+        [
+          "NSA F\u2192S",
+          "RSE, level (2003\u20132009) (per 0.1 points more)",
+          "trend",
+          {
+            "kind": "count",
+            "value": 830
+          },
+          {
+            "kind": "count",
+            "value": 7
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.007369617713403287
+          },
+          {
+            "digits": 3,
+            "high": 0.012319616907245014,
+            "kind": "interval",
+            "level": 0.95,
+            "low": 0.0024196185195615614
+          }
+        ],
+        [
+          "NSA F\u2192S",
+          "RSE, level (2003\u20132009) (per 0.1 points more)",
+          "year",
+          {
+            "kind": "count",
+            "value": 830
+          },
+          {
+            "kind": "count",
+            "value": 7
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.006980411350366789
+          },
+          {
+            "digits": 3,
+            "high": 0.012372413747338086,
+            "kind": "interval",
+            "level": 0.95,
+            "low": 0.0015884089533954922
+          }
+        ],
+        [
+          "NSA F\u2192T",
+          "RSE, level (2003\u20132009) (per 0.1 points more)",
+          "trend",
+          {
+            "kind": "count",
+            "value": 830
+          },
+          {
+            "kind": "count",
+            "value": 7
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.005297162833922055
+          },
+          {
+            "digits": 3,
+            "high": 0.01348850274382055,
+            "kind": "interval",
+            "level": 0.95,
+            "low": -0.002894177075976439
+          }
+        ],
+        [
+          "NSA F\u2192T",
+          "RSE, level (2003\u20132009) (per 0.1 points more)",
+          "year",
+          {
+            "kind": "count",
+            "value": 830
+          },
+          {
+            "kind": "count",
+            "value": 7
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.005077935155211944
+          },
+          {
+            "digits": 3,
+            "high": 0.013133310399354635,
+            "kind": "interval",
+            "level": 0.95,
+            "low": -0.002977440088930746
+          }
+        ],
+        [
+          "SA F\u2192S",
+          "RSE, level (2003\u20132009) (per 0.1 points more)",
+          "trend",
+          {
+            "kind": "count",
+            "value": 830
+          },
+          {
+            "kind": "count",
+            "value": 7
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.005918619202837592
+          },
+          {
+            "digits": 3,
+            "high": 0.009465128274800078,
+            "kind": "interval",
+            "level": 0.95,
+            "low": 0.0023721101308751065
+          }
+        ],
+        [
+          "SA F\u2192S",
+          "RSE, level (2003\u20132009) (per 0.1 points more)",
+          "year",
+          {
+            "kind": "count",
+            "value": 830
+          },
+          {
+            "kind": "count",
+            "value": 7
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.005289337647360618
+          },
+          {
+            "digits": 3,
+            "high": 0.008968491999935572,
+            "kind": "interval",
+            "level": 0.95,
+            "low": 0.0016101832947856645
+          }
+        ],
+        [
+          "SA F\u2192T",
+          "RSE, level (2003\u20132009) (per 0.1 points more)",
+          "trend",
+          {
+            "kind": "count",
+            "value": 830
+          },
+          {
+            "kind": "count",
+            "value": 7
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.010850786242720702
+          },
+          {
+            "digits": 3,
+            "high": 0.014910135042076035,
+            "kind": "interval",
+            "level": 0.95,
+            "low": 0.00679143744336537
+          }
+        ],
+        [
+          "SA F\u2192T",
+          "RSE, level (2003\u20132009) (per 0.1 points more)",
+          "year",
+          {
+            "kind": "count",
+            "value": 830
+          },
+          {
+            "kind": "count",
+            "value": 7
+          },
+          {
+            "digits": 3,
+            "kind": "number",
+            "value": 0.01019690763581059
+          },
+          {
+            "digits": 3,
+            "high": 0.014229974218185056,
+            "kind": "interval",
+            "level": 0.95,
+            "low": 0.006163841053436123
+          }
+        ]
+      ]
+    },
+    "o15-bibliography-entries": {
+      "kind": "count",
+      "value": 50
+    },
+    "o15-gap-rows": {
+      "kind": "count",
+      "value": 17
+    },
+    "o15-gap-rows-with-findings": {
+      "kind": "count",
+      "value": 8
+    },
+    "o3a-base-days": {
+      "kind": "count",
+      "value": 8
+    },
+    "o3a-c1-interval": {
+      "digits": 1,
+      "high": 19.173016976504762,
+      "kind": "interval",
+      "level": 0.95,
+      "low": 11.656487486581744
+    },
+    "o3a-c1-mean": {
+      "digits": 1,
+      "kind": "number",
+      "value": 69.91874999999999
+    },
+    "o3a-clusters": {
+      "kind": "count",
+      "value": 23
+    },
+    "o3a-contrast-days": {
+      "kind": "count",
+      "value": 7
+    },
+    "o3a-n": {
+      "kind": "count",
+      "value": 256
+    },
+    "o3a-slope": {
+      "digits": 2,
+      "kind": "number",
+      "value": 2.202107461649036
+    },
+    "o3a-slope-se": {
+      "digits": 2,
+      "kind": "number",
+      "value": 0.2588851612353242
+    },
+    "o3a-top-days": {
+      "kind": "count",
+      "value": 15
+    },
+    "o3b-contrast-points": {
+      "kind": "count",
+      "value": 10
+    },
+    "o3b-nsa-f-s-interval": {
+      "digits": 1,
+      "high": 3.1233478291557004,
+      "kind": "interval",
+      "level": 0.95,
+      "low": -14.352263448603901
+    },
+    "o3b-nsa-f-t-interval": {
+      "digits": 1,
+      "high": 3.593270765593272,
+      "kind": "interval",
+      "level": 0.95,
+      "low": -15.534167473072088
+    },
+    "o3b-sa-f-s-interval": {
+      "digits": 1,
+      "high": 5.1153200356726645,
+      "kind": "interval",
+      "level": 0.95,
+      "low": -9.193479925828061
+    },
+    "o3b-sa-f-t-interval": {
+      "digits": 1,
+      "high": 16.821968025126562,
+      "kind": "interval",
+      "level": 0.95,
+      "low": -7.682974515806727
+    },
+    "o3b-tiers": {
+      "kind": "text",
+      "value": "four tight rows"
+    },
+    "o4-contrast-days": {
+      "kind": "count",
+      "value": 7
+    },
+    "o4-nsa-f-s-d-interval": {
+      "digits": 1,
+      "high": 24.647310546095532,
+      "kind": "interval",
+      "level": 0.95,
+      "low": -37.11579027474499
+    },
+    "o4-nsa-f-s-w-interval": {
+      "digits": 1,
+      "high": 28.115146003051002,
+      "kind": "interval",
+      "level": 0.95,
+      "low": -36.49317641036666
+    },
+    "o4-nsa-f-t-d-interval": {
+      "digits": 1,
+      "high": 26.579785443875,
+      "kind": "interval",
+      "level": 0.95,
+      "low": -36.25404564027059
+    },
+    "o4-nsa-f-t-w-interval": {
+      "digits": 1,
+      "high": 32.37275922251955,
+      "kind": "interval",
+      "level": 0.95,
+      "low": -35.364596688204514
+    },
+    "o4-sa-f-s-d-interval": {
+      "digits": 1,
+      "high": 17.021678191262374,
+      "kind": "interval",
+      "level": 0.95,
+      "low": -24.127065366929198
+    },
+    "o4-sa-f-s-w-interval": {
+      "digits": 1,
+      "high": 19.663259139331917,
+      "kind": "interval",
+      "level": 0.95,
+      "low": -25.621400141665546
+    },
+    "o4-sa-f-t-d-interval": {
+      "digits": 1,
+      "high": 21.275565255846022,
+      "kind": "interval",
+      "level": 0.95,
+      "low": -25.262059494071842
+    },
+    "o4-sa-f-t-w-interval": {
+      "digits": 1,
+      "high": 26.032153677363002,
+      "kind": "interval",
+      "level": 0.95,
+      "low": -24.690738499448077
+    },
+    "o4-tiers": {
+      "kind": "text",
+      "value": "four bounded rows"
+    },
+    "o5-level": {
+      "digits": 0,
+      "kind": "percent",
+      "scale": 100,
+      "value": 0.9
+    },
+    "o5-share-s-interval": {
+      "digits": 3,
+      "high": 0.852585811794601,
+      "kind": "interval",
+      "level": 0.9,
+      "low": 0.553243842310219
+    },
+    "o5-share-s-median": {
+      "digits": 3,
+      "kind": "number",
+      "value": 0.7231535087430649
+    },
+    "o5-share-t-interval": {
+      "digits": 3,
+      "high": 0.8466309962253954,
+      "kind": "interval",
+      "level": 0.9,
+      "low": 0.30023056866686354
+    },
+    "o5-share-t-median": {
+      "digits": 3,
+      "kind": "number",
+      "value": 0.651994724542622
+    },
+    "o9-rows": {
+      "kind": "count",
+      "value": 110
+    },
+    "o9-share-adjustment-above-1": {
+      "kind": "count",
+      "value": 2
+    },
+    "o9-share-adjustment-below-0": {
+      "kind": "count",
+      "value": 27
+    },
+    "o9-share-adjustment-median-f-s-2003-2019": {
+      "digits": 2,
+      "kind": "number",
+      "value": -0.20040482045828403
+    },
+    "o9-share-adjustment-median-f-s-2020-2022": {
+      "digits": 2,
+      "kind": "number",
+      "value": -0.006588347069315261
+    },
+    "o9-share-adjustment-median-f-s-2023-present": {
+      "digits": 2,
+      "kind": "number",
+      "value": -0.28042165169437766
+    },
+    "o9-share-adjustment-median-s-t-2003-2019": {
+      "digits": 2,
+      "kind": "number",
+      "value": 0.543744889615699
+    },
+    "o9-share-adjustment-median-s-t-2020-2022": {
+      "digits": 2,
+      "kind": "number",
+      "value": 0.31571150550440075
+    },
+    "o9-share-adjustment-median-s-t-2023-present": {
+      "digits": 2,
+      "kind": "number",
+      "value": 0.5723155072668266
+    },
+    "o9-share-adjustment-median-t-b-2003-2019": {
+      "digits": 2,
+      "kind": "number",
+      "value": 0.6610200383827776
+    },
+    "o9-share-adjustment-median-t-b-2020-2022": {
+      "digits": 2,
+      "kind": "number",
+      "value": 0.8197214727944734
+    },
+    "o9-share-adjustment-median-t-b-2023-present": {
+      "digits": 2,
+      "kind": "number",
+      "value": 0.6794800518889156
+    },
+    "o9-share-nsa-above-1": {
+      "kind": "count",
+      "value": 27
+    },
+    "o9-share-nsa-below-0": {
+      "kind": "count",
+      "value": 2
+    },
+    "o9-share-ratio-above-1": {
+      "kind": "count",
+      "value": 12
+    },
+    "o9-share-ratio-below-0": {
+      "kind": "count",
+      "value": 0
+    },
+    "tier-definitions": {
+      "kind": "text",
+      "value": "A row is tight when both ends of its interval lie within \u00b150% of the mean absolute revision of its own series. It is bounded when both ends lie within \u00b1100%. It is uninformative when either end lies beyond \u00b1100%. A bound exactly at a cut counts as inside it. A tight row also counts as bounded."
+    }
+  },
+  "headline": [
+    {
+      "contrast": "12 \u2192 19 business days",
+      "driver": "Collection window",
+      "excludes_zero": false,
+      "fit_clusters": 47,
+      "fit_n": 546,
+      "high": 18.859660207923078,
+      "high_percent": 42.416173635646906,
+      "low": -22.79727397845248,
+      "low_percent": -51.27203358007601,
+      "mean_abs": 44.46336996336996,
+      "mean_clusters": 47,
+      "mean_n": 546,
+      "outcome": "O1",
+      "sample": "1979\u20132026, main period",
+      "series": "NSA F\u2192S",
+      "tier": "bounded",
+      "unit": "thousands"
+    },
+    {
+      "contrast": "12 \u2192 19 business days",
+      "driver": "Collection window",
+      "excludes_zero": false,
+      "fit_clusters": 47,
+      "fit_n": 544,
+      "high": 57.24349400625973,
+      "high_percent": 86.1518860715025,
+      "low": -70.94332644679844,
+      "low_percent": -106.77023622823647,
+      "mean_abs": 66.44485294117646,
+      "mean_clusters": 47,
+      "mean_n": 544,
+      "outcome": "O1",
+      "sample": "1979\u20132026, main period",
+      "series": "NSA F\u2192T",
+      "tier": "uninformative",
+      "unit": "thousands"
+    },
+    {
+      "contrast": "12 \u2192 19 business days",
+      "driver": "Collection window",
+      "excludes_zero": false,
+      "fit_clusters": 47,
+      "fit_n": 546,
+      "high": 20.059025144125165,
+      "high_percent": 52.06916292047323,
+      "low": -17.987757131396208,
+      "low_percent": -46.69257104565146,
+      "mean_abs": 38.523809523809526,
+      "mean_clusters": 47,
+      "mean_n": 546,
+      "outcome": "O1",
+      "sample": "1979\u20132026, main period",
+      "series": "SA F\u2192S",
+      "tier": "bounded",
+      "unit": "thousands"
+    },
+    {
+      "contrast": "12 \u2192 19 business days",
+      "driver": "Collection window",
+      "excludes_zero": false,
+      "fit_clusters": 47,
+      "fit_n": 544,
+      "high": 22.696390840968263,
+      "high_percent": 43.5806594101399,
+      "low": -23.962283843610606,
+      "low_percent": -46.01137415172133,
+      "mean_abs": 52.07904411764706,
+      "mean_clusters": 47,
+      "mean_n": 544,
+      "outcome": "O1",
+      "sample": "1979\u20132026, main period",
+      "series": "SA F\u2192T",
+      "tier": "tight",
+      "unit": "thousands"
+    },
+    {
+      "contrast": "12 \u2192 19 business days",
+      "driver": "Collection window",
+      "excludes_zero": false,
+      "fit_clusters": null,
+      "fit_n": null,
+      "high": 1.381470340949454,
+      "high_percent": 38.1470340949454,
+      "low": 0.473777859227457,
+      "low_percent": -52.62221407725429,
+      "mean_abs": null,
+      "mean_clusters": null,
+      "mean_n": null,
+      "outcome": "O1 scale model",
+      "sample": "2003 on",
+      "series": "NSA F\u2192S",
+      "tier": "bounded",
+      "unit": "ratio"
+    },
+    {
+      "contrast": "12 \u2192 19 business days",
+      "driver": "Collection window",
+      "excludes_zero": false,
+      "fit_clusters": null,
+      "fit_n": null,
+      "high": 1.4313616887054623,
+      "high_percent": 43.13616887054623,
+      "low": 0.494253807230458,
+      "low_percent": -50.5746192769542,
+      "mean_abs": null,
+      "mean_clusters": null,
+      "mean_n": null,
+      "outcome": "O1 scale model",
+      "sample": "2003 on",
+      "series": "NSA F\u2192T",
+      "tier": "bounded",
+      "unit": "ratio"
+    },
+    {
+      "contrast": "12 \u2192 19 business days",
+      "driver": "Collection window",
+      "excludes_zero": false,
+      "fit_clusters": null,
+      "fit_n": null,
+      "high": 1.5413627693282246,
+      "high_percent": 54.136276932822454,
+      "low": 0.51164151343238,
+      "low_percent": -48.835848656762,
+      "mean_abs": null,
+      "mean_clusters": null,
+      "mean_n": null,
+      "outcome": "O1 scale model",
+      "sample": "2003 on",
+      "series": "SA F\u2192S",
+      "tier": "bounded",
+      "unit": "ratio"
+    },
+    {
+      "contrast": "12 \u2192 19 business days",
+      "driver": "Collection window",
+      "excludes_zero": false,
+      "fit_clusters": null,
+      "fit_n": null,
+      "high": 1.7683888778434311,
+      "high_percent": 76.83888778434311,
+      "low": 0.6114454636024211,
+      "low_percent": -38.85545363975788,
+      "mean_abs": null,
+      "mean_clusters": null,
+      "mean_n": null,
+      "outcome": "O1 scale model",
+      "sample": "2003 on",
+      "series": "SA F\u2192T",
+      "tier": "bounded",
+      "unit": "ratio"
+    },
+    {
+      "contrast": "10 more points of C1",
+      "driver": "First-closing collection rate",
+      "excludes_zero": false,
+      "fit_clusters": 23,
+      "fit_n": 254,
+      "high": 3.1233478291557004,
+      "high_percent": 7.212094078232253,
+      "low": -14.352263448603901,
+      "low_percent": -33.14068105404901,
+      "mean_abs": 43.30708661417323,
+      "mean_clusters": 23,
+      "mean_n": 254,
+      "outcome": "O3b",
+      "sample": "2003\u20132026, main period",
+      "series": "NSA F\u2192S",
+      "tier": "tight",
+      "unit": "thousands"
+    },
+    {
+      "contrast": "10 more points of C1",
+      "driver": "First-closing collection rate",
+      "excludes_zero": false,
+      "fit_clusters": 23,
+      "fit_n": 252,
+      "high": 3.593270765593272,
+      "high_percent": 7.550902542774388,
+      "low": -15.534167473072088,
+      "low_percent": -32.64351403614214,
+      "mean_abs": 47.58730158730159,
+      "mean_clusters": 23,
+      "mean_n": 252,
+      "outcome": "O3b",
+      "sample": "2003\u20132026, main period",
+      "series": "NSA F\u2192T",
+      "tier": "tight",
+      "unit": "thousands"
+    },
+    {
+      "contrast": "10 more points of C1",
+      "driver": "First-closing collection rate",
+      "excludes_zero": false,
+      "fit_clusters": 23,
+      "fit_n": 254,
+      "high": 5.1153200356726645,
+      "high_percent": 18.24847316096709,
+      "low": -9.193479925828061,
+      "low_percent": -32.79696490393719,
+      "mean_abs": 28.031496062992126,
+      "mean_clusters": 23,
+      "mean_n": 254,
+      "outcome": "O3b",
+      "sample": "2003\u20132026, main period",
+      "series": "SA F\u2192S",
+      "tier": "tight",
+      "unit": "thousands"
+    },
+    {
+      "contrast": "10 more points of C1",
+      "driver": "First-closing collection rate",
+      "excludes_zero": false,
+      "fit_clusters": 23,
+      "fit_n": 252,
+      "high": 16.821968025126562,
+      "high_percent": 40.20043567882308,
+      "low": -7.682974515806727,
+      "low_percent": -18.36045118997909,
+      "mean_abs": 41.845238095238095,
+      "mean_clusters": 23,
+      "mean_n": 252,
+      "outcome": "O3b",
+      "sample": "2003\u20132026, main period",
+      "series": "SA F\u2192T",
+      "tier": "tight",
+      "unit": "thousands"
+    },
+    {
+      "contrast": "7 more days to first closing",
+      "driver": "Window to first closing",
+      "excludes_zero": false,
+      "fit_clusters": 23,
+      "fit_n": 254,
+      "high": 28.115146003051002,
+      "high_percent": 64.92042804340868,
+      "low": -36.49317641036666,
+      "low_percent": -84.26606189302846,
+      "mean_abs": 43.30708661417323,
+      "mean_clusters": 23,
+      "mean_n": 254,
+      "outcome": "O4",
+      "sample": "2003\u20132026, main period",
+      "series": "NSA F\u2192S",
+      "tier": "bounded",
+      "unit": "thousands"
+    },
+    {
+      "contrast": "7 more days to first closing",
+      "driver": "Window to first closing",
+      "excludes_zero": false,
+      "fit_clusters": 23,
+      "fit_n": 252,
+      "high": 32.37275922251955,
+      "high_percent": 68.02814646493434,
+      "low": -35.364596688204514,
+      "low_percent": -74.31519650956919,
+      "mean_abs": 47.58730158730159,
+      "mean_clusters": 23,
+      "mean_n": 252,
+      "outcome": "O4",
+      "sample": "2003\u20132026, main period",
+      "series": "NSA F\u2192T",
+      "tier": "bounded",
+      "unit": "thousands"
+    },
+    {
+      "contrast": "7 more days to first closing",
+      "driver": "Window to first closing",
+      "excludes_zero": false,
+      "fit_clusters": 23,
+      "fit_n": 254,
+      "high": 19.663259139331917,
+      "high_percent": 70.147019963347,
+      "low": -25.621400141665546,
+      "low_percent": -91.40218589863832,
+      "mean_abs": 28.031496062992126,
+      "mean_clusters": 23,
+      "mean_n": 254,
+      "outcome": "O4",
+      "sample": "2003\u20132026, main period",
+      "series": "SA F\u2192S",
+      "tier": "bounded",
+      "unit": "thousands"
+    },
+    {
+      "contrast": "7 more days to first closing",
+      "driver": "Window to first closing",
+      "excludes_zero": false,
+      "fit_clusters": 23,
+      "fit_n": 252,
+      "high": 26.032153677363002,
+      "high_percent": 62.21055217349907,
+      "low": -24.690738499448077,
+      "low_percent": -59.00489428033111,
+      "mean_abs": 41.845238095238095,
+      "mean_clusters": 23,
+      "mean_n": 252,
+      "outcome": "O4",
+      "sample": "2003\u20132026, main period",
+      "series": "SA F\u2192T",
+      "tier": "bounded",
+      "unit": "thousands"
+    },
+    {
+      "contrast": "10% less real budget authority",
+      "driver": "Real budget authority",
+      "excludes_zero": false,
+      "fit_clusters": 16,
+      "fit_n": 179,
+      "high": 40.167911135527774,
+      "high_percent": 92.70314715393852,
+      "low": -40.92210809477926,
+      "low_percent": -94.44375127598617,
+      "mean_abs": 43.32960893854749,
+      "mean_clusters": 16,
+      "mean_n": 179,
+      "outcome": "O11",
+      "sample": "FY2009\u2013FY2025, main sample",
+      "series": "NSA F\u2192S",
+      "tier": "bounded",
+      "unit": "thousands"
+    },
+    {
+      "contrast": "100 fewer actual FTE",
+      "driver": "Actual FTE",
+      "excludes_zero": false,
+      "fit_clusters": 16,
+      "fit_n": 179,
+      "high": 2.6010349050095916,
+      "high_percent": 6.002904177368706,
+      "low": -8.540636280018598,
+      "low_percent": -19.71085474630388,
+      "mean_abs": 43.32960893854749,
+      "mean_clusters": 16,
+      "mean_n": 179,
+      "outcome": "O11",
+      "sample": "FY2009\u2013FY2025, main sample",
+      "series": "NSA F\u2192S",
+      "tier": "tight",
+      "unit": "thousands"
+    },
+    {
+      "contrast": "10% less real budget authority",
+      "driver": "Real budget authority",
+      "excludes_zero": false,
+      "fit_clusters": 16,
+      "fit_n": 179,
+      "high": 38.49122074403897,
+      "high_percent": 82.43513416107892,
+      "low": -31.830875318161514,
+      "low_percent": -68.17093421812528,
+      "mean_abs": 46.6927374301676,
+      "mean_clusters": 16,
+      "mean_n": 179,
+      "outcome": "O11",
+      "sample": "FY2009\u2013FY2025, main sample",
+      "series": "NSA F\u2192T",
+      "tier": "bounded",
+      "unit": "thousands"
+    },
+    {
+      "contrast": "100 fewer actual FTE",
+      "driver": "Actual FTE",
+      "excludes_zero": false,
+      "fit_clusters": 16,
+      "fit_n": 179,
+      "high": 4.481113391679221,
+      "high_percent": 9.597024373182347,
+      "low": -5.859911264947203,
+      "low_percent": -12.549941570059216,
+      "mean_abs": 46.6927374301676,
+      "mean_clusters": 16,
+      "mean_n": 179,
+      "outcome": "O11",
+      "sample": "FY2009\u2013FY2025, main sample",
+      "series": "NSA F\u2192T",
+      "tier": "tight",
+      "unit": "thousands"
+    },
+    {
+      "contrast": "10% less real budget authority",
+      "driver": "Real budget authority",
+      "excludes_zero": false,
+      "fit_clusters": 16,
+      "fit_n": 179,
+      "high": 15.632842942469287,
+      "high_percent": 56.36009842300106,
+      "low": -32.92844689029918,
+      "low_percent": -118.71484377368687,
+      "mean_abs": 27.737430167597765,
+      "mean_clusters": 16,
+      "mean_n": 179,
+      "outcome": "O11",
+      "sample": "FY2009\u2013FY2025, main sample",
+      "series": "SA F\u2192S",
+      "tier": "uninformative",
+      "unit": "thousands"
+    },
+    {
+      "contrast": "100 fewer actual FTE",
+      "driver": "Actual FTE",
+      "excludes_zero": false,
+      "fit_clusters": 16,
+      "fit_n": 179,
+      "high": 1.2916660038392376,
+      "high_percent": 4.656761625120312,
+      "low": -7.664793467163462,
+      "low_percent": -27.633394373056593,
+      "mean_abs": 27.737430167597765,
+      "mean_clusters": 16,
+      "mean_n": 179,
+      "outcome": "O11",
+      "sample": "FY2009\u2013FY2025, main sample",
+      "series": "SA F\u2192S",
+      "tier": "tight",
+      "unit": "thousands"
+    },
+    {
+      "contrast": "10% less real budget authority",
+      "driver": "Real budget authority",
+      "excludes_zero": false,
+      "fit_clusters": 16,
+      "fit_n": 179,
+      "high": 29.676508943953518,
+      "high_percent": 72.37186786059509,
+      "low": -21.293682523863975,
+      "low_percent": -51.928735310240484,
+      "mean_abs": 41.00558659217877,
+      "mean_clusters": 16,
+      "mean_n": 179,
+      "outcome": "O11",
+      "sample": "FY2009\u2013FY2025, main sample",
+      "series": "SA F\u2192T",
+      "tier": "bounded",
+      "unit": "thousands"
+    },
+    {
+      "contrast": "100 fewer actual FTE",
+      "driver": "Actual FTE",
+      "excludes_zero": false,
+      "fit_clusters": 16,
+      "fit_n": 179,
+      "high": 6.642251128032266,
+      "high_percent": 16.19840533947923,
+      "low": -12.170393749593847,
+      "low_percent": -29.67984306781061,
+      "mean_abs": 41.00558659217877,
+      "mean_clusters": 16,
+      "mean_n": 179,
+      "outcome": "O11",
+      "sample": "FY2009\u2013FY2025, main sample",
+      "series": "SA F\u2192T",
+      "tier": "tight",
+      "unit": "thousands"
+    },
+    {
+      "contrast": "10% less real budget authority",
+      "driver": "Real budget authority",
+      "excludes_zero": true,
+      "fit_clusters": 46,
+      "fit_n": 534,
+      "high": 0.007247573795459013,
+      "high_percent": 19.158007505938805,
+      "low": 0.0029353815590298735,
+      "low_percent": 7.7592948382151725,
+      "mean_abs": 0.03783051965718425,
+      "mean_clusters": 46,
+      "mean_n": 534,
+      "outcome": "O12",
+      "sample": "FY1979\u2013FY2025, main sample",
+      "series": "NSA F\u2192S",
+      "tier": "tight",
+      "unit": "percentage points"
+    },
+    {
+      "contrast": "10% less actual direct FTE",
+      "driver": "Actual direct FTE",
+      "excludes_zero": true,
+      "fit_clusters": 46,
+      "fit_n": 534,
+      "high": 0.017503637443017046,
+      "high_percent": 46.26856200134961,
+      "low": 0.0037054827961562004,
+      "low_percent": 9.794956108810696,
+      "mean_abs": 0.03783051965718425,
+      "mean_clusters": 46,
+      "mean_n": 534,
+      "outcome": "O12",
+      "sample": "FY1979\u2013FY2025, main sample",
+      "series": "NSA F\u2192S",
+      "tier": "tight",
+      "unit": "percentage points"
+    },
+    {
+      "contrast": "10% less productivity-adjusted FTE",
+      "driver": "Productivity-adjusted FTE",
+      "excludes_zero": true,
+      "fit_clusters": 46,
+      "fit_n": 534,
+      "high": 0.010675102006759895,
+      "high_percent": 28.218227250105,
+      "low": 0.002531610231201159,
+      "low_percent": 6.691978471726837,
+      "mean_abs": 0.03783051965718425,
+      "mean_clusters": 46,
+      "mean_n": 534,
+      "outcome": "O12",
+      "sample": "FY1979\u2013FY2025, main sample",
+      "series": "NSA F\u2192S",
+      "tier": "tight",
+      "unit": "percentage points"
+    },
+    {
+      "contrast": "10% less real general-fund budget authority",
+      "driver": "Real general-fund budget authority",
+      "excludes_zero": true,
+      "fit_clusters": 46,
+      "fit_n": 534,
+      "high": 0.008014951861853439,
+      "high_percent": 21.186470433089465,
+      "low": 0.0030733995056636716,
+      "low_percent": 8.124127116186768,
+      "mean_abs": 0.03783051965718425,
+      "mean_clusters": 46,
+      "mean_n": 534,
+      "outcome": "O12",
+      "sample": "FY1979\u2013FY2025, main sample",
+      "series": "NSA F\u2192S",
+      "tier": "tight",
+      "unit": "percentage points"
+    },
+    {
+      "contrast": "10% less real budget authority",
+      "driver": "Real budget authority",
+      "excludes_zero": true,
+      "fit_clusters": 46,
+      "fit_n": 533,
+      "high": 0.011482723997678603,
+      "high_percent": 19.650067827775143,
+      "low": 0.001451429745607922,
+      "low_percent": 2.4837915597563742,
+      "mean_abs": 0.05843605273182776,
+      "mean_clusters": 46,
+      "mean_n": 533,
+      "outcome": "O12",
+      "sample": "FY1979\u2013FY2025, main sample",
+      "series": "NSA F\u2192T",
+      "tier": "tight",
+      "unit": "percentage points"
+    },
+    {
+      "contrast": "10% less actual direct FTE",
+      "driver": "Actual direct FTE",
+      "excludes_zero": false,
+      "fit_clusters": 46,
+      "fit_n": 533,
+      "high": 0.025230056034314968,
+      "high_percent": 43.17549672648094,
+      "low": -0.0003551933755565149,
+      "low_percent": -0.6078325946938155,
+      "mean_abs": 0.05843605273182776,
+      "mean_clusters": 46,
+      "mean_n": 533,
+      "outcome": "O12",
+      "sample": "FY1979\u2013FY2025, main sample",
+      "series": "NSA F\u2192T",
+      "tier": "tight",
+      "unit": "percentage points"
+    },
+    {
+      "contrast": "10% less productivity-adjusted FTE",
+      "driver": "Productivity-adjusted FTE",
+      "excludes_zero": true,
+      "fit_clusters": 46,
+      "fit_n": 533,
+      "high": 0.013984152445792299,
+      "high_percent": 23.93069311161001,
+      "low": 0.004220995229617307,
+      "low_percent": 7.223272333242832,
+      "mean_abs": 0.05843605273182776,
+      "mean_clusters": 46,
+      "mean_n": 533,
+      "outcome": "O12",
+      "sample": "FY1979\u2013FY2025, main sample",
+      "series": "NSA F\u2192T",
+      "tier": "tight",
+      "unit": "percentage points"
+    },
+    {
+      "contrast": "10% less real general-fund budget authority",
+      "driver": "Real general-fund budget authority",
+      "excludes_zero": true,
+      "fit_clusters": 46,
+      "fit_n": 533,
+      "high": 0.012263871167992189,
+      "high_percent": 20.986823364461358,
+      "low": 0.0030562265532349214,
+      "low_percent": 5.230035928779149,
+      "mean_abs": 0.05843605273182776,
+      "mean_clusters": 46,
+      "mean_n": 533,
+      "outcome": "O12",
+      "sample": "FY1979\u2013FY2025, main sample",
+      "series": "NSA F\u2192T",
+      "tier": "tight",
+      "unit": "percentage points"
+    },
+    {
+      "contrast": "10% less real budget authority",
+      "driver": "Real budget authority",
+      "excludes_zero": true,
+      "fit_clusters": 46,
+      "fit_n": 534,
+      "high": 0.008318503564743826,
+      "high_percent": 24.409806693570445,
+      "low": 0.002876047574740757,
+      "low_percent": 8.439470488235097,
+      "mean_abs": 0.03407853109682726,
+      "mean_clusters": 46,
+      "mean_n": 534,
+      "outcome": "O12",
+      "sample": "FY1979\u2013FY2025, main sample",
+      "series": "SA F\u2192S",
+      "tier": "tight",
+      "unit": "percentage points"
+    },
+    {
+      "contrast": "10% less actual direct FTE",
+      "driver": "Actual direct FTE",
+      "excludes_zero": true,
+      "fit_clusters": 46,
+      "fit_n": 534,
+      "high": 0.02045437048344355,
+      "high_percent": 60.021279747435685,
+      "low": 0.0022299270782838807,
+      "low_percent": 6.543495293115756,
+      "mean_abs": 0.03407853109682726,
+      "mean_clusters": 46,
+      "mean_n": 534,
+      "outcome": "O12",
+      "sample": "FY1979\u2013FY2025, main sample",
+      "series": "SA F\u2192S",
+      "tier": "bounded",
+      "unit": "percentage points"
+    },
+    {
+      "contrast": "10% less productivity-adjusted FTE",
+      "driver": "Productivity-adjusted FTE",
+      "excludes_zero": true,
+      "fit_clusters": 46,
+      "fit_n": 534,
+      "high": 0.0117792026571007,
+      "high_percent": 34.564877880541495,
+      "low": 0.0029314391060316384,
+      "low_percent": 8.602011329955939,
+      "mean_abs": 0.03407853109682726,
+      "mean_clusters": 46,
+      "mean_n": 534,
+      "outcome": "O12",
+      "sample": "FY1979\u2013FY2025, main sample",
+      "series": "SA F\u2192S",
+      "tier": "tight",
+      "unit": "percentage points"
+    },
+    {
+      "contrast": "10% less real general-fund budget authority",
+      "driver": "Real general-fund budget authority",
+      "excludes_zero": true,
+      "fit_clusters": 46,
+      "fit_n": 534,
+      "high": 0.008824448336708833,
+      "high_percent": 25.894450414062586,
+      "low": 0.003072007884004458,
+      "low_percent": 9.014496180237254,
+      "mean_abs": 0.03407853109682726,
+      "mean_clusters": 46,
+      "mean_n": 534,
+      "outcome": "O12",
+      "sample": "FY1979\u2013FY2025, main sample",
+      "series": "SA F\u2192S",
+      "tier": "tight",
+      "unit": "percentage points"
+    },
+    {
+      "contrast": "10% less real budget authority",
+      "driver": "Real budget authority",
+      "excludes_zero": true,
+      "fit_clusters": 46,
+      "fit_n": 533,
+      "high": 0.010332040851278458,
+      "high_percent": 22.65690114804879,
+      "low": 0.004704713779028673,
+      "low_percent": 10.316861552877622,
+      "mean_abs": 0.04560218003232209,
+      "mean_clusters": 46,
+      "mean_n": 533,
+      "outcome": "O12",
+      "sample": "FY1979\u2013FY2025, main sample",
+      "series": "SA F\u2192T",
+      "tier": "tight",
+      "unit": "percentage points"
+    },
+    {
+      "contrast": "10% less actual direct FTE",
+      "driver": "Actual direct FTE",
+      "excludes_zero": true,
+      "fit_clusters": 46,
+      "fit_n": 533,
+      "high": 0.023710860560784766,
+      "high_percent": 51.99501546631957,
+      "low": 0.0034716214071842354,
+      "low_percent": 7.612840887702312,
+      "mean_abs": 0.04560218003232209,
+      "mean_clusters": 46,
+      "mean_n": 533,
+      "outcome": "O12",
+      "sample": "FY1979\u2013FY2025, main sample",
+      "series": "SA F\u2192T",
+      "tier": "bounded",
+      "unit": "percentage points"
+    },
+    {
+      "contrast": "10% less productivity-adjusted FTE",
+      "driver": "Productivity-adjusted FTE",
+      "excludes_zero": true,
+      "fit_clusters": 46,
+      "fit_n": 533,
+      "high": 0.012217073776969954,
+      "high_percent": 26.790547663095687,
+      "low": 0.0039325250577705115,
+      "low_percent": 8.623546187886634,
+      "mean_abs": 0.04560218003232209,
+      "mean_clusters": 46,
+      "mean_n": 533,
+      "outcome": "O12",
+      "sample": "FY1979\u2013FY2025, main sample",
+      "series": "SA F\u2192T",
+      "tier": "tight",
+      "unit": "percentage points"
+    },
+    {
+      "contrast": "10% less real general-fund budget authority",
+      "driver": "Real general-fund budget authority",
+      "excludes_zero": true,
+      "fit_clusters": 46,
+      "fit_n": 533,
+      "high": 0.0109662461774457,
+      "high_percent": 24.047635814061962,
+      "low": 0.0043687548978912465,
+      "low_percent": 9.580144841309655,
+      "mean_abs": 0.04560218003232209,
+      "mean_clusters": 46,
+      "mean_n": 533,
+      "outcome": "O12",
+      "sample": "FY1979\u2013FY2025, main sample",
+      "series": "SA F\u2192T",
+      "tier": "tight",
+      "unit": "percentage points"
+    },
+    {
+      "contrast": "100 thousand more forecast",
+      "driver": "Birth\u2013death forecast size",
+      "excludes_zero": false,
+      "fit_clusters": 22,
+      "fit_n": 220,
+      "high": 16.787142917665477,
+      "high_percent": 26.129697480447184,
+      "low": -126.87400426006343,
+      "low_percent": -197.4832385539405,
+      "mean_abs": 64.24545454545455,
+      "mean_clusters": 22,
+      "mean_n": 220,
+      "outcome": "O13",
+      "sample": "2004\u20132025",
+      "series": "Supersectors",
+      "tier": "uninformative",
+      "unit": "thousands"
+    },
+    {
+      "contrast": "10 points less coverage",
+      "driver": "Sample coverage",
+      "excludes_zero": false,
+      "fit_clusters": 21,
+      "fit_n": 2563,
+      "high": 0.03402808340320297,
+      "high_percent": 36.61018143051786,
+      "low": -0.03191612415618591,
+      "low_percent": -34.33796379513153,
+      "mean_abs": 0.0929470493550669,
+      "mean_clusters": 21,
+      "mean_n": 2563,
+      "outcome": "O14",
+      "sample": "benchmark years 2003\u20132025, main sample",
+      "series": "NSA F\u2192S",
+      "tier": "tight",
+      "unit": "percentage points"
+    },
+    {
+      "contrast": "10 points less coverage",
+      "driver": "Sample coverage",
+      "excludes_zero": false,
+      "fit_clusters": 21,
+      "fit_n": 2552,
+      "high": 0.0354945820170537,
+      "high_percent": 35.02500751878933,
+      "low": -0.03404556118617803,
+      "low_percent": -33.59515646512941,
+      "mean_abs": 0.10134068350452878,
+      "mean_clusters": 21,
+      "mean_n": 2552,
+      "outcome": "O14",
+      "sample": "benchmark years 2003\u20132025, main sample",
+      "series": "NSA F\u2192T",
+      "tier": "tight",
+      "unit": "percentage points"
+    },
+    {
+      "contrast": "10 points less coverage",
+      "driver": "Sample coverage",
+      "excludes_zero": false,
+      "fit_clusters": 21,
+      "fit_n": 2563,
+      "high": 0.02615575436918373,
+      "high_percent": 38.57236751729778,
+      "low": -0.01868287209059063,
+      "low_percent": -27.551971867650522,
+      "mean_abs": 0.06780956434020852,
+      "mean_clusters": 21,
+      "mean_n": 2563,
+      "outcome": "O14",
+      "sample": "benchmark years 2003\u20132025, main sample",
+      "series": "SA F\u2192S",
+      "tier": "tight",
+      "unit": "percentage points"
+    },
+    {
+      "contrast": "10 points less coverage",
+      "driver": "Sample coverage",
+      "excludes_zero": false,
+      "fit_clusters": 21,
+      "fit_n": 2552,
+      "high": 0.05110125409759908,
+      "high_percent": 58.011459043906434,
+      "low": -0.02221643115539449,
+      "low_percent": -25.2206645185541,
+      "mean_abs": 0.08808820695049696,
+      "mean_clusters": 21,
+      "mean_n": 2552,
+      "outcome": "O14",
+      "sample": "benchmark years 2003\u20132025, main sample",
+      "series": "SA F\u2192T",
+      "tier": "bounded",
+      "unit": "percentage points"
+    },
+    {
+      "contrast": "0.1 points more RSE (level)",
+      "driver": "RSE, level (2003\u20132009)",
+      "excludes_zero": true,
+      "fit_clusters": 7,
+      "fit_n": 830,
+      "high": 0.012372413747338086,
+      "high_percent": 13.68514969448925,
+      "low": 0.0015884089533954922,
+      "low_percent": 1.756942076719762,
+      "mean_abs": 0.09040758795879465,
+      "mean_clusters": 7,
+      "mean_n": 830,
+      "outcome": "O14",
+      "sample": "benchmark years 2003\u20132009, main sample",
+      "series": "NSA F\u2192S",
+      "tier": "tight",
+      "unit": "percentage points"
+    },
+    {
+      "contrast": "0.1 points more RSE (level)",
+      "driver": "RSE, level (2003\u20132009)",
+      "excludes_zero": false,
+      "fit_clusters": 7,
+      "fit_n": 830,
+      "high": 0.01348850274382055,
+      "high_percent": 13.563769361146871,
+      "low": -0.002977440088930746,
+      "low_percent": -2.9940543750410606,
+      "mean_abs": 0.0994450907021324,
+      "mean_clusters": 7,
+      "mean_n": 830,
+      "outcome": "O14",
+      "sample": "benchmark years 2003\u20132009, main sample",
+      "series": "NSA F\u2192T",
+      "tier": "tight",
+      "unit": "percentage points"
+    },
+    {
+      "contrast": "0.1 points more RSE (level)",
+      "driver": "RSE, level (2003\u20132009)",
+      "excludes_zero": true,
+      "fit_clusters": 7,
+      "fit_n": 830,
+      "high": 0.009465128274800078,
+      "high_percent": 13.976496407768826,
+      "low": 0.0016101832947856645,
+      "low_percent": 2.3776456464237996,
+      "mean_abs": 0.06772175228077111,
+      "mean_clusters": 7,
+      "mean_n": 830,
+      "outcome": "O14",
+      "sample": "benchmark years 2003\u20132009, main sample",
+      "series": "SA F\u2192S",
+      "tier": "tight",
+      "unit": "percentage points"
+    },
+    {
+      "contrast": "0.1 points more RSE (level)",
+      "driver": "RSE, level (2003\u20132009)",
+      "excludes_zero": true,
+      "fit_clusters": 7,
+      "fit_n": 830,
+      "high": 0.014910135042076035,
+      "high_percent": 15.524341400603783,
+      "low": 0.006163841053436123,
+      "low_percent": 6.417753600659284,
+      "mean_abs": 0.09604359152714935,
+      "mean_clusters": 7,
+      "mean_n": 830,
+      "outcome": "O14",
+      "sample": "benchmark years 2003\u20132009, main sample",
+      "series": "SA F\u2192T",
+      "tier": "tight",
+      "unit": "percentage points"
+    },
+    {
+      "contrast": "0.1 points more RSE (one-month change)",
+      "driver": "RSE, one-month change (2018\u20132025)",
+      "excludes_zero": false,
+      "fit_clusters": 7,
+      "fit_n": 748,
+      "high": 0.0169183858714618,
+      "high_percent": 16.694210456043283,
+      "low": -0.00749728761236656,
+      "low_percent": -7.397945536959154,
+      "mean_abs": 0.10134283328947351,
+      "mean_clusters": 7,
+      "mean_n": 748,
+      "outcome": "O14",
+      "sample": "benchmark years 2018\u20132025, main sample",
+      "series": "NSA F\u2192S",
+      "tier": "tight",
+      "unit": "percentage points"
+    },
+    {
+      "contrast": "0.1 points more RSE (one-month change)",
+      "driver": "RSE, one-month change (2018\u20132025)",
+      "excludes_zero": false,
+      "fit_clusters": 7,
+      "fit_n": 737,
+      "high": 0.018999046724220744,
+      "high_percent": 17.53994868508929,
+      "low": -0.0064787419174595655,
+      "low_percent": -5.981184341807477,
+      "mean_abs": 0.10831871327178873,
+      "mean_clusters": 7,
+      "mean_n": 737,
+      "outcome": "O14",
+      "sample": "benchmark years 2018\u20132025, main sample",
+      "series": "NSA F\u2192T",
+      "tier": "tight",
+      "unit": "percentage points"
+    },
+    {
+      "contrast": "0.1 points more RSE (one-month change)",
+      "driver": "RSE, one-month change (2018\u20132025)",
+      "excludes_zero": false,
+      "fit_clusters": 7,
+      "fit_n": 748,
+      "high": 0.00860977788429984,
+      "high_percent": 11.863535411531377,
+      "low": -0.002021166815792826,
+      "low_percent": -2.7849945043872926,
+      "mean_abs": 0.0725734579586716,
+      "mean_clusters": 7,
+      "mean_n": 748,
+      "outcome": "O14",
+      "sample": "benchmark years 2018\u20132025, main sample",
+      "series": "SA F\u2192S",
+      "tier": "tight",
+      "unit": "percentage points"
+    },
+    {
+      "contrast": "0.1 points more RSE (one-month change)",
+      "driver": "RSE, one-month change (2018\u20132025)",
+      "excludes_zero": true,
+      "fit_clusters": 7,
+      "fit_n": 737,
+      "high": 0.01321273494243791,
+      "high_percent": 14.96046073378089,
+      "low": 0.0013870904397628152,
+      "low_percent": 1.5705690115392232,
+      "mean_abs": 0.08831770075505366,
+      "mean_clusters": 7,
+      "mean_n": 737,
+      "outcome": "O14",
+      "sample": "benchmark years 2018\u20132025, main sample",
+      "series": "SA F\u2192T",
+      "tier": "tight",
+      "unit": "percentage points"
+    }
+  ],
+  "inputs": {
+    "data/annual/panel/benchmarks.parquet": "0ea3172df87077e07a907e6824a8a6611e02047aba9c2bc6474020cf5d5c9bc0",
+    "data/annual/panel/birth_death.parquet": "707c11ea5e7ca4ba0d7f92dcebc0e50910cc24fccb13090ff24d6c1cb1a3892b",
+    "data/annual/panel/sample_panel.parquet": "abb0e7dcb70bb60b55dbfdf84806aeb21681bdccdcd86cbb448598f35a06e60d",
+    "data/annual/raw/alfred/gdpdef-2026-11-25.csv": "87eba184c7ba5d186845d851d184a6668d6f56309ccb3739cc7257f122281a12",
+    "data/annual/raw/alfred/ophnfb-2026-12-14.csv": "b644ab8582765040676e38a6625db9ea30c6976a9c3578d26d381df90832794d",
+    "data/annual/raw/manual/bls-funding-staffing-1979.csv": "b7668fbd4e120a7a130eb5413fee8d692b7a72858a87f9d81db729ab2f70126f",
+    "data/annual/raw/manual/bls-funding-staffing.csv": "98c4f3748604c68bddb586ed6e210960d14f4d125739118b197753c4e577f36c",
+    "data/panel/accounting_decomposition.parquet": "4e3fe62751aa53a7ced8fd32028dd318920fb56c768930a6ae8901a8389ed154",
+    "data/panel/collection_days.parquet": "702f45881f6eb29f6f93a18e9e5885951fd01ba1de87443c345a5a0daff224ad",
+    "data/panel/collection_rates.parquet": "3593cea9ba7ef0bff2299ca145974e133d780cd4d79470bc799fd8eb32856b59",
+    "data/panel/panel.parquet": "f98ac469a9710321bc6f39d9053dc91bfef817a158418e640c14362a68a84935",
+    "data/panel/stage_changes.parquet": "edcc7ae16d94b80f4f798120a9b3d46c705cb0f690f2ebbb5a0cdf10c3695f0c",
+    "docs/ces-revisions-review.md": "8c8a64d08f48aa5d1e5542b74474708e4dd824203d3bdabd79dcc7b0edb4c7e1",
+    "docs/runs/stage-1-scale-model/nsa-f_s/fit-beta0.1.json": "366c9e40c81a27b73a43081d2765eef0669cd4f93a8fa9e72e1bd623ff49400b",
+    "docs/runs/stage-1-scale-model/nsa-f_s/summary.csv": "2ce3513b1d0860fd6e12f717800f01c45a5bc5464eb1d47a642f4e538329471c",
+    "docs/runs/stage-1-scale-model/nsa-f_t/fit-beta0.1.json": "a34eeb593c846fbf31513f13f301eca3bb4ac2e8eef75ca29ab7c26e4b8586dd",
+    "docs/runs/stage-1-scale-model/nsa-f_t/summary.csv": "ea065fab823baefe91fcc7569facd33c15a25cbda0cf08f2f52c1b407c5544a9",
+    "docs/runs/stage-1-scale-model/sa-f_s/fit-beta0.1.json": "0ce90c10d71ff6242c1340563ba6ceb267adf37a452451dbbf454f05ab76a113",
+    "docs/runs/stage-1-scale-model/sa-f_s/summary.csv": "b67d623d6f2d608969f158c29b235e4f7fe37343b491ccc081ddfac1fb38592a",
+    "docs/runs/stage-1-scale-model/sa-f_t/fit-beta0.1.json": "9d6ec88b76ca6812beab35e4a45733b6eb39a64965a77fe441a1bff98c17a098",
+    "docs/runs/stage-1-scale-model/sa-f_t/summary.csv": "7e1e0906c6057dec3e7619e8278b9119ed0fa9c618b1d4ba28df5ff7bcac954a",
+    "docs/runs/stage-1-scale-model/sensitivity.json": "90e4aa466b858341ea5b607ff16ef2a32c72cd6662b7e878d3ff36a5c4f964df",
+    "docs/runs/stage-6/news-shares.json": "fff8c26edecda6aa0998683711b43b0e6f494ddef34634691afd5f23a8cfd560"
+  }
+}
