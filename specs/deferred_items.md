@@ -593,7 +593,7 @@ The roadmap stays live.
 
 ## exploratory-interactions — 2026-12-15
 
-- [ ] The mediation check behind `specs/findings/exploratory-interactions.md`:
+- [x] The mediation check behind `specs/findings/exploratory-interactions.md`:
       does real budget authority or actual FTE predict CES sample quality
       (coverage, C1 or RSE) by fiscal year? Under the owner's rule, coverage,
       C1 and RSE are partly under BLS's control, so they are candidate
@@ -602,3 +602,4 @@ The roadmap stays live.
       check cannot rescue an interaction, and coverage and RSE overlap
       FY2009–FY2025 only. Size: quick. Done when: the fits are reported in
       the note, or the owner drops the item.
+      → done 2026-12-15 (claude/mediation-check): the note's Mediation check section
