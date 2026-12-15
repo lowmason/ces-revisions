@@ -771,3 +771,32 @@ def test_fit_sample_refuses_forms_that_do_not_share_a_sample():
     assert _fit_sample(fits, keys) == (99, 7)
     with pytest.raises(ValueError, match="share one sample"):
         _fit_sample(fits, {**keys, "covariate": "budget"})
+
+
+@pytest.mark.slow
+def test_each_funding_driver_carries_its_own_covariates_span():
+    figures = funding_figures(paper_inputs())
+    _, o11_fits, _, o12_fits, _ = recomputed_funding()
+    names = {
+        "O11": {"budget": "Real budget authority", "fte": "Actual FTE"},
+        "O12": {
+            "budget": "Real budget authority",
+            "general_fund": "Real general-fund budget authority",
+            "fte": "Actual direct FTE",
+            "fte_adjusted": "Productivity-adjusted FTE",
+        },
+    }
+    for outcome, spans in (
+        ("O11", stage4.ruled_out(o11_fits)),
+        ("O12", stage11.ruled_out(o12_fits)),
+    ):
+        for row in spans.iter_rows(named=True):
+            series = f"{row['seasonal_status']} {row['transition'].replace('_', '→')}"
+            found = [
+                c
+                for c in figures.contrasts
+                if c.outcome == outcome
+                and c.series == series
+                and c.driver == names[outcome][row["covariate"]]
+            ]
+            assert [(c.low, c.high) for c in found] == [(row["low"], row["high"])]
