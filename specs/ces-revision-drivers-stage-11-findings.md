@@ -4,15 +4,59 @@ Outcome O12 of the [ces-revision-drivers roadmap](ces-revision-drivers-roadmap.m
 
 ## Question
 
-TODO
+Over FY1979–FY2025, were BLS's leaner fiscal years also its years of larger total nonfarm revisions? Leaner means less real budget authority, less real general-fund budget authority, fewer actual FTE, or fewer productivity-adjusted FTE. The revision is the absolute revision in percent of the month's employment level.
 
 ## Answer
 
-TODO
+Yes, as an association. Over 46 fiscal years, leaner years went with larger revisions, for all four covariates and all four series. All 32 point contrasts are positive. Of the 32 intervals, 31 exclude zero, and one touches it. This is a result about association in OLS fits with errors clustered by fiscal year. It is not a causal result (Limits).
+
+A contrast is the change in the mean absolute revision, in percentage points of the level, for 10% less of the covariate. A positive value means that leaner years had larger revisions. The span is the range from the lowest bound to the highest bound of the 95% intervals without and with a linear trend in the fiscal year (spec § Fit). The data rule out values outside the span. The O12 spans come from the fits table. The Stage 4 spans are copied from its findings, in thousands of jobs, for 10% less real budget authority and for 100 fewer FTE.
+
+| Series | Real budget | Real general fund | Raw FTE | Adjusted FTE | Stage 4: real budget −10% (thousands) | Stage 4: 100 fewer FTE (thousands) |
+|---|---:|---:|---:|---:|---:|---:|
+| NSA F→S | 0.003 to 0.007 | 0.003 to 0.008 | 0.004 to 0.018 | 0.003 to 0.011 | −40.9 to 40.2 | −8.5 to 2.6 |
+| NSA F→T | 0.001 to 0.011 | 0.003 to 0.012 | −0.000 to 0.025 | 0.004 to 0.014 | −31.8 to 38.5 | −5.9 to 4.5 |
+| SA F→S | 0.003 to 0.008 | 0.003 to 0.009 | 0.002 to 0.020 | 0.003 to 0.012 | −32.9 to 15.6 | −7.7 to 1.3 |
+| SA F→T | 0.005 to 0.010 | 0.004 to 0.011 | 0.003 to 0.024 | 0.004 to 0.012 | −21.3 to 29.7 | −12.2 to 6.6 |
+
+- **Size.** The point contrasts run from 0.004 to 0.014 percentage points for each 10% less. At the FY2025 level that is 6.8 to 21.5 thousand jobs (fits table). The generated tables give the intervals in points only, so the spans above are in points.
+- **What is ruled out.** The data rule out no association, and they rule out an inverse one, for every fit except NSA F→T raw FTE without a trend. That interval runs from −0.000 to 0.025. The data also rule out large associations: no span goes above 0.025 points for 10% less.
+- **Covariates.** Real budget and real general fund usually give the narrowest spans. Raw FTE gives the widest. Adjusting FTE for productivity narrows the FTE spans, and its point contrasts are smaller without a trend.
+- **Trend.** The trend form keeps every point contrast positive. It widens the budget intervals much less than in Stage 4. Over 46 years real budget authority does not move like a straight line. It rose from 320,156 thousand FY2025 dollars in FY1982, its lowest, to 876,374 in FY2010, its highest, and then fell.
+- **Leave one year out.** No refit changes the sign. The refit contrasts run from 0.004 to 0.015. FY1982 is the year whose removal moves the contrast most in 24 of the 32 fits, FY1980 in 7, and FY1981 in 1. FY1982 had the lowest real budget and some of the largest revisions (NSA F→T 0.148). The early 1980s carry much of the result.
+- **Beside Stage 4.** The units differ. Stage 4 gives thousands of jobs, and its FTE contrast is 100 fewer FTE, not 10% fewer. So only the bridge fits compare like with like.
+- **Bridge fits.** Over FY2009–FY2025 only, in O12's unit and log form, all 16 intervals include or touch zero. Fourteen of the 16 point contrasts are negative. That agrees with Stage 4's answer of no association. So the change from Stage 4's answer comes from the longer span, not from the new unit or the log form. The bridge budget intervals with a trend are again much wider than without one, as in Stage 4.
+
+The positive association rests on the years before FY2009. In those years revision size fell as funding and staffing grew. The NSA F→T mean ran from 0.070 to 0.148 percent in FY1979–FY1991, and from 0.021 to 0.048 percent in FY2004–FY2025 (by-year table). Many other things changed over the same years (Limits). A linear trend takes out only a straight-line part of that change.
 
 ## Data and sources
 
-TODO
+- **Revisions.** Stage 1's `absolute_revisions`: total nonfarm, NSA and SA, F→S and F→T, from the built `data/panel/`. Each is divided by the same month's level in the `cesvinall` vintage `cesvinall:2026-01`, NSA for NSA and SA for SA, and multiplied by 100 (D7). The report counts 2,246 revision rows, of which 22 have no level and are dropped.
+- **Fiscal year.** A reference month from October on belongs to the next fiscal year, as in Stage 4.
+- **Main sample.** Reference months 1979-01 to 2025-09 in Stage 1's period `main`, less the lapse-delayed months 1995-12, 2013-09 and 2013-10. That gives 534 F→S months and 533 F→T months for each status, in 46 fiscal years. FY1979 has 9 months. FY2021 has none, because March 2020 to December 2021 is reported apart. FY2026 is in the tables only, with 1 month, because the latest `cesvinall` vintage ends at reference month 2026-01.
+- **Budget authority (`budget_k`).** FY1979–FY1983: OMB's actual general fund. FY1984–FY1997: that general fund plus the trust-fund amount in the appropriation act (FY1984 from GM85, FY1987 actual collections from APP1989, FY1997 from APP1998). FY1998–FY2008: the final appropriation from the Appropriation History of the DOL Congressional Budget Justifications (CBJs). FY2009 on: Stage 4's keyed Total. A test checks the derived series against the owner's workbook in all 48 years. Real budget authority subtracts Stage 4's one-time lines (FY2020–FY2022) and is deflated to FY2025 dollars.
+- **General fund.** OMB's actual general-fund budget authority, FY1979–FY2015, from the FY2017 edition of OMB's Public Budget Database. Stage 4's keyed general funds follow from FY2016. The same one-time lines are subtracted.
+- **Actual FTE.** FY1979 is 1,959 direct total compensable workyears less 31 overtime and holiday workyears, which gives 1,928 (D9). FY1980–FY2008 is actual direct FTE from the Personnel Summary of the Budget Appendix two editions later. FY1999–FY2008 fill Stage 4's gap and are marked "(Appendix)" in the by-year table (D1). FY2009 on is Stage 4's `fte_actual`. Reimbursable FTE is shown for FY1980–FY2016 and is not fitted.
+- **FTE overlap.** For FY2009–FY2016 the Appendix FTE differs from Stage 4's FTE by 2 in FY2013, by −1 in FY2014 and by 0 in the other years. The stop limit was 50.
+- **Productivity.** `OPHNFB`, nonfarm business output per hour, from the ALFRED vintage of 2026-12-14 (`data/annual/raw/alfred/ophnfb-2026-12-14.csv`). The fiscal-year index is the mean of Q4 of `f − 1` and Q1–Q3 of `f`. Adjusted FTE is raw FTE times the year's index over the FY2025 index (D2).
+- **Deflator.** Stage 4's `GDPDEF` vintage of 2026-11-25 (`data/annual/raw/alfred/gdpdef-2026-11-25.csv`).
+- **Source groups.** Each group was one network run, staged in `data/annual/cache/o12/` and promoted offline, 56 documents in all:
+  - OMB: the FY2017 `budauth` file, committed whole (1 document, GitHub).
+  - Statutes: the appropriation acts for FY1984–FY1996 (13 documents, govinfo).
+  - Early Appendix: the Budget Appendix editions of FY1981–FY2000 and GM85 (22 documents, FRASER and govinfo).
+  - Later Appendix: the FY2001–FY2018 Budget Appendix editions (18 documents, govinfo).
+  - CBJ: CBJ2008 and CBJ2009 (2 documents, dol.gov, both whole). CBJ2012 and CBJ2015 were already committed.
+  - ALFRED: one vintage of `OPHNFB`.
+- **Extracts register.** A document above the plan's 5 MB limit is committed as only the pages that hold its values, with their `pdftotext -layout` text. Each such extract has a row in `data/annual/raw/extracts.csv` with the full document's URL, SHA-256, size and the pages taken. A document at or below the limit is committed whole.
+- **Keyed table.** `data/annual/raw/manual/bls-funding-staffing-1979.csv`, 149 rows, in Stage 4's columns. Its tests tie each value to the text of its extract in its locator's row, check it against the owner's workbook, check the FY1998–FY2008 identity with the footnoted reductions, and check the FTE overlap and the productivity span.
+- **Owner rulings (2026-12-14).**
+  - Decisions D1–D9 of the spec, and the spec's rulings marked "owner, plan 20": the extracts register, the locator form, the check-only reductions series and the Appendix enacted amounts for a cut with no stated amount.
+  - Each network run: the recon, the five group fetches, the `OPHNFB` fetch, and two reruns of the early-Appendix fetch after it stopped.
+  - A one-time read of the CBJ2008 and CBJ2009 PDFs to find their Appropriation History pages.
+  - Two values keyed from the page image: the FY1984 trust-fund supplement of 20,400 (GM85) and the FY1979 overtime and holiday workyears of 31 (APP1981).
+  - The batched rulings on the keying stops, and the project-guide copy patch.
+- **Owner ruling (2026-12-13).** Requests to dol.gov carry the contact address, as in Stage 4. No other request carries it.
+- **Rulings by the plan's controller (2026-12-14).** A page vouches for BLS when it names BLS or the account code 16-0200-0-1-505. The APP1984 extract takes pages 576 and 577. An FTE value ties as the first number after its row label, with a small row window for text from HTML. A footnote marker on the line above its row counts. The FY1984 break is kept with no break term.
 
 ## Results
 
@@ -404,8 +448,43 @@ TODO
 
 ## Limits
 
-TODO
+- The association is not causal. Over 46 years, funding and staffing moved with the 2003 sample redesign, the NAICS conversion, the birth–death model, falling collection rates and four recessions. The fits have no control for any of them, and the trend is only linear.
+- Each covariate is constant within a fiscal year. So each fit has 46 clusters, not about 500 months. Forty-six clusters are more than Stage 4's 16, but CR1 can still understate the interval.
+- The fits span 12 definition breaks, and no fit has a break term. They are:
+  - FY1984: the trust-fund amount enters `budget_k`. It is absent from the general-fund series.
+  - FY1987: `budget_k` takes actual trust-fund collections, not the enacted amount.
+  - FY1989: `budget_k` is probably 556 thousand dollars high.
+  - FY1993: OSHA activities and about 150 FTE move from reimbursable to direct. Direct and reimbursable FTE go from 2,336 and 216 in FY1992 to 2,550 and 89 in FY1993.
+  - FY1994: OMB's actual general fund is 9,083 thousand dollars above the act, for an unknown cause.
+  - FY1998: `budget_k` changes to the final appropriation.
+  - FY2001: the trust-fund amount rises 11.6 million dollars with an ETA transfer.
+  - FY2003–FY2004: OES financing moves to a fiscal-year basis.
+  - FY2009: `budget_k` and FTE change to Stage 4's CBJ summary table.
+  - FY2011: 10.8 million dollars moves from trust funds to the general fund.
+  - FY2016: the general fund changes from OMB to Stage 4's CBJ summary table.
+  - FY2019: FTE spans the Shared Services Realignment (Stage 4 Limits).
+- Nonfarm business output per hour stands in for BLS's own productivity, which nobody measures.
+- Actual FTE counts all of BLS. CES is a small part of it.
+- FY1979 FTE is derived from workyears, not printed as FTE.
+- The revision's denominator is today's level, from the `cesvinall:2026-01` vintage, not the level known at the time.
+- `GDPDEF` measures general prices, not the cost of BLS's staff and contracts.
+- March 2020 to December 2021 and the lapse-delayed months are out of the fits, in their own tables. FY2026 has 1 month and is outside the fits.
+- Stage 4's limits carry over:
+  - One-time money that a source folds into a standing line, with no label, stays in the fitted series.
+  - Each fiscal year's value sits on the basis of its own source. Stage 4's FY2010 Total leaves out a \$2,700 thousand transfer to EBSA, and its FY2018 Total reflects a reprogramming.
+  - Fiscal years follow the reference month, and September's collection runs into the next fiscal year.
+  - Later prints from a lapse-delayed release stay in the sample, benchmark effects enter some months' F→T and F→S revisions, and BLS rounds to thousands.
 
 ## Measured cost
 
-TODO
+- **Report.** `/usr/bin/time -p uv run python scripts/funding_staffing_long.py report` gave 4.31 s of wall time on the Mac.
+- **Network.** Each run was timed apart:
+  - OMB fetch: about 0.3 s.
+  - Statutes fetch: 42.3 s.
+  - Early-Appendix fetch: stopped after 11.8 s at APP1982, then stopped after 10.6 s at APP1984. The ledger records the run that succeeded as "84 s after 2 reruns".
+  - Later-Appendix fetch: 3.5 s.
+  - CBJ fetch: about 3 s.
+  - `OPHNFB` fetch: 0.5 s.
+  - The recon and the one-time read of the two CBJ PDFs: not recorded.
+- **Keying.** 3 min 40 s to type the 149 rows. The time to read the sources before keying was not recorded.
+- **Sessions.** Not recorded.
