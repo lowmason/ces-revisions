@@ -655,3 +655,8 @@ def test_the_o12_contrast_headers_name_the_shift():
     assert "Contrast, 10% less (thousands of jobs, FY2025 level)" in fits_header
     assert "95% CI, 10% less (thousands of jobs, FY2025 level)" in fits_header
     assert "Contrast, 10% less (points)" in bridge_header
+
+
+def test_fits_right_align_every_figure_column():
+    lines = report_script.render_fits(pl.DataFrame([_fit_row()])).splitlines()
+    assert lines[1] == "|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|"
