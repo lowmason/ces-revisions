@@ -1312,9 +1312,3 @@ def test_compute_figures_has_the_fifty_three_headline_rows():
         and any(word in json.dumps(entry) for word in tier_words)
     ]
     assert leaks == []
-    print(
-        {
-            o: result["figures"][f"{o.lower().replace(' ', '-')}-tiers"]["value"]
-            for o in Counter(r["outcome"] for r in rows)
-        }
-    )
