@@ -5,13 +5,23 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 REVIEW_PATH = Path(__file__).resolve().parents[1] / "docs" / "ces-revisions-review.md"
+FINDINGS_PATH = (
+    Path(__file__).resolve().parents[1]
+    / "specs"
+    / "findings"
+    / "ces-revision-drivers-stage-7-findings.md"
+)
 
 EVIDENCE_LABELS = ("documented", "supported", "asserted", "contested", "not found")
+LEDGER_OUTCOMES = ("read", "metadata only", "refused", "not found")
 
 # Req 20's primary sources are BLS, CRS, GAO, DOL/OMB, and the journal. The inventory also cites
 # the custodians of other primary records: Congress and the Government Publishing Office, the
 # National Archives, OPM, BEA, the Census Bureau, NBER's business-cycle dates, NOAA, and the
-# Federal Reserve's real-time data sets. DOI links resolve journal articles.
+# Federal Reserve's real-time data sets. DOI links resolve journal articles. Stage 7's literature
+# review adds three publishers from plan 21's open item 3: the Federal Reserve Banks of San
+# Francisco (frbsf.org) and Richmond (richmondfed.org), and Statistics Sweden (scb.se), which
+# publishes the Journal of Official Statistics, for its articles that have no DOI.
 PRIMARY_HOSTS = (
     "bls.gov",
     "dol.gov",
@@ -32,6 +42,9 @@ PRIMARY_HOSTS = (
     "philadelphiafed.org",
     "stlouisfed.org",
     "doi.org",
+    "frbsf.org",
+    "richmondfed.org",
+    "scb.se",
 )
 ARCHIVE_HOST = "web.archive.org"
 
@@ -44,6 +57,15 @@ _UNESCAPED_PIPE = re.compile(r"(?<!\\)\|")
 
 def read_review() -> str:
     return REVIEW_PATH.read_text(encoding="utf-8")
+
+
+def read_findings() -> str:
+    return FINDINGS_PATH.read_text(encoding="utf-8")
+
+
+def read_ledger() -> list[dict[str, str]]:
+    """The sources-checked table of the Stage 7 findings, one row per candidate reference."""
+    return tables(section(read_findings(), "Sources checked", level=2))[0]
 
 
 def outside_fences(text: str) -> str:

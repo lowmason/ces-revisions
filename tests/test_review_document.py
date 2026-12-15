@@ -25,12 +25,15 @@ from archive_inventory import (
 )
 from review_document import (
     EVIDENCE_LABELS,
+    LEDGER_OUTCOMES,
     REVIEW_PATH,
     github_anchor,
     headings,
     is_primary,
     links,
     outside_fences,
+    read_findings,
+    read_ledger,
     read_review,
     section,
     tables,
@@ -378,3 +381,24 @@ def test_no_parameterized_marker_survives(marker):
         text[max(0, m.start() - 40) : m.end() + 40] for m in re.finditer(marker, text)
     ]
     assert not found, found[:3]
+
+
+def test_findings_file_has_its_sections():
+    assert headings(read_findings(), level=2) == [
+        "Question",
+        "Answer",
+        "Sources checked",
+        "Limits",
+        "Measured cost",
+    ]
+
+
+def test_every_ledger_outcome_is_known():
+    rows = read_ledger()
+    assert rows
+    assert list(rows[0]) == ["Source", "Link", "Accessed", "Outcome", "Used in"]
+    for row in rows:
+        assert row["Outcome"] in LEDGER_OUTCOMES, row["Source"]
+        assert re.fullmatch(r"20\d\d-\d\d-\d\d", row["Accessed"]), row["Source"]
+        if row["Outcome"] in {"read", "metadata only"}:
+            assert len(links(row["Link"])) == 1, row["Source"]
