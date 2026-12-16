@@ -17,19 +17,25 @@ For <!-- BEGIN FIGURE headline-tight-count -->34<!-- END FIGURE headline-tight-c
 So the data also rule out an association half that size.
 
 The data do not rule out a large association for every driver.
-These drivers have at least one row that is wide: <!-- BEGIN FIGURE headline-uninformative-drivers -->Collection window (O1), Real budget authority (O11) and Birth–death forecast size (O13)<!-- END FIGURE headline-uninformative-drivers -->.
+These drivers have at least one row whose interval reaches beyond the outer cut: <!-- BEGIN FIGURE headline-uninformative-drivers -->Collection window (O1), Real budget authority (O11) and Birth–death forecast size (O13)<!-- END FIGURE headline-uninformative-drivers -->.
 For those rows the paper claims nothing beyond "the data cannot say".
+The headline table lists every row, and its last column names each row's grade.
+The paper has no generated list of the rows beyond the outer cut, only of their drivers.
 
 The one exception is O12, the long-span funding association.
-Here "exception" means two things.
+Here "exception" means three things.
 First, its intervals exclude zero: <!-- BEGIN FIGURE o12-excluding-zero-count -->31<!-- END FIGURE o12-excluding-zero-count --> of its <!-- BEGIN FIGURE o12-fit-count -->32<!-- END FIGURE o12-fit-count --> fits.
-Second, they are not wide, so the data bound the association from both sides.
+Second, every O12 interval lies within the outer cut, so the data bound the association from both sides.
+Third, the intervals come from all four covariates and all four series, and every point estimate has the same sign.
 Over fiscal years <!-- BEGIN FIGURE o12-first-year -->FY1979<!-- END FIGURE o12-first-year --> to <!-- BEGIN FIGURE o12-last-year -->FY2025<!-- END FIGURE o12-last-year -->, leaner budget years went with larger revisions.
-The association is small in size, and the paper does not read it as a cause.
+The paper reads it as an association and not as a cause.
 It is also not stable across spans, as the funding section shows.
 
 <!-- BEGIN FIGURE headline-excluding-zero-count -->19<!-- END FIGURE headline-excluding-zero-count --> headline rows exclude zero: <!-- BEGIN FIGURE headline-excluding-zero-rows -->O12 Real budget authority (NSA F→S), O12 Actual direct FTE (NSA F→S), O12 Productivity-adjusted FTE (NSA F→S), O12 Real general-fund budget authority (NSA F→S), O12 Real budget authority (NSA F→T), O12 Productivity-adjusted FTE (NSA F→T), O12 Real general-fund budget authority (NSA F→T), O12 Real budget authority (SA F→S), O12 Actual direct FTE (SA F→S), O12 Productivity-adjusted FTE (SA F→S), O12 Real general-fund budget authority (SA F→S), O12 Real budget authority (SA F→T), O12 Actual direct FTE (SA F→T), O12 Productivity-adjusted FTE (SA F→T), O12 Real general-fund budget authority (SA F→T), O14 RSE, level (2003–2009) (NSA F→S), O14 RSE, level (2003–2009) (SA F→S), O14 RSE, level (2003–2009) (SA F→T) and O14 RSE, one-month change (2018–2025) (SA F→T)<!-- END FIGURE headline-excluding-zero-rows -->.
-The O14 rows in that list rest on few benchmark years, and the sample-coverage section gives their limits.
+The O14 rows in that list are not counted as the exception.
+They come from the RSE fits, which have few benchmark years as clusters.
+Stage 6 finds that the level-RSE link rests on one supersector and that part of the RSE link is built in.
+The sample-coverage section gives these limits.
 
 ## 2. Introduction
 
@@ -240,7 +246,7 @@ Its <!-- BEGIN FIGURE o5-level -->90%<!-- END FIGURE o5-level --> interval runs 
 The S→T news share has a median of <!-- BEGIN FIGURE o5-share-t-median -->0.652<!-- END FIGURE o5-share-t-median -->.
 Its <!-- BEGIN FIGURE o5-level -->90%<!-- END FIGURE o5-level --> interval runs from <!-- BEGIN FIGURE o5-share-t-interval -->0.300 to 0.847<!-- END FIGURE o5-share-t-interval -->.
 The F→S interval lies above one half.
-The S→T interval is wide and includes one half.
+The S→T interval spans one half.
 So the data do not rule out that noise is the larger part of the S→T revision.
 These two intervals are the only <!-- BEGIN FIGURE o5-level -->90%<!-- END FIGURE o5-level --> intervals in the paper.
 
@@ -254,7 +260,8 @@ The identity is exact:
 ```
 
 Here $`r^S`$ and $`r^N`$ are the SA and NSA revisions, and $`\Delta a`$ is the change in the implied adjustment.
-The adjustment share is $`(\operatorname{Var}(\Delta a) - C) / V`$ with $`V`$ the SA revision variance.
+The adjustment share is $`(\operatorname{Var}(\Delta a) - C) / V`$.
+Here $`V`$ is the SA revision variance and $`C`$ is the covariance of $`r^N`$ with $`\Delta a`$.
 The table of shares has <!-- BEGIN FIGURE o9-rows -->110<!-- END FIGURE o9-rows --> rows.
 It includes the total-nonfarm rows, and it has no interval.
 The shares are descriptive.
@@ -313,7 +320,7 @@ The mean absolute revision is the denominator of the headline row.
 
 All four intervals contain zero.
 The grading gives these rows: <!-- BEGIN FIGURE o1-tiers -->one tight, two bounded and one uninformative rows<!-- END FIGURE o1-tiers -->.
-The F→T interval of the NSA series is wide, so for that row the data cannot say.
+For any row beyond the outer cut, the data cannot say.
 No row shows that the window changes revision size.
 
 The scale model is a second estimator.
@@ -332,8 +339,10 @@ The OLS fit over 1979–2026 stays the O1 answer, and the scale model does not r
 
 All four intervals contain one.
 The grading gives these rows: <!-- BEGIN FIGURE o1-scale-model-tiers -->four bounded rows<!-- END FIGURE o1-scale-model-tiers -->.
-So the scale model agrees with the OLS fits where both are narrow enough to compare.
-It rules out a halving or a doubling of the scale, and no more.
+The scale model gives no sign of a change in scale.
+Each interval rules out a doubling of the scale.
+The lower ends of the NSA intervals reach a halving, so those rows do not rule it out.
+In the headline table, each ratio becomes $`(\text{ratio} - 1) \times 100`$ percent, because a ratio has no mean absolute revision.
 
 ### 6.3 Window and collection rate against revision size (O4 and O3b)
 
@@ -361,7 +370,6 @@ The intervals, in thousands of jobs, are <!-- BEGIN FIGURE o3b-nsa-f-s-interval 
 The grading gives these rows: <!-- BEGIN FIGURE o3b-tiers -->four tight rows<!-- END FIGURE o3b-tiers -->.
 Along the chain, a longer window goes with a higher C1, and C1 has no detectable link to revision size.
 The paper does not read this as a mechanism.
-A window effect on revision size, if one exists, is not large enough to show in these data.
 
 ## 7. Funding and staffing
 
@@ -385,7 +393,7 @@ The span of a row runs from the lowest bound to the highest bound of its two int
 
 Every interval contains zero.
 The grading gives these rows: <!-- BEGIN FIGURE o11-tiers -->four tight, three bounded and one uninformative rows<!-- END FIGURE o11-tiers -->.
-The budget rows with a trend are the wide ones.
+The tier span above names the row beyond the outer cut.
 Conjecture: budget and trend move together in a short span, so the trend takes much of the budget's variation.
 The full fits are below.
 
@@ -432,12 +440,12 @@ The intervals below are spans over the trend and no-trend forms, in percentage p
 <!-- BEGIN FIGURE o12-excluding-zero-count -->31<!-- END FIGURE o12-excluding-zero-count --> of the <!-- BEGIN FIGURE o12-fit-count -->32<!-- END FIGURE o12-fit-count --> intervals exclude zero.
 The grading gives these rows: <!-- BEGIN FIGURE o12-tiers -->fourteen tight and two bounded rows<!-- END FIGURE o12-tiers -->.
 So O12 is the exception to the bounded null.
-Its association is small in size, it is in one direction, and it is not a cause.
+Every point estimate has the same sign, and the association is not a cause.
 
 The result depends on the span.
 The bridge fits restrict the same covariates to the fiscal years <!-- BEGIN FIGURE o12-bridge-first-year -->FY2009<!-- END FIGURE o12-bridge-first-year --> to <!-- BEGIN FIGURE o12-last-year -->FY2025<!-- END FIGURE o12-last-year -->.
 There are <!-- BEGIN FIGURE o12-bridge-count -->16<!-- END FIGURE o12-bridge-count --> bridge fits.
-Stage 11 reports that they agree with O11 and show no association.
+Stage 11 reports that they agree with O11, and their intervals include zero.
 The table below gives their intervals beside the O11 intervals.
 
 <!-- BEGIN FIGURE o12-bridge -->
@@ -556,11 +564,13 @@ A sector's coverage or RSE enters as a deviation from its own level, in a trend 
 Errors cluster by benchmark year.
 The two RSE regimes are never spliced.
 
-The coverage contrast is <!-- BEGIN FIGURE o14-coverage-unit -->10<!-- END FIGURE o14-coverage-unit --> points more coverage.
+The coverage contrast is <!-- BEGIN FIGURE o14-coverage-unit -->10<!-- END FIGURE o14-coverage-unit --> points less coverage.
 The RSE contrasts are <!-- BEGIN FIGURE o14-rse-level-unit -->0.1<!-- END FIGURE o14-rse-level-unit --> points more RSE of the level in the first regime, and <!-- BEGIN FIGURE o14-rse-change-unit -->0.1<!-- END FIGURE o14-rse-change-unit --> points more RSE of the one-month change in the second.
 The spans below are in percentage points of the level.
+The coverage column is for less coverage, so its sign is the reverse of the fit tables, which give each contrast per more coverage.
+The RSE columns are for more RSE.
 
-| Series | Coverage | RSE, level | RSE, change |
+| Series | Coverage (less) | RSE, level (more) | RSE, change (more) |
 |---|---:|---:|---:|
 | NSA F→S | <!-- BEGIN FIGURE o14-coverage-nsa-f-s-span -->−0.032 to 0.034<!-- END FIGURE o14-coverage-nsa-f-s-span --> | <!-- BEGIN FIGURE o14-rse-level-nsa-f-s-span -->0.002 to 0.012<!-- END FIGURE o14-rse-level-nsa-f-s-span --> | <!-- BEGIN FIGURE o14-rse-change-nsa-f-s-span -->−0.007 to 0.017<!-- END FIGURE o14-rse-change-nsa-f-s-span --> |
 | NSA F→T | <!-- BEGIN FIGURE o14-coverage-nsa-f-t-span -->−0.034 to 0.035<!-- END FIGURE o14-coverage-nsa-f-t-span --> | <!-- BEGIN FIGURE o14-rse-level-nsa-f-t-span -->−0.003 to 0.013<!-- END FIGURE o14-rse-level-nsa-f-t-span --> | <!-- BEGIN FIGURE o14-rse-change-nsa-f-t-span -->−0.006 to 0.019<!-- END FIGURE o14-rse-change-nsa-f-t-span --> |
@@ -570,7 +580,9 @@ The spans below are in percentage points of the level.
 The grading gives these rows: <!-- BEGIN FIGURE o14-tiers -->eleven tight and one bounded rows<!-- END FIGURE o14-tiers -->.
 The data detect no within-sector link of coverage to revision size.
 Some RSE spans exclude zero, with a higher RSE going with larger revisions.
-The change regime has few benchmark years, so CR1 errors can understate the interval.
+Each RSE regime has few benchmark years as clusters, so CR1 errors can understate the interval.
+The level-RSE link rests on one supersector, and without mining and logging the contrast falls to about zero.
+For SA F→T, the change-RSE intervals include zero without the benchmark-affected months.
 Stage 6 notes that part of the RSE link is built in.
 The paper does not read it as a cause.
 
