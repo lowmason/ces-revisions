@@ -605,3 +605,16 @@ def test_a_collection_rate_stop_keeps_only_the_not_accepted_lines(monkeypatch):
         paper_script.RATES_STOP,
         "C1 2012-06 copy: 64.6 against LABSTAT 72.9, not accepted",
     ]
+
+
+def test_render_refuses_a_second_unclosed_span_of_a_known_figure(tmp_path, capsys):
+    paper = tmp_path / "p.md"
+    data = tmp_path / "f.json"
+    text = SPAN + "<!-- BEGIN FIGURE a -->unclosed\n"
+    paper.write_text(text)
+    write_json(data, {"a": {"kind": "count", "value": 7}})
+    assert paper_script.render(paper, data) == 1
+    captured = capsys.readouterr()
+    assert "no matching END" in captured.err
+    assert captured.out == ""
+    assert paper.read_text() == text
