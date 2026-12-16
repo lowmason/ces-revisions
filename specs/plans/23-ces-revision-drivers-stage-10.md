@@ -78,6 +78,7 @@
 ## Decisions
 
 - **D1** (owner, plan review, 2026-12-16): approved the plan, the copy patch and every open-item default as written ("Approve all"). Applied in: Tasks 1-13.
+- **D2** (owner, 2026-12-16): corrected Task 5's SA rounding targets to 4/12 (monthly) and 74/12 (annual), from 8/12 and 122/12, after an outside review. `J − aJ` cancels the NSA rounding draw that J and aJ share. `derived` and the model do not change. Applied in: Task 5.
 
 ---
 
@@ -536,9 +537,27 @@ def test_each_shares_news_and_noise_variance_matches_simulation(revision):
     empirical = revision_variance(y, panel, revision)  # pooled over panels, centered
     expected = news_variance(TRUTH, revision) + noise_variance(TRUTH, revision) + rounding_variance(revision)
     assert empirical == pytest.approx(expected, rel=0.03)
+
+
+def test_adding_one_to_t_and_at_moves_only_the_nsa_annual_revision():
+    panel = long_complete_panel(num_years=3)
+    y = simulate_panel(TRUTH, panel, 5, complete=True)
+    # a full benchmark year with both anchors
+    year = panel.benchmark_year == np.unique(panel.benchmark_year)[1]
+    bumped = y.copy()
+    bumped[year, COLUMNS.index("T")] += 1.0
+    bumped[year, COLUMNS.index("aT")] += 1.0
+    nsa, nsa_bumped = annual_revisions(y, panel), annual_revisions(bumped, panel)
+    sa = annual_revisions(y, panel, seasonally_adjusted=True)
+    sa_bumped = annual_revisions(bumped, panel, seasonally_adjusted=True)
+    np.testing.assert_allclose(sa_bumped, sa)
+    # the one year with 12 bumped T months
+    assert (nsa_bumped - nsa).min() == pytest.approx(-12.0)
 ```
 
-`news_variance` and `noise_variance` in the test are the share's numerator and the rest of its denominator, read back from `derived(TRUTH)` and the share (`news = share × total`). `rounding_variance` is 4/12 for F→S and S→T, 8/12 for their SA forms, and for the annual forms 12 · 2/12 + 2/12 (NSA) and that plus 12 · 8/12 (SA). The test builds `revision_variance` from the cells: `S − F`, `T − S`, `(S − aS) − (F − aF)`, `(T − aT) − (S − aS)`, and `annual_revisions`. If a share's formula disagrees with the rows, the rows win: fix `derived` and record a Deviation (spec, Model and priors).
+`news_variance` and `noise_variance` in the test are the share's numerator and the rest of its denominator, read back from `derived(TRUTH)` and the share (`news = share × total`). `rounding_variance` is 4/12 for F→S and S→T and for their SA forms. It is 12 · 2/12 + 2/12 = 26/12 for the NSA annual form, and 2/12 + 12 · 2/12 + 12 · 4/12 = 74/12 for the SA annual form (D2). The SA forms are not larger, because `J − aJ` is the published SA change. The NSA rounding draw that J and aJ share cancels, so Var(J − aJ) = 2/12 + 4/12 − 2 · 2/12 = 2/12. The SA annual revision is the anchor difference less Σ(T − aT) less ΣaB. aB shares no rounding draw with any cell, so its whole 4/12 counts each month (the simulator draws it alone, at Task 4's 4/12). The test builds `revision_variance` from the cells: `S − F`, `T − S`, `(S − aS) − (F − aF)`, `(T − aT) − (S − aS)`, and `annual_revisions`. If a share's formula disagrees with the rows, the rows win: fix `derived` and record a Deviation (spec, Model and priors).
+
+Why the targets matter: the shares in `derived` hold no rounding term, so only these targets carry the rounding. Targets of 8/12 (SA monthly) and 122/12 (SA annual) overstate the rounding variance by 4/12 a month and 48/12 a year. Where rounding is a visible part of a revision's variance, as in a small sector such as 10, the SA cases could then fail `rel=0.03` with a correct `derived`. The rule above would then push you to break `derived` to fit wrong targets. If an SA case fails, check its rounding target against this paragraph before you touch `derived`.
 
 - [ ] **Step 2: Run the tests to see them fail**
 
