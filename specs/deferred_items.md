@@ -458,7 +458,7 @@ plan 11.
       → ruled 2026-12-15 (owner): the scale model sits beside the OLS as a
       robustness check, and the OLS stays 1979–2026. The findings file stays
       unchanged. The Stage 8 paper carries both
-      (`specs/ces-revision-drivers-stage-8.md`, Decision 4).
+      (`specs/completed/ces-revision-drivers-stage-8.md`, Decision 4).
 - [ ] C1, the first-closing collection rate, as a covariate on the log scale
       of the Stage 1 scale model (Approach C of
       `specs/completed/ces-revision-drivers-stage-9.md`, deferred by its

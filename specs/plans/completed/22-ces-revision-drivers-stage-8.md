@@ -12,7 +12,7 @@
 
 **Tech Stack:** Python 3.14, Polars, NumPy, SciPy (through the stage modules), matplotlib and Pillow (dev group, forest plot only), pytest.
 
-**Spec:** `specs/ces-revision-drivers-stage-8.md`
+**Spec:** `specs/completed/ces-revision-drivers-stage-8.md`
 
 ## Outline
 
@@ -85,39 +85,43 @@ The tasks share these names. Each task's Interfaces block repeats what it uses.
 ```python
 @dataclass(frozen=True)
 class PaperInputs:
-    panel: pl.DataFrame                 # data/panel/panel.parquet
-    collection_days: pl.DataFrame       # data/panel/collection_days.parquet
-    collection_rates: pl.DataFrame      # data/panel/collection_rates.parquet
-    stage_changes: pl.DataFrame         # data/panel/stage_changes.parquet
-    accounting_decomposition: pl.DataFrame  # data/panel/accounting_decomposition.parquet
-    birth_death: pl.DataFrame           # data/annual/panel/birth_death.parquet
-    benchmarks: pl.DataFrame            # data/annual/panel/benchmarks.parquet
-    sample_panel: pl.DataFrame          # data/annual/panel/sample_panel.parquet
-    annual_raw_dir: Path                # data/annual/raw/ (keyed tables, GDPDEF, OPHNFB)
-    news_shares: dict                   # docs/runs/stage-6/news-shares.json
-    scale_model_dir: Path               # docs/runs/stage-1-scale-model/
-    review_text: str                    # docs/ces-revisions-review.md
+    panel: pl.DataFrame  # data/panel/panel.parquet
+    collection_days: pl.DataFrame  # data/panel/collection_days.parquet
+    collection_rates: pl.DataFrame  # data/panel/collection_rates.parquet
+    stage_changes: pl.DataFrame  # data/panel/stage_changes.parquet
+    accounting_decomposition: (
+        pl.DataFrame
+    )  # data/panel/accounting_decomposition.parquet
+    birth_death: pl.DataFrame  # data/annual/panel/birth_death.parquet
+    benchmarks: pl.DataFrame  # data/annual/panel/benchmarks.parquet
+    sample_panel: pl.DataFrame  # data/annual/panel/sample_panel.parquet
+    annual_raw_dir: Path  # data/annual/raw/ (keyed tables, GDPDEF, OPHNFB)
+    news_shares: dict  # docs/runs/stage-6/news-shares.json
+    scale_model_dir: Path  # docs/runs/stage-1-scale-model/
+    review_text: str  # docs/ces-revisions-review.md
+
 
 @dataclass(frozen=True)
 class Contrast:
-    outcome: str        # "O1", "O1 scale model", "O3b", "O4", "O11", "O12", "O13", "O14"
-    driver: str         # words for the paper, e.g. "Collection window"
-    contrast: str       # words, e.g. "12 → 19 business days"; built from the stage constants
-    series: str         # "NSA F→S", "NSA F→T", "SA F→S", "SA F→T" or "Supersectors"
-    sample: str         # words, e.g. "1979–2026, main period"
-    low: float          # interval ends in the fit's unit (ratio for the scale model)
+    outcome: str  # "O1", "O1 scale model", "O3b", "O4", "O11", "O12", "O13", "O14"
+    driver: str  # words for the paper, e.g. "Collection window"
+    contrast: str  # words, e.g. "12 → 19 business days"; built from the stage constants
+    series: str  # "NSA F→S", "NSA F→T", "SA F→S", "SA F→T" or "Supersectors"
+    sample: str  # words, e.g. "1979–2026, main period"
+    low: float  # interval ends in the fit's unit (ratio for the scale model)
     high: float
-    unit: str           # "thousands", "percentage points", "ratio"
-    mean_abs: float | None   # None only for the scale model
-    mean_n: int | None       # rows behind mean_abs
-    fit_n: int | None        # the fit's n (largest n of the spanned fits)
+    unit: str  # "thousands", "percentage points", "ratio"
+    mean_abs: float | None  # None only for the scale model
+    mean_n: int | None  # rows behind mean_abs
+    fit_n: int | None  # the fit's n (largest n of the spanned fits)
     mean_clusters: int | None
     fit_clusters: int | None
 
+
 @dataclass(frozen=True)
 class OutcomeFigures:
-    entries: dict[str, dict]      # figure name -> entry (schema below)
-    contrasts: list[Contrast]     # empty for outcomes with no headline row
+    entries: dict[str, dict]  # figure name -> entry (schema below)
+    contrasts: list[Contrast]  # empty for outcomes with no headline row
 ```
 
 Figure entries (the `figures` object of `figures.json`). Names are lowercase with hyphens and start with the outcome, such as `o1-nsa-f-s-interval` or `o5-share-s`. Kinds:
@@ -161,22 +165,43 @@ def test_format_number_uses_true_minus_and_separators():
     assert format_number(1234567, 0) == "1,234,567"
     assert format_number(-0.04, 1) == "0.0"
 
+
 def test_render_entry_kinds():
-    assert render_entry({"kind": "interval", "low": -0.47, "high": 1.38, "digits": 2, "level": 0.95}) == "−0.47 to 1.38"
-    assert render_entry({"kind": "percent", "value": 0.9, "digits": 0, "scale": 100}) == "90%"
+    assert (
+        render_entry(
+            {"kind": "interval", "low": -0.47, "high": 1.38, "digits": 2, "level": 0.95}
+        )
+        == "−0.47 to 1.38"
+    )
+    assert (
+        render_entry({"kind": "percent", "value": 0.9, "digits": 0, "scale": 100})
+        == "90%"
+    )
     assert render_entry({"kind": "count", "value": 53}) == "53"
     with pytest.raises(ValueError):
         render_entry({"kind": "nope"})
 
+
 def test_render_table():
-    table = {"kind": "table", "header": ["Series", "Mean"], "align": "lr",
-             "rows": [["NSA F→S", {"kind": "number", "value": 40.26, "digits": 1}]]}
-    assert render_table(table) == "\n| Series | Mean |\n|---|---:|\n| NSA F→S | 40.3 |\n"
+    table = {
+        "kind": "table",
+        "header": ["Series", "Mean"],
+        "align": "lr",
+        "rows": [["NSA F→S", {"kind": "number", "value": 40.26, "digits": 1}]],
+    }
+    assert (
+        render_table(table) == "\n| Series | Mean |\n|---|---:|\n| NSA F→S | 40.3 |\n"
+    )
+
 
 def test_replace_fills_every_span_across_lines():
     doc = "A <!-- BEGIN FIGURE a -->old<!-- END FIGURE a --> B\n<!-- BEGIN FIGURE t -->\nx\n<!-- END FIGURE t -->\n"
     out = replace_figures(doc, {"a": "1", "t": "\n| x |\n"})
-    assert out == "A <!-- BEGIN FIGURE a -->1<!-- END FIGURE a --> B\n<!-- BEGIN FIGURE t -->\n| x |\n<!-- END FIGURE t -->\n"
+    assert (
+        out
+        == "A <!-- BEGIN FIGURE a -->1<!-- END FIGURE a --> B\n<!-- BEGIN FIGURE t -->\n| x |\n<!-- END FIGURE t -->\n"
+    )
+
 
 def test_replace_refuses_unknown_and_unclosed_spans():
     with pytest.raises(ValueError, match="b"):
@@ -184,8 +209,11 @@ def test_replace_refuses_unknown_and_unclosed_spans():
     with pytest.raises(ValueError):
         replace_figures("<!-- BEGIN FIGURE a -->x", {"a": "1"})
 
+
 def test_unused_figures():
-    assert unused_figures("<!-- BEGIN FIGURE a -->x<!-- END FIGURE a -->", {"a": "1", "z": "2"}) == ["z"]
+    assert unused_figures(
+        "<!-- BEGIN FIGURE a -->x<!-- END FIGURE a -->", {"a": "1", "z": "2"}
+    ) == ["z"]
 ```
 
 `format_number` rounds with Python's `format` (`f"{value:,.{digits}f}"`) for every entry.
@@ -239,15 +267,21 @@ def test_scale_model_matches_the_committed_report():
     figures = scale_model_figures(committed_inputs_without_panels())
     nsa_fs = next(c for c in figures.contrasts if c.series == "NSA F→S")
     assert nsa_fs.unit == "ratio" and nsa_fs.mean_abs is None
-    assert nsa_fs.low == pytest.approx(math.exp(7 * -0.10671667407961806))   # ≈ 0.47
-    assert nsa_fs.high == pytest.approx(math.exp(7 * 0.04616405663154868))   # ≈ 1.38
-    point = next(e for n, e in figures.entries.items() if n.startswith("o1-scale-nsa-f-s-point"))
+    assert nsa_fs.low == pytest.approx(math.exp(7 * -0.10671667407961806))  # ≈ 0.47
+    assert nsa_fs.high == pytest.approx(math.exp(7 * 0.04616405663154868))  # ≈ 1.38
+    point = next(
+        e for n, e in figures.entries.items() if n.startswith("o1-scale-nsa-f-s-point")
+    )
     assert point["value"] == pytest.approx(0.8363266069674269)
+
 
 def test_scale_model_refuses_a_failed_sensitivity(tmp_path):
     # copy docs/runs/stage-1-scale-model to tmp_path, set "SA:F_T" passed to false
     with pytest.raises(ValueError, match="SA"):
-        scale_model_figures(replace(committed_inputs_without_panels(), scale_model_dir=tmp_path))
+        scale_model_figures(
+            replace(committed_inputs_without_panels(), scale_model_dir=tmp_path)
+        )
+
 
 @pytest.mark.slow
 def test_o1_matches_days_regression():
@@ -256,8 +290,13 @@ def test_o1_matches_days_regression():
     fits = days_regression(revisions, interval_control=True)
     figures = o1_figures(inputs)
     for row in fits.iter_rows(named=True):
-        contrast = matching(figures.contrasts, row["seasonal_status"], row["transition"])
-        assert (contrast.low, contrast.high) == (row["contrast_low"], row["contrast_high"])
+        contrast = matching(
+            figures.contrasts, row["seasonal_status"], row["transition"]
+        )
+        assert (contrast.low, contrast.high) == (
+            row["contrast_low"],
+            row["contrast_high"],
+        )
         assert contrast.mean_n == contrast.fit_n == row["n"]
         assert contrast.mean_clusters == contrast.fit_clusters == row["clusters"]
 ```
@@ -307,16 +346,35 @@ git commit -m "feat(paper): compute the O1 and scale-model figures"
 def test_collection_chain_matches_first_closing():
     inputs = paper_inputs()
     months = month_sample(inputs.collection_days, inputs.collection_rates)
-    revisions = revision_sample(absolute_revisions(inputs.panel, inputs.collection_days), months)
+    revisions = revision_sample(
+        absolute_revisions(inputs.panel, inputs.collection_days), months
+    )
     figures = collection_chain_figures(inputs)
     rate = rate_regression(months).row(0, named=True)
-    assert entry_interval(figures, "o3a") == (rate["contrast_low"], rate["contrast_high"])
-    for outcome, fits in (("O3b", revision_regression(revisions)),
-                          ("O4", window_regressions(revisions).filter(pl.col("window") == "first_closing_days"))):
+    assert entry_interval(figures, "o3a") == (
+        rate["contrast_low"],
+        rate["contrast_high"],
+    )
+    for outcome, fits in (
+        ("O3b", revision_regression(revisions)),
+        (
+            "O4",
+            window_regressions(revisions).filter(
+                pl.col("window") == "first_closing_days"
+            ),
+        ),
+    ):
         for row in fits.iter_rows(named=True):
-            c = matching([c for c in figures.contrasts if c.outcome == outcome], row["seasonal_status"], row["transition"])
+            c = matching(
+                [c for c in figures.contrasts if c.outcome == outcome],
+                row["seasonal_status"],
+                row["transition"],
+            )
             assert (c.low, c.high) == (row["contrast_low"], row["contrast_high"])
-            assert c.mean_n == c.fit_n == row["n"] and c.mean_clusters == c.fit_clusters == row["clusters"]
+            assert (
+                c.mean_n == c.fit_n == row["n"]
+                and c.mean_clusters == c.fit_clusters == row["clusters"]
+            )
 ```
 
 `entry_interval(figures, prefix)` returns `(low, high)` of the one interval entry whose name starts with the prefix and ends with `-interval`.
@@ -365,12 +423,17 @@ def test_news_shares_are_90_percent_intervals():
     assert figures.entries["o5-share-s-median"]["value"] == 0.7231535087430649
     assert figures.contrasts == []
 
+
 @pytest.mark.slow
 def test_seasonal_shares_match_the_stage_and_are_not_clipped():
     inputs = paper_inputs()
     shares = seasonal_shares(inputs.accounting_decomposition)
     figures = seasonal_share_figures(inputs)
-    below = sum(e["value"] for n, e in figures.entries.items() if n.startswith("o9-share-adjustment-below-0"))
+    below = sum(
+        e["value"]
+        for n, e in figures.entries.items()
+        if n.startswith("o9-share-adjustment-below-0")
+    )
     assert below == (shares["share_adjustment"] < 0).sum()
     assert figures.contrasts == []
 ```
@@ -424,7 +487,9 @@ def test_funding_figures_match_both_stages():
     # then for each span row: (c.low, c.high) == (row["low"], row["high"])
     for c in o11 + o12:
         assert c.mean_n == c.fit_n and c.mean_clusters == c.fit_clusters
-    assert figures.entries["o12-excluding-zero-count"]["value"] == expected_excluding_zero
+    assert (
+        figures.entries["o12-excluding-zero-count"]["value"] == expected_excluding_zero
+    )
 ```
 
 `expected_excluding_zero` is counted in the test from the recomputed long fits as rows with `contrast_low > 0 or contrast_high < 0`.
@@ -475,6 +540,7 @@ def test_birth_death_figures_match_the_stage():
     assert (c.low, c.high, c.fit_n) == (primary.low, primary.high, primary.n)
     assert c.mean_n == c.fit_n and c.mean_clusters == c.fit_clusters == primary.clusters
 
+
 @pytest.mark.slow
 def test_coverage_contrast_is_turned_to_less_coverage():
     figures = sample_coverage_figures(paper_inputs())
@@ -520,13 +586,17 @@ git commit -m "feat(paper): compute the birth-death and sample-coverage figures 
 
 ```python
 def test_review_counts_agree_with_the_review_tests():
-    from review_document import bibliography_entries          # tests/ helper
+    from review_document import bibliography_entries  # tests/ helper
     from test_review_document import gap_rows
+
     figures = review_figures(committed_inputs_without_panels())
     assert figures.entries["o15-gap-rows"]["value"] == len(gap_rows())
     assert figures.entries["o15-gap-rows-with-findings"]["value"] == sum(
-        "../specs/findings/" in " ".join(r.values()) for r in gap_rows())
-    assert figures.entries["o15-bibliography-entries"]["value"] == sum(map(len, bibliography_entries().values()))
+        "../specs/findings/" in " ".join(r.values()) for r in gap_rows()
+    )
+    assert figures.entries["o15-bibliography-entries"]["value"] == sum(
+        map(len, bibliography_entries().values())
+    )
 ```
 
 On the review of 2026-12-15 these are 17, 8 and 50.
@@ -576,23 +646,59 @@ git commit -m "feat(paper): count the review's gap rows and bibliography (O15)"
 
 ```python
 def contrast(low, high, mean=10.0, unit="thousands", n=(5, 5), clusters=(3, 3)):
-    return Contrast("O1", "Window", "x", "NSA F→S", "s", low, high, unit, mean, n[0], n[1], clusters[0], clusters[1])
+    return Contrast(
+        "O1",
+        "Window",
+        "x",
+        "NSA F→S",
+        "s",
+        low,
+        high,
+        unit,
+        mean,
+        n[0],
+        n[1],
+        clusters[0],
+        clusters[1],
+    )
 
-@pytest.mark.parametrize("low, high, tier", [
-    (-5.0, 5.0, "tight"), (-5.0, 5.0001, "bounded"), (-10.0, 10.0, "bounded"),
-    (-10.0, 10.01, "uninformative"), (-12.0, 1.0, "uninformative")])
+
+@pytest.mark.parametrize(
+    "low, high, tier",
+    [
+        (-5.0, 5.0, "tight"),
+        (-5.0, 5.0001, "bounded"),
+        (-10.0, 10.0, "bounded"),
+        (-10.0, 10.01, "uninformative"),
+        (-12.0, 1.0, "uninformative"),
+    ],
+)
 def test_grade_edges(low, high, tier):
     (row,) = headline_rows([contrast(low, high)])
     assert row.tier == tier
 
+
 def test_ratio_rows_are_relative_to_one():
-    (row,) = headline_rows([contrast(0.47, 1.38, mean=None, unit="ratio", n=(None, None), clusters=(None, None))])
+    (row,) = headline_rows(
+        [
+            contrast(
+                0.47,
+                1.38,
+                mean=None,
+                unit="ratio",
+                n=(None, None),
+                clusters=(None, None),
+            )
+        ]
+    )
     assert (row.low_percent, row.high_percent) == pytest.approx((-53.0, 38.0))
     assert row.tier == "bounded" and not row.excludes_zero
+
 
 def test_mismatched_denominator_rows_refuse():
     with pytest.raises(ValueError, match="NSA F→S"):
         headline_rows([contrast(-1, 1, n=(5, 6))])
+
 
 def test_counts_and_lists():
     rows = headline_rows([contrast(-1, 1), contrast(2, 30)])
@@ -726,17 +832,31 @@ a bounded null, see [the review](../ces-revisions-review.md#gap-table-2).
 - Kropf et al. 2002. Journal 41(3), 1–20.
 """
 
+
 def test_clean_document_has_no_stray_numbers():
     assert stray_numbers(CLEAN) == []
     assert tier_word_misuse(CLEAN) == []
     assert outcome_comments(CLEAN) == {"O1"}
 
-@pytest.mark.parametrize("line", [
-    "a mean of 40 thousand", "for 10 points more C1", "a 95% interval", "in 1975", "| NSA F→S | 3.2 |", "### Results 7"])
+
+@pytest.mark.parametrize(
+    "line",
+    [
+        "a mean of 40 thousand",
+        "for 10 points more C1",
+        "a 95% interval",
+        "in 1975",
+        "| NSA F→S | 3.2 |",
+        "### Results 7",
+    ],
+)
 def test_typed_numbers_are_caught(line):
     assert stray_numbers(CLEAN + "\n## Notes\n" + line + "\n")
 
-@pytest.mark.parametrize("line", ["the O1 rows are tight", "an uninformative bound", "O12 is bounded"])
+
+@pytest.mark.parametrize(
+    "line", ["the O1 rows are tight", "an uninformative bound", "O12 is bounded"]
+)
 def test_tier_words_outside_spans_are_caught(line):
     assert tier_word_misuse(line + "\n")
 ```
@@ -793,20 +913,25 @@ Every result is called an association in OLS fits or a posterior under one model
 ```python
 OUTCOMES = {"O1", "O3", "O4", "O5", "O9", "O11", "O12", "O13", "O14", "O15"}
 
+
 def test_paper_equals_its_rendering():
     figures = json.loads(FIGURES.read_text())["figures"]
     text = PAPER.read_text()
     assert replace_figures(text, render_texts(figures)) == text
     assert unused_figures(text, render_texts(figures)) == []
 
+
 def test_paper_has_no_hand_typed_number():
     assert stray_numbers(PAPER.read_text()) == []
+
 
 def test_tier_words_are_only_generated():
     assert tier_word_misuse(PAPER.read_text()) == []
 
+
 def test_every_ticked_outcome_has_its_section():
     assert outcome_comments(PAPER.read_text()) >= OUTCOMES
+
 
 def test_only_the_news_shares_are_90_percent():
     figures = json.loads(FIGURES.read_text())["figures"]
@@ -814,19 +939,24 @@ def test_only_the_news_shares_are_90_percent():
         if entry["kind"] == "interval":
             assert entry["level"] == (0.9 if name.startswith("o5-") else 0.95), name
 
+
 def test_forest_plot_matches_the_figures():
     assert read_figures_hash(FOREST) == hashlib.sha256(FIGURES.read_bytes()).hexdigest()
+
 
 def test_first_closing_rule_is_cited_only_as_the_owners():
     for block in owner_rule_blocks(PAPER.read_text()):
         assert "(owner, 2026-11-17)" in block
+
 
 @pytest.mark.slow
 def test_figures_recompute_from_fresh_builds():
     fresh = compute_figures(paper_inputs())
     committed = json.loads(FIGURES.read_text())
     assert render_texts(fresh["figures"]) == render_texts(committed["figures"])
-    assert [r["tier"] for r in fresh["headline"]] == [r["tier"] for r in committed["headline"]]
+    assert [r["tier"] for r in fresh["headline"]] == [
+        r["tier"] for r in committed["headline"]
+    ]
 ```
 
 - [x] **Step 2: Run to verify they fail**
