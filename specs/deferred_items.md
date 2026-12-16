@@ -330,7 +330,9 @@ plan 11.
       `gpu_choice.py`'s chain-method strings are labels only, and the free-form
       `--label` makes matching a GPU type by label fragile. See
       `specs/plans/completed/11-ces-revisions.md`. Size: plan. Done when: the
-      stage that delivers O6 ticks.
+      stage that delivers O6 ticks. Amended 2026-12-16: Stage 10 now fits
+      independent supersector models with no GPU, so this item waits for the
+      stage that delivers the joint model, not for Stage 10.
 - [ ] Review Minor findings left open by plan 11's per-task reviews and by the
       whole-branch review that plan 13 ran (the owner ruled carry as one item,
       2026-11-15). None hurts a person today. In
@@ -526,6 +528,13 @@ The roadmap stays live.
       Done when: a findings file reports each supersector's posterior news
       share with intervals from a fit that meets Req 18, or the owner drops
       the item.
+      Promoted in part 2026-12-16: the owner unparked Stage 10 as one
+      independent model for each supersector, whose Exit carries this Done
+      when for each supersector. The joint model of the supersectors and
+      total nonfarm, with its common and cross-sector factors, stays parked
+      here. O7 needs it. Its Done when becomes: a findings file reports the
+      joint model's news shares with intervals from a fit that meets Req 18,
+      or the owner drops it.
 - [x] O12 of `specs/ces-revision-drivers-roadmap.md`: how revision size
       moves with BLS funding and staffing back to FY1979, from archived
       budget justifications keyed by hand, with their definition breaks.
