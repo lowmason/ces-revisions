@@ -79,6 +79,7 @@
 
 - **D1** (owner, plan review, 2026-12-16): approved the plan, the copy patch and every open-item default as written ("Approve all"). Applied in: Tasks 1-13.
 - **D2** (owner, 2026-12-16): corrected Task 5's SA rounding targets to 4/12 (monthly) and 74/12 (annual), from 8/12 and 122/12, after an outside review. `J − aJ` cancels the NSA rounding draw that J and aJ share. `derived` and the model do not change. Applied in: Task 5.
+- **D3** (owner, 2026-12-16): the shares test in Task 5 compares each revision's variance with its target within 4 Monte Carlo standard errors, with the simulated panel as the unit, over 1,000 panels in place of 50. It also asserts that the standard error is at most 1% of the target. The earlier `rel=0.03` was about one standard error for the annual cases (about 50 × 39 values), so a correct `derived` could fail it, and a looser fixed tolerance could pass a wrong one. Applied in: Task 5.
 
 ---
 
@@ -532,11 +533,20 @@ def test_simulated_panels_have_the_state_space_models_moments():
 
 @pytest.mark.parametrize("revision", ["s", "t", "b", "s_sa", "t_sa", "b_sa"])
 def test_each_shares_news_and_noise_variance_matches_simulation(revision):
-    panel = long_complete_panel(num_years=40)  # every month observed, an anchor every March
-    y = simulate_complete_panels(TRUTH, panel, 3, 50)
-    empirical = revision_variance(y, panel, revision)  # pooled over panels, centered
-    expected = news_variance(TRUTH, revision) + noise_variance(TRUTH, revision) + rounding_variance(revision)
-    assert empirical == pytest.approx(expected, rel=0.03)
+    # every month observed, an anchor every March
+    panel = long_complete_panel(num_years=40)
+    y = simulate_complete_panels(TRUTH, panel, 3, 1_000)
+    # (num_panels,): each panel's mean squared deviation from the pooled mean
+    per_panel = revision_variance(y, panel, revision)
+    empirical = per_panel.mean()
+    se = per_panel.std(ddof=1) / np.sqrt(per_panel.size)
+    expected = (
+        news_variance(TRUTH, revision)
+        + noise_variance(TRUTH, revision)
+        + rounding_variance(revision)
+    )
+    assert se <= 0.01 * expected  # the test can see an error of a few percent
+    assert abs(empirical - expected) <= 4 * se  # D3
 
 
 def test_adding_one_to_t_and_at_moves_only_the_nsa_annual_revision():
@@ -555,9 +565,9 @@ def test_adding_one_to_t_and_at_moves_only_the_nsa_annual_revision():
     assert (nsa_bumped - nsa).min() == pytest.approx(-12.0)
 ```
 
-`news_variance` and `noise_variance` in the test are the share's numerator and the rest of its denominator, read back from `derived(TRUTH)` and the share (`news = share × total`). `rounding_variance` is 4/12 for F→S and S→T and for their SA forms. It is 12 · 2/12 + 2/12 = 26/12 for the NSA annual form, and 2/12 + 12 · 2/12 + 12 · 4/12 = 74/12 for the SA annual form (D2). The SA forms are not larger, because `J − aJ` is the published SA change. The NSA rounding draw that J and aJ share cancels, so Var(J − aJ) = 2/12 + 4/12 − 2 · 2/12 = 2/12. The SA annual revision is the anchor difference less Σ(T − aT) less ΣaB. aB shares no rounding draw with any cell, so its whole 4/12 counts each month (the simulator draws it alone, at Task 4's 4/12). The test builds `revision_variance` from the cells: `S − F`, `T − S`, `(S − aS) − (F − aF)`, `(T − aT) − (S − aS)`, and `annual_revisions`. If a share's formula disagrees with the rows, the rows win: fix `derived` and record a Deviation (spec, Model and priors).
+`news_variance` and `noise_variance` in the test are the share's numerator and the rest of its denominator, read back from `derived(TRUTH)` and the share (`news = share × total`). `rounding_variance` is 4/12 for F→S and S→T and for their SA forms. It is 12 · 2/12 + 2/12 = 26/12 for the NSA annual form, and 2/12 + 12 · 2/12 + 12 · 4/12 = 74/12 for the SA annual form (D2). The SA forms are not larger, because `J − aJ` is the published SA change. The NSA rounding draw that J and aJ share cancels, so Var(J − aJ) = 2/12 + 4/12 − 2 · 2/12 = 2/12. The SA annual revision is the anchor difference less Σ(T − aT) less ΣaB. aB shares no rounding draw with any cell, so its whole 4/12 counts each month (the simulator draws it alone, at Task 4's 4/12). The test builds `revision_variance` from the cells: `S − F`, `T − S`, `(S − aS) − (F − aF)`, `(T − aT) − (S − aS)`, and `annual_revisions`. It returns one value for each panel: that panel's mean squared deviation from the mean over all panels. The panel is the unit of the Monte Carlo standard error (D3), because panels are independent but the revisions inside one panel are not. An anchor enters one annual revision with a plus sign and the next with a minus sign. If a share's formula disagrees with the rows, the rows win: fix `derived` and record a Deviation (spec, Model and priors). Before you touch `derived`, confirm that the miss is beyond 4 standard errors and that the rounding target matches the next paragraph.
 
-Why the targets matter: the shares in `derived` hold no rounding term, so only these targets carry the rounding. Targets of 8/12 (SA monthly) and 122/12 (SA annual) overstate the rounding variance by 4/12 a month and 48/12 a year. Where rounding is a visible part of a revision's variance, as in a small sector such as 10, the SA cases could then fail `rel=0.03` with a correct `derived`. The rule above would then push you to break `derived` to fit wrong targets. If an SA case fails, check its rounding target against this paragraph before you touch `derived`.
+Why the targets matter: the shares in `derived` hold no rounding term, so only these targets carry the rounding. Targets of 8/12 (SA monthly) and 122/12 (SA annual) overstate the rounding variance by 4/12 a month and 48/12 a year. Where rounding is a visible part of a revision's variance, as in a small sector such as 10, the SA cases could then fail with a correct `derived`. The rule above would then push you to break `derived` to fit wrong targets. If an SA case fails, check its rounding target against this paragraph before you touch `derived`.
 
 - [ ] **Step 2: Run the tests to see them fail**
 
