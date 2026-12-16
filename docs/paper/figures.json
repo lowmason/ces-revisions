@@ -1474,6 +1474,10 @@
       "kind": "text",
       "value": "Collection window (O1), Real budget authority (O11) and Birth\u2013death forecast size (O13)"
     },
+    "headline-uninformative-rows": {
+      "kind": "text",
+      "value": "O1 Collection window (NSA F\u2192T), O11 Real budget authority (SA F\u2192S) and O13 Birth\u2013death forecast size (Supersectors)"
+    },
     "o1-confidence": {
       "digits": 0,
       "kind": "percent",
@@ -5142,7 +5146,7 @@
     },
     "tier-definitions": {
       "kind": "text",
-      "value": "A row is tight when both ends of its interval lie within \u00b150% of the mean absolute revision of its own series. It is bounded when both ends lie within \u00b1100%. It is uninformative when either end lies beyond \u00b1100%. A bound exactly at a cut counts as inside it. A tight row also counts as bounded."
+      "value": "A row is tight when both ends of its interval lie within \u00b150% of the mean absolute revision of its own series. For the scale model's ratio rows, the percent is the distance from a ratio of one. It is bounded when both ends lie within \u00b1100%. It is uninformative when either end lies beyond \u00b1100%. A bound exactly at a cut counts as inside it. A tight row also counts as bounded."
     }
   },
   "headline": [

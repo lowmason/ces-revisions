@@ -297,6 +297,24 @@ def test_the_rows_that_exclude_zero_are_listed_in_order():
     }
 
 
+def test_the_uninformative_rows_are_listed_in_order_and_no_other_row_is():
+    text = headline_entries(sample_rows())["headline-uninformative-rows"]
+    assert text == {
+        "kind": "text",
+        "value": (
+            "O11 Actual FTE (SA F→S), O12 Actual FTE (SA F→T) "
+            "and O12 Real budget authority (SA F→T)"
+        ),
+    }
+    assert "Collection window" not in text["value"]
+    assert "NSA F→S" not in text["value"]
+
+
+def test_the_uninformative_row_list_is_none_when_every_row_is_inside():
+    entries = headline_entries(headline_rows([contrast(-1, 1)]))
+    assert entries["headline-uninformative-rows"]["value"] == "none"
+
+
 def test_the_excluding_zero_list_is_none_when_no_row_excludes_zero():
     entries = headline_entries(headline_rows([contrast(-1, 1)]))
     assert entries["headline-excluding-zero-rows"]["value"] == "none"
@@ -336,6 +354,7 @@ def test_the_definitions_are_built_from_the_constants(monkeypatch):
     assert text == (
         "A row is tight when both ends of its interval lie within ±50% "
         "of the mean absolute revision of its own series. "
+        "For the scale model's ratio rows, the percent is the distance from a ratio of one. "
         "It is bounded when both ends lie within ±100%. "
         "It is uninformative when either end lies beyond ±100%. "
         "A bound exactly at a cut counts as inside it. "

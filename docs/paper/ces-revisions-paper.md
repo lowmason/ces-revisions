@@ -11,16 +11,16 @@ Each result is an association, never a cause.
 
 The headline table has <!-- BEGIN FIGURE headline-row-count -->53<!-- END FIGURE headline-row-count --> rows.
 Each row gives one driver's interval in percent of that row's own mean absolute revision.
+For the scale model's ratio rows, the percent is the distance from a ratio of one.
 For <!-- BEGIN FIGURE headline-bounded-count -->50<!-- END FIGURE headline-bounded-count --> of the <!-- BEGIN FIGURE headline-row-count -->53<!-- END FIGURE headline-row-count --> rows, both ends lie within ±<!-- BEGIN FIGURE headline-bounded-cut -->100%<!-- END FIGURE headline-bounded-cut --> of that mean.
 So the data rule out an association as large as a typical revision.
 For <!-- BEGIN FIGURE headline-tight-count -->34<!-- END FIGURE headline-tight-count --> rows, both ends lie within ±<!-- BEGIN FIGURE headline-tight-cut -->50%<!-- END FIGURE headline-tight-cut -->.
 So the data also rule out an association half that size.
 
-The data do not rule out a large association for every driver.
-These drivers have at least one row whose interval reaches beyond the outer cut: <!-- BEGIN FIGURE headline-uninformative-drivers -->Collection window (O1), Real budget authority (O11) and Birth–death forecast size (O13)<!-- END FIGURE headline-uninformative-drivers -->.
+The data do not rule out a large association for every row.
+These rows have an interval beyond the outer cut: <!-- BEGIN FIGURE headline-uninformative-rows -->O1 Collection window (NSA F→T), O11 Real budget authority (SA F→S) and O13 Birth–death forecast size (Supersectors)<!-- END FIGURE headline-uninformative-rows -->.
 For those rows the paper claims nothing beyond "the data cannot say".
 The headline table lists every row, and its last column names each row's grade.
-The paper has no generated list of the rows beyond the outer cut, only of their drivers.
 
 The one exception is O12, the long-span funding association.
 Here "exception" means three things.
@@ -50,6 +50,7 @@ The claim is a bounded null.
 The paper does not show that these drivers have no effect.
 It shows how large an effect the public data can still allow.
 The intervals are the contribution.
+The drivers with at least one row beyond the outer cut are <!-- BEGIN FIGURE headline-uninformative-drivers -->Collection window (O1), Real budget authority (O11) and Birth–death forecast size (O13)<!-- END FIGURE headline-uninformative-drivers -->.
 
 <!-- outcome O16 -->
 
@@ -121,7 +122,7 @@ A row that excludes zero is marked in the table and in the figure.
 
 ### 2.1 Grading the bounds
 
-<!-- BEGIN FIGURE tier-definitions -->A row is tight when both ends of its interval lie within ±50% of the mean absolute revision of its own series. It is bounded when both ends lie within ±100%. It is uninformative when either end lies beyond ±100%. A bound exactly at a cut counts as inside it. A tight row also counts as bounded.<!-- END FIGURE tier-definitions -->
+<!-- BEGIN FIGURE tier-definitions -->A row is tight when both ends of its interval lie within ±50% of the mean absolute revision of its own series. For the scale model's ratio rows, the percent is the distance from a ratio of one. It is bounded when both ends lie within ±100%. It is uninformative when either end lies beyond ±100%. A bound exactly at a cut counts as inside it. A tight row also counts as bounded.<!-- END FIGURE tier-definitions -->
 
 The cuts were fixed before any headline number was computed.
 The paper's sentence for each row follows its grade and says no more.
@@ -219,7 +220,8 @@ The two RSE definitions are not harmonized across their break, so no fit splices
 
 **Samples.**
 Each fit uses the months its outcome allows.
-The pandemic months from March 2020 to December 2021 and the lapse-delayed releases stay out of the main fits.
+The pandemic months from March 2020 to December 2021 stay out of the main fits.
+The lapse-delayed releases stay out of the other fits, but the O1 main-period fits keep them with an indicator.
 The collection chain starts in 1979 or 2003 as each section says.
 The scale model uses 2003 on.
 O12 stops at fiscal year <!-- BEGIN FIGURE o12-last-year -->FY2025<!-- END FIGURE o12-last-year -->, because a later year has too few months.
@@ -581,8 +583,8 @@ The grading gives these rows: <!-- BEGIN FIGURE o14-tiers -->eleven tight and on
 The data detect no within-sector link of coverage to revision size.
 Some RSE spans exclude zero, with a higher RSE going with larger revisions.
 Each RSE regime has few benchmark years as clusters, so CR1 errors can understate the interval.
-The level-RSE link rests on one supersector, and without mining and logging the contrast falls to about zero.
-For SA F→T, the change-RSE intervals include zero without the benchmark-affected months.
+Stage 6 reports that the level-RSE link rests on one supersector, mining and logging.
+Stage 6 also reports a refit of the change-RSE fits without the benchmark-affected months, in which the SA F→T row does not hold.
 Stage 6 notes that part of the RSE link is built in.
 The paper does not read it as a cause.
 

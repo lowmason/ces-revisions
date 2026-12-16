@@ -208,6 +208,7 @@ def tier_definitions() -> str:
     return (
         f"A row is tight when both ends of its interval lie within ±{tight}% "
         "of the mean absolute revision of its own series. "
+        "For the scale model's ratio rows, the percent is the distance from a ratio of one. "
         f"It is bounded when both ends lie within ±{bounded}%. "
         f"It is uninformative when either end lies beyond ±{bounded}%. "
         "A bound exactly at a cut counts as inside it. "
@@ -238,6 +239,11 @@ def headline_entries(rows: list[HeadlineRow]) -> dict[str, dict]:
         for row in rows
         if row.excludes_zero
     ]
+    uninformative_rows = [
+        f"{row.outcome} {row.driver} ({row.series})"
+        for row in rows
+        if row.tier == "uninformative"
+    ]
     entries: dict[str, dict] = {
         "headline-table": _table(rows),
         "headline-table-note": {"kind": "text", "value": LEFT_OUT_NOTE},
@@ -248,6 +254,10 @@ def headline_entries(rows: list[HeadlineRow]) -> dict[str, dict]:
         "headline-uninformative-drivers": {
             "kind": "text",
             "value": _joined(uninformative),
+        },
+        "headline-uninformative-rows": {
+            "kind": "text",
+            "value": _joined(uninformative_rows),
         },
         "headline-excluding-zero-rows": {"kind": "text", "value": _joined(excluding)},
         "tier-definitions": {"kind": "text", "value": tier_definitions()},
