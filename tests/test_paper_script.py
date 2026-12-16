@@ -562,3 +562,28 @@ def test_forest_colors_are_distinct():
         if str(c.get_gid()).startswith("intervals")
     }
     assert colors["intervals-hold-zero"] != colors["intervals-exclude-zero"]
+
+
+def test_render_names_each_span_the_json_lacks_when_nothing_is_unused(tmp_path, capsys):
+    paper = tmp_path / "p.md"
+    data = tmp_path / "f.json"
+    text = (
+        "<!-- BEGIN FIGURE m1 -->x<!-- END FIGURE m1 -->"
+        "<!-- BEGIN FIGURE m2 -->x<!-- END FIGURE m2 -->\n"
+    )
+    paper.write_text(text)
+    write_json(data, {})
+    assert paper_script.render(paper, data) == 1
+    err = capsys.readouterr().err
+    assert "m1" in err and "m2" in err
+    assert paper.read_text() == text
+
+
+def test_render_leaves_the_figures_file_as_it_was(tmp_path):
+    paper = tmp_path / "p.md"
+    data = tmp_path / "f.json"
+    paper.write_text(SPAN)
+    write_json(data, {"a": {"kind": "count", "value": 7}})
+    before = data.read_bytes()
+    assert paper_script.render(paper, data) == 0
+    assert data.read_bytes() == before
