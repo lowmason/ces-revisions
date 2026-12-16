@@ -576,6 +576,8 @@ def test_render_names_each_span_the_json_lacks_when_nothing_is_unused(tmp_path, 
     assert paper_script.render(paper, data) == 1
     err = capsys.readouterr().err
     assert "m1" in err and "m2" in err
+    # the refusal is the render's own, not the replacer's: one line for each span
+    assert len(err.splitlines()) == 2
     assert paper.read_text() == text
 
 
