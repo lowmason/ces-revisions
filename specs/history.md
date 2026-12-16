@@ -189,3 +189,16 @@ Differences from the design:
 
 Closed earlier deferred items:
 - "The `birth_death_forecast_vs_realized` row quotes the 2011 article's \"approximately 12,000 below\" against Exhibit 6's +10" (deferred by 18-ces-revision-drivers-stage-5).
+
+## 22-ces-revision-drivers-stage-8 — 2026-12-16
+Plan: specs/plans/completed/22-ces-revision-drivers-stage-8.md · Spec: specs/completed/ces-revision-drivers-stage-8.md (retired) · Roadmap: specs/ces-revision-drivers-roadmap.md, Stage 8
+
+Differences from the design:
+- Ruling (Task 4): (unclear) Task 4 O9 counts of rows outside [0,1] cover ALL rows incl. sector 00 (plan test compares to all rows; spec line 125 gives no scope for the counts) — keeps the plan's reading, medians stay supersector-only per spec — the paper's O9 text (Task 11) must say the counts include the total-nonfarm rows; if wrong, counts differ by 2 of 27.
+- Ruling (Task 8): spec line 157 'the abstract names O12 as the exception in words' — on real data no O12 row is uninformative, so the generated uninformative list names O1, O11, O13 drivers; the abstract names O12 as the exception because its intervals exclude zero (31 of 32), via the generated excluding-zero count/list, not as an uninformative row (spec line 85: 'O12 is reported as the exception, with its span...') — a reader could misread 'exception' as 'unbounded'; Task 11's prose must say what the exception is.
+- Deviation (Task 9): the forest plot's axis label is wrapped to three lines. Source: plan, Task 9.
+- Deviation (Task 11): the abstract lists the uninformative rows through the new generated `headline-uninformative-rows` figure, not drivers only. Source: plan, Task 11.
+- Deferred: 6 items. Source: specs/deferred_items.md, § 22-ces-revision-drivers-stage-8.
+
+Closed earlier deferred items:
+- "Parked Stage 24, report (`specs/completed/ces-revisions-roadmap.md`," (deferred by ces-revisions-roadmap).
