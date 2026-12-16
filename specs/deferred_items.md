@@ -126,6 +126,10 @@ plan 11.
       noise and reconciliation. Covered by O6 in the Track B Ranked list.
       Size: plan. Done when: the stage of
       `specs/ces-revision-drivers-roadmap.md` that delivers O6 ticks.
+      Note (2026-12-16, Stage 10 spec): Stage 10 fits each supersector
+      alone, with no common or cross-sector factor, so it covers none of
+      this item. It waits for the joint model item under
+      § ces-revision-drivers-roadmap — 2026-12-13.
 - [ ] Parked Stage 8, benchmark anchors, wedge, post-March recursion and
       mature horizon in the model (`specs/completed/ces-revisions-roadmap.md`,
       parked 2026-11-15 by the outcome-first reset). Enters the preliminary
@@ -134,12 +138,23 @@ plan 11.
       reconstruction error, and right-censored M. Covered by O6. Size: design.
       Done when: the stage of `specs/ces-revision-drivers-roadmap.md` that
       delivers O6 ticks.
+      Note (2026-12-16, Stage 10 spec): Stage 10 covers only the final
+      benchmark as each supersector's March anchor. The rank-one wedge
+      vector, the post-March recursion, M and the preliminary benchmark wait
+      for the joint model item under § ces-revision-drivers-roadmap —
+      2026-12-13, and § ces-revision-drivers-stage-10 — 2026-12-16 holds
+      them for the supersector models.
 - [ ] Parked Stage 9, joint NSA/SA measurement and the model-based seasonal
       decomposition (`specs/completed/ces-revisions-roadmap.md`, parked
       2026-11-15 by the outcome-first reset). Adds the SA vintages through one
       mature seasonal component (spec Req 9, channel (a)). Covered by O6, and
       O9 is its descriptive counterpart. Size: plan. Done when: the stage of
       `specs/ces-revision-drivers-roadmap.md` that delivers O6 ticks.
+      Note (2026-12-16, Stage 10 spec): Stage 10 covers channel (a) for
+      each supersector alone, through the published adjustment and
+      seasonal-factor news at F, S, T and B. The joint model's part waits
+      for the joint model item under § ces-revision-drivers-roadmap —
+      2026-12-13.
 - [ ] Parked Stage 10, Student-t news, noise and process innovations
       (`specs/completed/ces-revisions-roadmap.md`, parked 2026-11-15 by the
       outcome-first reset). Comparator (1) of spec Req 8. Covered by O7. Size:
@@ -659,3 +674,25 @@ The roadmap stays live.
       that the interval stops just below zero. Kept by design at Task 1. Size:
       quick-fix. Revisit if: a rendered span in the paper shows an interval
       end of `0.000` whose figure in `docs/paper/figures.json` is negative.
+
+## ces-revision-drivers-stage-10 — 2026-12-16
+
+What the Stage 10 spec (`specs/ces-revision-drivers-stage-10.md`) leaves out
+of its independent supersector models. Each needs the owner's yes to start.
+- [ ] The M stage, the post-March recursion and the B→M transition in the
+      supersector models (Req 2 and Req 10 of `specs/completed/ces-revisions.md`).
+      Stage 10 reports F→S, S→T and T→B only (owner, 2026-12-16, D2).
+      `src/ces_revisions/operators/post_march.py` and
+      `docs/decisions/link-relatives.md` hold the operator. Size: design.
+      Done when: a findings file reports the B→M news share for each
+      supersector from fits that meet Req 18, or the owner drops the item.
+- [ ] The exact rank-one wedge (11 lag states per sector) in the supersector
+      models. Stage 10 enters the final benchmark as a March anchor, because
+      with M out the benchmark months add only rounding (owner, 2026-12-16,
+      D3). The wedge matters once M enters. Size: plan. Done when: the item
+      above ticks with the wedge inside it, or the owner drops the item.
+- [ ] The preliminary benchmark as an auxiliary observation of the March
+      discrepancy (Req 10). `data/annual/panel/benchmarks.parquet` holds it
+      for total nonfarm only (sector `00`), so no supersector model can use
+      it. Size: design. Revisit if: a source of preliminary benchmark
+      revisions by supersector is found and committed under CLAUDE.md's rules.
