@@ -3,6 +3,7 @@ import json
 import subprocess
 import sys
 from pathlib import Path
+from types import SimpleNamespace
 
 import numpy as np
 import paper as paper_script
@@ -589,3 +590,18 @@ def test_render_leaves_the_figures_file_as_it_was(tmp_path):
     before = data.read_bytes()
     assert paper_script.render(paper, data) == 0
     assert data.read_bytes() == before
+
+
+def test_a_collection_rate_stop_keeps_only_the_not_accepted_lines(monkeypatch):
+    def printing_check(rates):
+        print("2012 copy: 300 compared, 1 differ, 0 only in the copy")
+        print("C1 2012-06 copy: 64.6 against LABSTAT 72.9, not accepted")
+        print("C2 2013-01 copy: 60.0 against LABSTAT 60.4, accepted")
+        return 1
+
+    monkeypatch.setattr(paper_script.first_closing, "check_rates", printing_check)
+    messages = paper_script._rates_stops(SimpleNamespace(collection_rates=None))
+    assert messages == [
+        paper_script.RATES_STOP,
+        "C1 2012-06 copy: 64.6 against LABSTAT 72.9, not accepted",
+    ]
