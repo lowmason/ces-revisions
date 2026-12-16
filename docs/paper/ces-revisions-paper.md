@@ -393,7 +393,7 @@ The span of a row runs from the lowest bound to the highest bound of its two int
 
 Every interval contains zero.
 The grading gives these rows: <!-- BEGIN FIGURE o11-tiers -->four tight, three bounded and one uninformative rows<!-- END FIGURE o11-tiers -->.
-The tier span above names the row beyond the outer cut.
+The tier span above counts the row beyond the outer cut. The headline table names it.
 Conjecture: budget and trend move together in a short span, so the trend takes much of the budget's variation.
 The full fits are below.
 
