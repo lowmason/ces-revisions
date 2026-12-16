@@ -1,5 +1,7 @@
 # Stage 8 Paper Implementation Plan
 
+**Status: COMPLETE (2026-12-16)** — executed via subagent-driven-development; deferred items in specs/deferred_items.md, or specs/completed/deferred_items.md once archived
+
 > **For agentic workers:** REQUIRED SUB-SKILL: implement this plan task-by-task via subagent-driven-development (the default) — or executing-plans when your human partner chose inline execution at the handoff. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 > Roadmap: specs/ces-revision-drivers-roadmap.md, Stage 8
@@ -151,7 +153,7 @@ Figure entries (the `figures` object of `figures.json`). Names are lowercase wit
   - `replace_figures(document: str, texts: dict[str, str]) -> str` — `ValueError` naming the span if a `BEGIN FIGURE` has no matching `END`, or a span's name is not in `texts`.
   - `unused_figures(document: str, texts: dict[str, str]) -> list[str]` — sorted names in `texts` that no span quotes.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```python
 def test_format_number_uses_true_minus_and_separators():
@@ -188,19 +190,19 @@ def test_unused_figures():
 
 `format_number` rounds with Python's `format` (`f"{value:,.{digits}f}"`) for every entry.
 
-- [ ] **Step 2: Run to verify they fail**
+- [x] **Step 2: Run to verify they fail**
 
 Run: `uv run pytest tests/test_paper_render.py -v`
 Expected: FAIL with `ModuleNotFoundError: No module named 'ces_revisions.paper'`
 
-- [ ] **Step 3: Implement the functions in `src/ces_revisions/paper/render.py`**
+- [x] **Step 3: Implement the functions in `src/ces_revisions/paper/render.py`**
 
-- [ ] **Step 4: Run to verify they pass**
+- [x] **Step 4: Run to verify they pass**
 
 Run: `uv run pytest tests/test_paper_render.py -v && uv run ruff check src/ces_revisions/paper tests/test_paper_render.py`
 Expected: all PASS, `All checks passed!`
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add src/ces_revisions/paper tests/test_paper_render.py
@@ -226,11 +228,11 @@ git commit -m "feat(paper): add the figure-span renderer"
   - `scale_model_figures(inputs: PaperInputs) -> OutcomeFigures` — for each series directory (`nsa-f_s`, `nsa-f_t`, `sa-f_s`, `sa-f_t`): the point is the mean of `scale_ratio` in `summary.csv`, the interval is `exp(7 × eti95)` of `estimates.beta` in `fit-beta<sd>.json`, where `<sd>` is `DEFAULT_PRIORS.beta_sd` written as in the file name (`0.1`). Raise `ValueError` naming the series if its `sensitivity.json` entry has `passed` false. Contrasts: four rows, outcome `"O1 scale model"`, unit ratio, `mean_abs` None, sample 2003 on (from `first_month` in the fit JSON).
   - `tests/paper_data.py`: `paper_inputs() -> PaperInputs`, cached, built from `tests/vintage_data.py` and `tests/annual_data.py` frames and the committed files. The sample-coverage path needs `panel` unfiltered here (Task 6 filters it).
 
-- [ ] **Step 1: Add `accounting_decomposition()` to `tests/vintage_data.py`**
+- [x] **Step 1: Add `accounting_decomposition()` to `tests/vintage_data.py`**
 
 `@cache` function returning `accounting.decomposition(identity_terms())`, as `VintageBuild.accounting_decomposition` is built.
 
-- [ ] **Step 2: Write the failing tests**
+- [x] **Step 2: Write the failing tests**
 
 ```python
 def test_scale_model_matches_the_committed_report():
@@ -262,19 +264,19 @@ def test_o1_matches_days_regression():
 
 `committed_inputs_without_panels()` is a test helper in `tests/test_paper_figures.py` that builds `PaperInputs` with empty frames and the committed JSON paths, so the scale-model and news-share tests stay fast. `matching` picks the contrast whose `series` is `f"{status} {arrow}"`.
 
-- [ ] **Step 3: Run to verify they fail**
+- [x] **Step 3: Run to verify they fail**
 
 Run: `uv run pytest tests/test_paper_figures.py -v -m "slow or not slow"`
 Expected: FAIL with `ImportError` on `ces_revisions.paper.figures`
 
-- [ ] **Step 4: Implement `load_inputs`, `input_paths`, `o1_figures`, `scale_model_figures` and `tests/paper_data.py`**
+- [x] **Step 4: Implement `load_inputs`, `input_paths`, `o1_figures`, `scale_model_figures` and `tests/paper_data.py`**
 
-- [ ] **Step 5: Run to verify they pass**
+- [x] **Step 5: Run to verify they pass**
 
 Run: `uv run pytest tests/test_paper_figures.py -v -m "slow or not slow"`
 Expected: all PASS
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add src/ces_revisions/paper/figures.py tests/paper_data.py tests/vintage_data.py tests/test_paper_figures.py
@@ -298,7 +300,7 @@ git commit -m "feat(paper): compute the O1 and scale-model figures"
   - Denominator for O3b and O4: mean `absolute_revision` over `revision_sample(...)` rows with `period == MAIN` for the series.
   - The contrast sizes (`WINDOW_CONTRAST_DAYS`, `RATE_CONTRAST_POINTS`) are figures.
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 ```python
 @pytest.mark.slow
@@ -319,19 +321,19 @@ def test_collection_chain_matches_first_closing():
 
 `entry_interval(figures, prefix)` returns `(low, high)` of the one interval entry whose name starts with the prefix and ends with `-interval`.
 
-- [ ] **Step 2: Run to verify it fails**
+- [x] **Step 2: Run to verify it fails**
 
 Run: `uv run pytest tests/test_paper_figures.py::test_collection_chain_matches_first_closing -v`
 Expected: FAIL with `ImportError` on `collection_chain_figures`
 
-- [ ] **Step 3: Implement `collection_chain_figures`**
+- [x] **Step 3: Implement `collection_chain_figures`**
 
-- [ ] **Step 4: Run to verify it passes**
+- [x] **Step 4: Run to verify it passes**
 
 Run: `uv run pytest tests/test_paper_figures.py::test_collection_chain_matches_first_closing -v`
 Expected: PASS
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add src/ces_revisions/paper/figures.py tests/test_paper_figures.py
@@ -352,7 +354,7 @@ git commit -m "feat(paper): compute the collection-chain figures (O3, O4)"
   - `news_share_figures(inputs: PaperInputs) -> OutcomeFigures` — `share_s` and `share_t`: median as `number`, interval as `interval` with `level` = `news_shares["interval_prob"]`, plus that level as a `percent` figure. No contrasts.
   - `seasonal_share_figures(inputs: PaperInputs) -> OutcomeFigures` — the median `share_adjustment` of the supersector rows (sector not `"00"`) for each transition and regime, and for each share column the count of rows below 0 and above 1. Values are never clipped. No contrasts.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```python
 def test_news_shares_are_90_percent_intervals():
@@ -375,19 +377,19 @@ def test_seasonal_shares_match_the_stage_and_are_not_clipped():
 
 The O5 entry names in the test are the names this task fixes. Pick the O9 names in the same style, and make the test read the total count the entry names expose.
 
-- [ ] **Step 2: Run to verify they fail**
+- [x] **Step 2: Run to verify they fail**
 
 Run: `uv run pytest tests/test_paper_figures.py -k "news_shares or seasonal_shares" -v -m "slow or not slow"`
 Expected: FAIL with `ImportError`
 
-- [ ] **Step 3: Implement both functions**
+- [x] **Step 3: Implement both functions**
 
-- [ ] **Step 4: Run to verify they pass**
+- [x] **Step 4: Run to verify they pass**
 
 Run: same command
 Expected: PASS
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add src/ces_revisions/paper/figures.py tests/test_paper_figures.py
@@ -409,7 +411,7 @@ git commit -m "feat(paper): compute the news-share and seasonal-share figures"
   - O12: the 32 fits, the spans, the 16 bridge fits, and the count of the 32 intervals that exclude zero. Sixteen contrasts (four covariates, four series), outcome `"O12"`, unit percentage points. Denominator: mean `revision_percent` over rows with `sample == "main"` and fiscal year from `FIRST_YEAR` to `LAST_FIT_YEAR`.
   - The contrast sizes are figures: 10% less (from the factor `log(0.9)`) and 100 fewer FTE.
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 ```python
 @pytest.mark.slow
@@ -427,19 +429,19 @@ def test_funding_figures_match_both_stages():
 
 `expected_excluding_zero` is counted in the test from the recomputed long fits as rows with `contrast_low > 0 or contrast_high < 0`.
 
-- [ ] **Step 2: Run to verify it fails**
+- [x] **Step 2: Run to verify it fails**
 
 Run: `uv run pytest tests/test_paper_figures.py::test_funding_figures_match_both_stages -v`
 Expected: FAIL with `ImportError`
 
-- [ ] **Step 3: Implement `funding_figures`**
+- [x] **Step 3: Implement `funding_figures`**
 
-- [ ] **Step 4: Run to verify it passes**
+- [x] **Step 4: Run to verify it passes**
 
 Run: same command
 Expected: PASS
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add src/ces_revisions/paper/figures.py tests/test_paper_figures.py
@@ -461,7 +463,7 @@ git commit -m "feat(paper): compute the funding and staffing figures (O11, O12)"
   - `sample_coverage_figures(inputs: PaperInputs) -> OutcomeFigures` — filter `inputs.panel` as `scripts/sample_coverage.py` `report()` does (`source == "cesvinall"`, `measure == "level"`, `release_stage == "F"`) before `revision_sample`. The within fits, their spans, and the across fits (appendix only). Twelve contrasts (coverage, RSE level, RSE change, four series each), outcome `"O14"`, unit percentage points, from `ruled_out` (within only). The coverage contrast is written for 10 points *less* coverage: `low = −span.high`, `high = −span.low`. The RSE contrasts keep their direction (0.1 point more RSE). Denominator: mean `abs(revision)` over `fit_frame(sample, covariates, covariate)` for the series.
   - The contrast units (`FORECAST_UNIT`, `CONTRAST_UNIT`) are figures.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```python
 @pytest.mark.slow
@@ -484,19 +486,19 @@ def test_coverage_contrast_is_turned_to_less_coverage():
         assert c.mean_n == c.fit_n and c.mean_clusters == c.fit_clusters
 ```
 
-- [ ] **Step 2: Run to verify they fail**
+- [x] **Step 2: Run to verify they fail**
 
 Run: `uv run pytest tests/test_paper_figures.py -k "birth_death or coverage" -v`
 Expected: FAIL with `ImportError`
 
-- [ ] **Step 3: Implement both functions**
+- [x] **Step 3: Implement both functions**
 
-- [ ] **Step 4: Run to verify they pass**
+- [x] **Step 4: Run to verify they pass**
 
 Run: same command
 Expected: PASS
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add src/ces_revisions/paper/figures.py tests/test_paper_figures.py
@@ -514,7 +516,7 @@ git commit -m "feat(paper): compute the birth-death and sample-coverage figures 
 **Interfaces:**
 - Produces: `review_figures(inputs: PaperInputs) -> OutcomeFigures` — counts from `inputs.review_text`, outside code fences: the gap-table rows (the one table under `## Gap table`), the rows whose text holds `../specs/findings/`, and the bibliography entries (lines starting `- ` under the three h3 groups of `## Annotated bibliography`). No contrasts. The parser is the package's own; it does not import `tests/review_document.py`.
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 ```python
 def test_review_counts_agree_with_the_review_tests():
@@ -529,19 +531,19 @@ def test_review_counts_agree_with_the_review_tests():
 
 On the review of 2026-12-15 these are 17, 8 and 50.
 
-- [ ] **Step 2: Run to verify it fails**
+- [x] **Step 2: Run to verify it fails**
 
 Run: `uv run pytest tests/test_paper_figures.py::test_review_counts_agree_with_the_review_tests -v`
 Expected: FAIL with `ImportError`
 
-- [ ] **Step 3: Implement `review_figures`**
+- [x] **Step 3: Implement `review_figures`**
 
-- [ ] **Step 4: Run to verify it passes**
+- [x] **Step 4: Run to verify it passes**
 
 Run: same command
 Expected: PASS
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add src/ces_revisions/paper/figures.py tests/test_paper_figures.py
@@ -570,7 +572,7 @@ git commit -m "feat(paper): count the review's gap rows and bibliography (O15)"
   - The table note lists the rows left out and why: O3a measures C1, O13's total-private slope is built in by accounting, O5 and O9 are decompositions.
 - Produces in `figures.py`: `compute_figures(inputs: PaperInputs) -> dict` — `{"figures": {...}, "headline": [asdict(row) ...]}`, all outcome entries merged (a duplicate name raises), plus `headline_entries`. No `inputs` key: the script adds it.
 
-- [ ] **Step 1: Write the failing tests (fast, synthetic contrasts)**
+- [x] **Step 1: Write the failing tests (fast, synthetic contrasts)**
 
 ```python
 def contrast(low, high, mean=10.0, unit="thousands", n=(5, 5), clusters=(3, 3)):
@@ -603,19 +605,19 @@ def test_counts_and_lists():
 
 And one slow test in `tests/test_paper_figures.py`: `compute_figures(paper_inputs())` has 53 headline rows (4 O1, 4 scale model, 4 O3b, 4 O4, 8 O11, 16 O12, 1 O13, 12 O14), and every tier is in `TIERS`.
 
-- [ ] **Step 2: Run to verify they fail**
+- [x] **Step 2: Run to verify they fail**
 
 Run: `uv run pytest tests/test_paper_headline.py -v`
 Expected: FAIL with `ModuleNotFoundError` on `ces_revisions.paper.headline`
 
-- [ ] **Step 3: Implement `headline.py` and `compute_figures`**
+- [x] **Step 3: Implement `headline.py` and `compute_figures`**
 
-- [ ] **Step 4: Run to verify they pass**
+- [x] **Step 4: Run to verify they pass**
 
 Run: `uv run pytest tests/test_paper_headline.py -v && uv run pytest tests/test_paper_figures.py -v -m slow`
 Expected: all PASS
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add src/ces_revisions/paper/headline.py src/ces_revisions/paper/figures.py tests/test_paper_headline.py tests/test_paper_figures.py
@@ -640,7 +642,7 @@ git commit -m "feat(paper): grade the headline rows against their own mean revis
     - `render(paper: Path = PAPER, figures_path: Path = FIGURES) -> int` — reads the JSON, renders, exits 1 naming any span the JSON lacks or any unused figure, else rewrites the paper. Prints `render: <n> spans`.
     - `main(argv: list[str] | None = None) -> int` with subcommands `figures` and `render`.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```python
 def test_render_refuses_a_missing_and_an_unused_figure(tmp_path):
@@ -669,24 +671,26 @@ def test_forest_carries_the_figures_hash(tmp_path):
 
 Import the script as `import paper as paper_script` (`pythonpath = ["scripts"]`).
 
-- [ ] **Step 2: Run to verify they fail**
+- [x] **Step 2: Run to verify they fail**
 
 Run: `uv run pytest tests/test_paper_script.py -v`
 Expected: FAIL with `ModuleNotFoundError: No module named 'paper'`
 
-- [ ] **Step 3: Implement `forest.py` and `scripts/paper.py`**
+- [x] **Step 3: Implement `forest.py` and `scripts/paper.py`**
 
-- [ ] **Step 4: Run to verify they pass**
+> Deviation: the forest plot's axis label is wrapped to three lines (commit e5368aa), found at the final review.
+
+- [x] **Step 4: Run to verify they pass**
 
 Run: `uv run pytest tests/test_paper_script.py -v && uv run ruff check scripts/paper.py src/ces_revisions/paper`
 Expected: all PASS, `All checks passed!`
 
-- [ ] **Step 5: Run the real computation**
+- [x] **Step 5: Run the real computation**
 
 Run: `uv run python scripts/vintage_sources.py build && uv run python scripts/annual_sources.py build && uv run python scripts/paper.py figures`
 Expected: `figures: 53 headline rows, <n> figures`, and `docs/paper/figures.json` and `docs/paper/forest.png` exist. Look at the PNG: 53 intervals, two bands.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add src/ces_revisions/paper/forest.py scripts/paper.py tests/test_paper_script.py docs/paper/figures.json docs/paper/forest.png
@@ -709,7 +713,7 @@ git commit -m "feat(paper): add the figures and render commands and the forest p
   - `outcome_comments(text: str) -> set[str]` — the names in `<!-- outcome O1 -->` comments.
   - `owner_rule_blocks(text: str) -> list[str]` — paragraphs that mention both "first closing" and "week before".
 
-- [ ] **Step 1: Write the failing tests on toy documents**
+- [x] **Step 1: Write the failing tests on toy documents**
 
 ```python
 CLEAN = """## 2. Introduction
@@ -737,19 +741,19 @@ def test_tier_words_outside_spans_are_caught(line):
     assert tier_word_misuse(line + "\n")
 ```
 
-- [ ] **Step 2: Run to verify they fail**
+- [x] **Step 2: Run to verify they fail**
 
 Run: `uv run pytest tests/test_paper_document.py -v`
 Expected: FAIL with `ModuleNotFoundError: No module named 'paper_document'`
 
-- [ ] **Step 3: Implement `tests/paper_document.py`**
+- [x] **Step 3: Implement `tests/paper_document.py`**
 
-- [ ] **Step 4: Run to verify they pass**
+- [x] **Step 4: Run to verify they pass**
 
 Run: `uv run pytest tests/test_paper_document.py -v`
 Expected: all PASS
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add tests/paper_document.py tests/test_paper_document.py
@@ -784,7 +788,7 @@ The prose is the builder's, under the spec's anti-goals and the plain-technical-
 
 Every result is called an association in OLS fits or a posterior under one model where it is stated.
 
-- [ ] **Step 1: Write the failing tests in `tests/test_paper.py`**
+- [x] **Step 1: Write the failing tests in `tests/test_paper.py`**
 
 ```python
 OUTCOMES = {"O1", "O3", "O4", "O5", "O9", "O11", "O12", "O13", "O14", "O15"}
@@ -825,35 +829,37 @@ def test_figures_recompute_from_fresh_builds():
     assert [r["tier"] for r in fresh["headline"]] == [r["tier"] for r in committed["headline"]]
 ```
 
-- [ ] **Step 2: Run to verify they fail**
+- [x] **Step 2: Run to verify they fail**
 
 Run: `uv run pytest tests/test_paper.py -v -m "slow or not slow"`
 Expected: FAIL: the paper file does not exist
 
-- [ ] **Step 3: Write `docs/paper/ces-revisions-paper.md`**
+- [x] **Step 3: Write `docs/paper/ces-revisions-paper.md`**
+
+> Deviation: the abstract lists the uninformative rows through the generated `headline-uninformative-rows` figure, added in the final review (053e1aa), where the plan's abstract named drivers only.
 
 Write the sections above with empty spans (`<!-- BEGIN FIGURE name --><!-- END FIGURE name -->`) for every figure in `figures.json`.
 
-- [ ] **Step 4: Fill the spans**
+- [x] **Step 4: Fill the spans**
 
 Run: `uv run python scripts/paper.py render`
 Expected: `render: <n> spans`, exit 0. If it names an unused figure, either quote it or drop it from `compute_figures` (and rerun `figures`).
 
-- [ ] **Step 5: Run the paper's tests and the format check**
+- [x] **Step 5: Run the paper's tests and the format check**
 
 Run: `uv run pytest tests/test_paper.py -v -m "slow or not slow" && uv run ruff format --check docs/paper/ces-revisions-paper.md`
 Expected: all PASS, `1 file already formatted`
 
-- [ ] **Step 6: Read the paper against the spec's anti-goals**
+- [x] **Step 6: Read the paper against the spec's anti-goals**
 
 Check by reading: no sentence claims more than its row's tier; no causal reading; each section's tier words are inside its `<outcome>-tiers` span; O12 is named the exception in the abstract.
 
-- [ ] **Step 7: Run the whole suite**
+- [x] **Step 7: Run the whole suite**
 
 Run: `uv run pytest -m "not network" && uv run ruff check && uv run ruff format --check`
 Expected: all PASS
 
-- [ ] **Step 8: Commit**
+- [x] **Step 8: Commit**
 
 ```bash
 git add docs/paper tests/test_paper.py
@@ -867,19 +873,23 @@ git commit -m "docs(paper): write the Stage 8 report as a technical paper"
 **Files:**
 - Modify: `CLAUDE.md` (through `specs/plans/22-copy.patch`)
 
-- [ ] **Step 1: Check and apply the copy patch**
+- [x] **Step 1: Check and apply the copy patch**
 
 Run: `git apply --check specs/plans/22-copy.patch && git apply specs/plans/22-copy.patch`
 Expected: no output. If the check fails, stop: the patch is re-cut against the current tree and approved before going on.
 
-- [ ] **Step 2: Check the format**
+- [x] **Step 2: Check the format**
 
 Run: `uv run ruff format --check CLAUDE.md`
 Expected: `1 file already formatted`
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add CLAUDE.md
 git commit -m "docs(claude-md): name the Stage 8 paper's commands and files"
 ```
+
+## Handoff to later stages
+
+None: last stage.

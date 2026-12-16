@@ -230,10 +230,11 @@ plan 11.
       outcome-first reset). Spec Req 20. Committed as Stage 7 of the new
       roadmap (O15). Size: plan. Done when: Stage 7 of
       `specs/ces-revision-drivers-roadmap.md` ticks.
-- [ ] Parked Stage 24, report (`specs/completed/ces-revisions-roadmap.md`,
+- [x] Parked Stage 24, report (`specs/completed/ces-revisions-roadmap.md`,
       parked 2026-11-15 by the outcome-first reset). Spec Req 19, Req 16 and
       Req 13. Committed as Stage 8 of the new roadmap (O16). Size: plan. Done
       when: Stage 8 of `specs/ces-revision-drivers-roadmap.md` ticks.
+      → done 2026-12-16 (plan 22)
 - [ ] Parked Stage 25, X-13 vintage reproduction
       (`specs/completed/ces-revisions-roadmap.md`, parked 2026-11-15 by the
       outcome-first reset). Reproduces the X-13 factors for the 29
@@ -609,3 +610,43 @@ The roadmap stays live.
       FY2009–FY2025 only. Size: quick. Done when: the fits are reported in
       the note, or the owner drops the item.
       → done 2026-12-15 (claude/mediation-check): the note's Mediation check section
+
+## 22-ces-revision-drivers-stage-8 — 2026-12-16
+
+- [ ] `scripts/paper.py` crashes under `python -OO`, because its module
+      docstring is `None` there and the code reads `__doc__`. The project
+      never runs `-OO`. Found in the Task 9 review and declined. Size:
+      quick-fix. Done when: `scripts/paper.py` runs under `python -OO`, or
+      the owner drops the item.
+- [ ] `draw_forest` in `src/ces_revisions/paper/forest.py` draws a reversed
+      segment for a row whose whole interval lies beyond the plot's cut at
+      +-300 percent of its mean. No real row passes the cut today (the widest
+      is about -197 percent). Found in the Task 9 review and declined. Size:
+      quick-fix. Done when: a test with such a row passes and the segment
+      draws in order, or the owner drops the item.
+- [ ] The paper's section headings and sample text hold hand-typed years
+      ("Fiscal years 2009 to 2025", "1979 to 2025", "March 2020 to
+      December 2021" in `docs/paper/ces-revisions-paper.md`). They pass the
+      year allow-list in `tests/paper_document.py`, so a data refresh can
+      leave them stale with no test failing. Size: quick-fix. Done when: each
+      sample year in the paper comes from a figure span, or a test checks
+      each hand-typed sample year against `figures.json`.
+- [ ] The paper's qualitative sentences beyond the tested tier and sign
+      claims, in `docs/paper/ces-revisions-paper.md`, have no test. After each
+      `scripts/paper.py figures` rerun on new data, a person must read them
+      against the new figures. Size: quick-fix. Done when: the rerun
+      procedure in `CLAUDE.md` says to read them, or a test pins the
+      sentences that depend on a figure's sign or size.
+- [ ] Stage 4's `/100` FTE scaling in `src/ces_revisions/funding_staffing.py`
+      is not pinned in the paper's tests. If the scaling changed, the paper's
+      "100 fewer FTE" contrast text would mislabel its numbers, and the
+      recompute test would not catch it. Ruled out of scope at Task 5. Size:
+      quick-fix. Done when: a test in `tests/test_paper_figures.py` ties the
+      contrast's unit to the stage's scaling constant.
+- [ ] An interval end that rounds to zero prints without a minus sign in the
+      paper's number style (`format_number` in
+      `src/ces_revisions/paper/render.py`; plan Task 1 rule, "no negative
+      zero"). A true end of -0.0004 reads `0.000`, so a reader cannot tell
+      that the interval stops just below zero. Kept by design at Task 1. Size:
+      quick-fix. Revisit if: a rendered span in the paper shows an interval
+      end of `0.000` whose figure in `docs/paper/figures.json` is negative.
