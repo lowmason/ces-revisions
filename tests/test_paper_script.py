@@ -544,6 +544,7 @@ def test_forest_axis_is_labelled_and_limited():
     axes = build_forest(HEADLINE).axes[0]
     assert "percent of the row's mean absolute revision" in axes.get_xlabel()
     assert "percent off a ratio of one" in axes.get_xlabel()
+    assert max(len(line) for line in axes.get_xlabel().split("\n")) <= 70
     low, high = axes.get_xlim()
     assert low < -CLIP_PERCENT < 0 < CLIP_PERCENT < high
     assert np.isclose(low, -high)

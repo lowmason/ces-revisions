@@ -14,8 +14,8 @@ EXCLUDES_ZERO_COLOR = "#D55E00"
 OUTER_BAND_COLOR = "#E8E8E8"
 INNER_BAND_COLOR = "#C8C8C8"
 XLABEL = (
-    "95% interval in percent of the row's mean absolute revision "
-    "(scale-model rows: percent off a ratio of one) "
+    "95% interval in percent of the row's mean absolute revision\n"
+    "(scale-model rows: percent off a ratio of one)\n"
     f"(cut at ±{CLIP_PERCENT:.0f}%, arrows mark a cut end)"
 )
 
