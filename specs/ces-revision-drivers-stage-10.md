@@ -2,7 +2,7 @@
 
 > For agentic workers: REQUIRED NEXT SKILL: writing-plans. This spec is one plan.
 
-Status: draft for the owner's review, 2026-12-16.\
+Status: approved design, 2026-12-16 (owner: "Approve the spec").\
 Source: Stage 10 of `specs/ces-revision-drivers-roadmap.md` (outcome O6, its per-supersector part), brainstormed on 2026-12-16 from merge commit 2dd9884 (PR 58).\
 Owner decisions: D1 to D4 in [Decisions](#decisions), all of 2026-12-16. Every other choice in this spec is marked as mine, and the owner can change it at review. A builder check (a fresh reviewer reading the spec as its builder) raised the reconstruction offsets, the calendar term and where the factor news enters. Each is settled below as my call.
 
